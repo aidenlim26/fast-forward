@@ -1,6 +1,6 @@
 interface:
   display_name: "Fast Forward"
-  short_description: "Find work to skip, with optional Obsidian context"
+  short_description: "Choose a shorter route when it actually saves work"
 
 policy:
   allow_implicit_invocation: false
