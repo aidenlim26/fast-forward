@@ -7,13 +7,13 @@ Several obligations share facts, calculations or preparation. Apply the combinat
 ## Method
 
 1. Match each output to its audience, decision, format, deadline and permissions. Identify what can genuinely be reused.
-2. Check dates, units, definitions and source versions. Resolve conflicting figures before carrying them into multiple outputs.
+2. Check dates, units, definitions and source versions. Compute shared figures once from their inputs. Preserve denominators and scope. When sources disagree, isolate the conflict rather than silently propagating it.
 3. Draft the common material once. Use a single artifact only when every recipient can use it and access the entire contents. Otherwise adapt the shared part and finish every required version.
 4. Check each output independently for remaining sections, unique requests, confidentiality and approvals. Read your answer as the recipient. If it already delivers the requested result, remove redundant promises to deliver it later.
 
 ## When to stop
 
-Do not consolidate distinct analyses just because the topics sound similar. Avoid adding a reusable template or tracker for a one-off saving.
+Do not merge distinct analyses merely because the topics sound similar. For advice, provide the common sentence, calculation or reusable example in place of explaining how to create it. Avoid a new template or tracker for a one-off saving.
 
 ## Example
 

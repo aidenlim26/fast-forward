@@ -28,6 +28,20 @@ The names come from the original Fast Forward library. The methods below are ada
 
 For example, wait for a language decision before translating two documents. Once confirmed, translate the shared paragraph once. That leaves all unique text in both documents to finish. Each technique has [its own guide](../skills/fast-forward/references/) with selection criteria, a method, a stopping rule and an example.
 
+## What we borrow from Strategy Frameworks
+
+Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) as the reference on each revision. These are the design checks for v6.
+
+| Reference behaviour | Fast Forward adaptation |
+| --- | --- |
+| Classify by domain and problem | Identify whether success means functioning software, independent learning or a decision someone can act on. The user need not choose a role. |
+| Choose a specific primary method | Focus on the current obstacle. If the outcome is already obvious, answer directly. |
+| Break ties using urgency and scope | Protect hard deadlines with reversible work. Keep an available hour distinct from a release cutoff. |
+| Sequence complementary methods | Test an uncertain assumption before scaling. Stop if it removes the need for the next action. |
+| Synthesise a single answer | Substitute a usable question, calculation or decision for a description of how to produce it. Avoid recapping what the draft already says. |
+
+The reference is a design model. It supplies neither evidence of a specific success rate nor a runtime dependency. See [productivity and effort](productivity.md) for the measurement criteria.
+
 ## Repository conventions
 
 On 19 December 2026, a [GitHub repository search](https://github.com/search?q=skills+in%3Aname%2Cdescription+fork%3Afalse+archived%3Afalse+stars%3A%3E15000&type=repositories&s=stars&o=desc) ranked non-archived, non-fork repositories by stars with “skills” in their name or description and over 15,000 stars. The first five results all contained installable skills. Stars measure repository popularity. They tell us little about time saved.

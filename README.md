@@ -12,6 +12,12 @@ Fast Forward is an on-demand AI skill for engineers, product teams, students and
 
 The worksheet doubles as the diagnostic. You still finish the required work.
 
+> **You**<br>
+> An automation takes a monthly task from 40 minutes to 10, but checking it takes 15 more. Building it takes four hours and the project ends in six months. Worth it?
+>
+> **Fast Forward**<br>
+> Keep doing it manually. You'd save 15 minutes a month after review, or 90 minutes in total. The build would cost 240 minutes. You'd need 16 monthly runs just to break even.
+
 ## Get started
 
 With Node.js installed, run this in your project and choose your assistant when prompted.
@@ -62,6 +68,10 @@ The skill starts with your conversation and supplied material. If one authorised
 
 The downloads contain text only. Your assistant controls retrieval, permissions and data handling. Codex and Claude Code support explicit invocation settings. Other hosts may still select a skill automatically. For strict control, use the single-file version only in the chats where you want it.
 
-A capable assistant can make the same suggestions without this skill. The value is having the checks ready when you need them. [Research and design](docs/decisions.md) explains the methods and [evaluation](tests/README.md) covers the trials, limitations and how to reproduce the checks.
+## What would count as useful?
+
+A suggestion earns its place when someone uses it, the work meets the brief and the benefit justifies the total effort. That includes verification, corrections and work handed to others. The project's target is 95% of real uses. We don't have evidence of that rate yet. No ratings or activity are collected by the skill.
+
+Read [the productivity research and seven examples](docs/productivity.md), [why these methods were chosen](docs/decisions.md) and [the evaluation results and limitations](tests/README.md).
 
 [MIT licence](LICENSE) · [Version history](https://github.com/aidenlim26/fast-forward/tags)

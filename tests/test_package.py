@@ -173,6 +173,26 @@ class PackageTests(unittest.TestCase):
         for case in cases:
             self.assertTrue(case["prompt"].strip() and case["check"].strip())
 
+    def test_productivity_fixtures(self) -> None:
+        rows = json.loads(
+            (ROOT / "tests/productivity.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(len({r["id"] for r in rows}), len(rows))
+        self.assertEqual(len({r["prompt"] for r in rows}), len(rows))
+        for row in rows:
+            self.assertTrue(row["prompt"].strip() and row["check"].strip(), row["id"])
+            self.assertIn(row["audience"], ("tech", "study", "decisions"))
+            if "exact" in row:
+                self.assertTrue(row["exact"].strip(), row["id"])
+            self.assertIn(row["technique"], (*TECHNIQUES, "control"))
+        for audience in ("tech", "study", "decisions"):
+            methods = [r["technique"] for r in rows if r["audience"] == audience]
+            self.assertTrue(set(TECHNIQUES).issubset(methods), audience)
+            self.assertGreaterEqual(methods.count("control"), 2, audience)
+            self.assertGreaterEqual(
+                len(methods) - methods.count("control"), 11, audience
+            )
+
 
 class BuildTests(unittest.TestCase):
     def setUp(self) -> None:

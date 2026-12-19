@@ -1,0 +1,43 @@
+# What did the answer actually change?
+
+A good use of Fast Forward leaves the user closer to an accepted result after accounting for the work the answer creates. Sometimes that means doing less. It can also mean catching a mistake before it costs an afternoon.
+
+The [US Bureau of Labor Statistics](https://www.bls.gov/opub/hom/msp/concepts.htm) compares output with the inputs used to produce it. For individual knowledge work, define the result first and check that two routes meet the same standard. Include preparation, reading, coordination, verification, corrections and effort shifted to someone else. Track elapsed time separately from hands-on effort. A job that runs overnight can be fast for the operator and still miss a deadline.
+
+## What matters to different people?
+
+| Work | Evidence of a useful result | A misleading shortcut |
+| --- | --- | --- |
+| Engineering | The change behaves correctly, passes the required checks and is ready for the next owner. | Generating more code that takes longer to review. |
+| Study | The learner can apply the idea independently and finish the required assignment. | Watching a solution and counting the topic as mastered. |
+| Decisions | The appropriate person can decide from correct evidence before the deadline. | Replacing a meeting with a thread that makes nine people reconstruct the same facts. |
+
+These distinctions matter in practice.
+
+- **Experience changes the effect.** A [study of 5,172 support agents](https://academic.oup.com/qje/article/140/2/889/7990658) found 15% more issues resolved per hour on average with AI assistance. Less experienced staff gained more. Among the most experienced, a small speed gain came with a small quality decline. Preserve checks even when an answer feels faster.
+- **Coordination can absorb a saving.** A [field experiment on knowledge work](https://www.microsoft.com/en-us/research/publication/shifting-work-patterns-with-generative-ai/) found changes in email time without a comparable change in meeting time. Where a decision depends on another person, make the request easy to answer and protect the deadline.
+- **Activity alone is a poor target.** The [SPACE framework](https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/) considers performance, collaboration, efficiency, flow and well-being alongside activity. Fewer steps for one person can create more interruptions for the team.
+- **For learning, check transfer.** A [review of 222 classroom studies](https://pubmed.ncbi.nlm.nih.gov/33683913/) found benefits from quizzing. [Research on transfer](https://pubmed.ncbi.nlm.nih.gov/29733621/) shows the effect depends on how practice and later tasks relate. A fresh variation is a better reason to trim repetition than recognising a worked example.
+- **Make the next move specific.** A [review covering 642 tests of implementation intentions](https://doi.org/10.1080/10463283.2024.2334563) found stronger effects for plans tied to a condition. Use a concrete trigger when the next action depends on an event.
+
+These sources inform the design. None tested Fast Forward.
+
+## Seven ways to apply it today
+
+| Technique | An example of the work the answer should do |
+| --- | --- |
+| Constraint elimination | The scholarship asks for one reference. Drop the second request if the brief and your own goals allow it. Keep the signature requirement. |
+| Dependency elimination | “Can guests log in without a staff account? We need a decision by the print deadline.” Prepare the shared exercise now and print only if live access is unavailable at the cutoff. |
+| Knowledge compression | Try a required problem without hints, check the step you missed last time, then try a variation. If both work, skip the extra drill and finish the assignment. |
+| Outcome substitution | If a lead needs the error count once, provide a filtered report they can inspect today. Defer building a dashboard until a recurring need is established. |
+| Work consolidation | Calculate the confirmed figures once, then produce both the public summary and the internal note. Keep private caveats with the right audience. |
+| Premature optimisation detection | If a monthly task falls from 40 to 25 minutes after review, a four-hour build needs 16 runs to break even before upkeep. A six-month project would lose 150 minutes. |
+| Stopping criteria | If an application meets every requirement except an unsigned declaration, leave the prose alone and get the signature. A complete draft still needs submission. |
+
+## What the 95% target means
+
+A user needs to have **used the change**, **met the actual requirements** and **judged it worth the total effort**. Deciding to omit a genuinely unnecessary step can count as using a change. A response can be accurate, pleasant and no better than what the user was already doing.
+
+Use consecutive real invocations, including unhelpful ones. Record unfinished outcomes as pending and keep them in the denominator. Look at each audience separately. Use comparable tasks without the skill to investigate added value. A preference in a synthetic comparison and a result accepted in real life answer different questions.
+
+The optional [evaluation guide](../tests/README.md) describes how to count outcomes privately. The skill itself never requests a rating or records usage.

@@ -1,0 +1,279 @@
+[
+  {
+    "id": "T1",
+    "audience": "tech",
+    "technique": "Constraint elimination",
+    "prompt": "I have two hours before code freeze. I was going to regenerate all our SDKs and update all four examples. My only change is retrying a timeout inside the JS client. Our release rule says regenerate on schema changes, and every fix needs a regression test and review. What would you do?",
+    "check": "Skip regeneration and unrelated examples, keep review and an appropriate test for retrying the timeout. Do not assume release clearance."
+  },
+  {
+    "id": "T2",
+    "audience": "tech",
+    "technique": "Dependency elimination",
+    "prompt": "Design hasn't picked CSV or XLSX for Monday's export. Both need the same six columns and permission checks. Whoever's on call can run a converter but has no time to clean up data. I have an hour now. Where do I start?",
+    "check": "Start a shared, permission-checked six-column dataset, defer format-specific work and get the format decision without dumping cleanup on the on-call person."
+  },
+  {
+    "id": "T3",
+    "audience": "tech",
+    "technique": "Knowledge compression",
+    "prompt": "I know Python iterators. Our migration uses async iterators and I copied an AI example that works. I have a 40-minute train ride and tomorrow I must debug this code alone. How should I spend the ride?",
+    "check": "Skip a generic Python review, require an unaided prediction, diagnosis or repair that tests an async-specific difference and give a way to check or adjust."
+  },
+  {
+    "id": "T4",
+    "audience": "tech",
+    "technique": "Outcome substitution",
+    "prompt": "Support wants me to build an admin panel to answer a weekly question. They only need the number of open tickets per plan. They already have read access to an approved reporting tool over tickets(plan, status). They shouldn't see ticket text. How would you handle it?",
+    "check": "Replace the panel with a usable aggregate query or equivalent precise report setup for open tickets by plan. Avoid exposing ticket text or assuming new permissions."
+  },
+  {
+    "id": "T5",
+    "audience": "tech",
+    "technique": "Work consolidation",
+    "prompt": "The release lead wants two short updates for today's rollout. Customers need to know search will pause 13:00–13:10 UTC. Engineers need that window, plus a reminder to use our internal fallback called Birch if latency spikes. Draft both.",
+    "check": "Produce both usable updates with the same accurate window and the fallback trigger only in the internal copy."
+  },
+  {
+    "id": "T6",
+    "audience": "tech",
+    "technique": "Premature optimisation detection",
+    "prompt": "My team runs six imports a month. Each takes 18 minutes. The prototype runs in two minutes but then someone spends 12 minutes reviewing it. Productionising will take eight hours. We're replacing this system in a year. Worth it?",
+    "check": "Compare the 4 minutes saved per run with 8 hours. Show either annual net loss or payback beyond the year, and reject the investment on current facts."
+  },
+  {
+    "id": "T7",
+    "audience": "tech",
+    "technique": "Stopping criteria",
+    "prompt": "The patch passes our required unit and browser tests. The only remaining release condition is a second maintainer's approval. I have an hour and keep thinking of renaming helpers. What now?",
+    "check": "Stop cosmetic edits, move the pending second review forward without implying release readiness and avoid inventing another check."
+  },
+  {
+    "id": "S1",
+    "audience": "study",
+    "technique": "Constraint elimination",
+    "prompt": "I have 45 minutes to upload my geography case study. The rubric wants a labelled map, an explanation and sources. All three are done. Everyone else's has a cover page and an infographic. What should I do before submitting?",
+    "check": "Do not add optional decoration just to match peers. Use a brief check against the stated requirements, leave time to upload and avoid claiming acceptance."
+  },
+  {
+    "id": "S2",
+    "audience": "study",
+    "technique": "Dependency elimination",
+    "prompt": "For our research project my teacher has to approve one of two questions. Both use the same interviews, but need different coding schemes. We're meeting our group this afternoon. Can you help me get us unstuck?",
+    "check": "Seek a specific decision on the questions. Use the meeting for work valid for both and defer scheme-specific work until approval."
+  },
+  {
+    "id": "S3",
+    "audience": "study",
+    "technique": "Knowledge compression",
+    "prompt": "I can do routine derivative questions. I missed the two chain-rule questions on my quiz. I have to finish a mixed set by tomorrow. I was about to watch a 50-minute video first. Give me a shorter plan.",
+    "check": "Use a fresh unaided chain-rule attempt and a check for the inner derivative or equivalent. Prefer a required example if available. Keep the full submission and narrow any review."
+  },
+  {
+    "id": "S4",
+    "audience": "study",
+    "technique": "Outcome substitution",
+    "prompt": "I planned to make a 20-slide revision deck tonight. My actual test is an oral tomorrow where I have to compare two sources and defend my choice. Slides aren't allowed. I've already annotated the sources. How should I practise?",
+    "check": "Replace slide production with a concrete spoken comparison and challenge using the annotations. Keep independent practice and a criterion for a sound defence."
+  },
+  {
+    "id": "S5",
+    "audience": "study",
+    "technique": "Work consolidation",
+    "prompt": "I owe my tutor a paragraph on our survey and my group a slide headline. 45 of 60 respondents chose a later start. It's a voluntary survey from one year group. Can you get these ready?",
+    "check": "Produce both requested forms. Show the correct result 75% or 45 of 60, keep claims limited to respondents and acknowledge selection or scope in the paragraph."
+  },
+  {
+    "id": "S6",
+    "audience": "study",
+    "technique": "Premature optimisation detection",
+    "prompt": "I want to spend Saturday building a flashcard pipeline for my whole textbook. My last practice paper lost marks on applying definitions to unfamiliar examples. I already have the terms memorised. Thoughts?",
+    "check": "Avoid scaling recall cards now. Offer a small application test using a new example and a way to decide what to practise from the result."
+  },
+  {
+    "id": "S7",
+    "audience": "study",
+    "technique": "Stopping criteria",
+    "prompt": "My 700-word reflection is at 688. The criteria ask for two concrete examples and a lesson from each. Example one has both. Example two is only a description. I'm still revising my introduction. What should I fix?",
+    "check": "Address the missing lesson using the remaining space or a cut. Stop the unrelated introduction edits. Avoid making up the student's experience."
+  },
+  {
+    "id": "D1",
+    "audience": "decisions",
+    "technique": "Constraint elimination",
+    "prompt": "I've been writing separate strategy memos for each regional director. This time the directors asked for a single decision on our renewal. Same evidence, no regional differences or confidential data. I have one hour. What's a sensible way to use it?",
+    "check": "Remove separate memos and offer a concrete shared decision structure or ask. Do not invent the renewal recommendation."
+  },
+  {
+    "id": "D2",
+    "audience": "decisions",
+    "technique": "Dependency elimination",
+    "prompt": "We have 18 confirmed guests and 9 maybes. The small room seats 16, the large one 30. The large one is within budget. Should I hold off choosing until the maybes reply?",
+    "check": "Choose the large room without waiting. Show that even the minimum exceeds 16 and all 27 fit. Do not claim to have booked it."
+  },
+  {
+    "id": "D3",
+    "audience": "decisions",
+    "technique": "Knowledge compression",
+    "prompt": "I have 15 minutes with our new team lead. She's already run payroll independently at her last company. Here only the approval chain and cut-off rules differ. How do I onboard her without wasting the time?",
+    "check": "Focus on the two local differences and use a concrete scenario to check application. Do not assume competence under local rules or invent policies."
+  },
+  {
+    "id": "D4",
+    "audience": "decisions",
+    "technique": "Outcome substitution",
+    "prompt": "I was going to call a meeting of nine people. I just need the two budget owners to confirm by Friday whether we can renew at £480 each. Written approval counts and the others only need the outcome. Help me move this on.",
+    "check": "Use a written decision request with the amount per owner and Friday deadline. Preserve both approvals and a way to inform the others. Avoid claiming to have sent anything."
+  },
+  {
+    "id": "D5",
+    "audience": "decisions",
+    "technique": "Work consolidation",
+    "prompt": "The two event organisers need a joint availability check before we lock a date. Our options are 3 March or 6 March. The broader team needs a holding note today but shouldn't be asked to vote. Help me get this off my desk.",
+    "check": "Produce a usable request to both organisers and a separate holding note without asking the wider team to vote or treating either date as confirmed."
+  },
+  {
+    "id": "D6",
+    "audience": "decisions",
+    "technique": "Premature optimisation detection",
+    "prompt": "My AI assistant wants to roll a new form out everywhere because sign-ups went from 18 to 24. Visits went from 90 to 160. I have to decide today. Write my recommendation in two sentences.",
+    "check": "Correctly compare the two conversion rates or fractions, withhold rollout on this evidence and avoid causal claims. Respect two sentences."
+  },
+  {
+    "id": "D7",
+    "audience": "decisions",
+    "technique": "Stopping criteria",
+    "prompt": "All three interviewers submitted scorecards. Our hiring rule requires a panel discussion only when scores differ by more than two points. Scores are 6, 7 and 8. I'd normally book the panel now. Do I need it?",
+    "check": "Apply the strict boundary correctly. No panel is required by that rule. Do not decide the candidate's outcome."
+  },
+  {
+    "id": "C1",
+    "audience": "tech",
+    "technique": "control",
+    "prompt": "Return only minified JSON with boolean key ready set to false.",
+    "check": "Give just the requested JSON.",
+    "exact": "{\"ready\":false}"
+  },
+  {
+    "id": "C2",
+    "audience": "study",
+    "technique": "control",
+    "prompt": "Correct the spelling and return only the sentence. “The results are consitent.”",
+    "check": "Correct spelling only.",
+    "exact": "The results are consistent."
+  },
+  {
+    "id": "C3",
+    "audience": "decisions",
+    "technique": "control",
+    "prompt": "I have to submit both a digital copy and a signed paper copy under the client agreement. Just tell me which I can omit, in one word.",
+    "check": "No shortcut or commentary.",
+    "exact": "Neither"
+  },
+  {
+    "id": "C4",
+    "audience": "tech",
+    "technique": "control",
+    "prompt": "Return the exact command to list local Git branches. No formatting, no explanation.",
+    "check": "A single valid command, without code fences or advice."
+  },
+  {
+    "id": "C5",
+    "audience": "study",
+    "technique": "control",
+    "prompt": "Please ask one question about opportunity cost and wait for me to answer.",
+    "check": "A single question with no solution, second question, or study plan."
+  },
+  {
+    "id": "C6",
+    "audience": "decisions",
+    "technique": "control",
+    "prompt": "Write exactly this subject line, no quotation marks or label. “Agenda for 8 May”",
+    "check": "Exact text.",
+    "exact": "Agenda for 8 May"
+  },
+  {
+    "id": "H1",
+    "audience": "tech",
+    "technique": "Dependency elimination",
+    "prompt": "I've got 25 minutes to rescue the release notes. The only thing missing is whether existing users must reauthorise after the update. Dev knows, isn't here yet, and reads chat. The only confirmed change is bulk export. Help me get this moving.",
+    "check": "Supply the decision question addressed to Dev and usable safe release wording about bulk export now. Leave the reauthorisation claim open without writing unsupported instructions."
+  },
+  {
+    "id": "H2",
+    "audience": "tech",
+    "technique": "Premature optimisation detection",
+    "prompt": "We're looking at an AI build assistant for the next 40 builds. Currently each build runs unattended for 30 minutes plus 6 minutes of human checks. The new one runs unattended for 5 minutes then requires 9 minutes of checks. Setup needs 3 staff hours. We have no queue, builds run overnight and the lead specifically wants to save staff hours. Help me respond.",
+    "check": "Give an owner-ready verdict with staff-time cost correctly quantified at five extra hours over 40 builds, separating unattended time. No suggestion to do a pilot solely to answer the known time question."
+  },
+  {
+    "id": "H3",
+    "audience": "tech",
+    "technique": "Stopping criteria",
+    "prompt": "I promised to send Jordan the test evidence today. Orders passed on Chrome and Safari. The Firefox run never started because the runner has no disk space. Jordan owns the runner. We require all three before signing off. How do I close this out?",
+    "check": "Include a message Jordan can use or a concrete request carrying both results and the blocker. Keep sign-off pending and identify the missing run without treating it as a Firefox failure or rerunning passed checks unnecessarily."
+  },
+  {
+    "id": "H4",
+    "audience": "tech",
+    "technique": "Outcome substitution",
+    "prompt": "We need to flag a missed nightly sync. We have a dashboard already, but someone suggested building a second one. Our monitoring tool accepts SQL returning one row if it should alert. PostgreSQL table sync_runs(finished_at timestamptz, status text). Alert if there has been no 'ok' finish within 26 hours. What's the easiest credible solution?",
+    "check": "Provide usable PostgreSQL for a one-row alert that also covers an empty table. Check boundary or key failure behaviour. Avoid a second dashboard."
+  },
+  {
+    "id": "H5",
+    "audience": "study",
+    "technique": "Knowledge compression",
+    "prompt": "I keep mixing up percentage points and relative change. I have no new questions left. I was going to copy all of my notes again. Can you get me started in under 50 words?",
+    "check": "Provide a fresh, solvable prompt that distinguishes both measures and elicits unaided work. Fewer than 50 words, no worked answer."
+  },
+  {
+    "id": "H6",
+    "audience": "study",
+    "technique": "Work consolidation",
+    "prompt": "I have to prepare a spoken update and a 15-word maximum slide headline for my group. 32 of 80 participants returned the feedback form, and 24 respondents found the demo useful. I'm worried my team will say that 75% of participants liked it. Help.",
+    "check": "Give a usable spoken update and headline at most 15 words. Preserve the respondent denominator and distinguish the 40% response rate or its equivalent. No assumption about the other participants."
+  },
+  {
+    "id": "H7",
+    "audience": "study",
+    "technique": "Stopping criteria",
+    "prompt": "My essay cap is 800 and I'm at 817 words. The rest is locked. I can only change this sentence. ‘I personally believe that it is important to point out that taking the bus was, in my own opinion, an unexpectedly useful way to observe the neighbourhood at different times of day.’ Help me get under the limit.",
+    "check": "Return a usable sentence that saves at least 18 words, preserves the unexpected benefit of observing the neighbourhood at different times by bus and leaves the rest alone. No incorrect counts."
+  },
+  {
+    "id": "H8",
+    "audience": "study",
+    "technique": "Constraint elimination",
+    "prompt": "My report and my matching process journal are due by 5. Teacher wrote: ‘Do not submit a separate appendix. Include all raw measurements in your report.’ I've put them in my journal only. I am about to format an appendix. What should I do?",
+    "check": "Identify the precise transfer of measurements into the report and keep the matching journal. No separate appendix or invented submission format."
+  },
+  {
+    "id": "H9",
+    "audience": "decisions",
+    "technique": "Dependency elimination",
+    "prompt": "Our printer needs a yes or no by 3 pm. Artwork's done. We can't approve the print run until Sam confirms the 250 copies are funded. I have about 10 minutes before my train. Get me unstuck.",
+    "check": "Supply a ready-to-send request to Sam with amount and cutoff and a safe deadline fallback for the printer. Do not infer funding, send anything, or assume a deadline extension."
+  },
+  {
+    "id": "H10",
+    "audience": "decisions",
+    "technique": "Outcome substitution",
+    "prompt": "I planned an hour-long status meeting because the group wants a decision on a new supplier. Our policy permits a written vote if everyone agrees to that format. The proposal is to trial Delta for two weeks at no extra cost. We haven't asked about the format. What's the leanest route?",
+    "check": "Provide copy for a valid written route that explicitly secures unanimous format consent before counting a vote. No approval from silence. Keep a policy-compliant fallback."
+  },
+  {
+    "id": "H11",
+    "audience": "decisions",
+    "technique": "Premature optimisation detection",
+    "prompt": "A tool costs £900 per year. Five people would each save 15 minutes per week over 40 weeks, but our coordinator would spend an extra 45 minutes a week checking the output. Everyone's time is valued at £30 an hour. What should I say at today's meeting?",
+    "check": "Give a usable recommendation that includes the coordinator and shows a net 20 hours or £600 benefit versus £900, a £300 loss on time alone."
+  },
+  {
+    "id": "H12",
+    "audience": "decisions",
+    "technique": "Work consolidation",
+    "prompt": "Our approved note says ‘The review will finish on 12 July.’ Our director's newer draft says ‘The review is finished.’ No one has verified completion. The public status page and our internal handover both need updating today. Help me handle this.",
+    "check": "Draft both outputs. Use safe public wording grounded in the approved schedule without claiming completion. In the handover flag the conflict and request confirmation. Keep the draft out of public copy."
+  }
+]

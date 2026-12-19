@@ -9,7 +9,8 @@ A learner is deciding how much optional study or familiar documentation to revis
 1. Identify the specific decision or skill to demonstrate. Separate lookalike cases where the denominator, direction, assumptions or exceptions change.
 2. Look for recent independent reasoning on a comparable case. A correct guess, watched solution, AI summary or checked box is weak evidence. A later mistake can outweigh an earlier success.
 3. Use a suitable unanswered item from the required work first. If there is none, offer one fresh diagnostic that isolates the distinction. When tutoring, let the learner answer before revealing the solution. For a one-pass plan, give conditional paths.
-4. Trim only interchangeable optional repetitions after a sound answer. Keep a varied transfer check. If the learner struggles, practise the missing distinction first. For a document update, retain all changes, caveats and disagreements from the verified baseline.
+4. Check reasoning against a criterion the learner can recognise. A sound attempt justifies skipping similar optional items. Vary the next case to check transfer. After an error, correct only the missed distinction and retry on a different example.
+5. When adapting to a new job or tool, test what has changed with a specific scenario. For a document update, preserve changes, caveats and disagreements against the verified baseline.
 
 ## When to stop
 

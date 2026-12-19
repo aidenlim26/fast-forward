@@ -8,7 +8,8 @@ Multiple tasks are blocked or might become unnecessary after one answer. Borrow 
 
 1. Trace backwards from the required result. List the possible answers to the earliest unresolved question. Discard questions whose answers lead to the same work.
 2. Check whether the answer already exists. Distinguish a proposal, estimate or AI summary from an actual decision. Where a fact controls the decision, verify it at the source.
-3. Draft a precise request to whoever can settle it. Start only the work that survives either answer. Tie the next action to a specific event or deadline.
+3. If the range of possible inputs is bounded, check both extremes. When the decision stays the same throughout, make it without waiting. Otherwise write the question that unlocks it and identify the decision owner.
+4. Do the common work now. Give the shortest useful fallback instead of developing every branch. When waiting could miss a deadline, work backwards from the last safe decision point. If the answer arrives in time, act on it. If it does not, use a reversible fallback within the user's authority. Never treat silence as approval.
 
 ## When to stop
 
@@ -18,4 +19,4 @@ Keep required dependencies and approvals. If a decision is late, name the revers
 
 A technical lead is preparing two migrations. An existing client might still need the old API.
 
-> Ask the account owner which API version the client is contractually entitled to use. Run the shared data checks now. If support has ended, drop the compatibility branch. Otherwise scope the adapter before committing to either migration.
+> Ask the account owner, “Does our agreement still require v1 after the migration date? That determines whether we need an adapter.” Run the shared data checks now. Leave the compatibility decision open until the answer arrives.
