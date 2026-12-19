@@ -1,0 +1,51 @@
+# Install Fast Forward
+
+Choose one route per assistant. They all use the same seven guides.
+
+## Coding assistants
+
+From the project where you want the skill, run the [Skills CLI](https://github.com/vercel-labs/skills).
+
+```sh
+npx skills add aidenlim26/fast-forward --skill fast-forward
+```
+
+Select the assistants you use. Add `-g` for a personal installation across projects. To inspect the available skill before installing, run `npx skills add aidenlim26/fast-forward --list`.
+
+For a manual install, put the extracted `fast-forward` directory in one of these locations. A correct installation ends in `skills/fast-forward/SKILL.md`. Keep the `references/` and `agents/` directories beside that file.
+
+| Assistant | Personal location | How to start |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | Type `$fast-forward` followed by your task. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | Use the [Claude Code ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward-claude-code.zip) and type `/fast-forward`. |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.agents/skills/` | Check `gemini skills list` and ask for Fast Forward by name. Project skills require a trusted workspace. |
+| [OpenCode](https://opencode.ai/docs/skills/) | `~/.agents/skills/` | Check `opencode debug skill` and invoke Fast Forward explicitly. |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `~/.agents/skills/` | Request Fast Forward in a client with agent skills enabled. |
+| [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/` | Select the installed skill in the client. |
+
+The [standard ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) includes the Codex invocation policy. The repository's [skill folder](../skills/fast-forward/) and the Claude Code ZIP also include `disable-model-invocation: true`. This host-specific field is removed from the standard ZIP for strict upload validators. The instructions are identical.
+
+### Claude Code marketplace
+
+As an alternative to a folder install, run this in a recent Claude Code session.
+
+```text
+/plugin install fast-forward --marketplace aidenlim26/fast-forward
+```
+
+If the one-step command is unavailable, run `/plugin marketplace add aidenlim26/fast-forward` and then `/plugin install fast-forward@aidenlim26-skills`. The full plugin command is `/fast-forward:fast-forward`. You can also use `/fast-forward` when the name is free. See the [marketplace guide](https://code.claude.com/docs/en/plugin-marketplaces).
+
+## Chat assistants
+
+- **ChatGPT** — If your workspace offers Skills, open Skills, choose Add and upload the [standard ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip). Availability depends on your product and workspace settings. [OpenAI Help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+- **Claude** — Where custom skill uploads are available, upload the same standard ZIP with the enclosing folder intact. [Claude Help](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+- **Gemini** — Paste the [single-file instructions](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md) with your task or use them in a dedicated [Gem](https://support.google.com/gemini/answer/15235603?hl=en).
+- **Other text assistants** — Paste the contents of that single file with a request such as “Apply Fast Forward to the following task.” It includes every guide, needs no file reader and works within the assistant's context limit. Where file uploads work, you can attach the file and ask the assistant to follow it for this task.
+
+Automatic selection, note access and tool permissions vary by app. A pasted prompt cannot grant access to Obsidian. If you want to control exactly when the instructions are present, paste them only for the task at hand.
+
+## Check your setup
+
+Start a new session if the skill hasn't appeared. Try asking Fast Forward to fix a typo and return only the corrected sentence. If it adds commentary, check whether you have multiple installations or conflicting instructions.
+
+When upgrading, move any older copy outside the skills directory before installing the replacement. Keep your own changes if you've edited that copy. To remove a folder installation, move the `fast-forward` folder out of the discovery path. For managed installations, use the host's uninstall control.

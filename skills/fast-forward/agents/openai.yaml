@@ -1,0 +1,7 @@
+interface:
+  display_name: "Fast Forward"
+  short_description: "Reduce unnecessary work while keeping the result"
+  default_prompt: "Use $fast-forward to help me finish this task with less unnecessary work."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,41 +1,45 @@
-# Why these eight techniques?
+# What counts as useful?
 
-A technique earns a place if it changes a specific action, has a recognisable situation where it helps, and has a clear reason to leave it out. The cost includes checking the answer, correcting mistakes and any work passed to someone else.
+The goal is to reach a required result with less total work. Count the cost of reading the answer, verifying it, correcting it and passing work to someone else. Keep the required quality, safety, approvals and learning intact.
 
-The [Strategy Frameworks selector](https://github.com/ironyjk/strategy-frameworks) inspired the design. One entry point chooses relevant guides and combines the results. Fast Forward adds an early exit. If the ordinary answer is already the shortest useful route, give it immediately.
+For an engineer, that might mean reusing Friday's required data export as today's test. For a student, it might mean checking understanding with a compulsory question. For a team lead, it might mean sending the budget figures the chair needs to make a decision.
 
-## Changes from v3
+## Why these seven techniques?
 
-| Decision | Practical consequence |
-| --- | --- |
-| Merge constraint elimination and outcome substitution | First check whether the step is required. If it serves a real purpose, look for a cheaper way to meet that purpose. A required PDF stays a PDF. |
-| Keep unblocking and reuse separate | The first can eliminate an entire branch of work. The second reduces repeated effort across outputs that still have to exist. |
-| Keep targeted practice | A confident explanation from a tutor cannot establish what a learner can do unaided. Keep mandatory practice. |
-| Keep testing before investment and stopping criteria separate | One asks whether to begin a costly build. The other asks whether more work on an existing result is justified. |
-| Add a decisive claim check | When one number or statement would change a decision, verify that point first. A targeted check leaves the rest unverified. |
-| Add a restart note | A real interruption can make the next session expensive. Capture the last verified state and the first useful check. Skip the recap if the next move is obvious. |
+The names come from the original Fast Forward library. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
 
-## Evidence behind the choices
+| Technique | Established idea | Decision boundary |
+| --- | --- | --- |
+| Constraint elimination | [ECRS work study](https://index.ieomsociety.org/index.cfm/item/44108) asks what activity can be eliminated. | Drop an assumed step only when the brief still passes. |
+| Dependency elimination | The [Theory of Constraints](https://www.leanproduction.com/theory-of-constraints/) starts by identifying what limits progress. | Resolve the input that actually changes the work. If every answer leads to the same action, proceed. |
+| Knowledge compression | [Curriculum compacting](https://gifted.uconn.edu/compacting/) checks existing proficiency. [Retrieval practice](https://pubmed.ncbi.nlm.nih.gov/21252317/) requires learners to reconstruct what they know. | Use an unaided example before trimming optional repetitions. Preserve required learning. |
+| Outcome substitution | [Jobs to Be Done](https://www.christenseninstitute.org/theory/jobs-to-be-done/) asks what progress someone needs in their circumstances. | Substitute a smaller method only if it meets the same needs. |
+| Work consolidation | The combination step in [ECRS](https://index.ieomsociety.org/index.cfm/item/44108) looks for related activities that can share work. | Reuse only genuinely common material. Deliver all audience-specific requirements. |
+| Premature optimisation detection | [Lean Startup](https://leanstartup.co/resources/articles/lean-startup-method/) tests assumptions. [YAGNI](https://martinfowler.com/bliki/Yagni.html) highlights the cost of speculative functionality. | Test the risky assumption before investing. Preserve known reliability requirements. |
+| Stopping criteria | Scrum's [Definition of Done](https://scrumguides.org/scrum-guide.html#definition-of-done) makes quality conditions explicit. | Stop discretionary polish when the brief is satisfied. Required checks stay open until verified. |
 
-These studies tested related behaviours. None evaluated Fast Forward.
+**Why separate elimination from substitution?** A recording required only for visual changes can be dropped from a background fix. A release decision still has to happen, even if an email can replace a meeting. These tests lead to different actions.
 
-**Interruptions.** In four studies, Leroy and Glomb found that briefly planning how to return to interrupted work reduced attention left on that work when people anticipated time pressure. That supports a short, specific restart note at a real interruption. It gives no reason to append a recap to every answer. [Organization Science](https://pubsonline.informs.org/doi/10.1287/orsc.2017.1184)
+**Why keep just seven?** Checking an AI claim belongs wherever it could change a decision. Adding friction to every answer has a cost, as [research on AI overreliance](https://arxiv.org/abs/2102.09692) illustrates. Likewise, [research on interrupted work](https://pubsonline.informs.org/doi/10.1287/orsc.2017.1184) supports a short plan for resuming a task under pressure. Both behaviours remain available without extra commands. Timers, matrices and mandatory daily routines would often add steps without changing the result.
 
-**Waiting for decisions.** A review of 642 tests found stronger effects when plans tied an action to a condition, with motivation and rehearsal also relevant. We use that idea inside existing guides. “If guest login fails by the print deadline, print the samples” can replace preparing every branch now. [Sheeran, Listrom and Gollwitzer](https://doi.org/10.1080/10463283.2024.2334563)
+## How the skill chooses
 
-**AI review.** A field experiment with 758 consultants showed that the usefulness of AI varied across tasks. Another experiment with 199 participants found that requiring more deliberation could reduce overreliance on AI, yet participants liked the most effective interventions least. We reserve the extra check for evidence that could change what someone does. [Harvard Business School AI Institute](https://aiinstitute.hbs.edu/navigating-the-jagged-technological-frontier/) and [Buçinca, Malaya and Gajos](https://arxiv.org/abs/2102.09692)
+[Strategy Frameworks](https://github.com/ironyjk/strategy-frameworks) uses `/think` to classify a request, choose relevant frameworks, apply them and synthesise the result. Fast Forward follows that sequence with a check before selection. If doing the task directly is cheapest, do it. Otherwise start with one technique. Add another only when a separate action changes.
 
-**Learning.** Research on retrieval practice found benefits when learners reconstructed knowledge. A separate experiment with developers learning an unfamiliar programming library found that AI assistance could hurt conceptual understanding and debugging. One fresh diagnostic can identify a gap. One correct answer alone is weak evidence of lasting mastery. [Karpicke and Blunt](https://pubmed.ncbi.nlm.nih.gov/21252317/) and [Shen and Tamkin](https://arxiv.org/abs/2601.20245)
+For example, wait for a language decision before translating two documents. Once confirmed, translate the shared paragraph once. That leaves all unique text in both documents to finish. Each technique has [its own guide](../skills/fast-forward/references/) with selection criteria, a method, a stopping rule and an example.
 
-## What stayed out
+## Repository conventions
 
-- **Fixed timers and daily routines.** Useful for some people, but the skill often has no evidence about their energy or available time. Respect a time budget when supplied.
-- **Priority matrices and a separate planning step.** A ranked list adds little when the bottleneck is a single pending answer. Use the relevant dependency directly.
-- **Automatic delegation or bulk fact-checking.** The user may want a particular check or deliverable. Honour that scope and keep consequential actions under their control.
-- **A ninth guide for if–then plans.** A trigger fits within unblocking, resuming and stopping. A separate selection would often repeat the same advice.
+On 19 December 2026, a [GitHub repository search](https://github.com/search?q=skills+in%3Aname%2Cdescription+fork%3Afalse+archived%3Afalse+stars%3A%3E15000&type=repositories&s=stars&o=desc) ranked non-archived, non-fork repositories by stars with “skills” in their name or description and over 15,000 stars. The first five results all contained installable skills. Stars measure repository popularity. They tell us little about time saved.
 
-## What would change the design?
+| Repository | Stars at review | Pattern worth adopting |
+| --- | ---: | --- |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb) | 352,587 | A dedicated skills directory, separate maintainer scripts and examples near the install command. |
+| [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) | 340,680 | Reusable skill directories with tests and host integrations outside them. |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC/tree/794513ac4b188d2bca645a9e44e258c89c8ba92e) | 324,891 | Distinct documentation and provider metadata. |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) | 241,980 | A single skill under `skills/` and a plain-text way to use it. |
+| [anthropics/skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0) | 209,697 | An installable directory with a `SKILL.md` entry point and marketplace discovery. |
 
-Measure the final outcome, including verification and rework. A faster first draft can create more work later. [METR's experiment update](https://metr.org/blog/2026-02-24-uplift-update/) illustrates why task selection and time measurement can distort productivity estimates.
+All five included `skills/` and `.claude-plugin/marketplace.json`. These five results reflect that specific search on that date. Fast Forward uses a single public skill and seven plain Markdown references to avoid seven extra entries in the user's menu. [Agent Skills specification](https://agentskills.io/specification) · [Agent Plugins manifest](https://developers.openai.com/plugins/build/plugins)
 
-Keep examples where the ordinary reply wins. If the same technique repeatedly adds explanation without changing the next step, narrow its trigger or remove it. [Evaluation instructions](../evals/README.md)
+[See how we tested the design](../tests/README.md).

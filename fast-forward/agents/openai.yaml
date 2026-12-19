@@ -1,7 +1,0 @@
-interface:
-  display_name: "Fast Forward"
-  short_description: "Skip avoidable work without losing required details"
-  default_prompt: "Use $fast-forward to find a shorter way to finish this task."
-
-policy:
-  allow_implicit_invocation: false

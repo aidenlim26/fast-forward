@@ -1,82 +1,67 @@
 # Fast Forward
 
-One on-demand skill for Codex and Claude Code. Use it when you suspect you're about to do work you could skip, reuse or postpone.
+**Cut unnecessary work without compromising the result.**
+
+Fast Forward is an on-demand AI skill for engineers, product teams, students and anyone who turns analysis into decisions. Give it the task you're facing. It looks for work you can safely skip, reuse or defer, then helps you finish what's left.
 
 > **You**<br>
-> $fast-forward I'm preparing two versions of a workshop, one online and one offline. The venue hasn't confirmed guest Wi-Fi. What should I do tonight?
+> I have 20 minutes to revise. I keep getting reverse percentages wrong, and the whole mixed worksheet is due tomorrow. What should I do?
 >
 > **Fast Forward**<br>
-> Prepare one set of sample files that works either way. Ask the venue if guests can sign in without a staff account. If a guest login works before the printing deadline, run the live exercise. Otherwise print the samples. You can skip writing two sets of instructions tonight.
+> Start with two reverse-percentage questions from the worksheet, one increase and one decrease. Identify which value represents 100%, solve each without hints and check by applying the change. If both work, continue the worksheet. If you miss one, review just the step where you chose the starting value. Skip the extra drills.
 
-Already know what you want? A small request should stay small.
+The worksheet doubles as the diagnostic. You still finish the required work.
 
-> **You**<br>
-> $fast-forward Fix the typo. Return only the sentence. “Can you send the fiel today?”
->
-> **Fast Forward**<br>
-> Can you send the file today?
+## Get started
 
-## Install
+With Node.js installed, run this in your project and choose your assistant when prompted.
 
-Choose the download for your app. Both contain the same instructions. The Claude Code copy adds its own manual-invocation setting.
-
-| App | Download | Put the extracted folder in | Call it with |
-| --- | --- | --- | --- |
-| Codex | [Download ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) | `~/.agents/skills/` | `$fast-forward` |
-| Claude Code | [Download ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward-claude-code.zip) | `~/.claude/skills/` | `/fast-forward` |
-
-After extraction, check for `skills/fast-forward/SKILL.md` with no extra folder in between. For a single project, use `.agents/skills/` or `.claude/skills/` inside that project. If upgrading, keep one copy and move the old folder outside the skills directory first. Start a new session if needed.
-
-These are standalone skills. Each host controls discovery and permissions. See the [Codex skill guide](https://learn.chatgpt.com/docs/build-skills) and [Claude Code skill guide](https://code.claude.com/docs/en/skills).
-
-## Try it
-
-Start with a real decision and include the constraints you care about.
-
-```text
-$fast-forward I have 25 minutes. The worksheet is compulsory.
-I watched an AI solve this topic yesterday. Which optional problems
-can I skip? Give me one diagnostic question and wait.
+```sh
+npx skills add aidenlim26/fast-forward --skill fast-forward
 ```
 
+Then type `$fast-forward` in Codex or `/fast-forward` in Claude Code, followed by your task. One request is enough. There's no setup questionnaire, mode selection or required notes app.
+
+For the Claude Code marketplace, use this instead.
+
 ```text
-/fast-forward A draft says sign-ups improved. We had 30 from 120
-visitors, then 36 from 160. Should I recommend rolling this out?
-Answer in two sentences.
+/plugin install fast-forward --marketplace aidenlim26/fast-forward
 ```
 
-The second example is a reason to slow down. Six more people signed up, but conversion fell from 25% to 22.5%. The figures alone don't justify rollout.
+**Prefer a download?** Get the [skill ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) for Codex or supported skill uploads, or the [Claude Code ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward-claude-code.zip). For a chat without skill support, [open the single-file version](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md) and paste it alongside your task.
 
-### What changes compared with ordinary chat?
+See [installation by assistant](docs/install.md) for ChatGPT, Claude, Gemini, GitHub Copilot, Cursor, OpenCode and other clients. Use one installation method per app.
 
-You can ask a capable assistant to do each of these checks directly. Fast Forward saves you specifying the checks every time. It looks for a concrete action worth changing, usually chooses one technique, and uses a second only when it changes another action. It can also choose none. The result should still be your email, decision, code or one-line answer.
+## When to call it
 
-| When you're about to… | What the skill can do |
+| Situation | Example prompt |
 | --- | --- |
-| Arrange a meeting just to pick a date | [Simplify the route](fast-forward/references/shorter-route.md) by drafting a two-option poll. |
-| Build two versions while waiting for a decision | [Unblock work](fast-forward/references/dependency-elimination.md) by finding the one question that separates the options. |
-| Repeat a whole practice set | [Target practice](fast-forward/references/knowledge-compression.md) with a fresh problem that tests the distinction you might have missed. |
-| Write a staff brief and a public invitation | [Reuse shared work](fast-forward/references/work-consolidation.md) while keeping private details in the staff copy. |
-| Spend a week automating a task | [Test before investing](fast-forward/references/premature-optimisation.md) on representative examples, including time spent fixing errors. |
-| Rewrite the title for a seventh time | [Stop revising](fast-forward/references/stopping-criteria.md) if the only outstanding requirement is a signed release. |
-| Act on a confident AI recommendation | [Check the decisive claim](fast-forward/references/verify-claim.md) against its source or calculation. |
-| Put a half-debugged task down | [Resume work](fast-forward/references/resume-work.md) with the last verified result and the next test in one line. |
+| Engineering | `$fast-forward Our CLI already imports data. I have 90 minutes to prove a new schema works. What should I demo?` |
+| Studying | `$fast-forward The bibliography is due Friday and my outline on Monday needs three citations. I have page-numbered notes. Help me start.` |
+| Decisions | `$fast-forward We can open in May or June, but the licence starts in June. Finance answers next week. What can the team decide now?` |
 
-### Context and control
+Straightforward work should stay straightforward. Ask for a typo fix and you should get the corrected sentence. If every step is mandatory, the skill should say so.
 
-Fast Forward starts with this conversation and material you supply. No Obsidian setup is needed. With one authorised, connected vault, it may check a relevant note when past work could change the answer. A draft can show what was written. Approval needs separate evidence.
+## Seven techniques, one skill
 
-- Add **chat only** to exclude lookups and prior vault findings.
-- Add **use Obsidian** and name the relevant folder or note to request a specific read.
-- Add **show why** to see which choices changed the work.
-- Add **select only** to see the suggested technique names or `None`.
+Inspired by [Strategy Frameworks](https://github.com/ironyjk/strategy-frameworks), Fast Forward picks one relevant method, adds another only when it changes a separate action, and returns one useful answer. It can also choose none.
 
-The ZIP contains text files only. There is no background process, tracking or account connection. Your assistant handles any retrieval under its own permissions and data policies. These instructions guide model behaviour. For strict isolation, also restrict access in the host.
+| Technique | Question it answers |
+| --- | --- |
+| [Constraint elimination](skills/fast-forward/references/constraint-elimination.md) | Which apparent requirement did we impose on ourselves? |
+| [Dependency elimination](skills/fast-forward/references/dependency-elimination.md) | Which decision could remove an entire branch of work? |
+| [Knowledge compression](skills/fast-forward/references/knowledge-compression.md) | What can I already do without help? |
+| [Outcome substitution](skills/fast-forward/references/outcome-substitution.md) | Can a simpler method achieve the same accepted outcome? |
+| [Work consolidation](skills/fast-forward/references/work-consolidation.md) | Which obligations can share a deliverable or preparation? |
+| [Premature optimisation detection](skills/fast-forward/references/premature-optimisation.md) | What should we learn before investing more? |
+| [Stopping criteria](skills/fast-forward/references/stopping-criteria.md) | What would another pass actually improve? |
 
-## Inspect the project
+## Context and limits
 
-- [How the eight techniques were chosen](docs/decisions.md) covers the research, trade-offs and inspiration from [Strategy Frameworks](https://github.com/ironyjk/strategy-frameworks).
-- [Run the checks](evals/README.md) to reproduce the builds, review 24 examples or compare replies with ordinary chat.
-- [v1](https://github.com/aidenlim26/fast-forward/tree/v1) introduced the skill. [v2](https://github.com/aidenlim26/fast-forward/tree/v2) added optional notes. [v3](https://github.com/aidenlim26/fast-forward/tree/v3) introduced seven guides. [v4](https://github.com/aidenlim26/fast-forward/tree/v4) adds focused verification, restart notes and manual packages for both hosts.
+The skill starts with your conversation and supplied material. If one authorised Obsidian vault is already connected and past work could change the decision, it can check a relevant passage. You can set limits in everyday language. The skill never needs to create a connection.
 
-[MIT licence](LICENSE)
+The downloads contain text only. Your assistant controls retrieval, permissions and data handling. Codex and Claude Code support explicit invocation settings. Other hosts may still select a skill automatically. For strict control, use the single-file version only in the chats where you want it.
+
+A capable assistant can make the same suggestions without this skill. The value is having the checks ready when you need them. [Research and design](docs/decisions.md) explains the methods and [evaluation](tests/README.md) covers the trials, limitations and how to reproduce the checks.
+
+[MIT licence](LICENSE) · [Version history](https://github.com/aidenlim26/fast-forward/tags)

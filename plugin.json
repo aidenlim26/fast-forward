@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fast-forward",
+  "version": "5.0.0",
+  "description": "One on-demand skill for reducing unnecessary work in technical projects, study and decisions.",
+  "author": {
+    "name": "aidenlim26"
+  },
+  "homepage": "https://github.com/aidenlim26/fast-forward",
+  "repository": "https://github.com/aidenlim26/fast-forward",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "study",
+    "decision-making"
+  ]
+}

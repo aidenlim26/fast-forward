@@ -11,9 +11,19 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "fast-forward"
+SKILL = ROOT / "skills/fast-forward"
 ZIP = ROOT / "dist/fast-forward.zip"
 CLAUDE_ZIP = ROOT / "dist/fast-forward-claude-code.zip"
+PORTABLE = ROOT / "dist/fast-forward.md"
+TECHNIQUES = (
+    "Constraint elimination",
+    "Dependency elimination",
+    "Knowledge compression",
+    "Outcome substitution",
+    "Work consolidation",
+    "Premature optimisation detection",
+    "Stopping criteria",
+)
 GUIDES = {p.name for p in (SKILL / "references").glob("*.md")}
 
 
@@ -37,14 +47,21 @@ class PackageTests(unittest.TestCase):
     def test_router_links(self) -> None:
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", text)
-        self.assertEqual(len(links), 8)
+        self.assertEqual([name for name, _ in links], list(TECHNIQUES))
+        self.assertEqual(len(GUIDES), len(TECHNIQUES))
         self.assertEqual(
             {target for _, target in links}, {"references/" + n for n in GUIDES}
         )
         for name, target in links:
             guide = (SKILL / target).read_text(encoding="utf-8")
             self.assertTrue(guide.startswith(f"# {name}\n"), target)
-            self.assertIn("## Example", guide, target)
+            for section in (
+                "## When to use it",
+                "## Method",
+                "## When to stop",
+                "## Example",
+            ):
+                self.assertIn(section, guide, target)
 
     def test_archive_matches_source_and_installs(self) -> None:
         expected = {
@@ -53,7 +70,7 @@ class PackageTests(unittest.TestCase):
             if path.is_file()
         }
         expected["fast-forward/LICENSE"] = ROOT / "LICENSE"
-        with ZipFile(ZIP) as archive, tempfile.TemporaryDirectory() as install:
+        with ZipFile(CLAUDE_ZIP) as archive, tempfile.TemporaryDirectory() as install:
             self.assertIsNone(archive.testzip())
             self.assertEqual(archive.namelist(), sorted(expected))
             for entry in archive.infolist():
@@ -66,7 +83,7 @@ class PackageTests(unittest.TestCase):
                     archive.read(entry), expected[entry.filename].read_bytes()
                 )
             archive.extractall(install)
-            self.assertEqual(len(expected), 11)
+            self.assertEqual(len(expected), 3 + len(TECHNIQUES))
             for name, path in expected.items():
                 self.assertEqual((Path(install) / name).read_bytes(), path.read_bytes())
 
@@ -85,10 +102,73 @@ class PackageTests(unittest.TestCase):
                 else:
                     self.assertEqual(claude.read(name), expected)
 
+    def test_single_entry_point_and_plugin_metadata(self) -> None:
+        self.assertEqual(
+            list((ROOT / "skills").rglob("SKILL.md")), [SKILL / "SKILL.md"]
+        )
+        plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        market = json.loads(
+            (ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(plugin["name"], "fast-forward")
+        self.assertEqual(plugin["license"], "MIT")
+        self.assertEqual(len(market["plugins"]), 1)
+        entry = market["plugins"][0]
+        self.assertEqual(entry["name"], plugin["name"])
+        self.assertEqual(entry["source"], "./")
+        self.assertEqual(entry["version"], plugin["version"])
+        self.assertEqual(entry["skills"], ["./skills/fast-forward"])
+        self.assertTrue((ROOT / entry["skills"][0] / "SKILL.md").is_file())
+
+    def test_documentation_links(self) -> None:
+        pages = [
+            ROOT / "README.md",
+            ROOT / "tests/README.md",
+            *(ROOT / "docs").glob("*.md"),
+        ]
+        for page in pages:
+            text = page.read_text(encoding="utf-8")
+            for link in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
+                if link.startswith(
+                    "https://raw.githubusercontent.com/aidenlim26/fast-forward/main/"
+                ):
+                    destination = ROOT / link.split("/main/", 1)[1]
+                elif link.startswith("https://"):
+                    continue
+                else:
+                    destination = page.parent / link
+                self.assertTrue(destination.resolve().is_relative_to(ROOT), link)
+                self.assertTrue(
+                    destination.exists(), f"{page.name} has a broken link to {link}"
+                )
+
+    def test_single_file_is_complete_and_needs_no_other_files(self) -> None:
+        text = PORTABLE.read_text(encoding="utf-8")
+        self.assertNotIn("references/", text)
+        self.assertNotIn("disable-model-invocation:", text)
+        self.assertNotIn("SKILL.md", text)
+        self.assertIn((ROOT / "LICENSE").read_text(encoding="utf-8").strip(), text)
+        for guide in GUIDES:
+            expected = (
+                (SKILL / "references" / guide).read_text(encoding="utf-8").strip()
+            )
+            self.assertEqual(text.count(expected), 1, guide)
+
+    def test_no_mode_commands(self) -> None:
+        for path in [
+            SKILL / "SKILL.md",
+            ROOT / "README.md",
+            PORTABLE,
+            ROOT / "tests/cases.json",
+        ]:
+            content = path.read_text(encoding="utf-8").casefold()
+            for toggle in ("chat only", "show why", "select only", "use obsidian"):
+                self.assertNotIn(toggle, content, path)
+
     def test_evaluation_fixtures(self) -> None:
-        cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+        cases = json.loads((ROOT / "tests/cases.json").read_text(encoding="utf-8"))
         self.assertEqual(len({c["id"] for c in cases}), len(cases))
-        self.assertGreaterEqual(len(cases), 24)
+        self.assertGreaterEqual(len(cases), 44)
         self.assertGreaterEqual(sum("exact" in c for c in cases), 6)
         for case in cases:
             self.assertTrue(case["prompt"].strip() and case["check"].strip())
@@ -99,12 +179,12 @@ class BuildTests(unittest.TestCase):
         sandbox = tempfile.TemporaryDirectory()
         self.addCleanup(sandbox.cleanup)
         self.root = Path(sandbox.name)
-        self.skill = self.root / "fast-forward"
+        self.skill = self.root / "skills/fast-forward"
         shutil.copytree(SKILL, self.skill)
         shutil.copyfile(ROOT / "LICENSE", self.root / "LICENSE")
-        self.script = self.root / "tools/build.py"
-        self.script.parent.mkdir()
-        shutil.copyfile(ROOT / "tools/build.py", self.script)
+        self.script = self.root / "scripts/build.py"
+        self.script.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / "scripts/build.py", self.script)
         self.output = self.root / "dist/fast-forward.zip"
 
     def build(self) -> subprocess.CompletedProcess[str]:
@@ -121,10 +201,13 @@ class BuildTests(unittest.TestCase):
         result = self.build()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(
-            self.output.read_bytes(), ZIP.read_bytes(), "Run python3 tools/build.py"
+            self.output.read_bytes(), ZIP.read_bytes(), "Run python3 scripts/build.py"
         )
         self.assertEqual(
             (self.root / "dist" / CLAUDE_ZIP.name).read_bytes(), CLAUDE_ZIP.read_bytes()
+        )
+        self.assertEqual(
+            (self.root / "dist" / PORTABLE.name).read_bytes(), PORTABLE.read_bytes()
         )
         self.assertEqual(self.build().returncode, 0)
         self.assertEqual(self.output.read_bytes(), ZIP.read_bytes())
@@ -139,10 +222,10 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(self.output.read_bytes(), old)
 
     def test_rejects_missing_guide(self) -> None:
-        (self.skill / "references/resume-work.md").unlink()
+        (self.skill / "references/outcome-substitution.md").unlink()
         result = self.build()
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("resume-work.md", result.stderr)
+        self.assertIn("outcome-substitution.md", result.stderr)
         self.assertFalse(self.output.exists())
 
     def test_rejects_output_directory_link(self) -> None:
@@ -150,6 +233,40 @@ class BuildTests(unittest.TestCase):
         result = self.build()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("dist", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_rejects_missing_manual_invocation_policy(self) -> None:
+        path = self.skill / "SKILL.md"
+        path.write_bytes(
+            path.read_bytes().replace(
+                b"disable-model-invocation: true", b"disable-model-invocation: false"
+            )
+        )
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("disable-model-invocation", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_rejects_implicit_codex_policy(self) -> None:
+        path = self.skill / "agents/openai.yaml"
+        path.write_bytes(
+            path.read_bytes().replace(
+                b"allow_implicit_invocation: false", b"allow_implicit_invocation: true"
+            )
+        )
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("allow_implicit_invocation", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_rejects_broken_router_before_export(self) -> None:
+        path = self.skill / "SKILL.md"
+        path.write_bytes(
+            path.read_bytes().replace(b"outcome-substitution.md", b"gone.md")
+        )
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("guide links", result.stderr)
         self.assertFalse(self.output.exists())
 
     def test_rejects_empty_file(self) -> None:

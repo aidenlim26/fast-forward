@@ -1,0 +1,22 @@
+{
+  "name": "aidenlim26-skills",
+  "owner": {
+    "name": "aidenlim26"
+  },
+  "metadata": {
+    "description": "On-demand skills for technical work, study and decisions."
+  },
+  "plugins": [
+    {
+      "name": "fast-forward",
+      "source": "./",
+      "description": "One on-demand skill for reducing unnecessary work in technical projects, study and decisions.",
+      "version": "5.0.0",
+      "license": "MIT",
+      "strict": false,
+      "skills": [
+        "./skills/fast-forward"
+      ]
+    }
+  ]
+}
