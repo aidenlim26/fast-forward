@@ -1,6 +1,6 @@
 interface:
   display_name: "Fast Forward"
-  short_description: "Find the work you can skip for this task"
+  short_description: "Find work to skip, with optional Obsidian context"
 
 policy:
   allow_implicit_invocation: false
