@@ -1,0 +1,9 @@
+{
+  "kind": "compare",
+  "title": "Build the template?",
+  "uses": 8,
+  "options": [
+    {"name": "Manual process", "setup": 0, "work": 20, "review": 0},
+    {"name": "Template", "setup": 80, "work": 6, "review": 5}
+  ]
+}

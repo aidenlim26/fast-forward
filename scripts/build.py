@@ -24,7 +24,21 @@ GUIDES = (
     "worked-example-fading",
     "task-resumption",
 )
-FILES = {"SKILL.md", "agents/openai.yaml"} | {f"references/{g}.md" for g in GUIDES}
+WORKSHEETS = {
+    "references/worksheets.md",
+    "scripts/render.py",
+    "assets/sheet.html",
+    "assets/style.css",
+    "assets/common.js",
+    "assets/practice.js",
+    "assets/deadline.js",
+    "assets/compare.js",
+}
+FILES = (
+    WORKSHEETS
+    | {"SKILL.md", "agents/openai.yaml"}
+    | {f"references/{g}.md" for g in GUIDES}
+)
 MANUAL_FLAG = b"disable-model-invocation: true\n"
 
 
@@ -88,6 +102,21 @@ def single_file(content: dict[str, bytes]) -> bytes:
         sections.append(guide)
     body = body.replace(
         "Read only the relevant guide.", "Use the relevant guide below."
+    )
+    section = "## When the work will change again"
+    if body.count(section) != 1 or body.count("`references/worksheets.md`") != 1:
+        raise ValueError("Missing worksheet routing or its portable fallback")
+    start = body.index(section)
+    end = body.index("Keep drafts clean.", start)
+    body = (
+        body[:start]
+        + section
+        + """
+
+For repeat use, give the current result and a way to update it. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
+
+"""
+        + body[end:]
     )
     sections.append("# Licence\n\n" + content["LICENSE"].decode("utf-8").strip())
     return ("\n\n".join([body, *sections]) + "\n").encode("utf-8")

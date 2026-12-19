@@ -1,0 +1,157 @@
+"""Build one offline worksheet from JSON on stdin. No dependencies or network."""
+
+import argparse
+import base64
+import hashlib
+import html
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+LIMIT = 128 * 1024
+KINDS = ("compare", "deadline", "practice")
+
+
+def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("Duplicate input key")
+    return data
+
+
+def record(data: Any, required: str, optional: str = "") -> None:
+    keys = set(required.split())
+    if (
+        not isinstance(data, dict)
+        or keys - data.keys()
+        or data.keys() - keys - set(optional.split())
+    ):
+        extra = f" Optional: {optional}." if optional else ""
+        raise ValueError(f"Expected these fields: {required}.{extra}")
+
+
+def text(value: Any, field: str, length: int = 100) -> None:
+    if (
+        not isinstance(value, str)
+        or not value.strip()
+        or len(value) > length
+        or re.search(r"[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff]", value)
+    ):
+        raise ValueError(f"{field} needs 1–{length} readable characters")
+
+
+def integer(value: Any, field: str, low: int, high: int) -> None:
+    if type(value) is not int or not low <= value <= high:
+        raise ValueError(f"{field} must be an integer from {low} to {high}")
+
+
+def clock(value: Any) -> str:
+    if not isinstance(value, str) or not re.fullmatch(
+        r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", value
+    ):
+        raise ValueError("Use 24-hour times like 09:05 on one day")
+    return value
+
+
+def check_list(rows: Any, name: str, low: int, high: int) -> None:
+    if not isinstance(rows, list) or not low <= len(rows) <= high:
+        raise ValueError(f"{name} needs {low}–{high} items")
+
+
+def validate(data: Any) -> None:
+    if not isinstance(data, dict) or data.get("kind") not in KINDS:
+        raise ValueError("Unknown worksheet. Use compare, deadline or practice")
+    text(data.get("title"), "title")
+    if data["kind"] == "practice":
+        record(data, "kind title cards")
+        check_list(data["cards"], "cards", 1, 60)
+        for card in data["cards"]:
+            record(card, "question answer", "hint")
+            for key, value in card.items():
+                text(value, key, 2500)
+    elif data["kind"] == "compare":
+        record(data, "kind title uses options")
+        integer(data["uses"], "uses", 1, 1000000)
+        check_list(data["options"], "options", 2, 2)
+        for item in data["options"]:
+            record(item, "name setup work review")
+            text(item["name"], "option")
+            for key in ("setup", "work", "review"):
+                integer(item[key], key, 0, 1000000)
+        if len({x["name"].strip().casefold() for x in data["options"]}) < 2:
+            raise ValueError("Give the two options different names")
+    else:
+        record(data, "kind title start due tasks")
+        if clock(data["due"]) <= clock(data["start"]):
+            raise ValueError("Deadline must follow the start on the same day")
+        check_list(data["tasks"], "tasks", 1, 40)
+        for number, task in enumerate(data["tasks"], 1):
+            record(task, "name minutes", "owner after opens by")
+            text(task["name"], "task")
+            text(task.get("owner", "You"), "owner", 60)
+            integer(task["minutes"], "minutes", 1, 1440)
+            parents = task.get("after", [])
+            check_list(parents, "after", 0, number - 1)
+            for parent in parents:
+                integer(parent, "earlier task number", 1, number - 1)
+            if len(set(parents)) != len(parents):
+                raise ValueError("Duplicate prerequisite")
+            if clock(task.get("opens", "00:00")) >= clock(task.get("by", "23:59")):
+                raise ValueError("A task's availability must end after it opens")
+
+
+def render(data: Any) -> str:
+    validate(data)
+    kind = data["kind"]
+
+    def asset(name: str) -> str:
+        return (ASSETS / name).read_text(encoding="utf-8")
+
+    code = "\n".join(asset(name) for name in ("common.js", kind + ".js"))
+    digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+    payload = json.dumps(
+        data, ensure_ascii=True, allow_nan=False, separators=(",", ":")
+    )
+    payload = (
+        payload.replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
+    )
+    parts = {
+        "TITLE": html.escape(data["title"]),
+        "PAYLOAD": payload,
+        "HASH": digest,
+        "STYLE": asset("style.css"),
+        "APP": code,
+    }
+    # One substitution pass keeps marker-like input literal.
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: parts[m[1]], asset("sheet.html"))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("filename", help="New .html file in the current folder")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9 _-]{0,89}\.html", args.filename):
+        parser.error("Use a new filename such as rehearsal.html in the current folder")
+    try:
+        raw = sys.stdin.buffer.read(LIMIT + 1)
+        if len(raw) > LIMIT:
+            raise ValueError("Worksheet exceeds 128 KiB")
+        data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+        page = render(data).encode("utf-8")
+        target = Path(args.filename)
+        with target.open("xb") as out:
+            out.write(page)
+        print(f"Created {target} ({len(page)} bytes)")
+    except FileExistsError:
+        parser.error("File already exists. Choose a new filename.")
+    except (UnicodeError, RecursionError, json.JSONDecodeError):
+        parser.error("Provide one UTF-8 JSON object on stdin")
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

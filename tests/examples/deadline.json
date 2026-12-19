@@ -1,0 +1,13 @@
+{
+  "kind": "deadline",
+  "title": "Release rehearsal",
+  "start": "14:00",
+  "due": "14:45",
+  "tasks": [
+    {"name": "Build setup", "minutes": 2},
+    {"name": "Build", "owner": "Server", "minutes": 19, "after": [1]},
+    {"name": "Slide preparation", "minutes": 14},
+    {"name": "QA review", "owner": "QA", "minutes": 12, "after": [2], "opens": "14:20", "by": "14:35"},
+    {"name": "Demo packaging", "minutes": 7, "after": [3,4]}
+  ]
+}

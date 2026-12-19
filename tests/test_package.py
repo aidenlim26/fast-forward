@@ -29,7 +29,9 @@ TECHNIQUES = (
     "Worked-example fading",
     "Task resumption",
 )
-GUIDES = {p.name for p in (SKILL / "references").glob("*.md")}
+GUIDES = {
+    p.name for p in (SKILL / "references").glob("*.md") if p.name != "worksheets.md"
+}
 
 
 class PackageTests(unittest.TestCase):
@@ -81,14 +83,14 @@ class PackageTests(unittest.TestCase):
             for entry in archive.infolist():
                 self.assertRegex(
                     entry.filename,
-                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md)$",
+                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:style\.css|sheet\.html|(?:common|practice|deadline|compare)\.js)|scripts/render\.py)$",
                 )
                 self.assertEqual(entry.external_attr >> 16, 0o100644)
                 self.assertEqual(
                     archive.read(entry), expected[entry.filename].read_bytes()
                 )
             archive.extractall(install)
-            self.assertEqual(len(expected), 3 + len(TECHNIQUES))
+            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 8)
             for name, path in expected.items():
                 self.assertEqual((Path(install) / name).read_bytes(), path.read_bytes())
 
@@ -163,6 +165,11 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn("references/", text)
         self.assertNotIn("disable-model-invocation:", text)
         self.assertNotIn("SKILL.md", text)
+        self.assertNotIn("render.py", text)
+        self.assertIn("first strict win", text)
+        installed = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/worksheets.md", installed)
+        self.assertTrue((SKILL / "references" / "worksheets.md").is_file())
         self.assertIn((ROOT / "LICENSE").read_text(encoding="utf-8").strip(), text)
         for guide in GUIDES:
             expected = (

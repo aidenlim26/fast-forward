@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fast-forward",
-  "version": "13.0.0",
-  "description": "Find where to start, work through a real example and pick up where you left off.",
+  "version": "14.0.0",
+  "description": "Find a starting point and do the work. Keep a reusable plan, practice set or calculator when the inputs change.",
   "author": {
     "name": "aidenlim26"
   },

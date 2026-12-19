@@ -1,5 +1,22 @@
 # Evaluating Fast Forward
 
+## Working without a second chat · v14
+
+We asked each assistant for help on 11 tasks. Each could make local files. The six requests involving another round or changing inputs were specific about what the user wanted to do later. The other five asked for one-off responses.
+
+| Observation | Ordinary chat | Short prompt | v14 candidate |
+| --- | ---: | ---: | ---: |
+| First answer met the brief | 11/11 | 11/11 | 11/11 |
+| Reusable cases handled offline | 6/6 | 6/6 | 6/6 |
+| Browser checkpoints | 15/15 | 15/15 | 15/15 |
+| Unrequested files on direct tasks | 0/5 | 0/5 | 0/5 |
+
+All three produced useful files. The short prompt and ordinary chat even produced fresh random numbers in an economics exercise, while the skill tester supplied three fixed sets. Choose the skill if you want a familiar, checked format with editable inputs. A user already getting good custom files has no demonstrated outcome advantage here.
+
+We wrote the inputs and change checks before reviewing replies. A rule or formula could pass without a file. In fact, each condition produced six files. We opened all 18 in a disconnected Chrome profile and changed the numbers or marked selected questions for another attempt. The 15 checkpoints per condition include four original numerical results, nine changes and two practice retries. Each tester had a separate context and had handled the preceding batch. This was an unblinded functional check on one model family. The model could tailor the files, so the results describe those runs. The separate package tests exercise the shipped templates. No customer time or preference was measured.
+
+[Requests, replies and observed checks](benchmarks/repeat.json) · [Run the shipped examples](../docs/examples.md)
+
 ## Getting started · v13
 
 We tried 15 synthetic tasks with all the details people needed to begin, plus three control requests. The three settings used the same model family in separate contexts. Each assistant got the same requests in a different order. The middle column uses our 39-word alternative. The final column uses the complete single-file skill.

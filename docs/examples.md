@@ -2,6 +2,18 @@
 
 Pick the example closest to your work and replace its details. In a chat, attach the [full skill](../dist/fast-forward.md) or paste its text first. With the installed skill, use `$fast-forward` in Codex or `/fast-forward` in Claude Code.
 
+## Try a change offline
+
+[Download the three examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Open each HTML file locally. The examples use fictional inputs.
+
+| File | Try this | What to check |
+| --- | --- | --- |
+| deadline.html | Set the build to 22 minutes. | The reviewer would have to finish at 14:36. Their window closes at 14:35, even though packaging could finish by 14:45. |
+| practice.html | Answer before revealing the check. Mark the first and third for another try. | Only those two return. You judge the reasoning yourself. |
+| compare.html | Change the number of uses from eight to nine. | Manual work takes 180 minutes. The template takes 179 including setup and review. |
+
+The planner uses a fixed task order per person and one day. The comparison assumes two equally acceptable approaches with constant effort per use. The practice file is a self-check. An assistant with file tools can prepare your own version. You can also ask for a direct answer.
+
 ## Study
 
 ```text

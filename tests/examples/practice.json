@@ -1,0 +1,9 @@
+{
+  "kind": "practice",
+  "title": "Can I defend this claim?",
+  "cards": [
+    {"question": "Students who chose tutoring improved by 14 points. Other students improved by 8. How much larger was the gain, and what does this tell us about cause?", "hint": "Who decided which students would be tutored?", "answer": "The gain was 6 points larger. Students chose tutoring, so motivation or another existing difference could explain the gap. The result alone cannot establish causation."},
+    {"question": "Applicants were randomly assigned to an invitation or no invitation. Some invited students never attended. What is the most direct effect this comparison can estimate?", "hint": "What exactly was assigned at random?", "answer": "The effect of being offered tutoring. Attendance itself was a choice. Comparing only the people who attended with everyone else loses the protection of random assignment."},
+    {"question": "A club membership drive coincided with the start of term. Sign-ups rose from 40 to 60. Give a defensible headline and identify one comparison that would strengthen the claim.", "answer": "Sign-ups rose by 20, or 50%, during the drive. The start of term is another plausible cause. Compare the same weeks at similar clubs that did not run a drive, checking their prior trends."}
+  ]
+}

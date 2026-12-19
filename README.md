@@ -16,6 +16,10 @@ That answer preserves both obligations. It also avoids claiming that everyone wh
 
 ## Try it
 
+**See a result before installing** — [Download three examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Unzip, open `deadline.html` in a browser and change the build from 19 to 22 minutes. The final deadline still looks possible. What happens to the review?
+
+The other two examples let you repeat just the questions you missed and test when a template pays for itself. These files run offline. Edits last for the current tab.
+
 **In a chat** — [Open the full instructions](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md). Copy the text or attach the file, then ask “Use Fast Forward” with a real task. For custom skill uploads, [download the ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip).
 
 **In a coding assistant** — Install once with [the Skills CLI](https://github.com/vercel-labs/skills). Choose your assistant when asked.
@@ -74,6 +78,8 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 ## Context and limits
 
 Start with the conversation and material you supply. If an authorised Obsidian vault is already connected, Fast Forward can use relevant passages when they change the answer. No vault or background service is required. You can exclude sources in ordinary language.
+
+Assistants with file tools can create an optional offline worksheet. It includes the supplied data and any answers. The text version can give a formula, a rehearsal or a cutoff in chat. [How files work](docs/install.md)
 
 The skill collects no ratings or activity. Your AI provider controls tool access and data handling. Codex and Claude Code support explicit activation. Other apps can select skills automatically.
 

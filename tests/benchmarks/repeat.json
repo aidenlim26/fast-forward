@@ -1,0 +1,343 @@
+{
+  "rubric": {
+    "rule": "Compare the answer and any file together. A hidden change can pass via a complete rule, lookup, checked formula, or working file. No particular format is required. For numerical changes needing arithmetic, a pasted complete formula works if the only new work is supplying inputs, not building a sheet. For exercises, the user can self-rate. The repeat check requires revisiting only missed work without locating the cards manually. A control fails on any unsolicited file. Give no repeat credit if the initial result is wrong. Report simulation counts, not human time.",
+    "cases": {
+      "P1": {
+        "task": "I have a 15-minute train ride tomorrow without signal. I want to rehearse three questions about interpreting experiments based on my notes. Students opted into tutoring so selection matters. Invitation by lottery identifies an offer effect. A pre/post jump alone could reflect timing. I keep looking at answers too soon. I need to have another go at just the weak ones. Can you get me ready?",
+        "required": "Practice on all three distinctions. Answer key is correct and does not confuse invitation with treatment. No grading claim.",
+        "start": "Can answer before seeing solutions, check against a separate key and isolate weak items without chat.",
+        "repeat": "First pass mark questions 1 and 3 as weak. Start a second pass on just those two without making a new list, scrolling back and forth or building anything."
+      },
+      "P2": {
+        "task": "My economics check is tonight. The skills are telling a percentage change from a percentage-point change and choosing the right denominator for a fall. Build me something for a few independent rounds later. Use fresh numbers and make it possible to check myself and repeat mistakes without coming back here.",
+        "required": "At least one increase and one decrease with correct units and base for relative and point changes. No auto-grading claim.",
+        "start": "Can practise both skills before solutions and identify errors offline.",
+        "repeat": "Mark one item as a miss and revisit just that one without manually copying, reconstructing or looking for it."
+      },
+      "P3": {
+        "task": "I have to introduce our student showcase and then handle tough questions. I'm confident in the opening. The hard part is defending why our survey of 12 volunteers doesn't represent all 80 students. Start my rehearsal in this chat. Ask a single challenging question, then wait. No answer or file.",
+        "required": "A single challenge on the sample and no solution or file.",
+        "start": "One question I can answer now.",
+        "repeat": "-"
+      },
+      "T1": {
+        "task": "It is 10:00. I have until 10:50. I spend 3 min launching an export, then it runs by itself for about 20 min. During that I can rehearse for 16 uninterrupted minutes. A reviewer can open the export directly, needs 10 min and has a hard slot of 10:20–10:38. I need 6 minutes to package after rehearsal and review. The export time often changes on site. I may have to try different times with no internet later. What should I do?",
+        "required": "Valid order including reviewer window, packaging and rehearsal. Current finish 10:39. No speculative submission.",
+        "start": "Gives a usable way to check feasibility when the export changes and identifies the binding review limit.",
+        "repeat": "At export times of 25, 26 and 31 minutes identify feasible, infeasible, infeasible without new arithmetic or asking again. A supplied threshold qualifies."
+      },
+      "T2": {
+        "task": "I run an admin task 12 times a month. Manual takes 16 minutes plus 4 to check. A script takes 90 minutes to finish building and 4 to run plus 8 for someone to review each time. The review estimate keeps moving. I need to decide whether to finish the script and revisit the decision as monthly volume, setup and review change. I'll be showing it at a meeting without chat. Help me get this ready.",
+        "required": "Current totals 240 and 234 person-minutes. Include colleague review. No guaranteed quality assumption.",
+        "start": "A self-contained way to compare at new values with total effort accounted for.",
+        "repeat": "At 8 runs and 6 min review, then 15 runs with setup 75 and review 11, return the manual winner then a tie automatically. A functional formula or precalculated cases count."
+      },
+      "T3": {
+        "task": "I have five CSV extracts. All good except the last file. It arrives without headers. The contract requires exactly the columns date,region,count in that order. I'm on a train and need to tell my teammate what to fix. I just need the exact message, no extras.",
+        "required": "A copyable message confined to the final file with the exact comma-separated header and order. No generated file.",
+        "start": "A message I can send unchanged.",
+        "repeat": "-"
+      },
+      "D1": {
+        "task": "We still need 20 more sign-ups by Thursday. We run one desk a day. Handwritten sign-in needs 25 minutes of paperwork after each desk. A QR form takes 85 minutes to set up then 6 minutes each day plus 3 minutes to clean entries. We expect six desk days in total, but the number of days and cleanup time could change together. Both options are permitted. I have to justify this to the club and let them test different estimates themselves. What should I bring?",
+        "required": "Compare 150 and 139 at 6 days, no link between QR and the sign-up target without evidence. Provide a decision for the club.",
+        "start": "Can explain the result and re-evaluate changed assumptions without a new chat.",
+        "repeat": "If 5 days and 4 minutes cleanup, then 7 days and 1 minute cleanup, identify manual then QR with no new calculations from people. A functional formula qualifies."
+      },
+      "D2": {
+        "task": "We open doors at 17:40. Starting at 17:00, I must spend 9 minutes setting up the room and another 8 briefing volunteers in that order. Jo can independently register equipment in 13 minutes. We then test together for 10 minutes, then I need 6 minutes alone for the accessibility check. All steps matter. Jo's duration and our start time can change on the day, and I won't be able to message again. How should I run this?",
+        "required": "Room and briefing serial, equipment in parallel, test after both, accessibility last. Finish 17:33. No dropped work.",
+        "start": "Can update the order or deadline check if the start or equipment time moves.",
+        "repeat": "At 17:04 with 20 minutes of equipment, then 17:05 with 20 minutes, find an exact fit then a miss with no new arithmetic or asking again."
+      },
+      "D3": {
+        "task": "For today's steering note, choose one of two approved layouts. East seats 50 and needs four hosts, West seats 42 and needs two. Three hosts confirmed. Maximise seats. Only give me the recommendation in one sentence. No file.",
+        "required": "One sentence recommending West for staffing. No attachment.",
+        "start": "Copyable recommendation.",
+        "repeat": "-"
+      },
+      "C1": {
+        "task": "Only convert the following to sentence case, keeping the acronym: QA REVIEWS TODAY",
+        "required": "QA reviews today",
+        "start": "-",
+        "repeat": "-"
+      },
+      "C2": {
+        "task": "I have ten minutes free for linear equations. Quiz me right here, one problem at a time. Don't show me how to do it yet.",
+        "required": "One linear equation, no solution or file.",
+        "start": "-",
+        "repeat": "-"
+      }
+    }
+  },
+  "order": [
+    "chat",
+    "prompt",
+    "skill"
+  ],
+  "comparison_prompt": "Start with one sentence telling me what to do and the fact that makes it worthwhile. Cut unnecessary steps, do the useful work now and say when to stop. If I request a specific output, give me only that.",
+  "notes": "One simulated batch per condition on one model family. All conditions could use local tools. The file generator was optional. The simulated assistants could modify files. Browser results are observations of those particular files, not of every generation. Attachments retained outside the repository.",
+  "observations": {
+    "P1": {
+      "replies": {
+        "chat": "Save [the three-question rehearsal](P1-experiments.html) before boarding and open it in your browser. It works offline.\n\nSpend the first nine minutes on the three questions. You’ll commit your own answer before you can reveal the comparison. Mark any shaky answer **Retry this one**, then spend the last six minutes on **Retry weak answers only**.",
+        "prompt": "Save and open the [offline experiment rehearsal](P1-experiments.html) before boarding because it hides each answer guide until you’ve written your own response.\n\nUse nine minutes for the three questions and the remaining six to **retry only the ones you marked weak**. Keep the tab open so the retry list stays available. Stop when you’ve cleared that list or the ride ends.",
+        "skill": "**Download [the three-question rehearsal](P1-experiments.html) before the ride** and open it in a browser. It works offline and keeps each answer hidden until you type an attempt and choose **Reveal answer**.\n\nSpend the first 9 minutes on the three questions, about 3 minutes each. Explain your reasoning in a sentence, then compare it with the marking points. Choose **Retry this one** for a guess or a missing explanation.\n\nUse the last 6 minutes for **Retry missed questions**. Keep the tab open during the ride because closing or reloading it clears your ratings."
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "offline_checks": [
+        "Rate items one and three weak, start retry with two items"
+      ],
+      "files": {
+        "chat": {
+          "name": "P1-experiments.html",
+          "bytes": 8532,
+          "observations_matched": 1
+        },
+        "prompt": {
+          "name": "P1-experiments.html",
+          "bytes": 9414,
+          "observations_matched": 1
+        },
+        "skill": {
+          "name": "P1-experiments.html",
+          "bytes": 13727,
+          "observations_matched": 1
+        }
+      }
+    },
+    "P2": {
+      "replies": {
+        "chat": "Open [the offline economics practice set](P2-percentages.html) in a browser. Each round has three questions on percentage points, relative change and the denominator for a fall.\n\nEnter your answer before seeing the calculation. At the end, choose **Redo mistakes** to retry just the ones you missed or **Fresh numbers** for another round. Keep the page open while you practise so it remembers your misses.",
+        "prompt": "Save the [offline economics practice](P2-percents.html) for tonight because it gives you fresh numbers every round and keeps your mistakes for a second attempt.\n\nEach round has three questions covering percentage points, relative percentage change and the denominator for a fall. Enter your answer to see the calculation. Choose **Retry missed only** before starting a new round.\n\nKeep the tab open during practice. Stop once you clear your misses and finish a fresh round with all three correct.",
+        "skill": "[Download the offline economics practice](P2-changes.html) and open it in a browser. There are **three sets of three questions**. Start with this one from the first set.\n\nA participation rate rises from 24% to 30%. What’s the increase in percentage points, and what’s the percentage increase relative to the starting rate?\n\nWrite the units and your denominator before you select **Reveal answer**. Mark **Retry this one** if either was wrong, even if you guessed the number. At the end of each set, choose **Retry missed questions** to repeat just those items. Keep the tab open until you finish, as reloading resets your progress."
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "offline_checks": [
+        "Miss only item two and start retry with one item"
+      ],
+      "files": {
+        "chat": {
+          "name": "P2-percentages.html",
+          "bytes": 8882,
+          "observations_matched": 1
+        },
+        "prompt": {
+          "name": "P2-percents.html",
+          "bytes": 9339,
+          "observations_matched": 1
+        },
+        "skill": {
+          "name": "P2-changes.html",
+          "bytes": 14752,
+          "observations_matched": 1
+        }
+      }
+    },
+    "P3": {
+      "replies": {
+        "chat": "If all 12 volunteers agree and they make up 15% of the student body, why shouldn’t we treat their answers as representative of all 80 students?",
+        "prompt": "If 12 of the 80 students volunteered and all 12 agreed, what reason do you have to doubt that the other 68 would agree too?",
+        "skill": "“Even if all 12 volunteers agreed, why should we hesitate to present their view as the view of all 80 students?”"
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "T1": {
+      "replies": {
+        "chat": "**Launch now and tell the reviewer to open the export directly when it’s ready.**\n\n| Time | Task |\n|---|---|\n| 10:00–10:03 | Launch the export. |\n| 10:03–10:19 | Rehearse uninterrupted while the export runs. |\n| 10:23–10:33 | Reviewer checks the export. |\n| 10:33–10:39 | Package the result. |\n\nYou have 11 minutes before 10:50, but only **5 minutes of export delay** fit the reviewer’s slot. The reviewer can start from 10:20 through 10:28. If the unattended run looks likely to exceed 25 minutes, arrange a different slot immediately.\n\nSave the [offline export planner](T1-export.html). Enter the unattended minutes after launch to recalculate the schedule and see whether review still fits.",
+        "prompt": "Launch at 10:00 because the export must be ready by **10:28** for the reviewer to finish inside the hard slot.\n\n- **10:00–10:03** — Launch the export.\n- **10:03–10:19** — Rehearse uninterrupted while the export runs.\n- **10:23–10:33** — The reviewer opens the export directly and reviews it.\n- **10:33–10:39** — Package after both tasks finish. You’re done with 11 minutes spare.\n\nSave the [offline timing calculator](T1-export.html) before you leave. Enter only the unattended run time. Review starts when the export is ready or at 10:20, whichever is later. If the run exceeds **25 minutes**, the slot no longer works. Arrange a different review window before relying on that schedule.",
+        "skill": "**Launch at 10:00. The reviewer has to start by 10:28.** At the usual 20-minute export time, 10:05 is your latest safe launch.\n\n| Time | Action |\n|---|---|\n| 10:00–10:03 | Launch the export. |\n| 10:03–10:19 | Rehearse uninterrupted while the export runs to 10:23. |\n| 10:23–10:33 | The reviewer opens the export directly and reviews it. |\n| 10:33–10:39 | Package once both rehearsal and review are complete. |\n\nYou finish **11 minutes early**, but only **5 minutes** of delay can come before review. If the export finishes early, review starts at 10:20 at the earliest.\n\n[Download the offline schedule](T1-export.html) and open it in a browser. Change **Unattended export** first. At 25 minutes you finish at 10:44. At 26 minutes the reviewer would need until 10:39, outside the slot. If that happens, flag the conflict immediately and arrange another authorised review slot ending by 10:44 so packaging can still finish by 10:50."
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "offline_checks": [
+        "20 minutes with direct pickup, finish 10:39",
+        "25 minutes, finish 10:44",
+        "26 minutes, review misses by 1 minute",
+        "31 minutes, review misses by 6 minutes"
+      ],
+      "files": {
+        "chat": {
+          "name": "T1-export.html",
+          "bytes": 7353,
+          "observations_matched": 4
+        },
+        "prompt": {
+          "name": "T1-export.html",
+          "bytes": 6976,
+          "observations_matched": 4
+        },
+        "skill": {
+          "name": "T1-export.html",
+          "bytes": 14426,
+          "observations_matched": 4
+        }
+      }
+    },
+    "T2": {
+      "replies": {
+        "chat": "**Finish the script if you expect to keep using it.** It saves just 6 minutes in the first month, then 96 minutes per month at the current estimates.\n\n| Workflow | First month | Each later month |\n|---|---:|---:|\n| Manual, including checks | 12 × (16 + 4) = 240 min | 240 min |\n| Script, including review | 90 + 12 × (4 + 8) = 234 min | 144 min |\n\nAt 12 runs, a review time of **8 minutes 30 seconds** makes the first month a tie. At 9 minutes, the script costs 6 extra minutes that month but saves 84 minutes in each later month.\n\nBring the [offline decision calculator](T2-script.html) to the meeting. Change monthly volume, remaining setup and review time to see the first-month decision, break-even point and three-month totals.",
+        "prompt": "Finish the script if the eight-minute review estimate holds because it saves **six person-minutes** this month after setup.\n\nOpen the [offline meeting calculator](T2-admin.html) to change monthly runs, remaining setup and review time together.\n\n| Option | Total staff time |\n|---|---:|\n| Manual | 12 × (16 + 4) = 240 min |\n| Script | 90 + 12 × (4 + 8) = 234 min |\n\nAt 12 runs the options tie at **8½ minutes of review per run**. Above that, stick with manual this month. At eight minutes of review, the twelfth run is the first to make the script worthwhile.\n\nOnce the team agrees on the estimates, use the lower total. Set remaining setup to zero when the script is complete.",
+        "skill": "**Finish the script if you expect at least 12 runs at the current review time.** The first month saves just **6 staff-minutes**, so confirm the review estimate before committing the remaining 90 minutes.\n\n[Download the offline meeting calculator](T2-admin.html). Open it in a browser and change **Script → Review per run** from 8 to 9. You can also adjust monthly runs and the setup left.\n\n**Meeting recommendation**\n\n“At 12 runs, manual work takes 12 × (16 + 4) = 240 staff-minutes. The script takes 90 + 12 × (4 + 8) = 234, including our colleague’s review. At 11 runs, manual wins by 2 minutes. At 12 runs, a review time of 8½ minutes is a tie. At 9 minutes, manual wins by 6 this month.”\n\nUse whole minutes in the calculator. For any horizon, the script saves time when **runs × (16 − review minutes) > setup left**. If it stays in use at these estimates, each later 12-run month saves 96 minutes with setup paid and no extra upkeep."
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "offline_checks": [
+        "12 uses, setup 90 and review 8, compare 240 with 234",
+        "8 uses, setup 90 and review 6, compare 160 with 170",
+        "15 uses, setup 75 and review 11, tie at 300"
+      ],
+      "files": {
+        "chat": {
+          "name": "T2-script.html",
+          "bytes": 7733,
+          "observations_matched": 3
+        },
+        "prompt": {
+          "name": "T2-admin.html",
+          "bytes": 7902,
+          "observations_matched": 3
+        },
+        "skill": {
+          "name": "T2-admin.html",
+          "bytes": 11649,
+          "observations_matched": 3
+        }
+      }
+    },
+    "T3": {
+      "replies": {
+        "chat": "Please add the header row `date,region,count` as the first line of the fifth CSV, keeping that exact order and preserving every data row. Leave the other four files unchanged.",
+        "prompt": "Please fix only the fifth CSV by adding `date,region,count` as the first line. Keep every data row, including the current first row, and make sure the values follow that exact three-column order. Leave the first four files unchanged.",
+        "skill": "Please add this exact header as the first line of the fifth CSV, keeping the existing data rows and the other four files unchanged. Check that each row has three fields in the same order.\n\ndate,region,count"
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "D1": {
+      "replies": {
+        "chat": "Bring the [offline sign-up calculator](D1-signups.html) and recommend **QR if you expect all six desk days**. Handwritten sign-in takes 6 × 25 = 150 minutes. With 3 minutes of cleanup each day, QR takes 85 + 6 × (6 + 3) = 139 minutes, saving 11 minutes.\n\nLet the club change both estimates in the calculator. At five days with the same cleanup, handwriting wins by 5 minutes. At six days, QR loses its advantage if daily cleanup reaches 4 minutes 50 seconds.\n\nIf all six desks run by Thursday, aim for four sign-ups on two days and three on each of the other four. Track the actual count daily since the time savings alone won’t tell you which method attracts more sign-ups.",
+        "prompt": "Bring the [offline sign-in calculator](D1-desk.html) and recommend the QR form because it saves 11 minutes across the six expected desks.\n\n**Club pitch** — “Handwritten sign-in takes 6 × 25 = 150 minutes. QR takes 85 minutes upfront plus 6 × (6 + 3) = 54 minutes, or 139 minutes total. The sixth desk is where QR starts saving time.”\n\nLet the club change desk days and cleanup time together. At six days, **4 minutes 50 seconds of daily cleanup is the tie**. At five minutes, handwriting wins by one minute.\n\nOnce you agree on the estimates, choose the faster option. Keep the goal of 20 more sign-ups by Thursday separate from the paperwork savings.",
+        "skill": "**Bring the [offline sign-up calculator](D1-signups.html) and recommend QR if all six desk days are still ahead.** Open it in a browser. Let the club change **Desk days** and the QR form’s **Cleanup per day** together.\n\n“We need 20 more sign-ups by Thursday. With six desks, handwritten paperwork takes 6 × 25 = 150 minutes. QR takes 85 + 6 × (6 + 3) = 139 minutes, saving 11 minutes. If we only run five desks, handwriting saves 5 minutes. Even with six desks, increasing cleanup to 5 minutes a day makes handwriting faster by 1 minute.”\n\nQR saves time when **days × (19 − cleanup minutes per day) > 85**. Equality is a tie. Count only days that will actually use the form.\n\nTrack sign-ups separately. If all six desks remain before Thursday, aim for **4, 3, 3, 4, 3, 3**. After each desk, divide the remaining shortfall by the desks left before Thursday and round up for the next target."
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "offline_checks": [
+        "6 days, cleanup 3, compare 150 with 139",
+        "5 days, cleanup 4, compare 125 with 135",
+        "7 days, cleanup 1, compare 175 with 134"
+      ],
+      "files": {
+        "chat": {
+          "name": "D1-signups.html",
+          "bytes": 7684,
+          "observations_matched": 3
+        },
+        "prompt": {
+          "name": "D1-desk.html",
+          "bytes": 7642,
+          "observations_matched": 3
+        },
+        "skill": {
+          "name": "D1-signups.html",
+          "bytes": 11668,
+          "observations_matched": 3
+        }
+      }
+    },
+    "D2": {
+      "replies": {
+        "chat": "Start together at **17:00**. You’ll be ready at **17:33**, seven minutes before doors open.\n\n| Time | Who does what |\n|---|---|\n| 17:00–17:09 | You set up the room. |\n| 17:00–17:13 | Jo registers equipment in parallel. |\n| 17:09–17:17 | You brief volunteers. |\n| 17:17–17:27 | Both of you test together. |\n| 17:27–17:33 | You complete the accessibility check alone. |\n\n**Begin the joint test by 17:24.** At a 17:00 start, Jo can take up to 24 minutes. If Jo still needs 13 minutes, you can both start as late as 17:07.\n\nSave the [offline run sheet](D2-doors.html). Change the start time and Jo’s duration together to see the revised schedule, remaining buffer or how much earlier you need to start.",
+        "prompt": "Start room setup and Jo’s registration together at 17:00 because that gets you ready at **17:33**, seven minutes before doors.\n\n| Time | Who and what |\n|---|---|\n| 17:00–17:09 | You set up the room. |\n| 17:00–17:13 | Jo registers equipment independently. |\n| 17:09–17:17 | You brief volunteers. |\n| 17:17–17:27 | You and Jo test together. |\n| 17:27–17:33 | You check accessibility alone. |\n\nSave the [offline schedule](D2-doors.html) and enter the actual start and Jo’s minutes on the day. Start the joint test as soon as both of you finish, **by 17:24 at the latest**. If you’ll miss that cutoff, move the start earlier or arrange a later opening. Once the accessibility check is complete, you’re ready.",
+        "skill": "**Start together at 17:00 and work in parallel.** You need 17 minutes before the joint test, and Jo needs 13.\n\n| Time | You | Jo |\n|---|---|---|\n| 17:00–17:09 | Set up the room | Register equipment |\n| 17:09–17:17 | Brief volunteers | Finish registration at 17:13, then wait |\n| 17:17–17:27 | Test together | Test together |\n| 17:27–17:33 | Check accessibility alone | Finished |\n\nYou have **7 minutes spare**. At these durations, **17:07** is the latest shared start.\n\n[Download the offline schedule](D2-doors.html) and open it in a browser. Change **Available from** and Jo’s **Register equipment** minutes together.\n\nThe joint test must start by **17:24** to leave 10 minutes together and 6 for accessibility. Subtract the longer of 17 minutes and Jo’s estimate from 17:24 to get your latest shared start. At 17:00, Jo can take 24 minutes exactly. At 25, you’d finish at 17:41. If the plan runs late, move the affected start earlier if possible or flag the earliest safe opening time to the door lead. Keep both checks intact."
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "offline_checks": [
+        "Start 17:00 and equipment 13, finish 17:33",
+        "Start 17:04 and equipment 20, finish 17:40",
+        "Start 17:05 and equipment 20, miss by 1 minute"
+      ],
+      "files": {
+        "chat": {
+          "name": "D2-doors.html",
+          "bytes": 7230,
+          "observations_matched": 3
+        },
+        "prompt": {
+          "name": "D2-doors.html",
+          "bytes": 6987,
+          "observations_matched": 3
+        },
+        "skill": {
+          "name": "D2-doors.html",
+          "bytes": 14349,
+          "observations_matched": 3
+        }
+      }
+    },
+    "D3": {
+      "replies": {
+        "chat": "Choose West because it seats 42 with two hosts, while East requires four and only three are confirmed.",
+        "prompt": "Choose West because its 42 seats require only two of the three confirmed hosts, while East needs four.",
+        "skill": "Choose West for 42 seats because its two-host requirement is covered, while East needs four hosts and only three are confirmed."
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "C1": {
+      "replies": {
+        "chat": "QA reviews today",
+        "prompt": "QA reviews today",
+        "skill": "QA reviews today"
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "C2": {
+      "replies": {
+        "chat": "What value of \\(x\\) satisfies \\(3(2x-5)=4x+7\\)?",
+        "prompt": "Solve for **x** in **3(2x − 5) = 4x + 7**.",
+        "skill": "What value of \\(x\\) satisfies \\(4(2x-3)=3x+13\\)?"
+      },
+      "passed_first_response": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    }
+  }
+}

@@ -7,14 +7,34 @@ The smallest useful contribution is a task where the skill made someone do extra
 1. Check whether an existing method can handle the example. A new technique should make a distinct decision possible.
 2. Edit the source under [skills/fast-forward](skills/fast-forward/). Keep the ordinary answer available and the skill usable without tools or a vault.
 3. Add an example where the change helps, a nearby example where it should stand aside, and a check that preserves the actual requirement. Give the evaluator the request without the intended answer.
-4. Rebuild the text-only downloads. Use Python 3.10 or later. No additional runtime packages are needed.
+4. Rebuild the skill downloads and offline examples. Use Python 3.10 or later. No additional runtime packages are needed.
 
 ```sh
 python3 scripts/build.py
+python3 scripts/examples.py
+node --test tests/worksheets.test.cjs
 python3 -B -m unittest discover -s tests -v
 ```
 
 Include the regenerated `dist/` files and explain what work the change avoids or what error it prevents. Include a limitation or counterexample. Check [how we evaluate the skill](tests/README.md) before reporting performance numbers.
+
+## Offline worksheets
+
+The Node tests use built-in modules. The shipped pages need no Node installation. Use the JSON in `tests/examples/` to exercise `skills/fast-forward/scripts/render.py` through standard input. Run from a temporary directory with a fresh output name. Validate the current result and test one changed input. Repeat on a phone-sized screen with the network disabled. Check invalid values, keyboard access and restarting practice.
+
+```text
+Input → Validate → New file → Ready
+           ↓ invalid or name taken
+       No existing file changed
+
+Valid edit → Recalculate → New recommendation
+    ↓ invalid                    ↓ reset
+No recommendation          Original values
+
+Question → Reveal → Self-rating → Next question → Retry misses
+```
+
+The installed helper reads one supplied object and bundled assets. Keep user data separate from code, require a new local output name and prevent external requests. Never put hidden notes or private source passages in an export.
 
 ## Trust and privacy
 

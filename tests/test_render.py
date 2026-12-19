@@ -1,0 +1,152 @@
+"""Exercise the installed file generator in an empty, disconnected directory."""
+
+import base64
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+from zipfile import ZipFile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+PACKAGE = ROOT / "dist" / "fast-forward.zip"
+
+
+def example(kind: str) -> dict[str, Any]:
+    data: dict[str, Any] = json.loads(
+        (HERE / f"examples/{kind}.json").read_text(encoding="utf-8")
+    )
+    return data
+
+
+class FileTests(unittest.TestCase):
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        with ZipFile(PACKAGE) as archive:
+            archive.extractall(self.root)
+        self.script = self.root / "fast-forward/scripts/render.py"
+        self.page = self.root / "output.html"
+
+    def make(
+        self, data: Any, filename: str = "output.html"
+    ) -> subprocess.CompletedProcess[bytes]:
+        payload = data if isinstance(data, bytes) else json.dumps(data).encode()
+        return subprocess.run(
+            [sys.executable, "-I", "-B", str(self.script), filename],
+            input=payload,
+            cwd=self.root,
+            capture_output=True,
+            timeout=6,
+            check=False,
+        )
+
+    def test_each_example_opens_with_its_own_data_and_code(self) -> None:
+        for kind in ("compare", "deadline", "practice"):
+            with self.subTest(kind=kind):
+                data = example(kind)
+                result = self.make(data)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                html = self.page.read_text(encoding="utf-8")
+                payload = html.split('type="application/json">', 1)[1].split(
+                    "</script>", 1
+                )[0]
+                self.assertEqual(json.loads(payload), data)
+                code = html.split("<script>", 1)[1].split("</script>", 1)[0]
+                digest = base64.b64encode(
+                    hashlib.sha256(code.encode()).digest()
+                ).decode()
+                self.assertIn("script-src 'sha256-" + digest + "'", html)
+                self.assertIn("default-src 'none'", html)
+                self.assertNotIn("{{", html)
+                self.assertNotRegex(
+                    html,
+                    r"(?i)\b(?:innerHTML|outerHTML|fetch|XMLHttpRequest|localStorage|eval)\b",
+                )
+                self.assertNotRegex(
+                    html, r"(?i)<(iframe|script|link|img) [^>]*(src|href)="
+                )
+                self.page.unlink()
+
+    def test_public_examples_are_reproducible_offline(self) -> None:
+        with ZipFile(ROOT / "dist/examples.zip") as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(len(archive.namelist()), 3)
+            for kind in ("compare", "deadline", "practice"):
+                self.assertEqual(self.make(example(kind)).returncode, 0)
+                self.assertEqual(
+                    archive.read("Fast Forward/" + kind + ".html"),
+                    self.page.read_bytes(),
+                )
+                self.page.unlink()
+
+    def test_user_text_cannot_close_the_payload(self) -> None:
+        data = example("practice")
+        label = "</script><img src=x onerror=alert(1)> {{APP}} & 中文"
+        data["cards"][0]["question"] = label
+        data["title"] = label
+        self.assertEqual(self.make(data).returncode, 0)
+        html = self.page.read_text(encoding="utf-8")
+        self.assertNotIn("<img", html)
+        self.assertEqual(html.count("</script>"), 2)
+        self.assertIn(
+            label,
+            json.loads(
+                html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
+            )["title"],
+        )
+
+    def test_cannot_replace_any_file_or_follow_a_link(self) -> None:
+        self.page.write_text("keep", encoding="utf-8")
+        (self.root / "alias.html").symlink_to(self.page)
+        for name in (
+            "output.html",
+            "alias.html",
+            "../unsafe.html",
+            "safe.js",
+            "fast-forward/two.html",
+            ".hidden.html",
+        ):
+            self.assertNotEqual(self.make(example("deadline"), name).returncode, 0)
+            self.assertEqual(self.page.read_text(encoding="utf-8"), "keep")
+
+    def test_invalid_or_ambiguous_inputs_leave_no_partial_page(self) -> None:
+        deck = example("practice")
+        vals = example("compare")
+        plan = example("deadline")
+        first = plan["tasks"][0]
+        for case in (
+            b'{"kind":"compare","kind":"practice"}',
+            b"not json",
+            b"\xff",
+            b" " * 140000,
+            b"[" * 1500 + b"]" * 1500,
+            b'{"title":"\\ud800"}',
+            {**deck, "cards": []},
+            {**deck, "cards": [{"question": "Why?"}]},
+            {**deck, "cards": [{"question": "Why?", "answer": " "}]},
+            {**deck, "title": "\x00"},
+            {**deck, "title": "\udff0"},
+            {**vals, "options": vals["options"][:1]},
+            {**vals, "uses": True},
+            {**vals, "uses": -3},
+            {**vals, "uses": 0.5},
+            {**vals, "units": "days"},
+            {**vals, "options": [vals["options"][0]] * 2},
+            {**plan, "start": "23:18"},
+            {**plan, "due": "25:09"},
+            {**plan, "tasks": [{**first, "after": [1]}]},
+            {**plan, "tasks": [{**first, "after": [0]}]},
+            {**plan, "tasks": [{**first, "minutes": -3}]},
+            {**plan, "tasks": [{**first, "opens": "09:00", "by": "08:00"}]},
+        ):
+            with self.subTest(case=repr(case)[:80]):
+                result = self.make(case)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn(b"Traceback", result.stderr)
+                self.assertFalse(self.page.exists())

@@ -1,5 +1,11 @@
 # Changes
 
+## [v14](https://github.com/aidenlim26/fast-forward/tree/v14) · 19 December 2026
+
+- Create a recalculating deadline plan, two-option effort comparison or independent practice set when a person will use it again. Each is a single offline file.
+- The optional helper runs only on demand in a file-capable host. The portable Markdown version includes a text fallback.
+- Tested all 18 generated working files in a new [comparison](tests/README.md). All three conditions handled every changed input.
+
 ## [v13](https://github.com/aidenlim26/fast-forward/tree/v13) · 19 December 2026
 
 - Start or resume a concrete piece of work while keeping every commitment. A learner can try the next judgement independently. A returning user can continue from the last verified result.

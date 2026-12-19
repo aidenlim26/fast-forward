@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{HASH}}'">
+  <title>{{TITLE}} · Fast Forward</title>
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 24" width="37" height="24"><path fill="currentColor" d="M0 1h12l11 11-11 11H0l11-11zm18 0h12l11 11-11 11H18l11-11z"/></svg>Fast Forward</div>
+    <button type="button" class="reset" id="reset">Start over</button>
+  </header>
+  <main>
+    <h1>{{TITLE}}</h1>
+    <div id="work"></div>
+    <noscript>Enable JavaScript in a local browser to use this worksheet.</noscript>
+  </main>
+  <footer>This file works offline. Changes last until you reload or close it.</footer>
+  <script id="data" type="application/json">{{PAYLOAD}}</script>
+  <script>{{APP}}</script>
+</body>
+</html>

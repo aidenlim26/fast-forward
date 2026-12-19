@@ -10,8 +10,8 @@
     {
       "name": "fast-forward",
       "source": "./",
-      "description": "Find where to start, work through a real example and pick up where you left off.",
-      "version": "13.0.0",
+      "description": "Find a starting point and do the work. Keep a reusable plan, practice set or calculator when the inputs change.",
+      "version": "14.0.0",
       "license": "MIT",
       "strict": false,
       "skills": [

@@ -48,6 +48,12 @@ If the one-step command is unavailable, run `/plugin marketplace add aidenlim26/
 
 Automatic selection, note access and tool permissions vary by app. A pasted prompt cannot grant access to Obsidian. If you want to control exactly when the instructions are present, paste them only for the task at hand.
 
+## When the assistant can make files
+
+Both installable ZIPs include a small Python 3 generator and local HTML, CSS and JavaScript. Only the assistant making a custom worksheet needs a compatible file tool. Nothing runs during installation. A browser can open the finished file without a connection or an account. Download it first if your chat preview blocks scripts. The [three working examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) need no AI assistant.
+
+Use a worksheet for a repeated decision, a timing estimate that will change or independent practice. Each retains the original inputs and any answer keys in the file itself. Keep restricted information out of files people will share. The page stores no entries after a reload. Most requests need only a direct answer. Hosts that cannot run the helper can use the [single Markdown file](../dist/fast-forward.md) instead. Script support depends on the host, account and permissions.
+
 ## Check your setup
 
 Start a new session if the skill hasn't appeared. Try asking Fast Forward to fix a typo and return only the corrected sentence. If it adds commentary, check whether you have multiple installations or conflicting instructions.
