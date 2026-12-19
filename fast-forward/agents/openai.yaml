@@ -1,6 +1,7 @@
 interface:
   display_name: "Fast Forward"
-  short_description: "Choose a shorter route when it actually saves work"
+  short_description: "Skip avoidable work without losing required details"
+  default_prompt: "Use $fast-forward to find a shorter way to finish this task."
 
 policy:
   allow_implicit_invocation: false

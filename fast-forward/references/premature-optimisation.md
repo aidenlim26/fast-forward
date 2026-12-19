@@ -1,4 +1,4 @@
-# Premature optimisation detection
+# Test before investing
 
 Use before the user invests in scale, extensive polish, automation or variants without knowing whether the investment will solve a real problem.
 
@@ -11,4 +11,4 @@ Use before the user invests in scale, extensive polish, automation or variants w
 
 ## Example
 
-> Before building automatic filing for every type of receipt, try the proposed rule on copies of last week's receipts. Compare corrections and total handling time with manual filing. If the rule reliably reduces effort, automate just the reliable category. Keep exceptions manual.
+> Before building automatic filing for every type of receipt, try the proposed rule on copies of last week's receipts. Include time spent checking the results and correcting mistakes. Compare the total with manual filing. If the rule reliably reduces effort, automate just the reliable category. Keep exceptions manual.
