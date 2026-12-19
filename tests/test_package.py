@@ -23,6 +23,8 @@ TECHNIQUES = (
     "Work consolidation",
     "Premature optimisation detection",
     "Stopping criteria",
+    "Critical path analysis",
+    "Change impact analysis",
 )
 GUIDES = {p.name for p in (SKILL / "references").glob("*.md")}
 
@@ -124,6 +126,8 @@ class PackageTests(unittest.TestCase):
         pages = [
             ROOT / "README.md",
             ROOT / "tests/README.md",
+            ROOT / "CHANGELOG.md",
+            ROOT / "CONTRIBUTING.md",
             *(ROOT / "docs").glob("*.md"),
         ]
         for page in pages:
@@ -174,9 +178,13 @@ class PackageTests(unittest.TestCase):
             self.assertTrue(case["prompt"].strip() and case["check"].strip())
 
     def test_productivity_fixtures(self) -> None:
-        rows = json.loads(
-            (ROOT / "tests/productivity.json").read_text(encoding="utf-8")
-        )
+        self.check_coverage("productivity.json", TECHNIQUES[:7], 11)
+        self.check_coverage("v7/cases.json", TECHNIQUES, 13)
+
+    def check_coverage(
+        self, file: str, techniques: tuple[str, ...], count: int
+    ) -> None:
+        rows = json.loads((ROOT / "tests" / file).read_text(encoding="utf-8"))
         self.assertEqual(len({r["id"] for r in rows}), len(rows))
         self.assertEqual(len({r["prompt"] for r in rows}), len(rows))
         for row in rows:
@@ -184,13 +192,13 @@ class PackageTests(unittest.TestCase):
             self.assertIn(row["audience"], ("tech", "study", "decisions"))
             if "exact" in row:
                 self.assertTrue(row["exact"].strip(), row["id"])
-            self.assertIn(row["technique"], (*TECHNIQUES, "control"))
+            self.assertIn(row["technique"], (*techniques, "control"))
         for audience in ("tech", "study", "decisions"):
             methods = [r["technique"] for r in rows if r["audience"] == audience]
-            self.assertTrue(set(TECHNIQUES).issubset(methods), audience)
+            self.assertTrue(set(techniques).issubset(methods), audience)
             self.assertGreaterEqual(methods.count("control"), 2, audience)
             self.assertGreaterEqual(
-                len(methods) - methods.count("control"), 11, audience
+                len(methods) - methods.count("control"), count, audience
             )
 
 
@@ -240,6 +248,73 @@ class BuildTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("private.md", result.stderr)
         self.assertEqual(self.output.read_bytes(), old)
+
+    def test_rejects_conflicting_policy_before_export(self) -> None:
+        path = self.skill / "agents/openai.yaml"
+        with path.open("a", encoding="utf-8") as f:
+            f.write("  allow_implicit_invocation: true\n")
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("allow_implicit_invocation", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_blocked_last_target_leaves_previous_build_intact(self) -> None:
+        self.assertEqual(self.build().returncode, 0)
+        old = self.output.read_bytes()
+        guide = self.skill / "references/work-consolidation.md"
+        with guide.open("a", encoding="utf-8") as f:
+            f.write("\nExtra example for a test.\n")
+        last = self.output.with_name("fast-forward.md")
+        last.unlink()
+        last.mkdir()
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("fast-forward.md", result.stderr)
+        self.assertEqual(self.output.read_bytes(), old, "Mixed release versions")
+        self.assertTrue(last.is_dir())
+
+    def test_late_write_failure_restores_previous_and_absent_outputs(self) -> None:
+        self.assertEqual(self.build().returncode, 0)
+        files = [self.output, self.output.with_name(PORTABLE.name)]
+        old = [file.read_bytes() for file in files]
+        absent = self.output.with_name(CLAUDE_ZIP.name)
+        absent.unlink()
+        (self.root / "LICENSE").write_text("Test change", encoding="utf-8")
+        fault = """
+from pathlib import Path
+from runpy import run_path
+import sys
+original = Path.replace
+def fail_last(path, target):
+    if path.name == 'fast-forward.md':
+        raise OSError('simulated replacement failure')
+    return original(path, target)
+Path.replace = fail_last
+run_path(sys.argv[1], run_name='__main__')
+"""
+        result = subprocess.run(
+            [sys.executable, "-I", "-c", fault, str(self.script)],
+            check=False,
+            cwd=self.root,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("simulated replacement failure", result.stderr)
+        self.assertEqual([file.read_bytes() for file in files], old)
+        self.assertFalse(absent.exists())
+
+    def test_rejects_output_file_link(self) -> None:
+        self.output.parent.mkdir()
+        source = self.skill / "SKILL.md"
+        before = source.read_bytes()
+        self.output.symlink_to(source)
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(self.output.name, result.stderr)
+        self.assertTrue(self.output.is_symlink())
+        self.assertEqual(source.read_bytes(), before)
 
     def test_rejects_missing_guide(self) -> None:
         (self.skill / "references/outcome-substitution.md").unlink()

@@ -1,6 +1,10 @@
 # Install Fast Forward
 
-Choose one route per assistant. They all use the same seven guides.
+Choose one route per assistant. The full downloads contain the same nine guides.
+
+**No installation** — Open the [single file](../dist/fast-forward.md), copy its raw text into a new chat or attach the file where supported, then ask “Use Fast Forward” followed by your task. If a chat has a small context limit, use the short [README preview](../README.md). The preview demonstrates the approach and omits the detailed guides.
+
+**Keep it installed** — Choose the option for your assistant below. Your host controls skill discovery, uploads and tool access.
 
 ## Coding assistants
 
@@ -21,7 +25,7 @@ For a manual install, put the extracted `fast-forward` directory in one of these
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.agents/skills/` | Check `gemini skills list` and ask for Fast Forward by name. Project skills require a trusted workspace. |
 | [OpenCode](https://opencode.ai/docs/skills/) | `~/.agents/skills/` | Check `opencode debug skill` and invoke Fast Forward explicitly. |
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `~/.agents/skills/` | Request Fast Forward in a client with agent skills enabled. |
-| [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/` | Select the installed skill in the client. |
+| [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/` | Use the CLI’s Cursor target and check the installed skill in your client. |
 
 The [standard ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) includes the Codex invocation policy. The repository's [skill folder](../skills/fast-forward/) and the Claude Code ZIP also include `disable-model-invocation: true`. This host-specific field is removed from the standard ZIP for strict upload validators. The instructions are identical.
 
@@ -37,8 +41,8 @@ If the one-step command is unavailable, run `/plugin marketplace add aidenlim26/
 
 ## Chat assistants
 
-- **ChatGPT** — If your workspace offers Skills, open Skills, choose Add and upload the [standard ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip). Availability depends on your product and workspace settings. [OpenAI Help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-- **Claude** — Where custom skill uploads are available, upload the same standard ZIP with the enclosing folder intact. [Claude Help](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+- **ChatGPT** — If your workspace offers Skills, open Skills, choose Add, then Upload from your computer. Use the [standard ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip). Availability depends on your product and workspace settings. [OpenAI Help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+- **Claude** — Where custom skill uploads and code execution are enabled, upload the [standard ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) with the enclosing folder intact. [Claude Help](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
 - **Gemini** — Paste the [single-file instructions](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md) with your task or use them in a dedicated [Gem](https://support.google.com/gemini/answer/15235603?hl=en).
 - **Other text assistants** — Paste the contents of that single file with a request such as “Apply Fast Forward to the following task.” It includes every guide, needs no file reader and works within the assistant's context limit. Where file uploads work, you can attach the file and ask the assistant to follow it for this task.
 

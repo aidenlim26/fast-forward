@@ -7,7 +7,7 @@ Someone is investing in scale, variants, polish or automation before knowing whe
 ## Method
 
 1. Identify the assumption most likely to change the investment decision. Translate it into an observable signal such as successful completion, repeat use, error rate or time after corrections.
-2. For recurring work, compare like with like. Per-run effort saved equals current effort minus new hands-on effort, review and fixes. Separate waiting time from staff time. If savings are positive, divide setup effort by savings per run and compare with realistic remaining uses. Account for upkeep. If savings are zero or negative, there is no time payoff on those figures.
+2. For recurring work, compare like with like. From today, exclude effort already spent. Per-run effort saved equals current effort minus new hands-on effort, review and fixes across everyone affected. Separate waiting time from staff time. Compare the remaining setup and upkeep with total savings over realistic remaining uses. For constant per-run savings, divide remaining setup by positive net savings per run. Round up for whole uses. Equality only recovers the investment. If savings are zero or negative, there is no time payoff on those figures.
 3. If the evidence already decides the question, skip the pilot. Otherwise pick a safe, representative test that could disprove the assumption. Prefer a necessary task. Include exceptions and compare with the current process.
 4. State what would justify continuing, narrowing or stopping. Label any proposed threshold. Where a cost is missing, give the condition that would change the decision instead of making up an estimate.
 5. If the user asked for a working implementation, deliver the required scope and isolate any speculative extensions.

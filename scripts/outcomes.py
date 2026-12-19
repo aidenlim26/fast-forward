@@ -59,8 +59,14 @@ def main() -> None:
         total = results.total()
         if total:
             n = results["helped"]
+            below = 100 * n < 95 * total
+            rate = f"{n / total:.2%}"
+            if below and rate == "95.00%":
+                rate = "<95%"
+            label = "below 95%" if below else "at least 95%"
             print(
-                f"{group}  {n}/{total}  {n / total:.1%}  pending {results['pending']}"
+                f"{group}  {n}/{total}  {rate}  pending {results['pending']}  "
+                f"misses {results['miss']}  {label} in sample"
             )
     print(
         "Pending cases count in the denominator. The sample describes recorded uses only."

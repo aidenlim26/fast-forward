@@ -3,6 +3,7 @@
 import re
 from io import BytesIO
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
@@ -17,6 +18,8 @@ GUIDES = (
     "work-consolidation",
     "premature-optimisation",
     "stopping-criteria",
+    "critical-path-analysis",
+    "change-impact-analysis",
 )
 FILES = {"SKILL.md", "agents/openai.yaml"} | {f"references/{g}.md" for g in GUIDES}
 MANUAL_FLAG = b"disable-model-invocation: true\n"
@@ -57,13 +60,18 @@ def upload_version(content: dict[str, bytes]) -> dict[str, bytes]:
         or source.count(b"disable-model-invocation:") != 1
     ):
         raise ValueError("SKILL.md must set disable-model-invocation: true")
-    if b"\n  allow_implicit_invocation: false\n" not in content["agents/openai.yaml"]:
+    config = content["agents/openai.yaml"]
+    if (
+        config.count(b"policy:") != 1
+        or config.count(b"allow_implicit_invocation") != 1
+        or not config.endswith(b"\npolicy:\n  allow_implicit_invocation: false\n")
+    ):
         raise ValueError("Set allow_implicit_invocation: false in agents/openai.yaml")
     return {**content, "SKILL.md": source.replace(MANUAL_FLAG, b"", 1)}
 
 
 def single_file(content: dict[str, bytes]) -> bytes:
-    """Inline the seven guides in the same order as their selection table."""
+    """Inline the guides in the same order as their selection table."""
     body = content["SKILL.md"].decode("utf-8").split("\n---\n", 1)[1].strip()
     links = re.findall(r"\[([^\]]+)\]\((references/[^)]+)\)", body)
     if [target for _, target in links] != [f"references/{g}.md" for g in GUIDES]:
@@ -93,6 +101,37 @@ def archive(content: dict[str, bytes]) -> bytes:
     return buffer.getvalue()
 
 
+def publish_local(packages: dict[str, bytes]) -> None:
+    """Stage all three files and restore prior outputs on a failed replacement."""
+    if DIST.is_symlink():
+        raise ValueError("Refusing to write through a dist symlink")
+    DIST.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=DIST) as tmp:
+        stage = Path(tmp)
+        saved = stage / "previous"
+        saved.mkdir()
+        for name, data in packages.items():
+            target = DIST / name
+            if target.is_symlink() or (target.exists() and not target.is_file()):
+                raise ValueError(f"Unexpected output type: dist/{name}")
+            if target.exists():
+                copyfile(target, saved / name)
+            (stage / name).write_bytes(data)
+
+        written: list[str] = []
+        try:
+            for name in packages:
+                (stage / name).replace(DIST / name)
+                written.append(name)
+        except OSError:
+            for name in reversed(written):
+                if (saved / name).exists():
+                    (saved / name).replace(DIST / name)
+                else:
+                    (DIST / name).unlink()
+            raise
+
+
 def main() -> None:
     try:
         content = read_sources()
@@ -101,15 +140,9 @@ def main() -> None:
             "fast-forward-claude-code.zip": archive(content),
             "fast-forward.md": single_file(content),
         }
-        if DIST.is_symlink():
-            raise ValueError("Refusing to write through a dist symlink")
-        DIST.mkdir(exist_ok=True)
-        with TemporaryDirectory(dir=DIST) as tmp:
-            for name, data in packages.items():
-                (Path(tmp) / name).write_bytes(data)
-            for name, data in packages.items():
-                (Path(tmp) / name).replace(DIST / name)
-                print(f"Wrote dist/{name} ({len(data)} bytes)")
+        publish_local(packages)
+        for name, data in packages.items():
+            print(f"Wrote dist/{name} ({len(data)} bytes)")
     except (OSError, ValueError) as error:
         raise SystemExit(f"Build stopped. {error}") from error
 

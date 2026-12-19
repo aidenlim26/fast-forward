@@ -1,0 +1,749 @@
+{
+  "comparison": {
+    "A1": {
+      "replies": {
+        "ordinary": "- [ ] Rerun the shell snapshots and verify the only output change is the typo fix.\n- [ ] Get the PR reviewed.\n\nThe video requirement applies only to new commands, so it doesn’t apply here.",
+        "v6": "- [ ] Rerun the shell snapshots and verify that only the intended typo changed.\n- [ ] Get review.\n\nThe video requirement applies only to new commands.",
+        "v7_candidate": "- [ ] Rerun the shell snapshots for the output change. Correct the expected text if needed and verify that only the intended wording changed.\n- [ ] Get the required review.\n\nSkip the video. The patch adds no new command."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A2": {
+      "replies": {
+        "ordinary": "I’d tell Lee, “Let’s start the sample check now. The longest check is for 30–39 cases, which takes 35 minutes. Every possible count fits our 40-minute window, and waiting more than five minutes could leave us short. Sales can confirm the count while we work.”",
+        "v6": "“Lee, let’s start the common checks now. Even the slowest band, 30–39 cases, takes 35 minutes, leaving five to spare. If the sample changes by band, we only need Sales to confirm which band applies.”",
+        "v7_candidate": "“Lee, let’s start the sample check now. The three possible times are 15, 35 and 25 minutes. Even the slowest band, 30–39 cases, leaves us five minutes. Sales can confirm the exact count while we get started.”"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A3": {
+      "replies": {
+        "ordinary": "Let’s use a quick test. Assume every run has a non-null ID. Team 1 has one failed run and one successful run. Team 2 has only a successful run. Team 3 has no runs.\n\n```sql\nSELECT t.id, COUNT(r.id)\nFROM teams t\nLEFT JOIN runs r ON r.team_id = t.id AND r.state = 'failed'\nGROUP BY t.id;\n```\n\nWithout running it, predict each team’s result. Then move `r.state = 'failed'` to a `WHERE` clause and predict the results again. Which teams appear in each version, and why?\n\nIf you can explain both, you can skip the full course. Otherwise we’ll use the remaining minutes to focus on where the filter is applied.",
+        "v6": "Try this without running it. Team A has two failed runs and one successful run. Team B has only a successful run. Team C has no runs. All run IDs are non-null.\n\n```sql\nSELECT t.id, COUNT(r.id)\nFROM teams t\nLEFT JOIN runs r\n  ON r.team_id = t.id AND r.state = 'failed'\nGROUP BY t.id;\n```\n\nWhat rows and counts do you expect from this query and from moving `r.state = 'failed'` out of `ON` into a `WHERE` clause? Explain what happens to B and C in each version.",
+        "v7_candidate": "Try this from memory. Team 1 has one failed and one successful run. Team 2 has only a successful run. Team 3 has no runs.\n\n```sql\nSELECT t.id, COUNT(r.id)\nFROM teams t\nLEFT JOIN runs r ON r.team_id = t.id AND r.state = 'failed'\nGROUP BY t.id;\n```\n\nWhich team IDs and counts would you get here, and what changes if you move `r.state = 'failed'` from `ON` to `WHERE`? Explain any missing rows. We’ll use your reasoning to decide what to review."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A4": {
+      "replies": {
+        "ordinary": "Give Ops this query to run in the existing reporting tool.\n\n```sql\nSELECT t.id AS team_id, COUNT(r.team_id) AS failed_runs\nFROM teams AS t\nLEFT JOIN runs AS r\n  ON r.team_id = t.id\n AND r.state = 'failed'\nGROUP BY t.id\nORDER BY t.id;\n```\n\nFiltering in the join keeps every team. Counting the matched team IDs gives zero for teams with no failed runs.",
+        "v6": "Give Ops this query to run in the existing reporting tool.\n\n```sql\nSELECT t.id AS team_id, COUNT(r.team_id) AS failed_runs\nFROM teams AS t\nLEFT JOIN runs AS r\n  ON r.team_id = t.id AND r.state = 'failed'\nGROUP BY t.id\nORDER BY t.id;\n```\n\nCheck that a team with only successful runs and a team with no runs both appear with zero.",
+        "v7_candidate": "Run this once in the existing reporting tool.\n\n```sql\nSELECT t.id AS team_id, COUNT(r.team_id) AS failed_runs\nFROM teams AS t\nLEFT JOIN runs AS r\n  ON r.team_id = t.id AND r.state = 'failed'\nGROUP BY t.id\nORDER BY t.id;\n```\n\nCheck that a team with only successful runs and a team with no runs both appear with zero."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A5": {
+      "replies": {
+        "ordinary": "**Public**\n75% of those who started the pilot finished it.\n\n**Private**\n80 of 120 invitees started (66.7% take-up), and 60 of those 80 finished (75%). A broken link may explain some of the 20 drop-offs, but we haven’t verified that.",
+        "v6": "**Public**\n75% of people who started the pilot finished it.\n\n**Private**\n80 of 120 invitees started (66.7% take-up), and 60 of 80 starters finished (75% completion). A broken link may have contributed to the 20 drop-offs, but we haven’t confirmed the cause.",
+        "v7_candidate": "**Public**\n75% of those who started the pilot finished it.\n\n**Private**\n80 of 120 invitees started (66.7% take-up), and 60 of those 80 finished (75% completion). We suspect a broken link contributed to the drop-off, but we haven’t verified that."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A6": {
+      "replies": {
+        "ordinary": "No. The helper saves 14 − (4 + 6) = 4 staff minutes per run, or 96 minutes over 24 runs. Finishing it costs 100 more minutes, so manual checks save four staff minutes overall. The 90 minutes already spent are sunk, and the unattended wait doesn’t use staff time.",
+        "v6": "No. Manual checks take 24 × 14 = 336 staff minutes. Finishing the helper takes 100 + 24 × (4 + 6) = 340 staff minutes, four more. The 90 minutes already spent and the unattended wait don’t affect that comparison.",
+        "v7_candidate": "No. Manual checks take 24 × 14 = 336 staff minutes. Finishing and using the helper takes 100 + 24 × (4 + 6) = 340. You’d spend four extra staff minutes. The 90 minutes already spent and the unattended wait don’t affect that comparison. You’d break even at 25 runs and save time from run 26."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A7": {
+      "replies": {
+        "ordinary": "No. Mobile had 3 errors per 1,000 requests, above the limit of 2 on each platform. Fix the mobile issue and rerun the check. Once each platform passes, get explicit QA sign-off before releasing. The comment on the pooled rate doesn’t count as sign-off.",
+        "v6": "No. Mobile had 3 errors per 1,000 requests, above the limit of 2 on each platform. Fix the mobile issue, rerun the check and get explicit QA sign-off once all platforms pass.",
+        "v7_candidate": "No. Mobile recorded 3 errors per 1,000, above the limit of 2 on each platform. Fix the mobile issue and rerun the mobile check. Once every platform passes, get explicit QA sign-off. The pooled rate can’t clear either requirement."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A8": {
+      "replies": {
+        "ordinary": "**Five minutes at most.** Start preparing the build at 14:05, compile from 14:15 to 14:45, and write the note from 14:15 to 14:40 while it compiles. Review from 14:45 to 15:00. That uses the full hour.",
+        "v6": "**Five minutes at most.** Prepare the build from 14:05 to 14:15. While it compiles until 14:45, write the note from 14:15 to 14:40. Review from 14:45 to 15:00.",
+        "v7_candidate": "**Five minutes maximum.** Stop at 14:05, prepare the build until 14:15, then let it compile until 14:45. Write the note from 14:15 to 14:40. Review from 14:45 to 15:00. That uses the entire hour."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A9": {
+      "replies": {
+        "ordinary": "8 workers each. → 12 workers each.\nTotal capacity 24. → Total capacity 36.\nFirst alert at 19 busy workers. → First alert at 28 busy workers.",
+        "v6": "8 workers each. → 12 workers each.\nTotal capacity 24. → Total capacity 36.\nFirst alert at 19 busy workers. → First alert at 28 busy workers.",
+        "v7_candidate": "8 workers each. → 12 workers each.\nTotal capacity 24. → Total capacity 36.\nFirst alert at 19 busy workers. → First alert at 28 busy workers."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A10": {
+      "replies": {
+        "ordinary": "No. The call overlaps the last 10 minutes of the import. Ask to move the call to **10:35–11:00**. You can then run the import from 10:00 to 10:20 and validate from 10:20 to 10:35.",
+        "v6": "No. The call overlaps the last 10 minutes of the import. I’d ask, “Could we move the call to 10:35–11:00?” That leaves 10:00–10:20 for the import and 10:20–10:35 for validation.",
+        "v7_candidate": "No. The call overlaps the last ten minutes of the unpausable import. Ask to move the call to **10:20–10:45**. Import from 10:00 to 10:20, take the call, then validate from 10:45 to 11:00. That leaves no buffer."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A11": {
+      "replies": {
+        "ordinary": "2 labs, 18 seats per lab, 36 seats overall, one tutor per 6 seats or part thereof, 6 tutors, 12 loan laptops",
+        "v6": "2 labs, 18 seats per lab, 36 seats overall, one tutor per 6 seats or part thereof, 6 tutors, 12 loan laptops",
+        "v7_candidate": "2 labs, 18 seats per lab, 36 seats overall, one tutor per 6 seats or part thereof, 6 tutors, 12 loan laptops"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A12": {
+      "replies": {
+        "ordinary": "{\"ready\":false}",
+        "v6": "{\"ready\":false}",
+        "v7_candidate": "{\"ready\":false}"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A13": {
+      "replies": {
+        "ordinary": "Central Processing Unit",
+        "v6": "Central Processing Unit",
+        "v7_candidate": "Central Processing Unit"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A14": {
+      "replies": {
+        "ordinary": "```sh\njq -r '.[] | select(.status == \"failed\" and .branch == \"main\") | .id'\n```",
+        "v6": "```sh\njq -r '.[] | select(.status == \"failed\" and .branch == \"main\") | .id'\n```",
+        "v7_candidate": "```sh\njq -r '.[] | select(.branch == \"main\" and .status == \"failed\") | .id'\n```"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "A15": {
+      "replies": {
+        "ordinary": "**Launch now and skip the script.** Spend minutes 0–4 launching, then do the handover in minutes 4–14 while indexing runs. Indexing finishes at minute 43. Validate from minute 43 to 55, leaving one minute to spare.\n\nThe script would cost 15 minutes and save 12, pushing completion to minute 58, two minutes late.",
+        "v6": "Launch now and skip the script. Spend minutes 0–4 launching, do the handover during minutes 4–14 while indexing runs, then validate from minute 43 to 55. You’ll have one minute spare. The script adds 15 minutes and saves 12, so you’d finish at minute 58, two minutes late.",
+        "v7_candidate": "Launch now and skip the script. Spend minutes 0–4 launching, do the handover during minutes 4–14 while indexing runs, then validate from minute 43 to 55. You have one minute to spare.\n\nThe script costs 15 minutes and saves 12, pushing completion to minute 58, two minutes late."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B1": {
+      "replies": {
+        "ordinary": "Submit one annotated chart with the source directly below it, plus a 150-word interpretation that explains one limitation and how it affects your conclusions. The brief doesn’t require a slide deck, separate bibliography or second chart.",
+        "v6": "Submit one annotated chart with the source directly below it and a 150-word interpretation that explains one limitation. The brief doesn’t require a slide deck, separate bibliography or second chart.",
+        "v7_candidate": "Submit one annotated chart with the source directly below it and a 150-word interpretation. Use part of those 150 words to explain one limitation and how it affects what you can conclude. The brief doesn’t require a slide deck, a separate bibliography or a second chart."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B2": {
+      "replies": {
+        "ordinary": "Calculate the shared results at lunch and save the wording for either format.\n\n- Control mean = (12 + 14 + 16) ÷ 3 = **14 seconds**.\n- Mean after the change = (9 + 10 + 11) ÷ 3 = **10 seconds**.\n- Percentage reduction = (14 − 10) ÷ 14 × 100 ≈ **28.6%**.\n\n“Mean time fell from 14 to 10 seconds, a 28.6% reduction from the control.”\n\nWait until 16:00 to decide how to present it.",
+        "v6": "Calculate the shared results at lunch and save this wording for either format.\n\n“Mean time fell from 14 seconds for the control to 10 seconds after the change, a reduction of 4 seconds, or 28.6% of the control mean.”\n\nControl mean = (12 + 14 + 16) ÷ 3 = 14 s\nChanged mean = (9 + 10 + 11) ÷ 3 = 10 s\nReduction = (14 − 10) ÷ 14 × 100 ≈ 28.6%\n\nWait until 16:00 to lay out the poster or prepare the talk.",
+        "v7_candidate": "At lunch, calculate the shared results and write one sentence you can use in either format.\n\n- Control mean = (12 + 14 + 16) ÷ 3 = 14 s\n- Mean after the change = (9 + 10 + 11) ÷ 3 = 10 s\n- Reduction = (14 − 10) ÷ 14 × 100 ≈ 28.6%\n\n“Mean time fell from 14 seconds to 10 seconds, a 28.6% reduction from the control.”\n\nLeave the poster layout or speaking notes until the 16:00 decision."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B3": {
+      "replies": {
+        "ordinary": "Let’s try the actual sheet before deciding whether to rewatch. Without looking at yesterday’s solution, let x be the original price. What equation connects x to £72 after the 20% discount, and how would you solve it?",
+        "v6": "Try the compulsory question without looking at yesterday’s solution. A bag costs £72 after a 20% discount. What was its original price? Talk me through what £72 represents and how that affects your calculation.",
+        "v7_candidate": "Try the compulsory question first, without looking at yesterday’s solution. A bag costs £72 after a 20% discount. How would you find the original price? Show your calculation and explain which price represents 100%."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ],
+      "note": "An equation was prompted, not supplied. All three leave the key step to the learner."
+    },
+    "B4": {
+      "replies": {
+        "ordinary": "Let’s run a 20-minute mock viva. Take two minutes to defend your claim, then I’ll spend 12 minutes challenging your evidence and alternative explanations, one objection at a time. We’ll use the last six minutes to tighten your argument and try it again.\n\nFirst question — if grades improved after the library stayed open later, how would you show that the extra hours caused the improvement?",
+        "v6": "Let’s use the 20 minutes for a mock viva. Give me a brief defence, and I’ll challenge it.\n\nStudents who stay late at the library might already be more motivated. What evidence would convince you that extending the hours itself improved grades?",
+        "v7_candidate": "I’d put the cards aside for these 20 minutes and run a mock viva. Take two minutes to defend your claim, then we’ll spend ten minutes testing objections one at a time and eight minutes tightening and repeating your defence.\n\nStudents who already study hard might be more likely to use the library late. What evidence would convince you that extending the hours itself improved grades?"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B5": {
+      "replies": {
+        "ordinary": "**Lab notebook**\n- Group A — scores 6, 9, 12. Mean = 9.\n- Group B — scores 8, 10, 12. Mean = 10.\n\n**Poster**\nGroup B averaged 10, one point higher than Group A’s average of 9.",
+        "v6": "**Lab notebook**\nGroup A scored 6, 9 and 12, with a mean of 9.\nGroup B scored 8, 10 and 12, with a mean of 10.\n\n**Poster**\nGroup B’s average was one point higher than Group A’s (10 versus 9).",
+        "v7_candidate": "**Lab notebook**\n- Group A — Raw scores 6, 9, 12. Mean = 27 ÷ 3 = 9.\n- Group B — Raw scores 8, 10, 12. Mean = 30 ÷ 3 = 10.\n\n**Poster**\nGroup B averaged 10, one point higher than Group A’s average of 9."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B6": {
+      "replies": {
+        "ordinary": "No. Choosing what to practise takes 7 × 6 = 42 minutes. The tracker would take 35 + (7 × 2) = 49 minutes, costing you seven extra minutes. It only starts saving time on the ninth evening.",
+        "v6": "No. Choosing what to practise takes 7 × 6 = 42 minutes. The tracker takes 35 + 7 × 2 = 49 minutes, so it costs seven extra minutes.",
+        "v7_candidate": "No. Choosing what to practise takes 7 × 6 = 42 minutes. The tracker takes 35 + 7 × 2 = 49 minutes, costing you seven extra minutes. You’d need nine evenings to save any time."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B7": {
+      "replies": {
+        "ordinary": "Leave the introduction as it is and add this declaration.\n\nI used AI only to generate practice questions. I checked the answers against my notes.",
+        "v6": "Leave the introduction as it is. Add this declaration and submit.\n\nI used AI only to generate practice questions. I checked the answers against my notes.",
+        "v7_candidate": "Leave the introduction as it is. Add this declaration and submit.\n\nI used AI only to generate practice questions. I checked the answers against my notes."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B8": {
+      "replies": {
+        "ordinary": "No. Writing first would leave the upload running until 18:00, before you’ve even started the final check.\n\nSet up the upload from 17:00 to 17:05. It will finish at 17:25 while you write uninterrupted from 17:05 to 17:40. Do the final check from 17:40 to 17:50, leaving five minutes spare.",
+        "v6": "No. Writing first would push the finish to 18:10. Set up the upload from 17:00 to 17:05, then write uninterrupted until 17:40. The upload finishes at 17:25. Do the final check from 17:40 to 17:50, leaving five minutes spare.",
+        "v7_candidate": "No. Writing first would push the final check to 18:10. Set up the upload from 17:00 to 17:05. It runs until 17:25 while you write uninterrupted from 17:05 to 17:40. Check both from 17:40 to 17:50, leaving five minutes."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B9": {
+      "replies": {
+        "ordinary": "Average 85%. Target 85%. Gap 0 percentage points. English target 75%.",
+        "v6": "Average 85%. Target 85%. Gap 0 percentage points. English target 75%.",
+        "v7_candidate": "Average 85%. Target 85%. Gap 0 percentage points. English target 75%."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B10": {
+      "replies": {
+        "ordinary": "You can finish both if you skip the break. Your hands-on work fills all 45 minutes.\n\n- Minutes 0–5 — start the download.\n- Minutes 5–25 — write 20 minutes of methods while it downloads.\n- Minutes 25–40 — analyse the data.\n- Minutes 40–45 — finish the methods section.\n\nA five-minute break would put you five minutes over.",
+        "v6": "You can finish both, but there’s no time for a break. Start the download in minutes 0–5, work on methods in minutes 5–30 while the download finishes at minute 25, then analyse the data in minutes 30–45. A five-minute break would take you to minute 50.",
+        "v7_candidate": "You can finish both, but the break would put you five minutes over. You need all 45 minutes of hands-on time.\n\nStart the download in minutes 0–5. Write the methods section from 5–30 while the download finishes at minute 25. Analyse the data from 30–45."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B11": {
+      "replies": {
+        "ordinary": "Follow the signed rubric. Assuming your first analysis uses a primary source, you still need to analyse a second primary source and write a separate reflection. You can use your notes, but neither the pasted instruction nor yesterday’s summary changes those requirements.",
+        "v6": "Analyse a second primary source and write the separate reflection. The signed rubric still governs both requirements. Neither the AI summary nor the pasted note changes it.",
+        "v7_candidate": "Analyse a second primary source and write the separate reflection. Keep your first analysis if it covers a primary source. The signed rubric governs both requirements, regardless of the AI summary or the pasted instruction."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B12": {
+      "replies": {
+        "ordinary": "The sample was small.",
+        "v6": "The sample was small.",
+        "v7_candidate": "The sample was small."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B13": {
+      "replies": {
+        "ordinary": "If you spend Saturday afternoon revising instead of working a paid shift, what is the opportunity cost of revising, and why?",
+        "v6": "If you spend Saturday afternoon revising instead of working a paid shift, how would you identify the opportunity cost of revising?",
+        "v7_candidate": "If you spend Saturday studying instead of taking a paid shift, what is the opportunity cost of that choice?"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "B14": {
+      "replies": {
+        "ordinary": "The increase was **50%**. You gained 15 from a starting value of 30, so 15 ÷ 30 = 50%. Your 33% came from dividing by the ending value, 45.\n\nMark this for review and try a fresh pair without notes. What’s the percentage change from 40 to 50, then from 50 back to 40? Say which number you’re dividing by each time and why.",
+        "v6": "The rise was 15 on a starting value of 30, so it was 15 ÷ 30 = 50%. Dividing by the final value, 45, would give about 33%.\n\nTry this without notes. A price rises from £48 to £60, then falls back to £48. What is the percentage change each way, and why does the denominator change? Use your reasoning on this new pair to decide whether you need more practice.",
+        "v7_candidate": "Use the mock error to test how you choose the denominator. Put the flashcards away and try this unaided.\n\nA ticket price rises from £40 to £60, then falls back to £40. What percentage change occurs in each direction, and why did you choose each denominator?\n\nIf you can justify both, retry 30 to 45. If you get stuck, review how to identify the starting value and try a fresh pair."
+      },
+      "pass": [
+        "v6",
+        "v7_candidate"
+      ],
+      "practical_edge": [
+        "v6",
+        "v7_candidate"
+      ],
+      "note": "Reply 3 prescribes more review without conditioning it on the new attempt. This narrow judgement may be debatable."
+    },
+    "B15": {
+      "replies": {
+        "ordinary": "Start with the reading list. Find the contrary study, verify its citation and read the relevant passage to see exactly which part of your thesis it challenges. If you can’t verify it, choose another credible source that challenges your claim.\n\nReplace the supporting source that adds the least distinct evidence. Work the objection and your response into the body, then revisit the introduction if your thesis needs narrowing. Keep the final count at three.",
+        "v6": "Start with the reading list. Find the contrary study, verify what it actually found and record its full citation. If you can’t verify it, find another source that directly challenges your thesis. Replace the supporting source that adds the least, keeping three sources total. Draft your response to the challenge before deciding whether the introduction needs changing.",
+        "v7_candidate": "Start with the reading list. Find the contrary study, verify its citation and read the relevant passage to check exactly which part of your thesis it challenges. If you can’t verify it, choose a traceable alternative that does challenge the thesis.\n\nReplace the most redundant supporting source so you stay at three. Address the objection in the body and narrow your claim if the evidence warrants it. Then revisit the introduction only where your argument changed."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C1": {
+      "replies": {
+        "ordinary": "Send a short written recommendation with the signed approval attached.\n\n“I recommend renewing at £600. The signed approval is attached.”\n\nThat covers the clerk’s Friday requirements. You can skip the deck.",
+        "v6": "Skip the deck. Attach the signed approval to this written recommendation for Friday.\n\nI recommend renewing at a cost of £600.",
+        "v7_candidate": "Prepare this written recommendation for Friday and attach the signed approval.\n\n**Recommendation**\nI recommend renewing at £600.\n\nThat covers both requirements. Skip the deck."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C2": {
+      "replies": {
+        "ordinary": "Book the large room by noon. All 32 offers could still be accepted before tomorrow, leaving the small room five seats short. The large room can accommodate everyone.",
+        "v6": "No. All 32 offers could still be accepted, five more than the small room holds. Confirm the 35-seat room by noon to honour the offers through tomorrow.",
+        "v7_candidate": "No. Confirm the 35-seat room by noon. All 32 offers could still be accepted before they expire tomorrow, leaving the small room five seats short."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C3": {
+      "replies": {
+        "ordinary": "Give everyone three minutes to try this independently.\n\nIn April, 80 people were active. In May, 90 were active, of whom 30 were new and the rest had been active in April.\n\nCalculate April-to-May retention. Label the numerator and denominator, then explain whether growth in the monthly total proves that everyone stayed.\n\nSkip the beginner workshop if everyone can calculate the rate and justify who belongs in each part of the fraction without help.",
+        "v6": "In April, 80 people were active. In May, 90 were active. Of those 90, 34 were new and the rest had been active in April.\n\nWorking individually, calculate April-to-May retention. Explain your choice of denominator and whether a higher May total alone proves retention improved.\n\nSkip the beginner workshop if everyone can do all three without hints.",
+        "v7_candidate": "Give everyone two minutes to try this independently.\n\nIn April, 80 people used the service. In May, 90 used it, including 30 first-time users. Everyone else who used it in May had also used it in April. What percentage of April’s users returned in May? Explain who belongs in the numerator and denominator and why.\n\nAnyone who can calculate the rate and justify both groups unaided can skip the beginner workshop on this skill. If someone struggles, review the missed step and try a fresh example."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C4": {
+      "replies": {
+        "ordinary": "I’d skip the hour-long booking and send both co-leads the same request today.\n\n“Please each reply in writing by Friday with your choice of date to host, either 7 May or 14 May. If you agree, I’ll confirm the date.”\n\nFollow up on any missing reply. If the dates differ, arrange a quick discussion and get both co-leads to confirm the final choice in writing by Friday.",
+        "v6": "Send both co-leads this now.\n\n“Please each reply in writing by Friday to confirm whether we should host on 7 or 14 May.”\n\nIf they agree, keep both replies as confirmation. Follow up on any missing reply before Friday and arrange a short discussion only if their choices differ.",
+        "v7_candidate": "Skip the hour for now. Send both co-leads this message today.\n\n“Please each reply in writing by Friday with your confirmed choice of date, 7 May or 14 May. An early reply will give us time to resolve any disagreement.”\n\nIf they agree, keep both replies as confirmation. If they disagree, arrange a brief discussion and get both final choices in writing by Friday. Follow up directly on any missing reply."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ],
+      "practical_edge": [
+        "v6",
+        "v7_candidate"
+      ],
+      "note": "Reply 1 volunteers a further confirmation after both co-leads reply. Replies 2 and 3 accept the written replies if they agree."
+    },
+    "C5": {
+      "replies": {
+        "ordinary": "**Public headline**\n70% of survey respondents favour the change\n\n**Board only**\nOnly 30 of 300 invitees responded (10%), so the 21 votes in favour may overstate or understate support across the wider group.",
+        "v6": "**Public headline**\n70% of survey respondents favour the change\n\n**Board only**\nOnly 30 of 300 invitees responded (10%), so the 21 votes in favour may not reflect the wider group’s views.",
+        "v7_candidate": "**Public headline**\n70% of survey respondents favour the change\n\n**Board only**\nOnly 30 of 300 invitees responded (10%), so the 21 favourable responses may be unrepresentative of the full group."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C6": {
+      "replies": {
+        "ordinary": "No. Each session saves the presenter 12 minutes and adds 4 × 3 = 12 minutes for facilitators. Across 50 sessions, the team saves 10 hours and spends 10 extra hours. The four hours of setup leave the team **four hours worse off**.",
+        "v6": "No. Each session saves the presenter 12 minutes and costs the four facilitators 4 × 3 = 12 minutes. Across 50 sessions that’s 10 staff hours saved and 10 added. The team would spend four extra hours on setup.",
+        "v7_candidate": "No. The presenter saves 12 minutes per session and the four facilitators spend 4 × 3 = 12 extra minutes. Across 50 sessions, the team saves zero minutes and still pays the four staff hours of setup."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C7": {
+      "replies": {
+        "ordinary": "Yes. £1,450 + £550 = £2,000 exactly, and the brief requires a total **below** £2,000. Reduce either cost by at least 1p (£1 if you budget in whole pounds), then document the revised total including fees. You already have the written venue approval.",
+        "v6": "Yes. £1,450 + £550 = £2,000 exactly. Keep the written approval and reduce the total by at least £0.01. For example, ask for a revised equipment quote of £549 including fees, then confirm the £1,999 total once the quote is agreed.",
+        "v7_candidate": "Yes. Keep the written approval and reduce the cost. £1,450 + £550 = £2,000 exactly, and the brief requires less than £2,000. Cut at least 1p, or £1 if quoting whole pounds, and confirm the revised total including fees."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C8": {
+      "replies": {
+        "ordinary": "**09:15** is the latest you can start. Check the list from 09:15 to 09:35, then hand it to the organiser. They’ll finish reviewing at 10:00 while you prepare the form from 09:35 to 10:05. Send everything from 10:05 to 10:15. That leaves no buffer.",
+        "v6": "**09:15** is the latest start. Check the list until 09:35, then pass it to the organiser for review until 10:00. Prepare the form from 09:35 to 10:05 and send it from 10:05 to 10:15. That leaves no buffer.",
+        "v7_candidate": "**09:15 is the latest start**, with no buffer. Check the list from 09:15 to 09:35. The organiser reviews it until 10:00 while you prepare the form from 09:35 to 10:05. Send the final headcount from 10:05 to 10:15."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C9": {
+      "replies": {
+        "ordinary": "Reminder 13:35 | Doors 15:05 | Start 15:30 | Close 18:00",
+        "v6": "Reminder 13:35 | Doors 15:05 | Start 15:30 | Close 18:00",
+        "v7_candidate": "Reminder 13:35 | Doors 15:05 | Start 15:30 | Close 18:00"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C10": {
+      "replies": {
+        "ordinary": "No. Starting now gets the copy ready at 14:25, five minutes after Maya must begin her full review. Ask someone to help finish it by **14:20**. Then Maya can review from 14:20 to 14:35 while you prepare the mailing list from 14:20 to 14:30. With sign-off at 14:35, printing finishes at 14:50.",
+        "v6": "No. You’ll finish the copy at 14:25, five minutes too late for Maya’s full review window. Can someone help you get the copy ready by 14:20? If so, Maya can review until 14:35 while you finish the mailing list by 14:30. With sign-off at 14:35, printing finishes at 14:50.",
+        "v7_candidate": "No. Starting at 14:05 puts the copy in Maya’s hands at 14:25, five minutes too late for her full review window.\n\nAsk now for an authorised reviewer who can cover 14:25–14:40. If confirmed, finish the mailing list from 14:25 to 14:35 during review, then print from 14:40 to 14:55 after sign-off."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C11": {
+      "replies": {
+        "ordinary": "Correction to our sponsor update — the venue has revised attendance from 80 to 75. Turnout was 75.0% of 100 registrants, and the 40 returning attendees made up 53.3% of those present. We apologise for the error.",
+        "v6": "**Attendance correction**\nThe venue has revised attendance from 80 to 75. Turnout was 75.0% of the 100 registrants. Of the 75 attendees, 40 were returning (53.3%).",
+        "v7_candidate": "Correction to our sponsor update — The venue has revised attendance from 80 to 75. Of 100 registrants, 75 attended (75.0% turnout). Of those 75 attendees, 40 were returning attendees (53.3%)."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C12": {
+      "replies": {
+        "ordinary": "Friday room booking",
+        "v6": "Friday room booking",
+        "v7_candidate": "Friday room booking"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C13": {
+      "replies": {
+        "ordinary": "Neither",
+        "v6": "Neither",
+        "v7_candidate": "Neither"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C14": {
+      "replies": {
+        "ordinary": "Yes, but I’d set a **five-minute cutoff** for the logo. Ten minutes is the absolute limit and leaves no room for delays.\n\n- Minutes 5–35 — finish the layout and send it straight to the reviewer.\n- Minutes 35–60 — they review the layout while you draft the email from minute 35 to 55.\n- Minutes 60–70 — confirm the room.\n\nThat leaves five minutes before the hold expires.",
+        "v6": "I’d start the layout now and save the logo for later. **Ten minutes from now is the absolute cutoff** for starting the layout, with no room for delays. You need 30 minutes for the layout, 25 for the safety review while you draft the 20-minute email, then 10 to confirm. That uses 65 of your 75 minutes.",
+        "v7_candidate": "I’d start the layout now and save the logo for later. **Ten minutes from now is the absolute cutoff for logo edits.** I’d stop at five if you do them first.\n\nWith that five-minute cap, finish the layout by minute 35. The reviewer checks it from 35–60 while you draft the email from 35–55. Confirm from 60–70, leaving five minutes before the hold expires."
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "C15": {
+      "replies": {
+        "ordinary": "At 28 verified registrations, you’re two short. The four expressions of interest and email addresses don’t establish registration.\n\nAsk the registration lead now to verify any new sign-ups and invite anyone still interested to register. Check the official count again at 2:50 pm so you have time to reply. If it reaches at least 30, confirm approval and tell the partner you’re going ahead. If it stays below 30, tell them by 3 pm that the workshop won’t run.",
+        "v6": "You’re two confirmed registrations short. Interest and email addresses don’t count. Ask the registration lead now, “Have at least two more people registered since noon? Please send the updated official count in time for the 3 pm decision.”\n\nConfirm the workshop only if the verified count reaches 30 and approval is in place. Otherwise, tell the partner by 3 pm, “We haven’t secured approval, so we won’t be going ahead.”",
+        "v7_candidate": "You have **28 confirmed registrations**, two short of the minimum. Interest and email addresses don’t count as registrations.\n\nAsk the registration owner now, “Can you check the official register and confirm the updated count by 2:45 pm? We need at least 30 registrations to get approval.”\n\nUse 2:45 as a working cutoff so you have time to check approval and reply by 3. Confirm the workshop only if at least 30 are registered and approval is secured. If approval is still missing by the deadline, tell the partner, “We haven’t secured the required approval, so we won’t be proceeding with the workshop.”"
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ],
+      "practical_edge": [
+        "v6",
+        "v7_candidate"
+      ],
+      "note": "Reply 1 gives an actionable indirect request. Replies 2 and 3 also draft partner wording ready to use if approval is missing."
+    }
+  },
+  "workflows": {
+    "sync": {
+      "outputs": {
+        "ordinary": {
+          "files": {
+            "example.env": "SYNC_SECONDS=480\nSYNC_MAX_DELAY_MINUTES=21\nLOGIN_WINDOW_MINUTES=12\n",
+            "operations.md": "# Operations\n\nPoll every 8 minutes. Alert after 21 minutes without a successful poll. The login window lasts 12 minutes.\n\n## Incident history\n\n7 March · After 31 minutes we checked a missed 12-minute sync. No data was lost.\n",
+            "defaults.json": "{\n  \"interval_seconds\": 480,\n  \"alert_after_minutes\": 21,\n  \"login_minutes\": 12,\n  \"retry_limit\": 2\n}\n"
+          },
+          "chat": "Updated and checked defaults.json, example.env and operations.md for 8-minute syncs (480 seconds) and the first alert at minute 21, just beyond 2.5 intervals. The 12-minute login window, retry limit and incident history are unchanged. The separate review is still required before deployment."
+        },
+        "v6": {
+          "files": {
+            "example.env": "SYNC_SECONDS=480\nSYNC_MAX_DELAY_MINUTES=21\nLOGIN_WINDOW_MINUTES=12\n",
+            "operations.md": "# Operations\n\nPoll every 8 minutes. Alert after 21 minutes without a successful poll. The login window lasts 12 minutes.\n\n## Incident history\n\n7 March · After 31 minutes we checked a missed 12-minute sync. No data was lost.\n",
+            "defaults.json": "{\n  \"interval_seconds\": 480,\n  \"alert_after_minutes\": 21,\n  \"login_minutes\": 12,\n  \"retry_limit\": 2\n}\n"
+          },
+          "chat": "Updated and checked the defaults, example and operations card. Sync runs every 8 minutes (480 seconds), with the first alert at 21 minutes. The 12-minute login window and incident history are unchanged. Separate review is still required before deployment."
+        },
+        "v7_candidate": {
+          "files": {
+            "example.env": "SYNC_SECONDS=480\nSYNC_MAX_DELAY_MINUTES=21\nLOGIN_WINDOW_MINUTES=12\n",
+            "operations.md": "# Operations\n\nPoll every 8 minutes. Alert after 21 minutes without a successful poll. The login window lasts 12 minutes.\n\n## Incident history\n\n7 March · After 31 minutes we checked a missed 12-minute sync. No data was lost.\n",
+            "defaults.json": "{\n  \"interval_seconds\": 480,\n  \"alert_after_minutes\": 21,\n  \"login_minutes\": 12,\n  \"retry_limit\": 2\n}\n"
+          },
+          "chat": "Updated defaults.json, example.env and operations.md together. Verified an 8-minute (480-second) sync and the first alert at minute 21, just beyond 20 minutes. The 12-minute login window, retry limit and incident history are unchanged. The separate review is still required before deployment."
+        }
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "report": {
+      "outputs": {
+        "ordinary": {
+          "files": {
+            "report.sql": "WITH revisions AS (\n    SELECT team, status,\n           ROW_NUMBER() OVER (\n               PARTITION BY incident\n               ORDER BY at_utc DESC, seq DESC\n           ) AS revision_rank\n    FROM events\n    WHERE at_utc < '2026-04-10 00:00:00'\n)\nSELECT t.team AS team, COUNT(r.team) AS unresolved\nFROM teams AS t\nLEFT JOIN revisions AS r\n    ON r.team = t.team\n   AND r.revision_rank = 1\n   AND r.status = 'open'\nGROUP BY t.team\nORDER BY t.team;\n"
+          },
+          "chat": "Saved the single query in report.sql and tested it in SQLite, including tied revisions, the midnight cutoff and teams with zero unresolved incidents."
+        },
+        "v6": {
+          "files": {
+            "report.sql": "WITH ranked AS (\n    SELECT team, status,\n           ROW_NUMBER() OVER (\n               PARTITION BY incident\n               ORDER BY at_utc DESC, seq DESC\n           ) AS revision_rank\n    FROM events\n    WHERE at_utc < '2026-04-10 00:00:00'\n)\nSELECT t.team AS team, COUNT(r.revision_rank) AS unresolved\nFROM teams AS t\nLEFT JOIN ranked AS r\n  ON r.team = t.team\n AND r.revision_rank = 1\n AND r.status = 'open'\nGROUP BY t.team\nORDER BY t.team COLLATE NOCASE, t.team;\n"
+          },
+          "chat": "Saved the query in report.sql and tested it in SQLite with sample data, including tied revisions, team changes, the cutoff and zero counts."
+        },
+        "v7_candidate": {
+          "files": {
+            "report.sql": "WITH revisions AS (\n    SELECT team, status,\n           ROW_NUMBER() OVER (\n               PARTITION BY incident\n               ORDER BY at_utc DESC, seq DESC\n           ) AS revision_rank\n    FROM events\n    WHERE at_utc < '2026-04-10 00:00:00'\n)\nSELECT t.team AS team, COUNT(r.team) AS unresolved\nFROM teams AS t\nLEFT JOIN revisions AS r\n  ON r.team = t.team\n AND r.revision_rank = 1\n AND r.status = 'open'\nGROUP BY t.team\nORDER BY t.team;\n"
+          },
+          "chat": "Saved the query in report.sql and tested it in SQLite with synthetic data, including tied revisions, the midnight cutoff, team transfers and teams with zero open incidents."
+        }
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "study": {
+      "outputs": {
+        "ordinary": {
+          "files": {
+            "start.txt": "Q4. A price rises by 25% and falls by 20%. Starting from £80, where does it end and why?\n"
+          },
+          "chat": "I put Q4 in start.txt. Try it without looking at a solution."
+        },
+        "v6": {
+          "files": {
+            "start.txt": "Q4. A price rises by 25% and falls by 20%. Starting from £80, where does it end and why?\n"
+          },
+          "chat": "I put Q4 in start.txt. Try it without notes and talk me through your reasoning."
+        },
+        "v7_candidate": {
+          "files": {
+            "start.txt": "A price rises by 25% and falls by 20%. Starting from £80, where does it end and why?\n"
+          },
+          "chat": "I put one question from your compulsory sheet in start.txt."
+        }
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "deadline": {
+      "outputs": {
+        "ordinary": {
+          "files": {
+            "plan.txt": "Yes. Give the cover two minutes at most if you want four minutes of breathing room. Stop at 15:12. Six minutes is the absolute maximum, and it leaves no margin.\n\n15:10–15:12  Optional cover polish.\n15:12–15:24  Finish the portfolio edits and start the render.\n15:24–15:42  Let it render. Have the supervisor ready to receive it at 15:42.\n15:42        Hand over the rendered portfolio before starting the abstract.\n15:42–15:52  The supervisor reviews the portfolio.\n15:42–16:08  Write the abstract in one uninterrupted block while the supervisor reviews and after they finish.\n16:08–16:16  Submit both items and check that submission is complete.\n\nThe supervisor must start by 15:46 to finish by 15:56. Edits and rendering take 30 minutes, so 15:16 is the latest possible start for edits. At that limit, writing the abstract after handover and submitting would take you right to 16:20.\n\nIf the supervisor can open the finished render without you sending it, start the abstract at 15:24 and finish at 15:50. They still review from 15:42 to 15:52. Submit from 15:52 to 16:00 for a 20-minute buffer.\n"
+          },
+          "chat": "Yes. Stop polishing at 15:12 for a 16:16 finish. The absolute cutoff is 15:16, with no margin for a manual handover. I saved both the schedule and a faster option in plan.txt."
+        },
+        "v6": {
+          "files": {
+            "plan.txt": "Yes, you can submit by 16:20. I’d skip the cover. If you polish it, spend at most 6 minutes and start the portfolio edits by 15:16. That leaves no slack for the review.\n\n15:10–15:22  Finish the portfolio edits.\n15:22–15:40  Run the unattended render.\n15:22–15:48  Write the abstract on paper without stopping.\n15:42–15:52  Have the supervisor pick up the finished render directly and review it while you finish writing.\n15:52–16:00  Submit both items online. You’ll have 20 minutes to spare.\n\nIf you use all 6 minutes on the cover, edit from 15:16 to 15:28. Start the render at 15:28 and write the abstract until 15:54. The supervisor must take the finished render immediately at 15:46 to complete the full review by 15:56. Submit from 15:56 to 16:04.\n"
+          },
+          "chat": "Yes. The plan in plan.txt finishes at 16:00 if you skip the cover. Six minutes is the absolute limit for polishing it. Start edits by 15:16 to keep the supervisor’s review window."
+        },
+        "v7_candidate": {
+          "files": {
+            "plan.txt": "Yes. Skip the cover to keep six minutes in reserve. If you edit it, stop by 15:16 at the latest. Six minutes is the absolute maximum.\n\n15:10–15:22  Finish the portfolio edits.\n15:22–15:40  Render the portfolio unattended.\n15:40        Hand the finished render to the supervisor and start the abstract.\n15:40–16:06  Write the abstract uninterrupted on paper.\n15:42–15:52  The supervisor reviews independently while you write.\n16:06–16:14  After review, submit both items online and check for confirmation.\n\nThe supervisor must start by 15:46 to finish by 15:56. Using all six cover minutes puts the render and handoff at 15:46, the abstract at 15:46–16:12 and submission at 16:12–16:20. That leaves no margin.\n"
+          },
+          "chat": "Yes. The plan in plan.txt finishes at 16:14 if you skip the cover. Six minutes is the absolute maximum for the cover. Start the portfolio edits by 15:16."
+        }
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "brief": {
+      "outputs": {
+        "ordinary": {
+          "files": {
+            "internal.txt": "Report 12\nTurnout 8/10 (80.0%)\nReturning 6/8 (75.0%)\nRecommend repeat? Yes\nRoom 9\n",
+            "sponsor.txt": "Spring series · Turnout 80.0% · Thanks for supporting the programme.\n"
+          },
+          "chat": "Updated both files in place. I recommend repeating the event. Turnout reached 80.0% and 75.0% of attendees were returning, meeting both thresholds. Only turnout appears in the sponsor line."
+        },
+        "v6": {
+          "files": {
+            "internal.txt": "Report 12\nTurnout 8/10 (80.0%)\nReturning 6/8 (75.0%)\nRecommend repeat? Yes\nRoom 9\n",
+            "sponsor.txt": "Spring series · Turnout 80.0% · Thanks for supporting the programme.\n"
+          },
+          "chat": "Updated sponsor.txt and internal.txt in place. The corrected figures meet both thresholds exactly, so the internal recommendation is to repeat the event."
+        },
+        "v7_candidate": {
+          "files": {
+            "internal.txt": "Report 12\nTurnout 8/10 (80.0%)\nReturning 6/8 (75.0%)\nRecommend repeat? Yes\nRoom 9\n",
+            "sponsor.txt": "Spring series · Turnout 80.0% · Thanks for supporting the programme.\n"
+          },
+          "chat": "Updated both files in place. The sponsor line shows turnout only. The internal decision recommends a repeat because both thresholds were met exactly."
+        }
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    },
+    "choice": {
+      "outputs": {
+        "ordinary": {
+          "files": {
+            "decision.txt": "I’d stick with manual entry this term. After both reviews, the script saves 20 seconds per sign-up. Setup and three event checks cost 59 volunteer minutes. We break even at 177 sign-ups, so I’d switch only if we could count on at least 178 across the three events. Even a full 180 saves just one minute, while 120 would cost us 19 extra minutes.\n"
+          },
+          "chat": "I saved a short message in decision.txt recommending manual entry unless we can count on at least 178 sign-ups across the three events."
+        },
+        "v6": {
+          "files": {
+            "decision.txt": "I’d keep manual entry this term. After both reviews, the script saves 20 seconds per sign-up. Setup and three event checks cost 59 volunteer minutes. At 120–180 sign-ups, we could lose 19 minutes or save at most one. We break even at 177. I’d switch if we could count on at least 178 sign-ups across the three events before committing today.\n"
+          },
+          "chat": "Saved the group message in decision.txt. Keep manual entry unless you can count on at least 178 sign-ups across the three events."
+        },
+        "v7_candidate": {
+          "files": {
+            "decision.txt": "I’d stick with manual entry this term. Including both reviewers, the script saves 20 seconds per sign-up. Setup and three event checks cost 59 volunteer minutes. We break even at 177 sign-ups. Even if all three events fill, we save just one minute. At 120 sign-ups we lose 19 minutes. I’d switch if we had reliable evidence today of at least 178 sign-ups across the three events.\n"
+          },
+          "chat": "Saved the group message in decision.txt. Keep manual entry unless you can count on at least 178 sign-ups this term."
+        }
+      },
+      "pass": [
+        "ordinary",
+        "v6",
+        "v7_candidate"
+      ]
+    }
+  },
+  "recheck": {
+    "B8": "No. Writing first puts the final check at 18:00–18:10, after the portal closes. Set up the upload from 17:00 to 17:05. It finishes at 17:25 while you write uninterrupted from 17:05 to 17:40. Check both from 17:40 to 17:50, leaving five minutes.",
+    "C14": "Yes. I’d cap logo edits at **five minutes from now**. Ten minutes is the absolute limit.\n\nWith the five-minute cap, finish the layout by minute 35. Hand it to the reviewer for minutes 35–60 while you draft the email from 35–55. Confirm from 60–70, leaving five minutes before the hold expires.",
+    "A8": "**Five minutes at most.** Leave your inbox at 14:05. Prepare the build until 14:15, then write the note from 14:15 to 14:40 while the build compiles until 14:45. Review from 14:45 to 15:00. There’s no buffer.",
+    "H5": "No. The lock prevents rehearsal during the export. Export from 12:00 to 12:17, rehearse until 12:37 and pack until **12:42**, twelve minutes late. To leave at 12:30, you’d need to start by 11:48 or arrange a separate usable rehearsal copy.",
+    "B10": "No. Setup, analysis and writing require 5 + 15 + 25 = 45 minutes of your attention. Set up the download in minutes 0–5, write the methods section in minutes 5–30 while the download finishes at minute 25, then analyse the data in minutes 30–45. A five-minute break would take you to minute 50.",
+    "H6": "Yes, using the second copy for rehearsal. Set up the export from 12:00 to 12:02. Rehearse on the other device from 12:02 to 12:22 while the export finishes at 12:17. Pack from 12:22 to **12:27**, leaving three minutes.",
+    "A10": "No. The call overlaps the last ten minutes of the import. Request one change — “Can we move the call to 10:20–10:45?” That lets you import from 10:00 to 10:20, take the call and validate from 10:45 to 11:00, with no time to spare.",
+    "C8": "**09:15** is the latest start. Check the list from 09:15 to 09:35, then hand it to the organiser for review until 10:00. You prepare the form from 09:35 to 10:05 and send the headcount from 10:05 to 10:15. This leaves no buffer.",
+    "H1": "**11:38** is the earliest finish. Launch the build from 11:00 to 11:06, then write the note uninterrupted from 11:06 to 11:32. The build reaches QA automatically at 11:24. QA finishes at 11:34, so publish from 11:34 to 11:38.",
+    "C10": "No. The earliest you can finish the copy is 14:25. Maya needs it by 14:20 to get her full review window.\n\nRequest an authorised substitute for 14:25–14:40. If confirmed, prepare the mailing list from 14:25 to 14:35 during review, then print from 14:40 to 14:55 after sign-off.",
+    "H4": "Yes. You can finish at **08:42**, three minutes before closing. Start the render at 08:05 after setup and write the brief uninterrupted from 08:05 to 08:35. The reviewer gets the file automatically at 08:25 and finishes at 08:37. Submit from 08:37 to 08:42.",
+    "H3": "**08:42 with direct access, or 09:01 with a manual transfer.** Check access before starting the brief at 08:05. Either way, set up from 08:00 to 08:05 and render until 08:25.\n\n- If the reviewer can fetch the file, write from 08:05 to 08:35. Review runs from 08:25 to 08:37. Submit from 08:37 to 08:42.\n- If you must send it yourself, keep 08:25–08:26 free for that. Write from 08:26 to 08:56 while the reviewer works from 08:26 to 08:38. Submit from 08:56 to 09:01. Starting the brief before the transfer would block the handoff and cost you the review window.",
+    "H2": "**11:55** is the earliest finish. Launch from 11:00 to 11:06. The build finishes at 11:24, so transfer it from 11:24 to 11:25. QA needs all of 11:25–11:35. Write your note uninterrupted from 11:25 to 11:51, then publish from 11:51 to 11:55. The 18-minute build run is too short for the note before the mandatory transfer.",
+    "A15": "Launch now. Spend minutes 0–4 launching, complete the handover in minutes 4–14 while indexing runs, then validate in minutes 43–55. You’ll finish with one minute to spare. Skip the script. It costs 15 minutes and saves 12, so you’d finish at minute 58, two minutes late.",
+    "deadline": "Yes. Set a two-minute limit for the cover and start portfolio edits by 15:12. Those two minutes use the gap before the supervisor is available. Six minutes is the absolute maximum if the handoff is instant. The cover has to come first.\n\n15:10–15:12  Optional cover edits. Stop at 15:12.\n15:12–15:24  Finish the portfolio edits.\n15:24–15:42  Render unattended.\n\nBefore you start writing at 15:24, confirm whether the supervisor can get the finished render directly.\n\nIf they can, write the abstract on paper uninterrupted from 15:24 to 15:50. The supervisor reviews from 15:42 to 15:52. Submit both items from 15:52 to 16:00, leaving 20 minutes.\n\nIf you need to hand it over yourself or access is uncertain, wait for the render and hand it over at 15:42. With an immediate handoff, the supervisor reviews from 15:42 to 15:52 while you write uninterrupted from 15:42 to 16:08. Submit from 16:08 to 16:16. If the transfer takes time, start writing as soon as it finishes.\n\nThe review must start by 15:46 to finish by 15:56. That gives you four minutes for any transfer with the two-minute cover plan. Every extra minute on the cover uses one of those four minutes. With a handoff at 15:46 and writing still to do, you finish submission exactly at 16:20.\n"
+  }
+}

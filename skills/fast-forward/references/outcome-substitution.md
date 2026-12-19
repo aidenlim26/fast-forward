@@ -9,7 +9,7 @@ The outcome is necessary and the method is negotiable. Use Jobs to Be Done to id
 1. Finish the sentence “After this, the recipient needs to be able to …” Include the decision, evidence, discussion, record and access requirements.
 2. Compare a smaller route with the proposed one against the same criteria. Account for effort imposed on the recipient and the cost of misunderstanding.
 3. If it passes, produce the smaller result in the form the recipient can use directly. A written decision request needs the decision, who can give it and any known deadline. A technical substitute needs a runnable step or precise operation with a check on its output.
-4. Test whether the substitute creates a new dependency. If it shifts the same manual work to the recipient or requires unavailable access, choose a different route. Give the return condition only if it affects the decision.
+4. Test whether the substitute creates a new dependency. If it shifts the same manual work to the recipient or requires unavailable access, choose a different route. If a one-time answer is enough, deliver it with the tools already available. Give the return condition only if it affects the decision.
 
 ## When to stop
 

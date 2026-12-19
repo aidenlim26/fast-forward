@@ -8,7 +8,7 @@ Multiple tasks are blocked or might become unnecessary after one answer. Borrow 
 
 1. Trace backwards from the required result. List the possible answers to the earliest unresolved question. Discard questions whose answers lead to the same work.
 2. Check whether the answer already exists. Distinguish a proposal, estimate or AI summary from an actual decision. Where a fact controls the decision, verify it at the source.
-3. If the range of possible inputs is bounded, check both extremes. When the decision stays the same throughout, make it without waiting. Otherwise write the question that unlocks it and identify the decision owner.
+3. Test whether the uncertainty can actually change the decision. Endpoints suffice only for a monotonic relationship. Check middle bands, thresholds and exceptions. If every allowed value gives the same action, proceed without waiting. Otherwise write the question that unlocks it and identify the decision owner.
 4. Do the common work now. Give the shortest useful fallback instead of developing every branch. When waiting could miss a deadline, work backwards from the last safe decision point. If the answer arrives in time, act on it. If it does not, use a reversible fallback within the user's authority. Never treat silence as approval.
 
 ## When to stop

@@ -22,7 +22,7 @@ These distinctions matter in practice.
 
 These sources inform the design. None tested Fast Forward.
 
-## Seven ways to apply it today
+## Nine ways to apply it today
 
 | Technique | An example of the work the answer should do |
 | --- | --- |
@@ -33,6 +33,8 @@ These sources inform the design. None tested Fast Forward.
 | Work consolidation | Calculate the confirmed figures once, then produce both the public summary and the internal note. Keep private caveats with the right audience. |
 | Premature optimisation detection | If a monthly task falls from 40 to 25 minutes after review, a four-hour build needs 16 runs to break even before upkeep. A six-month project would lose 150 minutes. |
 | Stopping criteria | If an application meets every requirement except an unsigned declaration, leave the prose alone and get the signature. A complete draft still needs submission. |
+| Critical path analysis | A video is ready to upload. Start it before writing an independent reflection. If a teacher needs the file next, check whether they can open it directly or need you to hand it over. |
+| Change impact analysis | A workshop changes time. Recalculate when doors open and when the reminder goes out. Leave the venue’s fixed closing time alone. |
 
 ## What the 95% target means
 

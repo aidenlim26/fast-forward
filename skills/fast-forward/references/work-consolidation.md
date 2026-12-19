@@ -7,7 +7,7 @@ Several obligations share facts, calculations or preparation. Apply the combinat
 ## Method
 
 1. Match each output to its audience, decision, format, deadline and permissions. Identify what can genuinely be reused.
-2. Check dates, units, definitions and source versions. Compute shared figures once from their inputs. Preserve denominators and scope. When sources disagree, isolate the conflict rather than silently propagating it.
+2. Check dates, units, definitions and source versions. Compute shared figures once from their inputs. Keep each numerator paired with its actual population, units and time window. Do not generalise from respondents to everyone invited. When sources disagree, isolate the conflict rather than silently propagating it.
 3. Draft the common material once. Use a single artifact only when every recipient can use it and access the entire contents. Otherwise adapt the shared part and finish every required version.
 4. Check each output independently for remaining sections, unique requests, confidentiality and approvals. Read your answer as the recipient. If it already delivers the requested result, remove redundant promises to deliver it later.
 

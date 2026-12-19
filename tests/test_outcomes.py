@@ -43,7 +43,7 @@ class OutcomeTests(unittest.TestCase):
         ]
         result = self.report(rows)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("all  1/6  16.7%  pending 1", result.stdout)
+        self.assertIn("all  1/6  16.67%  pending 1", result.stdout)
         self.assertIn("tech  1/2", result.stdout)
         self.assertIn("study  0/2", result.stdout)
         self.assertIn("decisions  0/2", result.stdout)
@@ -53,9 +53,18 @@ class OutcomeTests(unittest.TestCase):
         rows.append(["19", "study", "", "", ""])
         result = self.report(rows)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("all  19/20  95.0%  pending 1", result.stdout)
+        self.assertIn("all  19/20  95.00%  pending 1", result.stdout)
         rows.append(["20", "study", "", "", ""])
-        self.assertIn("all  19/21  90.5%  pending 2", self.report(rows).stdout)
+        self.assertIn("all  19/21  90.48%  pending 2", self.report(rows).stdout)
+
+    def test_rounding_cannot_imply_the_target_was_met(self) -> None:
+        rows = [[str(i), "tech", "yes", "yes", "yes"] for i in range(208)]
+        rows.extend([[str(i), "tech", "no", "", ""] for i in range(208, 219)])
+        result = self.report(rows)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("all  208/219  94.98%", result.stdout)
+        self.assertIn("misses 11", result.stdout)
+        self.assertIn("below 95%", result.stdout)
 
     def test_reject_invalid_input_without_echoing_values(self) -> None:
         row = ["private", "tech", "yes", "yes", "yes"]

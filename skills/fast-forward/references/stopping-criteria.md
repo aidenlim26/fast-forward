@@ -7,7 +7,7 @@ A result already exists and the user is unsure whether another pass is worthwhil
 ## Method
 
 1. List the acceptance conditions internally. Distinguish required content, checks and sign-offs from preferences. When the standard is missing, propose a practical finish line and label it as a suggestion.
-2. Ask what failure another pass would catch. Apply thresholds exactly, including units, inclusive limits and exceptions. Reuse valid evidence and check the smallest unresolved condition. Preserve required regression checks.
+2. Ask what failure another pass would catch. Apply thresholds exactly, including units, inclusive limits and exceptions. Check the required level of detail before accepting an average. Reuse valid evidence and check the smallest unresolved condition. Preserve required regression checks.
 3. If a requirement fails, fix it when possible or draft the exact request that clears it. If all conditions hold, stop. Distinguish ready for review, approved, submitted and received. Stop there. Never imply a wider audit than you performed.
 4. At an interruption, leave only the last verified result, anything already tried that matters, and the next concrete check. If the user has returned, continue from there.
 

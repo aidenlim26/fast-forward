@@ -1,0 +1,25 @@
+# Critical path analysis
+
+## When to use it
+
+The work is required, but the order, handoffs or shared resources determine whether it fits. Use critical path scheduling with resource limits. For an ordinary prioritisation question, give the next action without manufacturing a timetable.
+
+## Method
+
+1. Work back from the real cutoff and the result that must be ready. Keep required checks, submission time and other people's availability. Separate elapsed time from hands-on time.
+2. Identify which steps have to follow others. Overlap only genuinely independent tasks with available people or unattended processing. At a join, wait for the last prerequisite. The same person cannot do two full-attention tasks at once.
+3. Before settling on a feasible plan, try starting independent work during the first wait. Trace it through the next handoff. Can the next person pick up the result directly, or does the current worker have to stop and transfer it? If access is uncertain and it changes the plan, give the faster route with its condition and the fallback. Protect uninterrupted blocks.
+4. Check the proposed order forwards, including fixed appointments and handoffs. Work backwards for the latest safe start. The difference between the cutoff and a feasible finish is the available margin for that route. Check where that margin can actually be used. Leave headroom when durations are estimates.
+5. If the plan fails, name the first conflict and show a feasible change to request. A later final deadline alone cannot reopen a missed review window. Preserve required steps until a change is agreed.
+
+## When to stop
+
+Give the move that protects the result, its time limit if useful, and just enough arithmetic to check it. Avoid claiming the optimal schedule unless verified. If a duration is missing, give the threshold that decides feasibility.
+
+## Example
+
+At 12:00 a club has a submission due at 13:00. A rehearsal takes 30 minutes. Exporting an independent video takes five minutes to start and 35 unattended. A final check takes ten minutes after both.
+
+> Start the export first and rehearse while it runs. The video will be ready at 12:40. The final check finishes at 12:50, leaving ten minutes. Rehearsing first would put you twenty minutes past the deadline.
+
+If the same laptop must stay dedicated to each task, the overlap disappears. Flag the conflict before recommending that route.

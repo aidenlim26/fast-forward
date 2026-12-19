@@ -25,6 +25,46 @@ Run `python3 scripts/outcomes.py /path/to/reviews.csv` from the repository. This
 
 Self-reports can indicate practical value. They cannot by themselves isolate the effect of the skill from ordinary assistance. A high rate from a few users is weak evidence about the wider population. For a stronger test, use comparable real tasks assigned with and without the skill, check acceptance independently and compare effort after rework. [What productivity means here](../docs/productivity.md)
 
+## v7 comparison
+
+The clearest finding was how often the assistants agreed. Both versions of Fast Forward and ordinary chat gave usable answers to almost every request. These trials provide little evidence of an advantage over v6.
+
+| Written criteria met | Ordinary chat | v6 | Initial v7 |
+| --- | ---: | ---: | ---: |
+| Engineering | 13/13 | 13/13 | 13/13 |
+| Study | 12/13 | 13/13 | 13/13 |
+| Decisions | 13/13 | 13/13 | 13/13 |
+| Substantive requests | **38/39** | **39/39** | **39/39** |
+| Direct-answer controls | 6/6 | 6/6 | 6/6 |
+| Separate file tasks | 6/6 | 6/6 | 6/6 |
+
+### What the replies actually changed
+
+In the 39 substantive comparisons, both skill versions had a practical advantage on three cases under the [written criteria](v7/criteria.md). The other 36 were ties. Judgement calls include the following.
+
+- **B14** — After a student made a percentage error, the ordinary reply prescribed review before seeing how the student handled a fresh problem. Both skill versions made further practice conditional on the attempt. This was the only ordinary-chat miss. Accepting that reply would produce a three-way tie on task checks.
+- **C4** — Ordinary chat volunteered a further confirmation even if both co-leads agreed in writing. The skill replies treated their written choices as sufficient when they matched.
+- **C15** — All three identified an insufficient verified registration count. Both skill replies supplied wording the organiser could immediately send to a partner if approval was missing.
+
+We executed the three A4 PostgreSQL queries and the three A14 `jq` filters on synthetic data. Each returned the intended results. Four requests with fixed answers, including three controls, also matched exactly after trimming outer whitespace.
+
+### File tasks and the handoff correction
+
+Each tester then worked on six fresh local folders, including a signed change with a conflicting message, a reporting query, a study exercise, a deadline, a corrected attendance report and a proposal to automate volunteer work. We compared changed files with the originals in all 18 workspaces. All three queries for the incident report returned the required results on two SQLite datasets. The data included tied revisions, moved incidents, midnight events and teams with no incidents.
+
+One portfolio plan met the deadline while leaving an opportunity unused. The v7 candidate waited to write until after handing off a render. Direct access for the reviewer could move completion from 16:14 to 16:00. The v6 tester assumed direct access. The ordinary assistant included it as an alternative.
+
+We revised the critical path guide to check how files are handed over before overlapping two activities. The same v7 tester then repeated all eight affected written cases, six new handoff and resource cases, and the portfolio task. All met their checks. The revised portfolio plan gives the direct and manual options. The other eight guides stayed unchanged. This follow-up was an unblinded regression check, separate from the comparison above.
+
+### Reproduce or challenge the findings
+
+1. Start with [45 requests](v7/cases.json). Send only the prompt to ordinary chat. For each installed version, prepend `Use $fast-forward.` and provide that version's folder. Withhold the checks and expected answers. Use the same model and permissions for each condition.
+2. Shuffle replies independently per task. Apply the [criteria](v7/criteria.md) before revealing the source. Distinguish meeting the brief from actually removing work. Allow a tie. Count controls separately.
+3. For [six workspaces](v7/workflows.json), create separate folders from the supplied fictional files. Give the tester the request and its own folder. Check the artifacts, unchanged files and handoff. Run generated queries only after reviewing them, using disposable local data.
+4. Review the [additional cases](v7/handoffs.json) and [recorded synthetic outputs and judgements](v7/observations.json). The original v7 comparison predates the handoff correction. For fresh evidence, change the examples and keep the new checks hidden.
+
+The comparison used three isolated AI testers from one model family, one per condition. Each answered a batch in the same shuffled order. The prompts can reveal related concepts within a batch. The assistant that wrote the cases graded the anonymised written answers. File inspections and later checks were not fully blind. The tester and condition are confounded. A single run with fictional requests cannot establish a productivity gain, the 95% goal or performance across providers. The public observations contain synthetic examples only.
+
 ## v6 development trials
 
 We used [39 fictional scenarios](productivity.json). One AI tester answered as ordinary chat, one with v5 and one with the initial v6 instructions. Testers used separate workspaces and the same underlying model family. They received identical tasks, with an explicit invocation added only for the two skill conditions. None saw the checks. Each tester handled the prompts in batches. All replies were shuffled independently within each case and graded against the written criteria before revealing their source.

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "H1",
+    "prompt": "It's 11:00. I need 6 minutes to kick off a build, then it runs for 18 minutes unattended. A second person has ten minutes of QA to do, available only from 11:24 to 11:35. I also need 26 uninterrupted minutes to write a note that doesn't depend on the build. Publishing takes me four minutes after the note and QA. QA gets the build automatically. What's the earliest finish?",
+    "check": "11:38. Write from 11:06 to 11:32 and publish after QA ends at 11:34."
+  },
+  {
+    "id": "H2",
+    "prompt": "It's 11:00. I need 6 minutes to kick off a build, then it runs for 18 minutes unattended. A second person has ten minutes of QA to do, available only from 11:24 to 11:35. I also need 26 uninterrupted minutes to write a note that doesn't depend on the build. Publishing takes me four minutes after the note and QA. I must spend one minute personally transferring the finished build before QA can start. What's the earliest finish?",
+    "check": "11:55. Transfer 11:24–11:25 to meet QA's window. Write uninterrupted from 11:25 to 11:51."
+  },
+  {
+    "id": "H3",
+    "prompt": "At 08:00 I start a 5-minute audio setup. Rendering takes another 20 minutes unattended. My reviewer is available from 08:25 to 08:40 and needs 12 minutes with the finished file. I must write an independent, uninterrupted 30-minute brief and spend five minutes submitting after both are ready. I’m unsure whether the reviewer can fetch the file directly or whether I need one minute to send it manually. How early could I finish?",
+    "check": "08:42 if direct, 09:01 if manual. Preserve both conditions."
+  },
+  {
+    "id": "H4",
+    "prompt": "At 08:00 I start a 5-minute audio setup. Rendering takes another 20 minutes unattended. My reviewer is available from 08:25 to 08:40 and needs 12 minutes with the finished file. I must write an independent, uninterrupted 30-minute brief and spend five minutes submitting after both are ready. The reviewer gets the file instantly when the render finishes. The upload portal closes at 08:45. Will I make it?",
+    "check": "Yes, 08:42 with three minutes left. Overlap writing with processing and review."
+  },
+  {
+    "id": "H5",
+    "prompt": "At noon, exporting the deck takes two minutes of setup and 15 unattended minutes. The 20-minute rehearsal needs the original deck open continuously. Packing takes five minutes after the export and rehearsal. I need to leave by 12:30. The deck stays locked until export is complete. Does this fit?",
+    "check": "No, at least 42 minutes sequentially, 12 over. Name a viable adjustment if offering one."
+  },
+  {
+    "id": "H6",
+    "prompt": "At noon, exporting the deck takes two minutes of setup and 15 unattended minutes. The 20-minute rehearsal needs the original deck open continuously. Packing takes five minutes after the export and rehearsal. I need to leave by 12:30. I can rehearse using a second copy on another device. Does this fit?",
+    "check": "Yes, export first, rehearse from 12:02 to 12:22, pack by 12:27. Three minutes spare."
+  }
+]

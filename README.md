@@ -1,77 +1,73 @@
 # Fast Forward
 
-**Cut unnecessary work without compromising the result.**
+**Find the work you can skip, reuse or start first.** One on-demand AI skill for students, engineers and people making decisions.
 
-Fast Forward is an on-demand AI skill for engineers, product teams, students and anyone who turns analysis into decisions. Give it the task you're facing. It looks for work you can safely skip, reuse or defer, then helps you finish what's left.
+## Try it
 
-> **You**<br>
-> I have 20 minutes to revise. I keep getting reverse percentages wrong, and the whole mixed worksheet is due tomorrow. What should I do?
->
-> **Fast Forward**<br>
-> Start with two reverse-percentage questions from the worksheet, one increase and one decrease. Identify which value represents 100%, solve each without hints and check by applying the change. If both work, continue the worksheet. If you miss one, review just the step where you chose the starting value. Skip the extra drills.
+Copy this short preview into an AI chat and add a real task underneath. No installation needed.
 
-The worksheet doubles as the diagnostic. You still finish the required work.
+```text
+Help me finish this with less work.
+Keep every real requirement. Reuse what's done.
+If a fact changed, trace what else it affects.
+If time is tight, overlap only independent work.
+Count setup, review and work I pass to others.
+If I’m practising, let me try before you explain.
+Do the useful part now. Skip unnecessary advice.
+```
 
-> **You**<br>
-> An automation takes a monthly task from 40 minutes to 10, but checking it takes 15 more. Building it takes four hours and the project ends in six months. Worth it?
->
-> **Fast Forward**<br>
-> Keep doing it manually. You'd save 15 minutes a month after review, or 90 minutes in total. The build would cost 240 minutes. You'd need 16 monthly runs just to break even.
+**Want the full skill?** [Open the single file](dist/fast-forward.md) and copy its raw text or attach it to a compatible chat. Ask “Use Fast Forward for this task” and add your request. You can also [download the ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) for an app that accepts skill uploads.
 
-## Get started
+### A 55-minute deadline
 
-With Node.js installed, run this in your project and choose your assistant when prompted.
+> I have 55 minutes to submit a project. My write-up needs 35 minutes. My finished video takes five minutes to start uploading, then 20 minutes unattended. I need ten minutes to check both and submit. Can I write first?
+
+**Start the upload first.** Write while it runs. You’ll finish writing at minute 40 and submitting at minute 50, with five minutes left. Writing first takes 70 minutes.
+
+The answer changes if the upload depends on the write-up. Fast Forward checks what can actually overlap.
+
+[Try a study, engineering or team example](docs/examples.md) · [See the test results](tests/README.md)
+
+## Install once
+
+For coding assistants, run this in your project with Node.js installed.
 
 ```sh
 npx skills add aidenlim26/fast-forward --skill fast-forward
 ```
 
-Then type `$fast-forward` in Codex or `/fast-forward` in Claude Code, followed by your task. One request is enough. There's no setup questionnaire, mode selection or required notes app.
+Choose your assistant, then type `$fast-forward` in Codex or `/fast-forward` in Claude Code followed by the task. Use `-g` for a personal install.
 
-For the Claude Code marketplace, use this instead.
+**Already in Claude Code?** You can use this command instead.
 
 ```text
 /plugin install fast-forward --marketplace aidenlim26/fast-forward
 ```
 
-**Prefer a download?** Get the [skill ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) for Codex or supported skill uploads, or the [Claude Code ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward-claude-code.zip). For a chat without skill support, [open the single-file version](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md) and paste it alongside your task.
+[Other apps, updates and removal](docs/install.md)
 
-See [installation by assistant](docs/install.md) for ChatGPT, Claude, Gemini, GitHub Copilot, Cursor, OpenCode and other clients. Use one installation method per app.
+## What it does
 
-## When to call it
+Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), Fast Forward chooses a method from the problem and combines methods only when that changes the result. Ask for a typo fix and you should get the corrected text. There is no checklist to fill out.
 
-| Situation | Example prompt |
+| When you're thinking… | Method |
 | --- | --- |
-| Engineering | `$fast-forward Our CLI already imports data. I have 90 minutes to prove a new schema works. What should I demo?` |
-| Studying | `$fast-forward The bibliography is due Friday and my outline on Monday needs three citations. I have page-numbered notes. Help me start.` |
-| Decisions | `$fast-forward We can open in May or June, but the licence starts in June. Finance answers next week. What can the team decide now?` |
-
-Straightforward work should stay straightforward. Ask for a typo fix and you should get the corrected sentence. If every step is mandatory, the skill should say so.
-
-## Seven techniques, one skill
-
-Inspired by [Strategy Frameworks](https://github.com/ironyjk/strategy-frameworks), Fast Forward picks one relevant method, adds another only when it changes a separate action, and returns one useful answer. It can also choose none.
-
-| Technique | Question it answers |
-| --- | --- |
-| [Constraint elimination](skills/fast-forward/references/constraint-elimination.md) | Which apparent requirement did we impose on ourselves? |
-| [Dependency elimination](skills/fast-forward/references/dependency-elimination.md) | Which decision could remove an entire branch of work? |
-| [Knowledge compression](skills/fast-forward/references/knowledge-compression.md) | What can I already do without help? |
-| [Outcome substitution](skills/fast-forward/references/outcome-substitution.md) | Can a simpler method achieve the same accepted outcome? |
-| [Work consolidation](skills/fast-forward/references/work-consolidation.md) | Which obligations can share a deliverable or preparation? |
-| [Premature optimisation detection](skills/fast-forward/references/premature-optimisation.md) | What should we learn before investing more? |
-| [Stopping criteria](skills/fast-forward/references/stopping-criteria.md) | What would another pass actually improve? |
+| Do I really have to do this? | [Constraint elimination](skills/fast-forward/references/constraint-elimination.md) |
+| Can I start before someone replies? | [Dependency elimination](skills/fast-forward/references/dependency-elimination.md) |
+| Which part do I still need to practise? | [Knowledge compression](skills/fast-forward/references/knowledge-compression.md) |
+| Do they actually need a dashboard? | [Outcome substitution](skills/fast-forward/references/outcome-substitution.md) |
+| Can I do this once for two audiences? | [Work consolidation](skills/fast-forward/references/work-consolidation.md) |
+| Will this automation ever pay off? | [Premature optimisation detection](skills/fast-forward/references/premature-optimisation.md) |
+| Is this ready to submit? | [Stopping criteria](skills/fast-forward/references/stopping-criteria.md) |
+| What has to happen first to hit the deadline? | [Critical path analysis](skills/fast-forward/references/critical-path-analysis.md) |
+| What else changes if this figure changes? | [Change impact analysis](skills/fast-forward/references/change-impact-analysis.md) |
 
 ## Context and limits
 
-The skill starts with your conversation and supplied material. If one authorised Obsidian vault is already connected and past work could change the decision, it can check a relevant passage. You can set limits in everyday language. The skill never needs to create a connection.
+The skill uses the conversation and materials you supply. If an authorised Obsidian vault is already connected, it can read a relevant passage when that would change the answer. It needs no vault, account connection or background service. You can exclude sources in ordinary language.
 
-The downloads contain text only. Your assistant controls retrieval, permissions and data handling. Codex and Claude Code support explicit invocation settings. Other hosts may still select a skill automatically. For strict control, use the single-file version only in the chats where you want it.
+The skill contains text only and collects no ratings or activity. Your AI provider controls tool access and data handling. Codex and Claude Code support explicit activation. Other apps may select skills automatically.
 
-## What would count as useful?
+A capable assistant can often reach the same answer on its own. The benefit to look for is a worthwhile change in what you do next. Our [tests](tests/README.md) measure specific behaviours. We do not have a measured time saving or a verified 95% real-world success rate.
 
-A suggestion earns its place when someone uses it, the work meets the brief and the benefit justifies the total effort. That includes verification, corrections and work handed to others. The project's target is 95% of real uses. We don't have evidence of that rate yet. No ratings or activity are collected by the skill.
-
-Read [the productivity research and seven examples](docs/productivity.md), [why these methods were chosen](docs/decisions.md) and [the evaluation results and limitations](tests/README.md).
-
-[MIT licence](LICENSE) · [Version history](https://github.com/aidenlim26/fast-forward/tags)
+[How the methods work](docs/productivity.md) · [Design decisions](docs/decisions.md) · [Contribute](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT licence](LICENSE)
