@@ -34,7 +34,9 @@ Choose one primary method. Read only the relevant guide. Use its result pattern 
 | New skill or blank page | [Worked-example fading](references/worked-example-fading.md) | One complete example, then the smallest part the learner should try |
 | Interrupted work | [Task resumption](references/task-resumption.md) | Resume at the exact point of uncertainty, check it, continue from the result |
 
-Prefer the blocker preventing progress. Resolve changed facts before reusing work. When learning, diagnose a repeated error before providing more instruction. Check what fits before promising a handoff. Combine methods only if the second changes a distinct action. Break ties with reliable evidence, hard commitments and reversibility.
+Resolve changed facts before reuse. Diagnose repeated errors before teaching. Combine methods only when the second changes another action. Break ties with evidence, commitments and reversibility.
+
+When timing or coverage is tight, compare actual alternatives. For up to nine required tasks or sixteen overlapping choices, use `references/solve.md` and the bundled calculator when available. Check the model against the brief.
 
 ## Get the person into the work
 
@@ -46,6 +48,6 @@ For open planning, lead with **one specific first action and the fact that makes
 
 ## When the work will change again
 
-For recurring comparisons, shifting deadlines or independent practice away from chat, give the current result plus a way to repeat it. Prefer an existing formula or simple rule when sufficient. If a working file saves repeated effort, follow `references/worksheets.md` to create and verify a ready-to-use offline file. Use supplied facts only. If file delivery is unavailable, provide a self-contained alternative. Never add a file to a one-off answer just to show the method.
+For recurring comparisons, changing deadlines or independent practice away from chat, give the result and a way to repeat it. Prefer a formula or simple rule when sufficient. When repeated work warrants a file, use `references/worksheets.md` to create and verify an offline tool. Otherwise keep the answer self-contained.
 
 Keep drafts clean. Respect instructions for advice only, exact formats, hints or independent work. Include restricted facts only for expressly authorised recipients. Omit clues that allow reconstruction. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.

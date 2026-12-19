@@ -75,6 +75,8 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | I know the rule. How do I apply it? | [Worked-example fading](skills/fast-forward/references/worked-example-fading.md) |
 | Where was I when I stopped? | [Task resumption](skills/fast-forward/references/task-resumption.md) |
 
+Where local calculations are available, the [plan checker](skills/fast-forward/references/solve.md) compares up to nine required tasks or sixteen overlapping activities. It distinguishes a late finish from a missed review window. [See the actual comparisons](tests/README.md).
+
 ## Context and limits
 
 Start with the conversation and material you supply. If an authorised Obsidian vault is already connected, Fast Forward can use relevant passages when they change the answer. No vault or background service is required. You can exclude sources in ordinary language.

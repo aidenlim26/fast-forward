@@ -26,7 +26,9 @@ GUIDES = (
 )
 WORKSHEETS = {
     "references/worksheets.md",
+    "references/solve.md",
     "scripts/render.py",
+    "scripts/solve.py",
     "assets/sheet.html",
     "assets/style.css",
     "assets/common.js",
@@ -102,6 +104,18 @@ def single_file(content: dict[str, bytes]) -> bytes:
         sections.append(guide)
     body = body.replace(
         "Read only the relevant guide.", "Use the relevant guide below."
+    )
+    if body.count("`references/solve.md`") != 1:
+        raise ValueError("Missing route calculator guide")
+    first = body.index("When timing or coverage is tight,")
+    body = (
+        body[:first]
+        + (
+            "For competing plans, compare complete combinations including shared setup, "
+            "required repetitions, scarce resources and availability. Use calculation tools "
+            "if available. Check the plan against the brief before claiming a minimum.\n\n"
+        )
+        + body[body.index("## Get the person", first) :]
     )
     section = "## When the work will change again"
     if body.count(section) != 1 or body.count("`references/worksheets.md`") != 1:

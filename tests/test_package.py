@@ -30,7 +30,9 @@ TECHNIQUES = (
     "Task resumption",
 )
 GUIDES = {
-    p.name for p in (SKILL / "references").glob("*.md") if p.name != "worksheets.md"
+    p.name
+    for p in (SKILL / "references").glob("*.md")
+    if p.name not in {"worksheets.md", "solve.md"}
 }
 
 
@@ -83,14 +85,14 @@ class PackageTests(unittest.TestCase):
             for entry in archive.infolist():
                 self.assertRegex(
                     entry.filename,
-                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:style\.css|sheet\.html|(?:common|practice|deadline|compare)\.js)|scripts/render\.py)$",
+                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:style\.css|sheet\.html|(?:common|practice|deadline|compare)\.js)|scripts/(?:render|solve)\.py)$",
                 )
                 self.assertEqual(entry.external_attr >> 16, 0o100644)
                 self.assertEqual(
                     archive.read(entry), expected[entry.filename].read_bytes()
                 )
             archive.extractall(install)
-            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 8)
+            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 10)
             for name, path in expected.items():
                 self.assertEqual((Path(install) / name).read_bytes(), path.read_bytes())
 

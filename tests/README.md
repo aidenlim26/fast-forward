@@ -1,5 +1,26 @@
 # Evaluating Fast Forward
 
+## Finding a defensible first step · v15
+
+All three conditions chose a valid minimum on **8 of 8** problems and met **4 of 4** direct requests. None saved any additional minutes over the others. Across the eight substantive requests the skill used 923 whitespace-separated words, ordinary chat 828 and the 39-word alternative 806. A more explicit bound can be useful. It can also make the answer longer.
+
+| Exercise | Minimum minutes in all three conditions |
+| --- | ---: |
+| Revision with a required exercise and two independent attempts | 34 |
+| Two interpretations and a shared login | 21 |
+| Release checks on one machine | 34 |
+| One-to-one project review | 36 |
+| Parallel export and build | 38 |
+| Preparing for the panel | 46 |
+| Group presentation | 42 |
+| Import and joint review | 38 |
+
+For instance, the proposed sequential export and build would have taken 72 minutes. Each answer found the 38-minute solution. That 34-minute improvement belongs to the plan. It is **not** a measured advantage over chat. The skill adds a repeatable way to verify a new version of the plan.
+
+We specified the cases before running the assistants. They had the same model family and access to local calculations, with separate contexts by condition. The same testers had taken part in the earlier batches. We compared the selections and timelines with a separate enumeration of every activity subset or personal sequence and checked the obligations after shuffling and removing method names. The same AI designed the scenarios and reviewed the answers. This is a synthetic test, and no person carried out the schedules.
+
+[Inputs, assumptions and unabridged replies](benchmarks/routes.json) · [Solver constraints](../skills/fast-forward/references/solve.md)
+
 ## Working without a second chat · v14
 
 We asked each assistant for help on 11 tasks. Each could make local files. The six requests involving another round or changing inputs were specific about what the user wanted to do later. The other five asked for one-off responses.

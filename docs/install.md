@@ -48,6 +48,10 @@ If the one-step command is unavailable, run `/plugin marketplace add aidenlim26/
 
 Automatic selection, note access and tool permissions vary by app. A pasted prompt cannot grant access to Obsidian. If you want to control exactly when the instructions are present, paste them only for the task at hand.
 
+## Checking a plan
+
+The ZIP also contains a Python 3.10+ checker for the order of up to nine required tasks or the choice of up to sixteen overlapping activities. A compatible assistant can use it through standard input. It needs no account, external data or installed libraries. The [guide](../skills/fast-forward/references/solve.md) gives the assumptions. A chat without local tools can still compare feasible routes in the conversation.
+
 ## When the assistant can make files
 
 Both installable ZIPs include a small Python 3 generator and local HTML, CSS and JavaScript. Only the assistant making a custom worksheet needs a compatible file tool. Nothing runs during installation. A browser can open the finished file without a connection or an account. Download it first if your chat preview blocks scripts. The [three working examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) need no AI assistant.

@@ -33,6 +33,12 @@ Seven names come from the original Fast Forward library. Two additions in v7 add
 
 **Why stop there?** Checking an AI claim belongs wherever it could change a decision. Adding friction to every answer has a cost, as [research on AI overreliance](https://arxiv.org/abs/2102.09692) illustrates. Likewise, [research on interrupted work](https://pubsonline.informs.org/doi/10.1287/orsc.2017.1184) supports a short plan for resuming a task under pressure. Both behaviours remain available without extra commands. Timers, matrices and mandatory daily routines would often add steps without changing the result.
 
+## When to compare competing plans
+
+The [job-shop scheduling example](https://developers.google.com/optimization/scheduling/job_shop) separates precedence, resource exclusivity and the time of the final completion. Our order checker enumerates dependency-respecting task sequences, placing each operation at its earliest possible time for that order. Every legal non-interruptible schedule has an ordering by start time. Placing those tasks as early as their prerequisites, resource order and opening times allow cannot delay a successor. The minimum finish across orders is therefore attainable under these assumptions. Different orders can describe the same timetable.
+
+This is a small, one-day model with fixed durations. A later final deadline might fix a late result. It cannot repair a missed hard review window if no order fits. The [calculator guide](../skills/fast-forward/references/solve.md) explains the limits. The optional checker also enumerates small weighted set cover choices. Coverage does not establish quality or independent learning. Check eligibility first.
+
 ## How the skill chooses
 
 [Strategy Frameworks](https://github.com/ironyjk/strategy-frameworks) uses `/think` to classify a request, choose relevant frameworks, apply them and synthesise the result. Fast Forward follows that sequence with a check before selection. If doing the task directly is cheapest, do it. Otherwise start with one technique. Add another only when a separate action changes.

@@ -10,8 +10,8 @@
     {
       "name": "fast-forward",
       "source": "./",
-      "description": "Find a starting point and do the work. Keep a reusable plan, practice set or calculator when the inputs change.",
-      "version": "14.0.0",
+      "description": "Start, resume or finish the task. Check competing plans, practise independently and keep repeat work reusable.",
+      "version": "15.0.0",
       "license": "MIT",
       "strict": false,
       "skills": [

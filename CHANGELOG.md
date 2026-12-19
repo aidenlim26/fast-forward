@@ -1,5 +1,10 @@
 # Changes
 
+## [v15](https://github.com/aidenlim26/fast-forward/tree/v15) · 19 December 2026
+
+- Added a local checker for the order of required work and the least-cost choice of overlapping activities. It can account for two people working together, availability windows, independent attempts, excluded pairs and setup shared across options.
+- Added [eight complete comparisons](tests/benchmarks/routes.json) and tests against independent enumerations. All three conditions found the same best times.
+
 ## [v14](https://github.com/aidenlim26/fast-forward/tree/v14) · 19 December 2026
 
 - Create a recalculating deadline plan, two-option effort comparison or independent practice set when a person will use it again. Each is a single offline file.

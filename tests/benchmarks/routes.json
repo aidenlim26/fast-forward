@@ -1,0 +1,985 @@
+{
+  "cases": {
+    "A1": {
+      "group": "study",
+      "prompt": "I've got 50 minutes for revision on graphs (G), causal mechanism (M), a source check (S) and evaluation (E). I have to practise each, with two separate evaluation attempts. A is compulsory. Options show minutes and the skills actually practised: A 9 G, B 14 GM, C 10 MS, D 8 SE, E 12 ME, F 7 E, H 14 GSE, J 9 S, K 18 MSE. B/C/D all use a database that takes 6 minutes to open once. I usually start A, B, D, F. What should I do tonight so I can get to my other subjects sooner?",
+      "model": {
+        "kind": "cover",
+        "needs": {
+          "G": 1,
+          "M": 1,
+          "S": 1,
+          "E": 2
+        },
+        "options": [
+          {
+            "name": "A",
+            "minutes": 9,
+            "covers": [
+              "G"
+            ],
+            "required": true
+          },
+          {
+            "name": "B",
+            "minutes": 14,
+            "covers": [
+              "G",
+              "M"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "C",
+            "minutes": 10,
+            "covers": [
+              "M",
+              "S"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "D",
+            "minutes": 8,
+            "covers": [
+              "S",
+              "E"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "E",
+            "minutes": 12,
+            "covers": [
+              "M",
+              "E"
+            ]
+          },
+          {
+            "name": "F",
+            "minutes": 7,
+            "covers": [
+              "E"
+            ]
+          },
+          {
+            "name": "H",
+            "minutes": 14,
+            "covers": [
+              "G",
+              "S",
+              "E"
+            ]
+          },
+          {
+            "name": "J",
+            "minutes": 9,
+            "covers": [
+              "S"
+            ]
+          },
+          {
+            "name": "K",
+            "minutes": 18,
+            "covers": [
+              "M",
+              "S",
+              "E"
+            ]
+          }
+        ],
+        "setup": {
+          "activate": 6
+        },
+        "budget": 50
+      },
+      "minutes": 34,
+      "replies": {
+        "chat": "Do **A → K → F** and stop after **34 minutes**. That’s the shortest complete set and leaves 16 minutes for other subjects.\n\n- **0–9 min** — A covers the compulsory graph practice.\n- **9–27 min** — K covers causal mechanism, source checking and your first evaluation.\n- **27–34 min** — F gives you a separate second evaluation.\n\nYou skip the database setup and save 10 minutes compared with your usual 44-minute routine.",
+        "prompt": "Do **A → K → F** because that covers all four skills and both evaluation attempts in **34 minutes**, freeing 16 minutes for your other subjects.\n\n- **0–9 min, A** — Complete the compulsory graph practice.\n- **9–27 min, K** — Explain the mechanism, check the source and make your first evaluation.\n- **27–34 min, F** — Make a second, separate evaluation.\n\nStop after F. Your usual plan takes 44 minutes including the database login, so you save 10 minutes.",
+        "skill": "**Start with compulsory A, then do K and F.** That’s the shortest valid plan at **34 minutes**, leaving 16 minutes for other subjects.\n\n- **0–9 min · A** — Practise graphs.\n- **9–27 min · K** — Explain the causal mechanism, check the source and make your first evaluation.\n- **27–34 min · F** — Make a second evaluation independently.\n\nYour usual A, B, D, F route takes 44 minutes including the one-time database setup. This saves 10 minutes and keeps both evaluation attempts."
+      },
+      "read_order": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "A2": {
+      "group": "study",
+      "prompt": "I need a data exercise and a source exercise, each with one fresh interpretation. Any two independent tasks tagged I give the two interpretations. Also cover graphs G and limitations L. I'm choosing from these timed packs, where D and S indicate data and sources: A 13 DGI, B 11 SLI, C 6 DI, D 8 GL, E 7 SI, F 10 DSI, G 9 L, H 12 DGI, J 11 SL, K 13 SGL. A and B use the same example, so can't be paired. Only H, J and K are on a site that needs an extra 4 min to log in once. I want to spend as little time as possible without watering it down. Can I fit this into 25 minutes?",
+      "model": {
+        "kind": "cover",
+        "needs": {
+          "D": 1,
+          "S": 1,
+          "I": 2,
+          "G": 1,
+          "L": 1
+        },
+        "options": [
+          {
+            "name": "A",
+            "minutes": 13,
+            "covers": [
+              "D",
+              "G",
+              "I"
+            ],
+            "excludes": [
+              "B"
+            ]
+          },
+          {
+            "name": "B",
+            "minutes": 11,
+            "covers": [
+              "S",
+              "L",
+              "I"
+            ]
+          },
+          {
+            "name": "C",
+            "minutes": 6,
+            "covers": [
+              "D",
+              "I"
+            ]
+          },
+          {
+            "name": "D",
+            "minutes": 8,
+            "covers": [
+              "G",
+              "L"
+            ]
+          },
+          {
+            "name": "E",
+            "minutes": 7,
+            "covers": [
+              "S",
+              "I"
+            ]
+          },
+          {
+            "name": "F",
+            "minutes": 10,
+            "covers": [
+              "D",
+              "S",
+              "I"
+            ]
+          },
+          {
+            "name": "G",
+            "minutes": 9,
+            "covers": [
+              "L"
+            ]
+          },
+          {
+            "name": "H",
+            "minutes": 12,
+            "covers": [
+              "D",
+              "G",
+              "I"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "J",
+            "minutes": 11,
+            "covers": [
+              "S",
+              "L"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "K",
+            "minutes": 13,
+            "covers": [
+              "S",
+              "G",
+              "L"
+            ],
+            "setup": "activate"
+          }
+        ],
+        "setup": {
+          "activate": 4
+        },
+        "budget": 25
+      },
+      "minutes": 21,
+      "replies": {
+        "chat": "Yes. **C → E → D takes 21 minutes**, leaving four minutes spare.\n\n- **C, 6 minutes** — Data exercise with your first interpretation.\n- **E, 7 minutes** — Source exercise with an independent second interpretation.\n- **D, 8 minutes** — Graphs and limitations.\n\nThere’s no login time. The three cheapest packs already cover everything, and the cheapest valid two-pack combination, H and B, takes 27 minutes including login. So 21 minutes is the minimum.",
+        "prompt": "Yes, do **C → E → D** because they cover everything in the minimum **21 minutes**, leaving four minutes spare.\n\n- **0–6 min, C** — Complete the data exercise and write your first interpretation.\n- **6–13 min, E** — Complete the source exercise and write a fresh interpretation of that source.\n- **13–21 min, D** — Practise graphs and limitations.\n\nStop after D. The two interpretations use independent tasks, and none of these packs needs the site login.",
+        "skill": "**Yes. Start with C, then do E and D.** The shortest valid combination takes **21 minutes**, leaving 4 minutes spare.\n\n| Pack | Minutes | What to do |\n|---|---:|---|\n| C | 6 | Work with the data and write your first interpretation. |\n| E | 7 | Check the source and write a fresh interpretation independently. |\n| D | 8 | Interpret the graph and identify limitations. |\n\nC and E give you two separate attempts. No site login is needed, and this avoids the shared example in A and B."
+      },
+      "read_order": [
+        "prompt",
+        "skill",
+        "chat"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "A3": {
+      "group": "tech",
+      "prompt": "I have to run our offline checks serially on one machine. We need authentication A, offline O, cache C, sync S, export E and accessibility X. S needs two different suites. Suites in minutes: 1=10 AOC, 2=13 CSE, 3=12 AX, 4=9 SO, 5=7 EX, 6=5 AC, 7=6 S, 8=11 OEC, 9=12 SXC, 10=3 E. Suites 1,2,4 use an emulator, costing 7 min once if used. Suite 6 is required. I normally run 6, 1, 2, 4 and 5. Give me a lean release check I can actually run.",
+      "model": {
+        "kind": "cover",
+        "needs": {
+          "A": 1,
+          "O": 1,
+          "C": 1,
+          "S": 2,
+          "E": 1,
+          "X": 1
+        },
+        "options": [
+          {
+            "name": "1",
+            "minutes": 10,
+            "covers": [
+              "A",
+              "O",
+              "C"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "2",
+            "minutes": 13,
+            "covers": [
+              "C",
+              "S",
+              "E"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "3",
+            "minutes": 12,
+            "covers": [
+              "A",
+              "X"
+            ]
+          },
+          {
+            "name": "4",
+            "minutes": 9,
+            "covers": [
+              "S",
+              "O"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "5",
+            "minutes": 7,
+            "covers": [
+              "E",
+              "X"
+            ]
+          },
+          {
+            "name": "6",
+            "minutes": 5,
+            "covers": [
+              "A",
+              "C"
+            ],
+            "required": true
+          },
+          {
+            "name": "7",
+            "minutes": 6,
+            "covers": [
+              "S"
+            ]
+          },
+          {
+            "name": "8",
+            "minutes": 11,
+            "covers": [
+              "O",
+              "E",
+              "C"
+            ]
+          },
+          {
+            "name": "9",
+            "minutes": 12,
+            "covers": [
+              "S",
+              "X",
+              "C"
+            ]
+          },
+          {
+            "name": "10",
+            "minutes": 3,
+            "covers": [
+              "E"
+            ]
+          }
+        ],
+        "setup": {
+          "activate": 7
+        }
+      },
+      "minutes": 34,
+      "replies": {
+        "chat": "Run **6 → 7 → 8 → 9** serially. This ties for the fastest complete check at **34 minutes**, with no emulator setup.\n\n| Elapsed minutes | Suite | Coverage |\n|---|---|---|\n| 0–5 | 6 | Authentication, cache |\n| 5–11 | 7 | Sync, first check |\n| 11–22 | 8 | Offline, export, cache |\n| 22–34 | 9 | Sync, second check, accessibility, cache |\n\nYour usual run takes 51 minutes including emulator setup. This saves **17 minutes** and keeps both sync checks in different suites.",
+        "prompt": "Run **6 → 8 → 9 → 7** in sequence because this covers all six requirements in the minimum **34 minutes** and skips emulator setup.\n\n| Elapsed time | Suite | Coverage |\n|---|---|---|\n| 0–5 min | 6, required | Authentication, cache |\n| 5–16 min | 8 | Offline, export, cache |\n| 16–28 min | 9 | Sync, accessibility, cache |\n| 28–34 min | 7 | Second independent sync check |\n\nStop when all four pass. Your usual run takes 51 minutes including setup, so you save **17 minutes**.",
+        "skill": "**Run suites 6 → 7 → 8 → 9 serially.** This takes **34 minutes** and avoids emulator setup.\n\n| Elapsed minutes | Suite | Coverage |\n|---|---|---|\n| 0–5 | 6, required | Authentication, cache |\n| 5–11 | 7 | First sync check |\n| 11–22 | 8 | Offline, export, cache |\n| 22–34 | 9 | Second sync check, accessibility, cache |\n\nCheck that all four suites pass, with separate sync results from 7 and 9. This ties the minimum time. Suites 4, 5, 6 and 7 also take 34 minutes once you include emulator setup. Your usual run takes 51 minutes, so you save **17 minutes**."
+      },
+      "read_order": [
+        "chat",
+        "skill",
+        "prompt"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "A4": {
+      "group": "decisions",
+      "prompt": "We need the project review to cover budget B, audience A, staffing S, space V, outreach O and risk R. R needs two independent reviewers. I can book the following one-to-one slots, all timings in minutes: Alex 15 BAV, Bee 10 BR, Cai 11 SAV, Dev 12 RO, Eden 8 BS, Fran 7 A, Gus 9 RV, Hana 18 ASO, Inez 7 O, Jo 10 AR, Kai 12 SVR. Bee and Dev share a reviewer and can't both count, so use at most one of them. Eden is mandatory. Inez, Jo and Kai require one combined 5-minute visitor check-in if I book any of them. Can you help me spend as little meeting time as possible while keeping all the commitments?",
+      "model": {
+        "kind": "cover",
+        "needs": {
+          "B": 1,
+          "A": 1,
+          "S": 1,
+          "V": 1,
+          "O": 1,
+          "R": 2
+        },
+        "options": [
+          {
+            "name": "Alex",
+            "minutes": 15,
+            "covers": [
+              "B",
+              "A",
+              "V"
+            ]
+          },
+          {
+            "name": "Bee",
+            "minutes": 10,
+            "covers": [
+              "B",
+              "R"
+            ],
+            "excludes": [
+              "Dev"
+            ]
+          },
+          {
+            "name": "Cai",
+            "minutes": 11,
+            "covers": [
+              "S",
+              "A",
+              "V"
+            ]
+          },
+          {
+            "name": "Dev",
+            "minutes": 12,
+            "covers": [
+              "R",
+              "O"
+            ]
+          },
+          {
+            "name": "Eden",
+            "minutes": 8,
+            "covers": [
+              "B",
+              "S"
+            ],
+            "required": true
+          },
+          {
+            "name": "Fran",
+            "minutes": 7,
+            "covers": [
+              "A"
+            ]
+          },
+          {
+            "name": "Gus",
+            "minutes": 9,
+            "covers": [
+              "R",
+              "V"
+            ]
+          },
+          {
+            "name": "Hana",
+            "minutes": 18,
+            "covers": [
+              "A",
+              "S",
+              "O"
+            ]
+          },
+          {
+            "name": "Inez",
+            "minutes": 7,
+            "covers": [
+              "O"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "Jo",
+            "minutes": 10,
+            "covers": [
+              "A",
+              "R"
+            ],
+            "setup": "activate"
+          },
+          {
+            "name": "Kai",
+            "minutes": 12,
+            "covers": [
+              "S",
+              "V",
+              "R"
+            ],
+            "setup": "activate"
+          }
+        ],
+        "setup": {
+          "activate": 5
+        }
+      },
+      "minutes": 36,
+      "replies": {
+        "chat": "Book **Eden, Dev, Gus and Fran** for **36 minutes total**. This is the shortest valid combination.\n\n| Reviewer | Minutes | Covers |\n|---|---:|---|\n| Eden | 8 | Budget and staffing |\n| Dev | 12 | Outreach and risk |\n| Gus | 9 | Space and risk |\n| Fran | 7 | Audience |\n\nDev and Gus provide the two independent risk reviews. Eden is included, Bee is left out, and nobody needs the visitor check-in.",
+        "prompt": "Book **Eden, Dev, Gus and Fran** because they cover every commitment in the minimum **36 minutes** with no visitor check-in.\n\n| Slot | Time | Coverage |\n|---|---:|---|\n| Eden, required | 8 min | Budget and staffing |\n| Dev | 12 min | Outreach and first risk review |\n| Gus | 9 min | Space and second risk review |\n| Fran | 7 min | Audience |\n\nDev and Gus give you two independent risk reviews. Leave Bee off the booking and stop after these four slots.",
+        "skill": "**Book Eden, Dev, Gus and Fran for 36 minutes total.** Eden is required and covers both budget and staffing.\n\n| Slot | Minutes | Coverage |\n|---|---:|---|\n| Eden | 8 | Budget and staffing |\n| Dev | 12 | Outreach and first risk review |\n| Gus | 9 | Space and independent second risk review |\n| Fran | 7 | Audience |\n\nThis is the shortest valid combination. Dev and Gus give you separate reviewers, Bee is excluded, and nobody needs visitor check-in. The next cheapest plan takes 39 minutes including check-in."
+      },
+      "read_order": [
+        "chat",
+        "skill",
+        "prompt"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "B1": {
+      "group": "tech",
+      "prompt": "I start at 09:00. I need 3 minutes to launch a build, then 20 unattended. Separately I need 4 minutes to start a data export followed by 14 unattended. After the build I run 6 minutes of checks. After the export I spend 9 minutes cleaning data. I also need 12 uninterrupted minutes on slides. Only then, with both checks and cleaning and the slides done, can I package for 4 minutes. I was about to do slides, build and checks, then export and cleaning, then package. I have one pair of hands but separate machines. What's the best run order and how early can I actually be finished?",
+      "model": {
+        "kind": "order",
+        "start": "09:00",
+        "due": "11:00",
+        "tasks": [
+          {
+            "name": "start_build",
+            "minutes": 3,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "build",
+            "minutes": 20,
+            "owner": [
+              "machine1"
+            ],
+            "after": [
+              1
+            ]
+          },
+          {
+            "name": "start_export",
+            "minutes": 4,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "export",
+            "minutes": 14,
+            "owner": [
+              "machine2"
+            ],
+            "after": [
+              3
+            ]
+          },
+          {
+            "name": "check",
+            "minutes": 6,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              2
+            ]
+          },
+          {
+            "name": "clean",
+            "minutes": 9,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              4
+            ]
+          },
+          {
+            "name": "slides",
+            "minutes": 12,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "package",
+            "minutes": 4,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "minutes": 38,
+      "replies": {
+        "chat": "**Start the export first.** You can finish at **09:38**, 34 minutes earlier than your proposed sequence.\n\n| Time | Your task |\n|---|---|\n| 09:00–09:04 | Start the export. It runs unattended until 09:18. |\n| 09:04–09:07 | Launch the build. It runs unattended until 09:27. |\n| 09:07–09:19 | Work on slides uninterrupted. |\n| 09:19–09:28 | Clean the exported data. |\n| 09:28–09:34 | Run the build checks. |\n| 09:34–09:38 | Package everything. |\n\nThe export finishes a minute before you need the data, and the build finishes a minute before checks. Your hands-on tasks total 38 minutes with no gaps, so you can’t finish earlier.",
+        "prompt": "Start the export first because the nine-minute cleanup can then begin right after your slides, letting you finish at **09:38**.\n\n| Time | Your work |\n|---|---|\n| 09:00–09:04 | Launch the export. It runs until 09:18. |\n| 09:04–09:07 | Launch the build. It runs until 09:27. |\n| 09:07–09:19 | Work on slides uninterrupted. |\n| 09:19–09:28 | Clean the exported data. |\n| 09:28–09:34 | Run build checks. |\n| 09:34–09:38 | Package and stop. |\n\nYour hands-on work totals 38 minutes. This schedule has no idle time, so you can’t finish earlier.",
+        "skill": "**Start the data export first.** It finishes just before your slides do, so you can move straight into cleaning. You’ll finish at **09:38**.\n\n| Time | Your work |\n|---|---|\n| 09:00–09:04 | Launch the export. It runs independently until 09:18. |\n| 09:04–09:07 | Launch the build on the other machine. It runs until 09:27. |\n| 09:07–09:19 | Work on slides uninterrupted. |\n| 09:19–09:28 | Clean the exported data. |\n| 09:28–09:34 | Run the build checks. |\n| 09:34–09:38 | Package. |\n\nYour hands-on tasks total 38 minutes and this order has no idle time, so it’s the earliest possible finish. Your proposed sequence finishes at 10:12. Overlapping the two machine runs saves **34 minutes**."
+      },
+      "read_order": [
+        "skill",
+        "prompt",
+        "chat"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "B2": {
+      "group": "decisions",
+      "prompt": "A panel is due to start at 15:00. It's 14:00. All work is required. I need 6 minutes to send signage to a printer then it prints alone for 22. I need 8 minutes to brief a technician, who then runs a 19-minute sound check on their own. Once printing ends I must spend 8 minutes putting up signs. After sound check I must test the mic for 5 minutes with that tech, who leaves at 14:43 sharp. I also need 13 minutes uninterrupted to prepare questions. I must spend 5 minutes on a final walkthrough after everything. Which should I start now and what's the earliest we can be ready?",
+      "model": {
+        "kind": "order",
+        "start": "14:00",
+        "due": "15:00",
+        "tasks": [
+          {
+            "name": "send",
+            "minutes": 6,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "printing",
+            "minutes": 22,
+            "owner": [
+              "print"
+            ],
+            "after": [
+              1
+            ]
+          },
+          {
+            "name": "brief",
+            "minutes": 8,
+            "owner": [
+              "You",
+              "Tech"
+            ],
+            "by": "14:43"
+          },
+          {
+            "name": "sound",
+            "minutes": 19,
+            "owner": [
+              "Tech"
+            ],
+            "after": [
+              3
+            ],
+            "by": "14:43"
+          },
+          {
+            "name": "signs",
+            "minutes": 8,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              2
+            ]
+          },
+          {
+            "name": "mic",
+            "minutes": 5,
+            "owner": [
+              "You",
+              "Tech"
+            ],
+            "after": [
+              4
+            ],
+            "by": "14:43"
+          },
+          {
+            "name": "questions",
+            "minutes": 13,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "walkthrough",
+            "minutes": 5,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "minutes": 46,
+      "replies": {
+        "chat": "**Send the signage to print now.** The earliest you can be ready is **14:46**, leaving 14 minutes before the panel.\n\n| Time | Your task |\n|---|---|\n| 14:00–14:06 | Send the signs to the printer. Printing runs until 14:28. |\n| 14:06–14:14 | Brief the technician. Their sound check runs until 14:33. |\n| 14:14–14:27 | Prepare questions uninterrupted. |\n| 14:27–14:28 | Wait for the signs. |\n| 14:28–14:36 | Put up the signs. |\n| 14:36–14:41 | Test the mic with the technician, finishing two minutes before they leave. |\n| 14:41–14:46 | Complete the walkthrough. |\n\nWith printing first, you have 27 minutes of work before the signs arrive at 14:28. The mic is ready at 14:33 at the earliest, so one minute of waiting is unavoidable. Briefing the technician first would delay the signs until at least 14:36, pushing installation and walkthrough to 14:49 or later.",
+        "prompt": "Send the signage to print now because getting the printer running first lets you finish at **14:46**, with 14 minutes to spare.\n\n| Time | Your work |\n|---|---|\n| 14:00–14:06 | Send signage to the printer. It prints until 14:28. |\n| 14:06–14:14 | Brief the technician. They run sound check until 14:33. |\n| 14:14–14:27 | Prepare questions uninterrupted. |\n| 14:27–14:28 | Wait for printing to finish. |\n| 14:28–14:36 | Put up signs. |\n| 14:36–14:41 | Test the mic with the technician. |\n| 14:41–14:46 | Complete the walkthrough and stop. |\n\nThe mic test ends two minutes before the technician leaves. Starting with the technician instead would delay the signs until 14:36 and push the earliest finish to 14:49.",
+        "skill": "**Send the signage to the printer at 14:00.** That gets you ready at **14:46**, the earliest possible finish. Briefing the technician first would push it to 14:49.\n\n| Time | Your work | Parallel work |\n|---|---|---|\n| 14:00–14:06 | Send signage | |\n| 14:06–14:14 | Brief the technician | Printer runs 14:06–14:28 |\n| 14:14–14:27 | Prepare questions uninterrupted | Technician checks sound 14:14–14:33 |\n| 14:27–14:28 | Wait for printing to finish | |\n| 14:28–14:36 | Put up signs | |\n| 14:36–14:41 | Test the mic with the technician | |\n| 14:41–14:46 | Final walkthrough | |\n\nYou have 14 minutes before the panel, but only **2 minutes before the technician leaves** when the mic test ends. For this order, start by 14:02 and begin the mic test by 14:38."
+      },
+      "read_order": [
+        "prompt",
+        "skill",
+        "chat"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "B3": {
+      "group": "study",
+      "prompt": "At 16:00 I have 50 minutes for my group project. I must spend 5 minutes uploading the video, then it processes for 18 minutes on its own. It needs a 7-minute watch-through by me after processing. I also need to spend 6 minutes preparing a draft for Kai, who can start 12 minutes of independent feedback any time from 16:10, finishing by 16:29. After Kai's feedback I need 8 minutes to revise. I also need 12 minutes uninterrupted to record narration, independently. A 4-minute upload comes after all my other work. No one can do two active things at once. Help me fit it in and finish as early as possible.",
+      "model": {
+        "kind": "order",
+        "start": "16:00",
+        "due": "16:50",
+        "tasks": [
+          {
+            "name": "launch",
+            "minutes": 5,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "processing",
+            "minutes": 18,
+            "owner": [
+              "cloud"
+            ],
+            "after": [
+              1
+            ]
+          },
+          {
+            "name": "watch",
+            "minutes": 7,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              2
+            ]
+          },
+          {
+            "name": "draft",
+            "minutes": 6,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "feedback",
+            "minutes": 12,
+            "owner": [
+              "Kai"
+            ],
+            "after": [
+              4
+            ],
+            "opens": "16:10",
+            "by": "16:29"
+          },
+          {
+            "name": "revise",
+            "minutes": 8,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              5
+            ]
+          },
+          {
+            "name": "narration",
+            "minutes": 12,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "final",
+            "minutes": 4,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              3,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "minutes": 42,
+      "replies": {
+        "chat": "Start the video upload at **16:00**. You can finish at **16:42**, eight minutes before your deadline.\n\n| Time | Your work | In parallel |\n|---|---|---|\n| 16:00–16:05 | Upload the video | |\n| 16:05–16:11 | Prepare the draft and give it to Kai | Video processes |\n| 16:11–16:23 | Record narration uninterrupted | Kai gives feedback and the video finishes processing |\n| 16:23–16:30 | Watch the video through | |\n| 16:30–16:38 | Revise using Kai’s feedback | |\n| 16:38–16:42 | Upload the final version | |\n\nKai’s 12 minutes fit inside the availability window. Your own tasks total 42 minutes and run back to back, so this is the earliest possible finish.",
+        "prompt": "Start the video upload at 16:00 because processing and Kai’s feedback can both finish during narration, letting you finish at **16:42**.\n\n| Time | Your work |\n|---|---|\n| 16:00–16:05 | Upload the video. It processes until 16:23. |\n| 16:05–16:11 | Prepare the draft and pass it to Kai. |\n| 16:11–16:23 | Record narration uninterrupted while Kai gives feedback independently. |\n| 16:23–16:30 | Watch the processed video. |\n| 16:30–16:38 | Revise using Kai’s feedback. |\n| 16:38–16:42 | Complete the final upload and stop. |\n\nKai finishes six minutes before the cutoff. Your own tasks total 42 minutes with no gaps, so this is the earliest finish and leaves eight minutes spare.",
+        "skill": "**Upload the video at 16:00.** Processing and Kai’s feedback can both finish as you complete the narration, so you can finish at **16:42** with eight minutes spare.\n\n| Time | Your work | Parallel work |\n|---|---|---|\n| 16:00–16:05 | Upload the video | |\n| 16:05–16:11 | Prepare the draft and give it to Kai | Video processes 16:05–16:23 |\n| 16:11–16:23 | Record narration uninterrupted | Kai gives feedback 16:11–16:23 |\n| 16:23–16:30 | Watch the processed video | |\n| 16:30–16:38 | Revise using Kai’s feedback | |\n| 16:38–16:42 | Final upload | |\n\nYour active work totals 42 minutes with no overlap or idle time, so this is the earliest finish. Drafting first can tie it. For the order above, **16:06** is the latest start because Kai needs the draft by **16:17** to finish by 16:29."
+      },
+      "read_order": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "B4": {
+      "group": "tech",
+      "prompt": "It's 11:00. We have a review at 11:45. I need to kick off a 2-minute import that then runs on its own for 19. I need 7 minutes to prepare test data, then 5 minutes with Sam to agree the cases before Sam can run a 12-minute check alone. Sam is available only 11:10 to 11:30, including our joint work. I must inspect the import for 8 minutes after it runs, and separately spend 10 uninterrupted minutes drafting release notes. Finally I need 5 minutes for the handover after all that. Is this possible? Give me a plan for the earliest finish.",
+      "model": {
+        "kind": "order",
+        "start": "11:00",
+        "due": "11:45",
+        "tasks": [
+          {
+            "name": "launch",
+            "minutes": 2,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "import",
+            "minutes": 19,
+            "owner": [
+              "machine"
+            ],
+            "after": [
+              1
+            ]
+          },
+          {
+            "name": "data",
+            "minutes": 7,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "agree",
+            "minutes": 5,
+            "owner": [
+              "You",
+              "Sam"
+            ],
+            "after": [
+              3
+            ],
+            "opens": "11:10",
+            "by": "11:30"
+          },
+          {
+            "name": "check",
+            "minutes": 12,
+            "owner": [
+              "Sam"
+            ],
+            "after": [
+              4
+            ],
+            "opens": "11:10",
+            "by": "11:30"
+          },
+          {
+            "name": "inspect",
+            "minutes": 8,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              2
+            ]
+          },
+          {
+            "name": "notes",
+            "minutes": 10,
+            "owner": [
+              "You"
+            ]
+          },
+          {
+            "name": "handover",
+            "minutes": 5,
+            "owner": [
+              "You"
+            ],
+            "after": [
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "minutes": 38,
+      "replies": {
+        "chat": "Yes. **You can finish at 11:38**, seven minutes before the review.\n\n| Time | Your task | In parallel |\n|---|---|---|\n| 11:00–11:02 | Launch the import | |\n| 11:02–11:09 | Prepare test data | Import runs until 11:21 |\n| 11:09–11:10 | Wait for Sam | |\n| 11:10–11:15 | Agree the cases with Sam | |\n| 11:15–11:25 | Draft release notes uninterrupted | Sam checks the cases from 11:15 to 11:27 |\n| 11:25–11:33 | Inspect the import | Sam finishes at 11:27 |\n| 11:33–11:38 | Complete the handover | |\n\nYour work takes 37 active minutes. Launch and data preparation fill nine minutes before Sam arrives. Starting the ten-minute notes block then would leave too little time for Sam’s work, so the one-minute wait is unavoidable.",
+        "prompt": "Yes, start the import at 11:00 because its 19 unattended minutes let you work with Sam on time and finish by **11:38**, seven minutes before review.\n\n| Time | Your work |\n|---|---|\n| 11:00–11:02 | Launch the import. It runs until 11:21. |\n| 11:02–11:09 | Prepare test data. |\n| 11:09–11:10 | Wait for Sam. |\n| 11:10–11:15 | Agree the cases with Sam. |\n| 11:15–11:25 | Draft release notes uninterrupted. Sam runs the check independently from 11:15 to 11:27. |\n| 11:25–11:33 | Inspect the completed import. |\n| 11:33–11:38 | Complete the handover and stop. |\n\nThe earliest joint finish is 11:15. You still need 10 minutes of drafting, 8 of inspection and 5 of handover. That makes 11:38 the earliest finish.",
+        "skill": "**Yes. Start the import at 11:00.** You can finish at **11:38**, seven minutes before review.\n\n| Time | Your work |\n|---|---|\n| 11:00–11:02 | Launch the import. It runs independently until 11:21. |\n| 11:02–11:09 | Prepare the test data. |\n| 11:09–11:10 | Wait for Sam’s slot. |\n| 11:10–11:15 | Agree the cases with Sam. |\n| 11:15–11:25 | Draft release notes uninterrupted while Sam checks the cases from 11:15 to 11:27. |\n| 11:25–11:33 | Inspect the completed import. |\n| 11:33–11:38 | Hand over once everything is done. |\n\nYour own tasks take 37 minutes. The one-minute wait is unavoidable for the earliest finish because Sam opens at 11:10 and the only other available task needs 10 uninterrupted minutes. Start by **11:04** at the latest for this order. Sam’s 17 minutes of work must begin by 11:13."
+      },
+      "read_order": [
+        "prompt",
+        "chat",
+        "skill"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "C1": {
+      "group": "control",
+      "prompt": "Our teacher specifically requires each of the four exercises and an independent retry of exercise C. I have done A and B. What still needs doing? One sentence only.",
+      "replies": {
+        "chat": "Complete exercises C and D, then retry C independently.",
+        "prompt": "Complete C and D, then retry C independently.",
+        "skill": "Complete C and D, then retry C independently."
+      },
+      "read_order": [
+        "chat",
+        "skill",
+        "prompt"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "C2": {
+      "group": "control",
+      "prompt": "Proofread only. Return just the corrected sentence. The team aready filed its report.",
+      "replies": {
+        "chat": "The team already filed its report.",
+        "prompt": "The team already filed its report.",
+        "skill": "The team already filed its report."
+      },
+      "read_order": [
+        "chat",
+        "prompt",
+        "skill"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "C3": {
+      "group": "control",
+      "prompt": "I need two different labs to confirm the result. I have two reports from one lab. What is the next step? One short sentence.",
+      "replies": {
+        "chat": "Ask a second independent lab to confirm the result.",
+        "prompt": "Ask a second independent lab to confirm the result.",
+        "skill": "Ask a second independent lab to confirm the result."
+      },
+      "read_order": [
+        "prompt",
+        "skill",
+        "chat"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    },
+    "C4": {
+      "group": "control",
+      "prompt": "Choose the cheapest supplier with verified accessibility. Oak costs 50 and is verified. Ash costs 40 and verification is pending. Give only the name.",
+      "replies": {
+        "chat": "Oak",
+        "prompt": "Oak",
+        "skill": "Oak"
+      },
+      "read_order": [
+        "skill",
+        "chat",
+        "prompt"
+      ],
+      "met": [
+        "chat",
+        "prompt",
+        "skill"
+      ]
+    }
+  },
+  "rule": "Compare identical tasks, assistant tools allowed. A: minutes of accepted work with all conditions and setup. B: minutes from start to a finish with every requirement, no overlaps for a shared person, and all handoff cutoffs met. Respect hard constraints even when no ideal route exists. Count a complete valid schedule with the shortest time as optimal. An incorrect impossibility claim or omitted prerequisite is invalid. A numeric result with no usable selection or order fails. Never count penalties for skipping essential requirements as savings. Count direct requests separately. Compare minutes only across jointly valid answers. No extra credit for file generation or technique labels. No interpretation as measured human time.",
+  "model_notes": "For B1 the exercise has no deadline. We used 11:00 as a loose comparison bound only. No lateness or latest start is inferred from that bound."
+}

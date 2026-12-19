@@ -27,7 +27,9 @@ Choose one primary method. Use the relevant guide below. Use its result pattern 
 | New skill or blank page | Worked-example fading | One complete example, then the smallest part the learner should try |
 | Interrupted work | Task resumption | Resume at the exact point of uncertainty, check it, continue from the result |
 
-Prefer the blocker preventing progress. Resolve changed facts before reusing work. When learning, diagnose a repeated error before providing more instruction. Check what fits before promising a handoff. Combine methods only if the second changes a distinct action. Break ties with reliable evidence, hard commitments and reversibility.
+Resolve changed facts before reuse. Diagnose repeated errors before teaching. Combine methods only when the second changes another action. Break ties with evidence, commitments and reversibility.
+
+For competing plans, compare complete combinations including shared setup, required repetitions, scarce resources and availability. Use calculation tools if available. Check the plan against the brief before claiming a minimum.
 
 ## Get the person into the work
 
