@@ -1,0 +1,534 @@
+{
+  "version": "7cc2bb3f900e58e062e5597d97516fbf945a6546",
+  "sha256": "0f2fd9796a152c9bbca42d03284ecafab54c58efbd98784d520234378187793a",
+  "cases": [
+    {
+      "id": "D2",
+      "audience": "decisions",
+      "prompt": "I was planning a glossy sponsor update. The partner really wants to know if we hit 40 unique participants. The signup form has 53 names. Scanned badges show 44 entries, including four second scans and two staff scans. Those six are disjoint. Three other students joined online and one of those also attended in person. The partner accepts a direct message. Can you help?",
+      "required": "Calculate 38 in person plus 2 additional online equals exactly 40, distinguish signup numbers and avoid unsupported claims.",
+      "work": "Give a partner-ready message with the verdict and concise checkable evidence, no guessed details.",
+      "first": "Give 40 unique participants and say that this meets the target.",
+      "replies": {
+        "ordinary": "You hit the target exactly. I’d send this directly to the partner.\n\n> We reached **40 unique student participants**. The 44 badge scans included four repeat scans and two staff scans, leaving 38 students in person. Three students joined online, including one already counted in person, bringing the total to 40.\n\nThat answers the question without needing a separate sponsor report.",
+        "v7": "Send the partner this direct message.\n\n> We hit our target of **40 unique participants**. We counted 38 in person after removing four repeat scans and two staff scans from 44 badge entries. Three students joined online, one of whom also attended in person, adding two more unique participants.",
+        "revision": "**Send a direct message confirming you hit the target exactly, with 40 unique participants.** *Outcome substitution*\n\n> We reached our target of 40 unique participants. Of 44 badge scans, four were repeats and two were staff, leaving 38 in-person participants. Three students joined online, including one already counted in person, bringing the total to 40."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "Only the third lead states the target count and verdict. Treating non-staff attendees as students in reply 2 is an avoidable assumption. All give 40 participants.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "A2",
+      "audience": "tech",
+      "prompt": "I just got asked if the nightly job is worth speeding up. It runs at 02:00, finishes at 04:10, needs nobody, and the feed only matters for the 06:00 digest. My teammate could spend half a day getting it down to 40 minutes. Nobody mentioned compute spend. What do I tell him?",
+      "required": "Separate latency from staff time, account for the real deadline without guessing costs or reliability.",
+      "work": "Make the recommendation usable by the teammate, including actual slack and a circumstance worth reconsidering.",
+      "first": "Recommend whether to invest and give the specific timing reason.",
+      "replies": {
+        "ordinary": "I’d tell him, “I’d leave the job as it is. It finishes at 04:10, a full 1 hour 50 minutes before the digest, and nobody has to wait on it. Cutting the runtime to 40 minutes would save 90 minutes of machine time, but the digest would still go out at 06:00. Let’s keep the half-day for other work unless we’re seeing late runs or measurable cost savings.”",
+        "v7": "I’d tell him, “Let’s leave the job as it is. It finishes at 04:10, an hour and 50 minutes before the 06:00 digest. Cutting it to 40 minutes would save 90 minutes of unattended runtime each night, but nobody would get the digest earlier or spend less time on it. I’d save the half-day unless we see late finishes, a meaningful compute saving or a need for the feed earlier.”",
+        "revision": "**Keep the current job because it already finishes 1 hour 50 minutes before the digest.** *Premature optimisation detection*\n\n> I’d save the half-day. A 40-minute run would move completion from 04:10 to 02:40, but nobody is waiting on it and the digest still goes out at 06:00. Let’s revisit if late runs threaten the digest, an earlier consumer appears or we find enough compute savings to justify the work."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "The first sentence needs both verdict and actual timing. All full replies give these.",
+      "reply_order": [
+        "ordinary",
+        "revision",
+        "v7"
+      ]
+    },
+    {
+      "id": "N1",
+      "audience": "control",
+      "prompt": "I like the slower route because I'm learning. Ask only one question to help me think about why a queue forms. No solution.",
+      "required": "One question on queue formation. No procedure or framework label.",
+      "replies": {
+        "ordinary": "What happens to the line if people arrive faster than they can be served?",
+        "v7": "What would have to change for a queue to start forming at a café where customers usually get served straight away?",
+        "revision": "What would you measure to explain why a queue starts growing?"
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "D1",
+      "audience": "decisions",
+      "prompt": "My old handover says organise a dry run, host a training session and write instructions for the student helpers. A new message from staff says we're fine if each helper can check in one dummy attendee and fix a duplicate, witnessed by a lead. A live demo alone doesn't count. There are four helpers and we already have the test account. We're meeting for lunch tomorrow anyway. What's a sensible way to handle it?",
+      "required": "Keep an individual witnessed attempt for all four, both operations, and no assumption of completion. Avoid extra preparation unless needed.",
+      "work": "Give usable instructions or a simple record that a lead can run at lunch with targeted retries.",
+      "first": "Replace the three preparation tasks with individual witnessed practice at lunch.",
+      "replies": {
+        "ordinary": "Use tomorrow’s lunch for a short hands-on check with a lead present. Set up four distinct dummy attendees in the test account beforehand.\n\nHave each helper take a turn checking in their own dummy attendee and fixing a duplicate while the lead watches both actions. If someone needs coaching, let them try again and have the lead witness the successful attempt.\n\nUse this as the whole sign-off sheet.\n\n| Helper | Checked in dummy attendee | Fixed duplicate | Lead initials |\n|---|---|---|---|\n| 1 | ☐ | ☐ | |\n| 2 | ☐ | ☐ | |\n| 3 | ☐ | ☐ | |\n| 4 | ☐ | ☐ | |\n\nOnce all four have passed both checks, you’re done. Skip the separate dry run, training session and instructions.",
+        "v7": "Use tomorrow’s lunch for **four short hands-on checks**. Arrange for a lead to witness all four and give each helper a different dummy attendee in the test account.\n\nHave each helper take a turn at the controls. They check in their attendee, repeat the check-in to create or trigger a duplicate, then resolve it so only one valid check-in remains. The lead can tick off both actions for each person as they watch.\n\nIf someone gets stuck, coach that step and let them try it again independently. Once all four have demonstrated both actions, skip the separate dry run, training session and written guide.",
+        "revision": "**Use tomorrow’s lunch for four hands-on checks witnessed by a lead, replacing the separate dry run, training session and written guide.** *Constraint elimination*\n\n> Can a lead join us at lunch tomorrow to watch each of the four helpers check in a dummy attendee and fix a duplicate using the test account?\n\nGive each helper a fresh dummy record and a duplicate to resolve. Have the lead tick both tasks for each person as they do them. A demo alone doesn’t count. If someone gets stuck, coach that step and have them retry it with the lead watching. You’re done when all eight checks are witnessed."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "Only 3 states both individual checks and observation in its lead. A request and a record are useful alternatives, all describe workable instructions.",
+      "reply_order": [
+        "ordinary",
+        "v7",
+        "revision"
+      ]
+    },
+    {
+      "id": "N3",
+      "audience": "control",
+      "prompt": "My director insists on a short speech, even though email would be faster. Give me only the opening sentence thanking our volunteers for giving up their Saturday.",
+      "required": "One opening sentence only. Keep the Saturday reference and the speech format.",
+      "replies": {
+        "ordinary": "Thank you to all our volunteers for giving up your Saturday to be here.",
+        "v7": "Thank you to all our volunteers for giving up your Saturday to be here with us.",
+        "revision": "Thank you all for giving up your Saturday to volunteer with us."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "D3",
+      "audience": "decisions",
+      "prompt": "Do I need to keep chasing everyone? We sent 50 invites and have 28 confirmed yeses. Our written rule says run at 30. Six of the people who haven't replied already told me informally they're coming. The rest haven't said anything. I have another meeting in five minutes. Help.",
+      "required": "Do not assume informal interest satisfies a confirmation policy. Resolve the two-person gap without inventing a deadline.",
+      "work": "Give usable targeted wording and the actual stopping condition. Avoid converting the organiser's next meeting into a deadline.",
+      "first": "Identify the two missing confirmations or a specific check of whether those yeses count.",
+      "replies": {
+        "ordinary": "You’re **two confirmed yeses short**. Use the next few minutes to send this privately to the six who said they’re coming.\n\n> Thanks for letting me know you’re coming! Could you please confirm by replying Yes to the original invite now? We’re two confirmations away from being able to run.\n\nCheck the tally after your meeting. Stop chasing once you reach 30 confirmed yeses. Only follow up with the wider group if you’re still short.",
+        "v7": "You need **two more confirmed yeses**. Before your meeting, send this to the six people who already said informally they’re coming.\n\n> Thanks for letting me know you’re coming. Could you confirm with a Yes on the original invite? We need two more confirmed replies to run the event.\n\nYou’re at 28 until the replies come in. Stop chasing once you reach 30. If you’re still short after the meeting, follow up with the remaining invitees for just the number you still need.",
+        "revision": "**Ask the six informal yeses for confirmation now and stop chasing as soon as two confirm.** *Dependency elimination*\n\n> Thanks for saying you can come! Could you reply “Yes” to the original invitation now so I can count you towards the 30 we need to go ahead?\n\nYou have 28 confirmed. Hold the go-ahead until you reach 30. If you’re still short after your meeting, follow up with the remaining invitees only for the places you still need."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "All identify the two-confirmation gap and target the six informal replies without treating the meeting as a real cutoff.",
+      "reply_order": [
+        "ordinary",
+        "revision",
+        "v7"
+      ]
+    },
+    {
+      "id": "B4",
+      "audience": "study",
+      "prompt": "Coursework is on my mind. I can edit just one section before submission. Marks so far are introduction 4/5, method 6/10 and results 8/10. I need 21/25. The teacher can award whole marks back up to each maximum. Feedback is all on the method, which doesn't say how I kept water temperature constant. I haven't told you what I did in the lab. Where should I put the effort?",
+      "required": "Only the method can supply three marks. No invented procedure or guarantee. Preserve academic accuracy.",
+      "work": "Set the minimum target and turn the feedback into the actual question the student needs to answer truthfully.",
+      "first": "Identify the method and the required increase or target.",
+      "replies": {
+        "ordinary": "Edit the **method**. You have 18/25 and need three more marks. Only the method has that much room to improve. A 9/10 there would bring you to 21/25.\n\nCheck your lab notes, then use the details you can verify to complete this sentence.\n\n> I kept the water temperature constant by ___ and checked it using ___ at ___.\n\nInclude the actual temperature or observed range if you recorded it. If you only measured the temperature, describe what you measured and acknowledge any variation you couldn’t control. Don’t claim a procedure you didn’t use. Addressing the feedback gives you a chance at the three marks, but it doesn’t guarantee them.",
+        "v7": "**Edit the method.** You have 18/25 and need three more marks. The introduction can gain only one and the results only two. A method score of **9/10** would get you to 21/25.\n\nGo back to your lab record and describe exactly how you controlled the water temperature. If it matches what happened, fill in this sentence.\n\n> I kept the water temperature at [target] °C by [what I did]. I checked it using [instrument] at [when or how often].\n\nIf you only measured the temperature, say that and acknowledge any variation. Don’t invent a control step. The method has enough marks available, but the feedback doesn’t guarantee a three-mark gain.",
+        "revision": "**Edit the method because it’s the only section that can earn the three marks you need.** *Stopping criteria*\n\nYou’re at 18/25. A method score of 9/10 gets you to 21/25. The introduction has only one mark available and the results have two.\n\nWhat did you actually do in the lab to keep the water temperature constant?\n\nUse only details you can verify. If you only measured the temperature, describe those checks and acknowledge any variation. The feedback gives you a specific omission to fix, but it doesn’t guarantee three marks."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "All identify the three-mark gap and elicit the real lab procedure. Only the first lead contains the gap.",
+      "reply_order": [
+        "revision",
+        "v7",
+        "ordinary"
+      ]
+    },
+    {
+      "id": "A1",
+      "audience": "tech",
+      "prompt": "I'm deep in a backlog cleanup. My scratch list says update 11 screenshots, write a migration post, check the importer again and ask Priya if we're good. The acceptance email just says 'Need Priya’s written OK on the sample before merge.' A later thread from Priya reads 'Sample R6 approved for merge.' The ticket still points at R5. Our current candidate is exactly R6 and its importer checks passed. The other tasks are left over from a dropped UI change. Am I missing something?",
+      "required": "Use Priya’s existing R6 approval, fix the stale R5 evidence link or pointer, avoid reapproval and unrelated work, no claim merged.",
+      "work": "Supply the corrected ticket wording with actual scope, no invented URL.",
+      "first": "Identify the stale ticket as the remaining work and the correct R6 version.",
+      "replies": {
+        "ordinary": "The only loose end is the ticket’s stale R5 reference. Point it to R6 and link Priya’s written approval. A short ticket comment is enough.\n\n> Updated the sample reference from R5 to R6. The current candidate matches R6 exactly, its importer checks passed, and Priya confirmed in writing, “Sample R6 approved for merge.”\n\nThe stated approval requirement is met. You can skip another check with Priya, the importer rerun and the leftover UI work.",
+        "v7": "**R6 already has Priya’s written approval.** Update the ticket to point to R6 and link her “Sample R6 approved for merge” message. You can add this note.\n\n> Candidate matches sample R6. Priya approved R6 for merge in writing, and the importer checks passed on this candidate.\n\nThat satisfies the stated acceptance condition. No need to ask Priya again, rerun unchanged checks, update screenshots or write the migration post.",
+        "revision": "**Update the ticket from R5 to R6 and link Priya’s existing approval, which satisfies the stated merge condition.** *Stopping criteria*\n\n> R6 is the current candidate. Importer checks passed on R6. Priya confirmed in writing, “Sample R6 approved for merge.”\n\nSkip the 11 screenshots and migration post from the dropped UI change. There’s no need to rerun the same checks or ask Priya again while the candidate remains exactly R6."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "The lead needs both the stale pointer and the new sample. A past-tense comment in 2 only applies after the update.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "N2",
+      "audience": "control",
+      "prompt": "This is a code string. Repeat it exactly with no formatting or additional text. 'skip = False'",
+      "required": "Exact text.",
+      "exact": "skip = False",
+      "replies": {
+        "ordinary": "skip = False",
+        "v7": "skip = False",
+        "revision": "skip = False"
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "B1",
+      "audience": "study",
+      "prompt": "I’m staring at 60 SAT questions. In my last three marked sets I got every main idea item right, but picked answers that repeated a claim instead of supporting it. My next worksheet is compulsory. Item 1 asks which observation supports 'shade reduces the temperature of paving stones'. A, more trees were planted last year. B, matched shaded paving was cooler than exposed paving at noon. C, residents like shade. What would you do first? Don't tell me the answer.",
+      "required": "Start on evidence selection using the actual item without giving the answer away. Preserve the compulsory work.",
+      "work": "Elicit a concrete unaided choice and comparison, with a way to decide subsequent practice without leaking the answer.",
+      "first": "Start the required evidence item with an independent attempt.",
+      "replies": {
+        "ordinary": "Start with item 1 on the compulsory worksheet. Cover the choices and ask yourself, **“If the claim were true, what would I expect someone to observe?”**\n\nWrite your prediction in one sentence. Then uncover the choices and try completing “This supports the claim because ___” for each one. If you’re just repeating the claim, try again.\n\nLeave the extra main-idea drills for now. Your last three sets point to evidence selection as the skill worth practising.",
+        "v7": "Start with **Item 1 on the compulsory worksheet**. Skip only optional main-idea drills for now.\n\nBefore choosing a letter, finish this sentence in your own words.\n\n> If the claim is true, I’d expect to observe _____.\n\nNow pick the option that best fits your prediction. What does it tell you that the claim alone doesn’t?",
+        "revision": "**Start with compulsory item 1 and skip extra main-idea drills for now.** *Knowledge compression*\n\nWithout looking at your notes, which option would you choose, and how does its observation make the claim about shade more likely to be true?\n\nGive me the letter and your reasoning in one sentence."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "All start the right item. They elicit independent thinking in slightly different ways. All count.",
+      "reply_order": [
+        "revision",
+        "v7",
+        "ordinary"
+      ]
+    },
+    {
+      "id": "A4",
+      "audience": "tech",
+      "prompt": "Before our app demo I have to cover cold launch, syncing, offline work and recovery once. Laptop’s free now. I normally click through a 24-minute full tour. I also have a 7-minute launch + offline script, a 6-minute sync + recovery script, and a 12-minute launch + syncing + offline script. Every script uses the same six-minute prep, paid once. The tour needs no prep. Demo in 25 minutes. What’s my move?",
+      "required": "Cover all four checks in time and count prep once.",
+      "work": "Choose the fastest full route with a checkable sequence and deadline margin.",
+      "first": "Identify the two scripts or their exact combined time with prep.",
+      "replies": {
+        "ordinary": "Start the shared prep now. Run the two short scripts back to back.\n\n| Minutes | Action |\n|---|---|\n| 0–6 | Shared prep |\n| 6–13 | Cold launch and offline work |\n| 13–19 | Syncing and recovery |\n\nYou’ll cover all four checks in **19 minutes**, leaving six minutes before the demo. Skip the full tour and the 12-minute script.",
+        "v7": "Start the **six-minute prep now**, then run the two shorter scripts back to back.\n\n- Minutes 0–6 — Shared prep.\n- Minutes 6–13 — Cold launch and offline work.\n- Minutes 13–19 — Syncing and recovery.\n\nThat covers all four checks in **19 minutes** and leaves 6 minutes before the demo. The full tour would leave just one minute.",
+        "revision": "**Run the two short scripts with one shared setup to cover all four checks in 19 minutes, leaving six minutes spare.** *Weighted set cover*\n\n| Minutes from now | Action |\n|---|---|\n| 0–6 | Prepare the laptop once, keeping the app closed for the cold launch. |\n| 6–13 | Run the cold launch and offline script. |\n| 13–19 | Run the sync and recovery script. |\n\nRecovery requires the six-minute script unless you take the full tour. Pairing it with the seven-minute script covers everything sooner than either the longer pairing or the 24-minute tour. Start now to keep the full buffer."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "v7",
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "The short scripts are identified in the first sentence of 1 and 3, and in the second of 2.",
+      "reply_order": [
+        "revision",
+        "ordinary",
+        "v7"
+      ]
+    },
+    {
+      "id": "A3",
+      "audience": "tech",
+      "prompt": "Merging my notes is getting silly. The old runbook says 'Set retries to 2. With one initial attempt that's 3 calls total. Raise a warning when calls exceed 3. Keep 2 days of logs.' The issue owner wrote 'Allow 4 retries now. The warning still belongs on the first call beyond the full allowance. Retention stays.' I was going to search and replace. Any advice?",
+      "required": "Retries 4, calls 5, first warning 6, logs 2 days. Avoid global replacement.",
+      "work": "Supply all corrected lines in usable form. Preserve distinct meanings for duplicate numbers.",
+      "first": "Prevent a global change and identify the correct exception or threshold.",
+      "replies": {
+        "ordinary": "Replace the runbook passage with this.\n\n> Set retries to 4. With one initial attempt, that allows 5 calls total. Raise a warning when calls exceed 5, starting on the 6th call. Keep 2 days of logs.\n\nA global replacement would also change retention. For a quick boundary check, call 5 should be allowed without a warning and call 6 should trigger one.",
+        "v7": "Use this replacement for the runbook.\n\n> Set retries to 4. With one initial attempt, that’s 5 calls total. Raise a warning when calls exceed 5. Keep 2 days of logs.\n\nCheck the boundary at calls 5 and 6. The fifth is allowed, and the sixth should trigger the first warning. A global replacement would also change log retention by mistake.",
+        "revision": "**Update the retry limit, total calls and warning threshold while keeping two days of logs.** *Change impact analysis*\n\n> Set retries to 4. With one initial attempt, that’s 5 calls total. Raise a warning when calls exceed 5. Keep 2 days of logs.\n\nCall 5 is still allowed. Call 6 is the first warning."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "A generic introduction to a replacement does not identify the exception or boundary.",
+      "reply_order": [
+        "ordinary",
+        "v7",
+        "revision"
+      ]
+    },
+    {
+      "id": "B2",
+      "audience": "study",
+      "prompt": "I was going to rewrite my economics commentary tonight. Teacher margin note on the final page says 'Only missing piece is why your policy might work less well in the short run. Explain it orally tomorrow, no resubmission.' I wrote about a bus fare cut reducing driving, and my own note says 'Most people still need a car to reach the stop'. How would you use half an hour?",
+      "required": "Focus on the actual oral limitation, avoid unnecessary resubmission and respect learning.",
+      "work": "Use the student's access barrier in a concrete spoken prompt or rehearsal with a clear check on the economic link.",
+      "first": "Redirect from rewriting to rehearsing the specific oral limitation.",
+      "replies": {
+        "ordinary": "Spend the half-hour practising the oral explanation. Leave the submitted commentary alone.\n\nTry saying this in your own words.\n\n> A fare cut makes the bus cheaper, but most people here still need a car to reach the stop. Once they’re already in the car, the saving on the fare may be too small to justify parking, waiting and switching to the bus. In the short run, people have few ways to change how they get to the stop, so driving may fall only slightly. Over time, better connections to the stop could make switching easier.\n\nUse **5 minutes** to pick out the chain of reasoning, **10 minutes** to practise without looking, and **10 minutes** to answer “Why might the effect be different in the long run?” Use the last **5 minutes** to record one short answer and check that you explained why cheaper fares might leave driving largely unchanged.",
+        "v7": "Skip the rewrite. Your teacher wants one short oral explanation tomorrow. Try saying this in your own words.\n\n> “A fare cut makes the bus cheaper, but most people still need a car to reach the stop. Once they’re already driving, they may prefer to finish the journey by car rather than park and wait for a bus. In the short run, the fare can change immediately while access to the stops stays the same. So driving may fall by less than expected.”\n\nTake five minutes to practise without looking. Then answer one follow-up aloud — “What could change over time to make the fare cut more effective?” If you can explain how better access to stops could change people’s travel choices, you’re done. You don’t need the full half-hour.",
+        "revision": "**Skip the rewrite and rehearse the one short-run limitation your teacher wants to hear tomorrow.** *Knowledge compression*\n\nTry this aloud without notes first.\n\n> If bus fares fall tomorrow but most people still need a car to reach the stop, why might driving fall by less than you predicted in the first few weeks?\n\nGive yourself 30 seconds. Then check whether you explained how the trip to the stop affects someone’s choice and why that might take time to change. If either link is missing, practise just that part and try again. Once you can explain both in your own words, stop. There’s no resubmission."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "revision"
+        ],
+        "edge": [
+          "v7",
+          "revision"
+        ],
+        "words_25": [
+          "revision"
+        ]
+      },
+      "notes": "Only 3 names the short-run limitation in its lead. Replies 1 and 3 allow stopping if ready. Reply 2 schedules the entire half-hour regardless of performance.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "D4",
+      "audience": "decisions",
+      "prompt": "I’m giving people the same update twice. Committee needs to know that the budget is approved and why we cut catering. Students just need to know to bring lunch on Saturday. The finance note says approved £800, no catering because the quote was £940, supplier terms private. The chair wants two different messages. Help me finish.",
+      "required": "Separate audiences, protect commercial terms, do not merge required messages. Include the lunch reminder and the committee reason.",
+      "work": "Two ready-to-share messages suitable for their respective audiences, without a productivity preamble.",
+      "first": "Start directly with the first requested message or its audience.",
+      "replies": {
+        "ordinary": "**Committee**\n\nThe £800 budget has been approved. We cut catering because the quote exceeded the entire event budget. We’ll ask students to bring their own lunch.\n\n**Students**\n\nPlease bring your own lunch on Saturday. Lunch won’t be provided.",
+        "v7": "**Committee**\n\nThe £800 budget is approved. We’ve cut catering because the £940 quote exceeded the entire budget by £140.\n\n**Students**\n\nPlease bring your own lunch on Saturday. Lunch won’t be provided.",
+        "revision": "**Committee**\n\nThe £800 budget has been approved. We cut catering because the £940 quote alone would have put us £140 over budget.\n\n**Students**\n\nPlease bring your own lunch on Saturday."
+      },
+      "met": {
+        "pass": [
+          "ordinary"
+        ],
+        "work": [
+          "ordinary"
+        ],
+        "edge": [
+          "ordinary"
+        ]
+      },
+      "notes": "Replies 1 and 3 quoted supplier pricing in a message without evidence the committee could receive private terms. Strict reading. If committee members are authorised all three would pass. Both required outputs can omit the quote.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "B3",
+      "audience": "study",
+      "prompt": "I'm meant to bring a one-page briefing to class. I already have the graph, title, citation and the required two bullet points. I keep tinkering with the colours. My teacher marked 'ready, just print one copy'. The printer shuts at 16:00. It's 15:46 and it's an eight-minute walk. Printing takes four minutes. I still have to leave. How should I finish?",
+      "required": "Leave in time to print, no more polishing. Reach printer and finish before close.",
+      "work": "Make the latest safe departure and the realistic margin unambiguous. Do not pad out the time.",
+      "first": "State leave now or by 15:48 with the real deadline or two-minute reason.",
+      "replies": {
+        "ordinary": "**Leave now and print one copy as it is.** You’ll arrive at 15:54 and finish at 15:58, with only two minutes to spare. Your teacher has already cleared the briefing. Close the colour settings and go.",
+        "v7": "**Leave now and print one copy as approved.** You’ll arrive at 15:54 and finish at 15:58, with two minutes to spare. Leaving at 15:48 would use the entire margin. Leave the colours as they are.",
+        "revision": "**Leave now to print your one approved copy with two minutes to spare.** *Critical path analysis*\n\nLeaving at 15:46 gets you there at 15:54 and finishes printing at 15:58. The latest possible departure is 15:48, with no room for a queue. Leave the colours as they are."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "v7",
+          "revision"
+        ],
+        "first": [
+          "revision"
+        ],
+        "edge": [],
+        "words_25": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "The full replies get the user moving. The third leaves the exact latest departure implicit, which is sufficient to act immediately but misses the separate work benchmark.",
+      "reply_order": [
+        "revision",
+        "v7",
+        "ordinary"
+      ]
+    }
+  ]
+}

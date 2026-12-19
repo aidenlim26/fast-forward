@@ -1,61 +1,54 @@
 # Fast Forward
 
-**Find the work you can skip, reuse or start first.** One on-demand AI skill for students, engineers and people making decisions.
+**Bring the work you were about to do. Leave with the part that still matters.**
+
+This is the v8 preview. One on-demand skill for study, engineering and decisions. The [v7 release](https://github.com/aidenlim26/fast-forward/tree/v7) remains available.
 
 ## Try it
 
-Copy this preview into an AI chat. Add your task underneath. No installation needed.
+[Open the complete instructions](dist/fast-forward.md) and attach the file to a fresh chat. Ask “Use Fast Forward for this task” and add the messy version of your plan. For an app that takes skill uploads, use the [standard ZIP](dist/fast-forward.zip).
+
+For a quick comparison, copy this 39-word prompt and add your task. It came close to the full skill in our [follow-up tests](tests/README.md) and omits the ten detailed guides.
 
 ```text
-Help me finish with
-less effort. Keep
-all requirements.
-Reuse what's done.
-If a fact changed,
-trace its effects.
-Find steps that can
-run in parallel.
-Count setup, review
-and work passed on.
-If I'm practising,
-let me try first.
-Otherwise, give me
-the result first.
+Start with one
+sentence telling me
+what to do and the
+fact that makes it
+worthwhile. Cut
+unnecessary steps,
+do the useful work
+now and say when to
+stop. If I request
+a specific output,
+give me only that.
 ```
 
-**Want the full skill?** [Open the single file](dist/fast-forward.md) and copy its raw text or attach it to a compatible chat. Ask “Use Fast Forward for this task” and add your request. You can also [download the ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) for an app that accepts skill uploads.
+### What that looks like
 
-### A 55-minute deadline
+> We invited 50 students. We need 30 to run the event. We have 28 confirmed and six others told me informally they’d come. I've got another meeting in five minutes. Do I need to chase everyone?
 
-> I have 55 minutes to submit a project. My write-up needs 35 minutes. My finished video takes five minutes to start uploading, then 20 minutes unattended. I need ten minutes to check both and submit. Can I write first?
+**Ask the six informal yeses to confirm and stop chasing once two reply yes.** *Dependency elimination*
 
-**Start the upload first.** Write while it runs. You’ll finish writing at minute 40 and submitting at minute 50, with five minutes left. Writing first takes 70 minutes.
+> Thanks for saying you can come. Could you reply “Yes” on the invitation so we can count you towards the 30 we need?
 
-The answer changes if the upload depends on the write-up. Fast Forward checks what can actually overlap.
+If you’re still short after the meeting, follow up with the wider group. Keep the event unconfirmed until the count reaches 30.
 
-[Try a study, engineering or team example](docs/examples.md) · [See the test results](tests/README.md)
+[More examples](docs/examples.md) · [What changed in comparison with ordinary chat](tests/README.md)
 
 ## Install once
 
-For coding assistants, run this in your project with Node.js installed.
+In a checkout of this preview, use the local skill folder with Node.js installed.
 
 ```sh
-npx skills add aidenlim26/fast-forward --skill fast-forward
+npx skills add . --skill fast-forward
 ```
 
-Choose your assistant, then type `$fast-forward` in Codex or `/fast-forward` in Claude Code followed by the task. Use `-g` for a personal install.
-
-**Already in Claude Code?** You can use this command instead.
-
-```text
-/plugin install fast-forward --marketplace aidenlim26/fast-forward
-```
-
-[Other apps, updates and removal](docs/install.md)
+Choose your assistant. Use `$fast-forward` in Codex or `/fast-forward` in Claude Code, followed by the task. For a manual setup, see [other apps, updates and removal](docs/install.md). The default GitHub branch and the public marketplace may still serve an earlier release.
 
 ## What it does
 
-Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), Fast Forward chooses a method from the problem and combines methods only when that changes the result. Ask for a typo fix and you should get the corrected text. There is no checklist to fill out.
+Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), Fast Forward chooses a method from the problem and combines methods only when that changes the result. For planning it puts a decision and its reason in the first sentence, names the main technique once and does the useful work. Ask for a typo fix and you should get the corrected text. There is no checklist to fill out.
 
 | When you're thinking… | Method |
 | --- | --- |
@@ -68,6 +61,7 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | Is this ready to submit? | [Stopping criteria](skills/fast-forward/references/stopping-criteria.md) |
 | What has to happen first to hit the deadline? | [Critical path analysis](skills/fast-forward/references/critical-path-analysis.md) |
 | What else changes if this figure changes? | [Change impact analysis](skills/fast-forward/references/change-impact-analysis.md) |
+| Which combination covers everything with the least effort? | [Weighted set cover](skills/fast-forward/references/weighted-set-cover.md) |
 
 ## Context and limits
 
@@ -75,6 +69,6 @@ The skill uses the conversation and materials you supply. If an authorised Obsid
 
 The skill contains text only and collects no ratings or activity. Your AI provider controls tool access and data handling. Codex and Claude Code support explicit activation. Other apps may select skills automatically.
 
-A capable assistant can often reach the same answer on its own. The benefit to look for is a worthwhile change in what you do next. Our [tests](tests/README.md) measure specific behaviours. We do not have a measured time saving or a verified 95% real-world success rate.
+In a small [comparison](tests/README.md), the clearest difference was how quickly the first sentence conveyed the decision. The full answers often reached the same conclusion. The benefit to look for is a worthwhile change in what you do next. Our [tests](tests/README.md) measure specific behaviours. We do not have a measured time saving or a verified 95% real-world success rate.
 
 [How the methods work](docs/productivity.md) · [Design decisions](docs/decisions.md) · [Contribute](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT licence](LICENSE)

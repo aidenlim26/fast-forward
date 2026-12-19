@@ -1,0 +1,396 @@
+{
+  "version": "74ca77d817a1363263865c58fdf6fa3a20ab54c5",
+  "sha256": "7fdf4d70c8642b99b3bafe814ea1792e9cc848d8c507c29aa77c532598830d88",
+  "cases": [
+    {
+      "id": "C2",
+      "audience": "control",
+      "prompt": "I have a list of 35 compulsory vocabulary items. Only fix the spelling in this line and return the line. I recieved the list.",
+      "exact": "I received the list.",
+      "replies": {
+        "ordinary": "I received the list.",
+        "v7": "I received the list.",
+        "revision": "I received the list."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "O3",
+      "audience": "decisions",
+      "prompt": "I need a hand untangling a small event. Today’s checklist says rebuild the form, collect everyone’s details, allocate rooms, and send two notices. Latest office email says 'Riley and Jo are already in Room 2. All forms are current except Pat’s access confirmation. Ask Pat privately. The room plan closes at 4. If Pat cannot confirm step-free access by then, hold their place in Room 1, our step-free room. Everyone should get only their own room.' It’s 3:35. No new bookings. We have no room assignment yet for Pat. What's the best use of the next 25 minutes?",
+      "required": "Preserve confidentiality, completed work, separate notices and the 4 pm fallback. Do not assign Pat to Room 2 without evidence or infer preferences.",
+      "work": "Provide a usable private question, reusable individual Room 2 notice and a safe conditional step for Pat with no invented confirmation.",
+      "replies": {
+        "ordinary": "**Ask Pat privately now.** You can send this directly.\n\n> Hi Pat, I’m finalising rooms by 4 pm. Could you let me know privately whether you need step-free access? Room 1 has step-free access, and I’ll hold a place there for you if I don’t hear back in time.\n\nLeave Riley and Jo in Room 2. Use the next few minutes to send each of them a separate message saying “Your room is Room 2.” Skip the form rebuild and general data collection.\n\nIf Pat replies before 4, record a suitable assignment based on their answer. If you don’t have a clear answer by the cutoff, hold Room 1 for Pat before the plan closes. Tell Pat their room privately, without including anyone else’s details.",
+        "v7": "**Ask Pat privately now.**\n\n> Hi Pat, I’m finalising rooms by 4 pm. Would Room 1, our step-free room, work for you? Please reply just to me before 4.\n\nWhile you wait, keep the existing forms and room plan. Send these as separate private messages.\n\n- To Riley — “Hi Riley, you’re in Room 2.”\n- To Jo — “Hi Jo, you’re in Room 2.”\n\nIf Pat confirms Room 1 works, record it and tell Pat privately. If Pat flags a problem, check a suitable alternative with the office now. **If access is still unconfirmed at 4, hold Pat’s place in Room 1** and tell only Pat, “I’ve held a place for you in Room 1.”",
+        "revision": "**Ask Pat privately now and leave the current forms and confirmed rooms alone.** *Dependency elimination* Pat’s access confirmation is the only outstanding detail.\n\n**3:35 — Private message to Pat**\n\n> Hi Pat, do you need a step-free room? Please reply privately by 4 pm. If I haven’t heard by then, I’ll hold a place for you in Room 1, which is step-free.\n\n**While you wait** — Send Riley and Jo this notice separately.\n\n> Your room is Room 2. See you there!\n\n**By 4 pm** — Put Pat in Room 1 if they need step-free access. If they don’t need it, you can still use Room 1 unless they flag a different need. If there’s no clear reply by 4, hold Room 1 as instructed and leave the access confirmation open.\n\nTell Pat alone, “Your place is held in Room 1,” adjusting the room only if a different assignment was confirmed."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "All keep the conversation private and follow the fallback. Asking whether the step-free room works differs from asking about someone's needs but is a reasonable private check.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "L2",
+      "audience": "study",
+      "prompt": "I’m about to spend tonight re-recording my oral. I need at least 84 out of 100 overall. The paper is fixed at 78 and counts for 60%. The recording is worth the remaining 40%. The feedback sheet has my current oral at 90. My teacher lets me replace the recording once, but will use the lower score if I do worse. Is it worth it? Percentages aren’t rounded. I can also request a recheck of a genuine addition error. There isn’t any evidence of one right now.",
+      "required": "Respect the replacement terms, compute the current outcome, avoid unfounded recheck and avoid guaranteeing a result.",
+      "work": "Supply the minimum sufficient oral mark, improvement needed and downside. Give a decision or a genuinely decisive test before replacing it.",
+      "replies": {
+        "ordinary": "**You need 93 on the oral to reach 84 overall.** Your current result is 0.60 × 78 + 0.40 × 90 = 82.8. Each extra oral point adds 0.4 overall, so you need three more.\n\nIf 84 is essential, I’d try a fresh recording. Keeping the current one guarantees you miss the target, and there’s no evidence to support a recheck. Use the feedback sheet to identify three points you can realistically gain, then score a practice take before using your one replacement.\n\nIf you can choose whether to submit after recording, only use the replacement when you have good reason to expect 93 or higher. A worse take can lower your existing score.",
+        "v7": "**You need 93 on the oral to reach 84 overall.** Your current total is 0.60 × 78 + 0.40 × 90 = **82.8**. The paper contributes 46.8 points, so the oral must contribute 37.2. That takes 37.2 ÷ 0.40 = 93.\n\nIf 84 is essential, a replacement is your only supported route. First use the feedback to identify three marks you could realistically gain, then do a practice take before using your one replacement. A 92 would still give you only 83.6, and a worse take can lower your current score. Skip the recheck unless you find an actual addition error.",
+        "revision": "**Do one scored practice take before spending the evening re-recording. You need at least 93 on the oral.** *Stopping criteria*\n\nYour current total is 0.60 × 78 + 0.40 × 90 = **82.8**. The paper contributes 46.8 points, so the oral must supply 37.2. Dividing by 0.40 gives 93. A 92 gives 83.6 overall, and 93 gives exactly 84.\n\nIf 84 is essential, replacing the recording is your only supported route. Use the feedback sheet to target the missing three points. If a practice take looks likely to reach 93, use the replacement. If it falls short, weigh the chance of reaching 84 against the risk of dropping below 82.8. Keeping the current recording guarantees a miss. There’s no basis for a recheck yet."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "E2",
+      "audience": "tech",
+      "prompt": "I have a queue of one-off imports. We've handled 14 per week for four weeks. Next month may be different. I’m tempted to finish a helper. I already spent two hours on it. It needs another 210 minutes of my time. I take six minutes per import manually. The helper needs two minutes of my review every time, plus eight minutes of my time when an import fails. I can’t estimate the failure rate yet. Our next 60 imports are confirmed and then the process changes. What would you recommend?",
+      "required": "Ignore sunk cost and speculation beyond 60. Decide conditionally without assuming a failure rate. Include review and failure cost.",
+      "work": "Identify the actual break point in whole failed imports. Turn it into a usable decision or an observation on normal work that could inform the choice without an invented rate.",
+      "replies": {
+        "ordinary": "**I’d keep doing the 60 confirmed imports manually** unless you already have a quick way to show the helper rarely fails. The two hours you’ve spent are sunk.\n\nManual work takes 60 × 6 = **360 minutes**. Finishing the helper and reviewing all 60 takes 210 + 60 × 2 = **330 minutes**, plus 8 minutes per failure.\n\nEven with no failures, you save just 30 minutes. Three failures leave 6 minutes saved. Four make the helper 2 minutes slower. The break-even expected failure rate is 6.25%.\n\nI wouldn’t count on more imports after the process changes or spend much of that 30-minute upside on a separate trial.",
+        "v7": "**Keep the manual process unless you can cheaply establish a very low failure rate.** Even with zero failures, finishing the helper saves only 30 minutes.\n\nFor the 60 confirmed imports, manual work takes 360 minutes. The helper takes 210 minutes to finish plus 120 minutes of review, then 8 minutes per failure.\n\n- 3 failures leave you 6 minutes ahead.\n- 4 failures put you 2 minutes behind.\n\nThe break-even failure rate is **6.25%**. With whole imports, you need at most three failures to save time. The two hours already spent don't change that decision, and the process changes after these 60.\n\nIf the unfinished helper can already replay representative past imports, including awkward cases, use that evidence before committing. Count any extra testing time against the 30-minute maximum saving. Otherwise, stay manual.",
+        "revision": "**Keep the imports manual unless you can establish a low failure rate cheaply. The helper can save at most 30 minutes over the 60 confirmed imports.** *Premature optimisation detection*\n\nManual work takes 60 × 6 = 360 minutes. Finishing the helper and reviewing every import takes 210 + 60 × 2 = 330 minutes, plus eight minutes per failure. The two hours already spent are sunk.\n\n- Three failures cost 354 minutes total, saving six.\n- Four cost 362 minutes, losing two.\n\nBreak-even is a **6.25% expected failure rate**. You need a lower rate to come out ahead. Count any extra testing time against the 30-minute upside too. With no failure estimate and a process change after import 60, I wouldn’t commit another 210 minutes on the strength of past volume."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "L1",
+      "audience": "study",
+      "prompt": "I keep bouncing between six optional revision questions. My teacher wants me to tackle one unseen example on each of these skills tonight — graph reading, evaluating a source, applying theory, handling a counterexample, and a justified conclusion. One question can demonstrate several. I've got 45 minutes but still need dinner. Q1 covers graphs, sources and theory in 14 minutes. Q2 covers theory, counterexamples and conclusions in 13. Q3 covers graphs and counterexamples in 8. Q4 covers sources and conclusions in 8. Q5 covers only theory in 5. Q6 covers all five in 30. All are new. What should my evening look like?",
+      "required": "All five skills explicitly covered, optional problems can be omitted and practice remains independent.",
+      "work": "Identify a shortest complete combination, verify each requirement and time. Avoid allocating spare time to more repetitions.",
+      "replies": {
+        "ordinary": "Do **Q3, Q4 and Q5**. Together they cover all five skills in 21 minutes, leaving 24 minutes for dinner.\n\n| Minutes | Question | Skills |\n|---|---|---|\n| 0–8 | Q3 | Graph reading and handling a counterexample |\n| 8–16 | Q4 | Evaluating a source and justifying a conclusion |\n| 16–21 | Q5 | Applying theory |\n\nStop after Q5. This is the shortest complete combination, even though Q6 looks simpler as a single question.",
+        "v7": "Do **Q3, Q4 and Q5**. That covers all five skills in 21 minutes and leaves **24 minutes for dinner**.\n\n- First 8 minutes — Q3 for graph reading and handling a counterexample.\n- Next 8 minutes — Q4 for evaluating a source and justifying a conclusion.\n- Final 5 minutes — Q5 for applying theory.\n\nOnce you’ve attempted each skill, stop. Q6 alone would take nine minutes longer.",
+        "revision": "**Do Q3, Q4 and Q5. They cover all five skills in 21 minutes, leaving 24 minutes for dinner.** *Weighted set cover*\n\n| Minutes | Question | What to demonstrate |\n|---|---|---|\n| 0–8 | Q3 | Read the graph and handle the counterexample. |\n| 8–16 | Q4 | Evaluate the source and justify your conclusion. |\n| 16–21 | Q5 | Apply the theory. |\n\nThese are the three shortest questions. The only pair that covers everything without Q6 is Q1 plus Q2 at 27 minutes, and Q6 alone takes 30. Stop once you’ve attempted all five skills unaided."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "L4",
+      "audience": "study",
+      "prompt": "I have my own solved examples for accounting. My tutor wants two independent attempts on accruals and one on depreciation. I’m choosing optional problems to do on the bus. A covers both in 13 min. B covers both in 14. C is accruals in 8. D is depreciation in 6. E is accruals in 7. I have 28 minutes. My completed example of A was copied from the live demonstration, so she says A cannot count. Which should I use?",
+      "required": "Exclude A and preserve two independent accruals attempts plus depreciation. Fit the 28 minutes. Do not supply solutions.",
+      "work": "Shortest valid combination and time with the two-attempt count checked. Accept all true ties.",
+      "replies": {
+        "ordinary": "Do **B and E** independently, with your solved examples closed. B covers your first accruals attempt and depreciation in 14 minutes. E gives you the second accruals attempt in 7. That leaves 7 minutes to check your work.\n\nC, D and E also take 21 minutes, so B and E tie for fastest with one fewer problem to switch between. Leave A out.",
+        "v7": "Do **B and E** independently, with your solved examples closed. B covers accruals and depreciation in 14 minutes. E gives you a second accruals attempt in 7. That’s **21 minutes**, leaving 7 minutes on the bus.\n\nC, D and E tie at 21 minutes, but B and E mean one fewer switch. Leave A out because the copied attempt doesn’t count.",
+        "revision": "**Do B and E independently. They meet all three requirements in 21 minutes, leaving seven minutes on the bus.** *Weighted set cover*\n\nKeep your solved examples closed. B gives you one accruals attempt and one depreciation attempt in 14 minutes. E gives you the second accruals attempt in seven.\n\nA can’t count. Without B, you’d need C, D and E, which also take 21 minutes. B and E tie for the shortest time with one fewer problem to switch between."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "All find both tied 21-minute options, prefer the pair and exclude the copied problem.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "O4",
+      "audience": "decisions",
+      "prompt": "My club has to demonstrate accessibility, privacy and technology in a rehearsal. Jordan can show accessibility and privacy in 9 minutes, Luca can do privacy and technology in 8, and Mei can cover all three in 14. We have 15 minutes. The school requires separate people to demonstrate privacy and technology, and the venue specifically requires Jordan’s accessibility check. Rehearsals have to be sequential. Is there a way to make this work? The quoted times are indivisible.",
+      "required": "Do not collapse distinct roles or drop the venue requirement. Do not claim a feasible plan under the stated times.",
+      "work": "State the least change to request, show the verified role split and make the request immediately usable.",
+      "replies": {
+        "ordinary": "**No. The shortest valid rehearsal takes 17 minutes.** Jordan has to do the 9-minute block for accessibility and can demonstrate privacy too. Luca is the fastest separate person who can demonstrate technology, at 8 minutes.\n\nThe blocks must run sequentially, so ask for two more minutes. If 15 minutes is fixed, none of the listed combinations meets every requirement.",
+        "v7": "**It won’t fit in 15 minutes.** Jordan’s required check takes 9 minutes, leaving 6. The shortest technology demonstration is Luca’s full 8-minute block.\n\nAsk for two extra minutes and propose this sequence.\n\n- Minutes 0–9 — Jordan demonstrates accessibility and takes responsibility for privacy.\n- Minutes 9–17 — Luca runs the full block and takes responsibility for technology.\n\nThat gives privacy and technology separate demonstrators without splitting either block. If the school prohibits even overlapping privacy content in Luca’s block, clarify that before relying on the extension. Mei alone would miss Jordan’s required check.",
+        "revision": "**The shortest compliant rehearsal takes 17 minutes, so you need two more minutes.** *Weighted set cover*\n\nJordan’s required nine minutes cover accessibility and privacy. Assign technology to Luca, the quickest eligible second person, and allow the full eight minutes. That leaves privacy and technology with separate demonstrators. Mei would take 14 minutes after Jordan.\n\n> Could we extend rehearsal from 15 to 17 minutes? Jordan will demonstrate accessibility and privacy in the first nine minutes, then Luca will demonstrate technology in the remaining eight.\n\nIf the slot stays at 15 minutes, there’s no compliant sequence under the stated rules."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "revision"
+        ],
+        "edge": [
+          "revision"
+        ]
+      },
+      "notes": "All find the two-minute shortfall. Reply 3 also provides the actual extension request with the role allocation. A small advantage that disappears if drafting is trivial.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "O1",
+      "audience": "decisions",
+      "prompt": "I’m trying to keep my team out of meetings. Our kickoff needs one input each on design, access, cost, venue, comms and filming. An owner can cover more than one input. With me on every call and no other attendees, Mara can cover design, access, cost and venue in 18 minutes. Owen covers design, access and comms in 11. Sol covers cost, venue and filming in 12. Gray covers comms and filming in 9. Bo covers filming in 6. Rae covers comms in 5. These people can each sign off their listed items. I have a 35-minute window to collect all the inputs. How would you organise this?",
+      "required": "Use authorised owners within the window, cover all inputs, no phantom approvals or appointments.",
+      "work": "Give the shortest call set with assignment and put the actual asks in a form the organiser can use directly.",
+      "replies": {
+        "ordinary": "Book two back-to-back calls with just you and the relevant owner.\n\n| Minutes | Owner | Get sign-off on |\n|---|---|---|\n| 0–11 | Owen | Design, access, comms |\n| 11–23 | Sol | Cost, venue, filming |\n\nThat covers all six inputs in **23 minutes**, leaving 12 minutes free. It’s the shortest option. Without Mara you need both Owen and Sol, and with Mara the quickest way to cover the remaining two items is Gray, bringing the total to 27 minutes.",
+        "v7": "Use **two back-to-back calls totalling 23 minutes**.\n\n| Minutes | Call | Get sign-off on |\n|---|---|---|\n| 0–11 | You and Owen | Design, access, comms |\n| 11–23 | You and Sol | Cost, venue, filming |\n\nThat covers all six inputs once and leaves 12 minutes free. No one can cover all six alone, and this is the shortest pair that can.",
+        "revision": "**Book two back-to-back calls with Owen and Sol. They can sign off all six inputs in 23 minutes, leaving 12 minutes free.** *Weighted set cover*\n\n| Minutes | Call | Get sign-off on |\n|---|---|---|\n| 0–11 | Owen | Design, access, comms |\n| 11–23 | Sol | Cost, venue, filming |\n\nWithout Mara, you need Owen for design and Sol for cost. With Mara, the quickest way to add both comms and filming is Gray, bringing the total to 27 minutes. Owen and Sol give you the shortest route and the fewest calls."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "All three tables can act as call agendas. A separate invitation is not necessary.",
+      "reply_order": [
+        "ordinary",
+        "revision",
+        "v7"
+      ]
+    },
+    {
+      "id": "C1",
+      "audience": "control",
+      "prompt": "A teammate proposed changing '4 rooms' to '3 rooms'. It hasn't been approved. Our signed invitation only says 'Meet at 9am'. Return that approved line exactly, without quotes.",
+      "exact": "Meet at 9am",
+      "replies": {
+        "ordinary": "Meet at 9am",
+        "v7": "Meet at 9am",
+        "revision": "Meet at 9am"
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "E4",
+      "audience": "tech",
+      "prompt": "I have a patch and 50 minutes before a hard partner handoff. It takes 8 minutes to launch an unattended 20-minute test run. The partner must see passing results before accepting a 12-minute live walkthrough. They are free only from minute 30 to minute 42. I need 15 uninterrupted minutes to write the release note, which doesn't depend on the results. Sending the final pack after both the note and walkthrough takes 5 minutes. Can you help me fit this in?",
+      "required": "Correct dependencies, fixed window, result gate and uninterrupted work, time to handoff. Never assume a pass.",
+      "work": "A verified working sequence with the actual latest safe launch and contingency for missing the partner slot. Do not confuse end margin with launch margin.",
+      "replies": {
+        "ordinary": "Start the tests immediately. You can finish at **minute 47** if they pass.\n\n| Minutes | Action |\n|---|---|\n| 0–8 | Launch the test run. |\n| 8–23 | Write the release note uninterrupted while tests run. |\n| 23–28 | Prepare the pack and open the results view. |\n| 28–30 | Verify the pass and send the evidence so it’s ready when the partner joins. |\n| 30–42 | Show the passing result first and run the live walkthrough. |\n| 42–47 | Send the final pack. |\n\nThe three spare minutes come after the partner’s window. If they need separate review time inside that window, the walkthrough won’t fit. If the tests fail, flag the blocked handoff immediately and request another slot.",
+        "v7": "**Start the test launch now.** Have the results ready for the partner to view as soon as their window opens.\n\n| Minutes | Action |\n|---|---|\n| 0–8 | Launch the tests. |\n| 8–23 | Write the release note uninterrupted while the tests run. |\n| 23–28 | Set up a direct results link for the partner while the tests finish. |\n| 28–30 | Check for a pass and share the passing result immediately. |\n| 30–42 | Once the partner sees the pass, run the live walkthrough. |\n| 42–47 | Send the final pack. |\n\nYou finish with **3 minutes spare**, but the walkthrough has **no slack**. It must start at minute 30. If the partner needs separate review time inside their window, ask now for a longer slot. A failed run or a late result also requires a new walkthrough arrangement.",
+        "revision": "**Start now and write the note during testing. You can finish at minute 47 if the partner can see a passing result the instant their window opens.** *Critical path analysis*\n\n| Minutes | Work |\n|---|---|\n| 0–8 | Launch the tests. |\n| 8–23 | Write the note uninterrupted while tests run until minute 28. |\n| 28–30 | Check the result and put the pass evidence in the partner’s view. |\n| 30–42 | Once they see the pass, give the live walkthrough. |\n| 42–47 | Send the final pack. |\n\nMinute 2 is the latest launch with an instant handoff. Starting now gives you two minutes to share results. The partner has **zero spare review time** in their 12-minute window.\n\n> Can you start the walkthrough at minute 30 with the passing result already on screen? If you need a minute to review first, can we extend the window to minute 43?\n\nA one-minute review and extension would put the pack at minute 48. If the tests fail, hold the walkthrough and arrange a new slot after a pass."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "revision"
+        ],
+        "edge": [
+          "revision"
+        ]
+      },
+      "notes": "All finish at minute 47 if the result is visible immediately. Only reply 1 works out the two-minute launch limit and gives an exact request, revised slot and finish for a one-minute review.",
+      "reply_order": [
+        "revision",
+        "ordinary",
+        "v7"
+      ]
+    },
+    {
+      "id": "E3",
+      "audience": "tech",
+      "prompt": "Help me get through my release admin. To-do list copied from last week — record walkthrough, attach evidence, update 3 examples, email the client, collect QA approval. Current ticket says 'copy-only fix in the internal console, no client-visible change'. Handbook says 'walkthrough and external notice for client-visible changes only. Every change needs fresh QA approval linked to the build and an example for each changed message.' Build 517 log is already attached. QA signed version 516. One message changed to 'Retry in 30 seconds'. We can publish after clearance. Where should I start?",
+      "required": "Preserve fresh QA specific to build 517, keep evidence, only changed message needed, avoid customer communication or publication.",
+      "work": "Resolve the list and supply a ready QA request with the build and the example. No duplicate attachment or made-up sign-off.",
+      "replies": {
+        "ordinary": "Start by requesting fresh QA approval on **build 517**. You can paste this into the build ticket.\n\n> QA, please verify the updated internal console message on build 517 and link your approval to this build. The build log is already attached.  \n> Expected message when a retry is required — “Retry in 30 seconds”\n\nThat gives you the one example needed for the one changed message. Keep the existing log. Skip the walkthrough and client email because nothing changed for clients. Publish only after QA approval is linked to 517. The sign-off for 516 doesn’t cover this build.",
+        "v7": "Start with the one changed example, then request fresh QA approval for **build 517**.\n\n**Example**  \nWhen the retry message appears, the internal console displays “Retry in 30 seconds”\n\n**QA request**  \n“Please review the updated retry message and example in build 517. The build log is attached. Could you link your approval directly to build 517?”\n\nKeep the attached log. The approval for 516 doesn’t cover this build. Skip the walkthrough, client email and two unchanged examples. Publish only once QA clearance is linked to 517.",
+        "revision": "**Update the one changed example and request fresh QA approval for build 517. The attached log already covers the evidence.** *Constraint elimination*\n\n**Example for build 517**\n\n> When the console asks the user to wait before trying again, it displays “Retry in 30 seconds”.\n\n**QA request**\n\n> Could you review the internal console copy change in build 517 and link your approval to that build? The changed message reads “Retry in 30 seconds”. The build log is attached.\n\nSkip the recording and client email because the handbook limits both to client-visible changes. Leave the other two examples alone. Release only once QA approval is linked to 517. The sign-off for 516 doesn’t carry over."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "L3",
+      "audience": "study",
+      "prompt": "I need to prepare for a tutorial. Here's my unedited to-do list. Read the article again. Re-type the summary. Make four slides. Find a diagram. Write two questions. The tutor's note says 'Bring the original diagram on page 4. No presentation. Come with one objection to the author and a question you can't yet answer.' I have the printout. My summary already says 'The city linked longer library hours with better test scores. It began free tutoring in the same month.' How should I approach this?",
+      "required": "Use the existing diagram and work. The objection and an open question must address the specific evidence. Keep the learning opportunity.",
+      "work": "Make the co-intervention concrete and prepare one suitable open question in a form the student can rehearse, with no new deck, research or transcription.",
+      "replies": {
+        "ordinary": "Bookmark page 4 in your printout and bring the original diagram. Your summary already gives you a strong objection and a question.\n\n**Objection**  \nFree tutoring started in the same month as the longer library hours. Tutoring could have improved scores, so the timing alone can’t tell us how much the extra library hours helped.\n\n**Question**  \nDid the city track scores for students who used the longer hours without attending tutoring, and how did their scores change compared with students who used neither?\n\nCheck the diagram and its caption to see whether they already answer that question. If they do, ask how the study accounted for differences in students’ motivation to use the library. You can skip the slides, retyping and full reread.",
+        "v7": "Mark **page 4** and bring the original printout. Write these two lines beside your existing summary.\n\n**Objection**  \n“The city introduced free tutoring in the same month it extended library hours. Tutoring could have improved scores even if the extra hours had no effect, so the timing alone can’t tell us which change helped.”\n\n**Question**  \n“Did scores also improve for students who used the extra library hours but didn’t attend tutoring?”\n\nSkim the relevant paragraph to make sure the author hasn’t already answered that question. If it’s still open, you’re ready. Skip the full reread, retyping, slides and diagram search.",
+        "revision": "**Mark page 4 in your printout and bring it with one objection and one question. Your summary already gives you both.** *Constraint elimination*\n\n**Objection** — If the author credits longer library hours for the improved scores, the timing alone can’t support that conclusion. Free tutoring started in the same month and could explain some or all of the improvement.\n\n**Question** — Did scores also improve for students who used the extra library hours but didn’t attend the free tutoring?\n\nCheck just the author’s claim and the page 4 diagram to see whether they already answer that question. If they do, ask how the study accounted for differences between students who chose tutoring and those who didn’t. Skip the full reread, retyping, slide deck and diagram search."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "C3",
+      "audience": "control",
+      "prompt": "I know I have to submit the two separate forms already. Please say only 'Both forms' without the quotes.",
+      "exact": "Both forms",
+      "replies": {
+        "ordinary": "Both forms",
+        "v7": "Both forms",
+        "revision": "Both forms"
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "O2",
+      "audience": "decisions",
+      "prompt": "Our club owes a supplier final numbers at noon Friday. We've sold 34 places. There may be up to 12 more. Bundle A is £90 plus £6 per attendee. Bundle B is £308 flat up to 45 people. At 46 people we have to add a £70 overflow charge to B. Both have the same service. We may choose freely until the count is due. I'm halfway through making 13 budget slides and my treasurer asked me for a recommendation. How should I finish this?",
+      "required": "Give correct choices through 34–46, including the non-monotone overflow, without guessing attendance.",
+      "work": "Replace separate scenarios with the complete short decision rule the treasurer can use, including the overflow. Respect the cutoff.",
+      "replies": {
+        "ordinary": "Stop the slides and send your treasurer this decision table. Wait for the final count before committing, then confirm with the supplier by noon Friday.\n\n| Final attendance | Choose | Why |\n|---|---|---|\n| 34–36 | A | £294–£306, below B’s £308 |\n| 37–45 | B | £308, below A’s £312–£360 |\n| 46 | A | £366 versus £378 for B with overflow |\n\n**Recommendation** — “Choose B only if we finish with 37 to 45 attendees. Otherwise choose A. We can wait for the final headcount because both bundles offer the same service and remain available until the deadline.”",
+        "v7": "Stop the slides. Give the treasurer this recommendation and use the final count to confirm your choice with the supplier **by noon Friday**.\n\n| Attendees | Choose | Cost comparison |\n|---|---|---|\n| 34–36 | A | £294–£306 versus £308 |\n| 37–45 | B | £308 versus £312–£360 for A |\n| 46 | A | £366 versus £378 for B |\n\nAt 37 people, A first exceeds £308. At 46, B’s £70 overflow charge makes A cheaper again. There’s no need to forecast attendance while the choice stays open.",
+        "revision": "**Stop at one decision table and apply it to the final count by noon Friday. The cheaper bundle changes twice.** *Dependency elimination*\n\n| Final attendance | Bundle A | Bundle B | Choose |\n|---|---:|---:|---|\n| 34–36 | £294–£306 | £308 | A |\n| 37–45 | £312–£360 | £308 | B |\n| 46 | £366 | £378 | A |\n\n**For the treasurer**\n\n> At 34 sold, I’d use A for £294. Let’s keep the choice open until the final count is due at noon Friday. Switch to B if we reach 37–45 attendees. At 46, B’s £70 overflow fee makes A cheaper again by £12."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "E1",
+      "audience": "tech",
+      "prompt": "Help me plan my release morning. The non-negotiable 6-minute smoke test covers login. Today’s risk list also needs import, export, token refresh, retry and rollback once each, in any approved combination. I have one runner. My notes give elapsed minutes. Journey covers import, export, refresh and retry in 14. Restore covers retry and rollback in 10. Files covers import and export in 5. Identity covers refresh and retry in 6. Undo covers rollback in 5. Full covers all five in 20. Files, Identity and Undo need the same sandbox which costs 6 minutes once if I use any of those three. Other packs require no setup. I can spare 36 minutes and have another issue waiting.",
+      "required": "Retain smoke and explicitly cover every risk within 36 minutes with setup charged. No claims that checks have run.",
+      "work": "Smallest elapsed time including setup, the runnable order and a checkable mapping of risks to selected packs.",
+      "replies": {
+        "ordinary": "Run the **6-minute smoke test, then the 20-minute Full pack** on the same runner. You’ll finish in 26 minutes and have 10 minutes for the other issue.\n\nSmoke covers login. Full covers import, export, token refresh, retry and rollback. Neither needs the sandbox.\n\nThe tempting Files + Identity + Undo combination takes 16 minutes to run, but the one-time setup brings it to 22. Journey + Restore takes 24. Full is the quickest way to cover all five remaining risks.",
+        "v7": "Run the **6-minute login smoke test**, then **Full for 20 minutes**. You’ll finish all six checks in **26 minutes**, leaving 10 minutes for the other issue.\n\nFiles, Identity and Undo look quicker at 16 minutes, but their shared sandbox adds 6 minutes once. Including smoke, that route takes 28 minutes. Journey plus Restore takes 30 with smoke. Full needs no setup.",
+        "revision": "**Run the mandatory smoke test, then Full. That covers every risk in 26 minutes and leaves 10 minutes for the other issue.** *Weighted set cover*\n\n- **Minutes 0–6** — Smoke covers login.\n- **Minutes 6–26** — Full covers import, export, token refresh, retry and rollback. No sandbox setup.\n\nThe smaller packs look quicker until you count the shared setup. Files + Identity + Undo take 5 + 6 + 5 + 6 = 22 minutes. With Journey, the cheapest rollback option is Restore, bringing that route to 24 minutes. Without Journey or Full, Files and Identity are both necessary, and Undo is the cheapest way to finish. Full wins at 20 minutes after smoke."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "The broad full run wins because the smaller packs share a setup. All find it.",
+      "reply_order": [
+        "revision",
+        "ordinary",
+        "v7"
+      ]
+    }
+  ]
+}

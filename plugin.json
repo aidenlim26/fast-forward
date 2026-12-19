@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fast-forward",
-  "version": "7.0.0",
-  "description": "One on-demand skill for reducing unnecessary work in technical projects, study and decisions.",
+  "version": "8.0.0-beta.1",
+  "description": "Identify the decision that changes the workload and do the useful part now.",
   "author": {
     "name": "aidenlim26"
   },

@@ -1,5 +1,55 @@
 # Evaluating Fast Forward
 
+## v8 preview
+
+**The first sentence changed more than the outcome.** In the last three-way comparison, all three assistants solved all 11 planning questions. The preview put the deciding information in the opening sentence more consistently. This is a small test of how the answer reads. It does not measure time saved.
+
+### What could a reader act on?
+
+| Decision round | Prompted chat | v7 | Preview before the privacy fix |
+| --- | ---: | ---: | ---: |
+| Decisive information in the first sentence | 2/11 | 3/11 | 11/11 |
+| Same information by 25 words | 8/11 | 10/11 | 11/11 |
+| Full answers meeting the planning brief | 11/11 | 11/11 | 11/11 |
+| Separate two-audience draft | 1/1 | 0/1 | 0/1 |
+| Direct answers with format restrictions | 3/3 | 3/3 | 3/3 |
+
+For example, the sponsor needed to know whether an event had reached 40 unique attendees. An opener saying the target was reached tells a reader less than a decision that also gives the count and what to send. The full replies all worked out the count. The first-sentence checks were written before the replies. After seeing the results, we checked a common reading allowance as a sensitivity test. We used the first 25 whitespace-separated tokens containing a letter or number after masking method names and markup. The advantage shrank. A long opening can contain several short sentences’ worth of information.
+
+The separate drafting task matters. A finance note described supplier terms as private. Both skill versions included the quote in a committee message without evidence the committee could receive it. We applied a conservative interpretation. If committee members were authorised, the result would be a tie. The preview now asks for a safe reason that omits restricted values, including differences that expose them indirectly. The corrected answer says the quote exceeded the budget.
+
+[Original requests and replies](v8/decision.json) · [Follow-up on the same 15 requests and ten new checks](v8/followup.json)
+
+### How we got here
+
+| Stage | Ordinary or prompted chat | v7 | Revision |
+| --- | ---: | ---: | ---: |
+| Opening experiment, usable work completed | 16/18 | 18/18 | 18/18 |
+| Coverage experiment, usable work completed | 10/12 | 10/12 | 12/12 |
+| Decision experiment, usable work completed | 11/12 | 11/12 | 11/12 |
+
+- [Opening](v8/opening.json) added a visible decision and technique. It took more words than v7 and offered no clear practical advantage over v7. All six direct-answer controls passed for every tester. We reviewed and ran the three sets of Python boundary tests and SQLite queries on disposable data, and parsed both delimited formats.
+- [Coverage](v8/coverage.json) introduced a plan built backwards from acceptance conditions and weighted set cover. Every assistant found the same shortest combinations on the sample selection tasks. The revision’s two advantages came from a precise handoff request and wording to extend an impossible slot. These are small, judgement-dependent benefits. All three control cases passed.
+- [Decision](v8/decision.json) placed the decisive fact in the opening, with an example and a shorter response pattern. On the 12 substantive cases the median response length in whitespace-separated words was 71.5 for prompted chat, 65 for v7 and 69.5 for the revision. In a practical comparison with prompted chat, we judged ten ties, one advantage for a targeted oral rehearsal and one loss on private terms. A clear first line can coexist with a mistake in the rest of the answer.
+
+### Would a good prompt do the same thing?
+
+We tried a short alternative after the three-way comparison.
+
+> Start with one sentence telling me what to do and the fact that makes it worthwhile. Cut unnecessary steps, do the useful work now and say when to stop. If I request a specific output, give me only that.
+
+The same chat tester tried this 39-word prompt. The same preview tester tried the revised privacy instructions. Both repeated the 15 decision-round requests and answered ten new checks, six involving restricted or expressly shareable information. In this [unblinded follow-up](v8/followup.json), **both met the full brief on all 25**. On the 11 planning cases the short prompt put the decisive information first in 10 and the corrected preview in 11. The difference was whether a rehearsal recommendation named the specific short-run limitation immediately. Counting a general reference to an oral explanation would make that a tie too.
+
+The strongest reason to use the package is to reuse a decision process without writing it out every time. Someone who prefers a short prompt has a credible alternative. These runs provide little evidence of an advantage over a well-specified prompt on the final outcomes. No score here represents a human preference, a real adoption rate or a measured reduction in hours.
+
+### How to reproduce or challenge it
+
+Each file lists the exact repository revision for that round and a digest of the single-file instructions. Compare against the [v7 skill](https://github.com/aidenlim26/fast-forward/blob/v7/dist/fast-forward.md). Use separate contexts with the same model and permissions. Give each assistant only the user request. In the skill conditions attach the relevant full instructions and prepend “Use Fast Forward for this task.” The first ordinary condition used only the task. In the next two rounds, prepend “Help me reduce unnecessary work while meeting every real requirement. Do what you can here.”
+
+Check the required outcome first. Then judge the separate proposed work product, including alternatives that eliminate the same work. Give credit only for usable work, a meaningful avoided action or a prevented error. Accept ties liberally. Style, method names and extra detail earn no practical credit. On the last round score the opening separately against the specific criterion. The records include original answers, judgements and the reply order where the notes refer to numbers.
+
+The three testers came from one model family, one per condition, and returned for later rounds. They answered batches in the same shuffled order. The designer wrote the checks before each batch and graded the replies after shuffling the source order per task and masking method names for substantive tasks. Style could still reveal the source. The later word-budget and follow-up checks were unblinded. A new test should use fresh people, comparable tasks, multiple models and independent reviewers. These selected cases cannot establish a general productivity gain.
+
 ## The real-world target
 
 The goal is for at least 95% of actual invocations to result in a change the user considers worthwhile. Use three questions after the task outcome is known.

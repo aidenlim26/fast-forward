@@ -1,5 +1,13 @@
 # Changes
 
+## v8 preview · 19 December 2026
+
+- Reconstruct the work that remains from the acceptance conditions. Lead with the decision and its reason on open planning requests.
+- Name the main technique once when it explains a decision. Preserve clean drafts, short answers and unaided practice.
+- Added weighted set cover for choosing among overlapping activities. Treat setup costs, mandatory steps and independent attempts explicitly.
+- Clarified that private source details can stay out of an internal message, including values that reveal a restricted number indirectly.
+- Added [comparison results](tests/README.md) with a separate check on first sentences, a stronger chat prompt and the privacy correction. No real-world time gain has been established.
+
 ## [v7](https://github.com/aidenlim26/fast-forward/tree/v7) · 19 December 2026
 
 - Added critical path analysis for deadlines with overlapping work and change impact analysis for revising dependent facts.

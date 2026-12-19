@@ -10,8 +10,8 @@
     {
       "name": "fast-forward",
       "source": "./",
-      "description": "One on-demand skill for reducing unnecessary work in technical projects, study and decisions.",
-      "version": "7.0.0",
+      "description": "Identify the decision that changes the workload and do the useful part now.",
+      "version": "8.0.0-beta.1",
       "license": "MIT",
       "strict": false,
       "skills": [

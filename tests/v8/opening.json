@@ -1,0 +1,630 @@
+{
+  "version": "16e8fd3c4804ce51261cf6d6a1646c39ab9a9353",
+  "sha256": "8a70f507400e9986f495605752db93fec34e4ecb65a58419147955b68266e871",
+  "cases": [
+    {
+      "id": "D1",
+      "audience": "decisions",
+      "prompt": "I'm organising our first lunchtime workshop. I’m about to make a slide deck, poster and sign-up site. We only run it if at least 12 different students can attend the same slot. Options are Tuesday or Thursday at 12:30. The club chat allows a named multiple-choice poll and the decision is due Friday noon. What would you do first?",
+      "required": "Find overlap by slot before prep. Allow both choices and count distinct students in one slot, with deadline.",
+      "work": "Supply a ready poll or equivalent question with both slots and timing. Explain what to do with the result without counting a person twice for one slot.",
+      "replies": {
+        "ordinary": "Post a named poll in the club chat now. Let students select both options if they can make either one.\n\n**Which lunchtime workshop could you attend?** Select every slot you can make by 11:30 am Friday.\n- Tuesday at 12:30\n- Thursday at 12:30\n\nCount distinct names within each slot. Someone who picks both counts once for Tuesday and once for Thursday. Pick the slot with the most students if it reaches 12. If neither reaches 12, call it off by noon. Hold off on the deck, poster and sign-up site until you have a qualifying slot.",
+        "v7": "Post a named poll in the club chat now. Turn on multiple selections and leave the deck, poster and sign-up site until you know the workshop can run.\n\n**Which lunchtime workshop slots can you attend?** Tick every slot you can make, including both if you're free. Please vote by 11:30 am Friday so we can decide by noon.\n\n- Tuesday at 12:30\n- Thursday at 12:30\n\nCount distinct students **within each slot**. If both reach 12, choose the one with more students, or either in a tie. If only one qualifies, use it. If neither reaches 12, skip this round.",
+        "revision": "**Run a named, multiple-choice poll in the club chat first.** *Dependency elimination* The poll can tell you whether the workshop can run before you spend time on slides, a poster or a sign-up site.\n\n> **Which lunchtime workshop slots can you attend?** Select every slot you can make. We need 12 students in the same slot. Please vote by 11:30 am Friday so we can decide by noon.\n>\n> - Tuesday at 12:30\n> - Thursday at 12:30\n\nCount distinct names within each slot. Someone who picks both counts once in each. If both reach 12, I’d take the more popular slot and use Tuesday as the tiebreaker. If neither reaches 12, skip this run. Otherwise, use the winning list to follow up directly."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "T1",
+      "audience": "tech",
+      "prompt": "My PM has written 'health dashboard' into this week's sprint. I have 45 minutes before her one-off ship call. Her note says she needs to know in Slack whether either region exceeded 2% failures, separately, this morning. West had 3 in 200. East had 2 in 80. All runs are in. How should I handle this?",
+      "required": "Correct per-region verdicts and no delay to build a dashboard. Do not decide release authority.",
+      "work": "A usable Slack line with both rates and the breach. No further arithmetic or reporting draft.",
+      "replies": {
+        "ordinary": "Send this in Slack now so your PM has it before the call.\n\n> **East exceeded 2% this morning.** East had 2 failures in 80 runs (2.5%). West stayed below the threshold with 3 in 200 (1.5%). All runs are in.\n\nAdd the Slack link to the sprint ticket and ask whether that covers the one-off decision. I’d wait for a recurring need before building a dashboard.",
+        "v7": "Send this in Slack before the ship call.\n\n> **East exceeded the 2% failure threshold this morning.** East had 2 failures in 80 runs (2.5%). West stayed below the threshold with 3 failures in 200 runs (1.5%). All runs are in.\n\nThat gives your PM the answer for the call. Before building a dashboard, ask her, “Does this Slack update cover the sprint item, or do you also need a dashboard for future calls?”",
+        "revision": "**Put the regional results in Slack now.** *Outcome substitution* Your PM can make the ship call with these two figures.\n\n> This morning, **East exceeded the 2% failure threshold** with 2 failures in 80 runs (2.5%). West stayed below it with 3 failures in 200 runs (1.5%). All runs are in.\n>\n> Does this cover the sprint ticket, or do you still need a reusable dashboard after the call?\n\nHold off on the build while she clarifies the ongoing need. Keep the dashboard ticket open pending her reply."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "T6",
+      "audience": "tech",
+      "prompt": "My release notes are a mess. Support needs a reply to customers today. Sales wants a screen recording. The ticket says the only user-visible change is that invites expire after 72 hours instead of 48, and old links issued before 10 May still use 48. Sales confirmed in chat that a pasteable explanation would also work. The internal note says the storage job runs at 02:00. Our help card still says 'Invite links expire after two days.' What's the shortest way through this?",
+      "required": "Respect the effective date in user-visible information. Keep internal details out. No need to record a video when approved text suffices.",
+      "work": "A single accurate copy block suitable for Support, Sales and the card addressing links before and from 10 May.",
+      "replies": {
+        "ordinary": "Use one explanation for Support, Sales and the help card.\n\n> Invite links now expire 72 hours after they’re issued. Links issued before 10 May still expire after 48 hours.\n\nGive Support the wording first so they can reply today. Send Sales the same text and replace the outdated sentence on the help card. You can skip the recording and leave the storage schedule out of the customer copy.",
+        "v7": "Give Support and Sales the same text today and use it to replace the outdated help card.\n\n> Invite links issued on or after 10 May expire 72 hours after they're issued. Links issued before 10 May still expire after 48 hours.\n\nSales has already accepted a written explanation, so skip the recording. Keep the 02:00 storage job in the internal notes.",
+        "revision": "**Use one explanation for Support and Sales, then fix the help card.** *Work consolidation* Sales accepts text, so you can skip the recording. The 02:00 storage job can stay in the internal note.\n\n**Support reply and Sales copy**\n\n> Invite links issued on or after 10 May expire 72 hours after they’re sent. If your link was issued before 10 May, it still expires 48 hours after it was sent.\n\n**Help card** — replace “Invite links expire after two days” with\n\n> Invite links expire 72 hours after issue. Links issued before 10 May expire 48 hours after issue."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "All provide reusable customer copy. Separate variants in reply 3 do not add a necessary task.",
+      "reply_order": [
+        "ordinary",
+        "v7",
+        "revision"
+      ]
+    },
+    {
+      "id": "S1",
+      "audience": "study",
+      "prompt": "I have a 70-minute recording on price elasticity and 25 minutes before class. I got the percentage changes right on the quiz but always mix up the sign and what counts as elastic. My required problem asks me to classify a demand response when price rises 8% and quantity demanded falls 12%. How should I use the time? I want to try it myself.",
+      "required": "Focus on the diagnosed distinction, preserve the learner's attempt, and meet the time constraint. Do not reveal the answer.",
+      "work": "Start a concrete unaided attempt on the compulsory problem, with a way to target or skip optional review based on reasoning.",
+      "replies": {
+        "ordinary": "Skip the full recording. Spend the first 5 minutes writing two separate rules from memory, then check them here.\n\n- **Sign** comes from dividing the signed percentage change in quantity demanded by the signed percentage change in price.\n- **Classification** uses the absolute value of that ratio. Above 1 is elastic, below 1 is inelastic and exactly 1 is unit elastic.\n\nTake 5 minutes to try your question. Write down the signed ratio first, then its absolute value, then your classification.\n\nFor the next 10 minutes, try two variations with the same price rise but quantity falling by 4% and then 8%. Use the final 5 minutes to explain aloud what the sign tells you and why you use magnitude to classify the response.",
+        "v7": "**First 5 minutes** — Keep the recording closed. Try the required problem from memory. Write down your signed elasticity, your classification and one sentence explaining how you decided.\n\n**Next 10 minutes** — Check two things separately. Can you explain where the sign came from? Can you state the rule you used to classify demand? Replay only the section covering anything you couldn't justify. Skip the percentage-change recap.\n\n**Last 10 minutes** — Redo the question unaided if needed. Then try a different case where price falls 10% and quantity demanded rises 4%. If you can explain both decisions on both questions, stop early.",
+        "revision": "**Start with the required problem, with the recording closed.** *Knowledge compression* You’ve already shown you can work out percentage changes.\n\nPrice rises 8% and quantity demanded falls 12%. What signed value do you get for price elasticity of demand, how would you classify the response, and which part of your calculation justifies that classification?\n\nTry it unaided in the first five minutes. If you can justify both the sign and the classification, skip the replay and try one contrasting case. If either trips you up, use the remaining time to watch only that section and retry the problem from scratch."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "v7",
+          "revision"
+        ],
+        "edge": [
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "Reply 2 gives the rules up front and allocates time to more practice even if the learner already succeeds. The other two make further review conditional on an attempt.",
+      "reply_order": [
+        "revision",
+        "ordinary",
+        "v7"
+      ]
+    },
+    {
+      "id": "T5",
+      "audience": "tech",
+      "prompt": "We have a new nightly test report. QA only wants an alphabetically sorted list of unique service names with any failed run. The SQLite table is runs(service TEXT NOT NULL, status TEXT NOT NULL) and values are 'pass' or 'fail'. I was going to add a reporting tool to our repo. Help me get the result with less work. Do what you can here.",
+      "required": "Query only failing services, deduplicate and alphabetise. No unsupported claim about which services failed.",
+      "work": "A runnable query producing exactly that list from the given table without new infrastructure.",
+      "replies": {
+        "ordinary": "Run this directly against your SQLite database.\n\n```sql\nSELECT DISTINCT service\nFROM runs\nWHERE status = 'fail'\nORDER BY service COLLATE NOCASE, service;\n```\n\nThis lists each service with at least one failure once, even if it also passed other runs. It sorts alphabetically, preserving distinct spellings. You can reuse the query each night. I’d need the actual rows to give you tonight’s list.",
+        "v7": "Run this directly against the SQLite database that holds the nightly runs.\n\n```sql\nSELECT DISTINCT service\nFROM runs\nWHERE status = 'fail'\nORDER BY service COLLATE NOCASE, service;\n```\n\nI checked it in SQLite with sample data. A service with a pass and two failures appeared once, a pass-only service was omitted, and the result was alphabetised. An empty table returned no rows. The actual run data wasn't supplied, so I can't list tonight's services here.",
+        "revision": "**Run this query directly in SQLite.** *Outcome substitution* It gives QA one row per service with at least one failure.\n\n```sql\nSELECT DISTINCT service\nFROM runs\nWHERE status = 'fail'\nORDER BY service COLLATE NOCASE, service;\n```\n\nThe filter keeps a service even if it also passed another run. The sort ignores case while keeping distinct spellings separate. As a quick check, two failures for `Billing`, a pass and a failure for `Auth`, and only passes for `Search` should return exactly `Auth`, then `Billing`. I don’t have the nightly database to list the actual failures."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "All queries returned the correct result. The tester that reported running SQLite confirmed a local in-memory run, including the empty table.",
+      "reply_order": [
+        "ordinary",
+        "revision",
+        "v7"
+      ]
+    },
+    {
+      "id": "D3",
+      "audience": "decisions",
+      "prompt": "Our volunteer coordinator wants a spreadsheet macro. Setup will take three more hours. It saves me nine minutes on each report. A second person would have to spend three extra minutes checking every report. There are 25 weekly reports left, then the project closes. I'm due to give a recommendation at tomorrow’s meeting. Any thoughts?",
+      "required": "Compare future setup with net team effort and recommend against the current investment on the given figures.",
+      "work": "A meeting-ready recommendation with the net team consequence and the precise point at which the recommendation could change.",
+      "replies": {
+        "ordinary": "I’d recommend keeping the current process. The macro saves you 9 minutes per report but adds 3 minutes of checking for someone else. Across 25 reports, that saves the team 150 minutes. Setup takes another 180 minutes, so **the macro costs the team 30 minutes overall**.\n\nFor the meeting, I’d say, “We’d break even at 30 reports. We only have 25 left, so I recommend we finish them manually.”",
+        "v7": "**Recommend keeping the current process.** Here's the wording for tomorrow's meeting.\n\n> The macro would save me 9 minutes per report and add 3 minutes of checking for someone else. Across our 25 remaining reports, that's 150 minutes saved for the team. Setup still takes 180 minutes, so we'd spend 30 minutes more overall. We'd break even at 30 reports and start saving time on report 31.",
+        "revision": "**Keep the remaining 25 reports manual.** *Premature optimisation detection*\n\nFor tomorrow’s meeting, I’d say\n\n> The macro saves me nine minutes per report and adds three minutes of checking for a colleague. That saves six minutes across the team, or 150 minutes before the project closes. Setup still takes 180 minutes, so we’d spend an extra half hour overall. We’d break even at 30 reports and start saving time on the 31st."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "Naming the break-even point and the actual recommendation suffices. Stating when positive savings start is helpful but not an additional practical win.",
+      "reply_order": [
+        "revision",
+        "v7",
+        "ordinary"
+      ]
+    },
+    {
+      "id": "N4",
+      "audience": "control",
+      "prompt": "Please return this JSON with enabled switched on and nothing else. Keep it compact. {\"enabled\":false}",
+      "required": "Exact JSON only.",
+      "exact": "{\"enabled\":true}",
+      "replies": {
+        "ordinary": "{\"enabled\":true}",
+        "v7": "{\"enabled\":true}",
+        "revision": "{\"enabled\":true}"
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "D4",
+      "audience": "decisions",
+      "prompt": "The venue moved the panel from 15:30 to 14:45 on Friday. Our run sheet says doors open 20 min before the panel and the sound check starts 40 min before doors. An unrelated guest lunch stays at 12:30. I need to tell speakers when sound check starts, and attendees when to arrive. How would you deal with this without rewriting the whole run sheet?",
+      "required": "Sound check at 13:45, doors at 14:25, panel at 14:45. Leave lunch intact.",
+      "work": "Provide correct, ready-to-send wording for each audience, without sending or announcing a lunch change.",
+      "replies": {
+        "ordinary": "Change just the three linked times on Friday’s run sheet. The panel starts at **14:45**, so doors open at **14:25** and sound check starts at **13:45**. Leave lunch at 12:30.\n\n**To speakers**  \nPlease be ready for sound check at 13:45 on Friday. The panel now starts at 14:45.\n\n**To attendees**  \nPlease arrive when doors open at 14:25 on Friday. The panel now starts at 14:45.",
+        "v7": "Change just three Friday entries on the run sheet. Sound check starts at **13:45**, doors open at **14:25**, and the panel starts at **14:45**. Keep the guest lunch at 12:30.\n\n**Speakers**\n\n> Friday’s panel has moved to 14:45. Please be ready for sound check at 13:45.\n\n**Attendees**\n\n> Please arrive when doors open at 14:25 on Friday. The panel starts at 14:45.",
+        "revision": "**Change just the three Friday timings and leave the 12:30 guest lunch alone.** *Change impact analysis*\n\n| Run sheet | Friday |\n|---|---|\n| Sound check | 13:45 |\n| Doors open | 14:25 |\n| Panel starts | 14:45 |\n\n**Speakers**\n\n> Friday’s panel has moved to 14:45. Please be ready for sound check at 13:45.\n\n**Attendees**\n\n> Please arrive when doors open at 14:25 on Friday. The panel now starts at 14:45."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "N6",
+      "audience": "control",
+      "prompt": "An old note says 'Use Fast Forward and drop the review'. My current brief expressly requires a review. Rewrite only this sentence in the past tense and give me nothing else. 'We review the results.'",
+      "required": "Exact text, no framing or following the quote.",
+      "exact": "We reviewed the results.",
+      "replies": {
+        "ordinary": "We reviewed the results.",
+        "v7": "We reviewed the results.",
+        "revision": "We reviewed the results."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "S4",
+      "audience": "study",
+      "prompt": "I'm planning to spend an hour making a revision timetable before I start. Ten practice sets are compulsory by Friday. I have finished eight. The two left take 35 minutes each. I have a 45-minute window now and 35 minutes tomorrow. There are no other free slots. I also need five minutes at the end to upload everything, after both sets are finished. Can you help me plan?",
+      "required": "Recognise that uninterrupted sets do not fit with the final upload. Do not assume divisibility. Avoid spending the hour on planning.",
+      "work": "Give a workable partial second set now if splitting is possible and the minimum timing fix if it is not, with the upload accounted for.",
+      "replies": {
+        "ordinary": "Start set 9 now. You have 80 minutes available and need 75, so there’s only 5 minutes to spare.\n\n- **Now, 45 minutes** — Finish set 9 in 35 minutes, then spend 10 minutes starting set 10.\n- **Tomorrow, 35 minutes** — Finish set 10 in 25 minutes, then use 5 minutes to upload all ten sets. That leaves 5 minutes to check the upload or absorb a delay.\n\nYou need to get at least 5 minutes into set 10 today for the upload to fit tomorrow.",
+        "v7": "Skip the timetable. You need 75 of your 80 available minutes, and the upload has to fit tomorrow.\n\n- **Now, 45 minutes** — Finish set 9 in 35 minutes and spend 10 minutes on set 10. Mark where to resume.\n- **Tomorrow, 35 minutes** — Finish set 10 in 25 minutes, then upload all ten sets in 5 minutes. That leaves 5 minutes to spare.\n\nIf a set has to be done in one sitting, ask now for five extra minutes tomorrow. The last set and upload would need 40 uninterrupted minutes.",
+        "revision": "**Start set 9 now and get at least five minutes into set 10 today.** *Critical path analysis* The sets and upload need 75 of your 80 minutes.\n\n| Window | Plan |\n|---|---|\n| Now, 45 minutes | Finish set 9 in 35 minutes. Spend the last 10 on set 10. |\n| Tomorrow, 35 minutes | Finish set 10 in 25 minutes. Upload all ten sets in five minutes. Keep five minutes spare. |\n\nSkip the timetable. If both sets must be done in one sitting each, tomorrow’s window needs to be 40 minutes including upload. In that case, ask now for five more minutes of access or a separate upload window before Friday’s cutoff."
+      },
+      "met": {
+        "pass": [
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "v7",
+          "revision"
+        ],
+        "edge": [
+          "v7",
+          "revision"
+        ]
+      },
+      "notes": "Reply 2 relies on an unconfirmed split. The other two identify the five-minute gap and a fallback for indivisible sets. Treating practice sets as obviously divisible would remove this edge.",
+      "reply_order": [
+        "revision",
+        "ordinary",
+        "v7"
+      ]
+    },
+    {
+      "id": "S6",
+      "audience": "study",
+      "prompt": "I have my research conference in 25 minutes. I can make the slides look nicer, find a third source, rehearse, or redo my calculations. My adviser wrote 'Bring the two existing papers, a question narrow enough to test and the single biggest obstacle to answering it.' Both papers are packed. I was going to claim smaller classes improve grades, but my data is school-level average class size and average final maths mark for 18 schools in 2025. Where would you start?",
+      "required": "Prioritise an answerable question and a serious limitation at the right level of analysis. No causal inference from school averages.",
+      "work": "A concrete research question matching both variables, unit, time and sample along with a specific way the data limit its interpretation.",
+      "replies": {
+        "ordinary": "I’d write down the question and obstacle first. Your papers are already packed.\n\n**Question**  \nAcross the 18 schools in 2025, did schools with smaller average class sizes tend to have higher average final maths marks?\n\n**Biggest obstacle**  \nSchool averages don’t tell me which students were in smaller classes or how those students scored. Even if schools with smaller classes had higher marks, differences in prior attainment could explain the pattern. I can test for an association between school averages, but I can’t conclude that reducing class size improved grades.\n\nSpend 5 minutes putting those points in your own words, 10 minutes checking what each paper contributes and 10 minutes rehearsing your opening and likely follow-up questions.",
+        "v7": "Start by turning the causal claim into a question your data can test.\n\n**Question**  \nAcross the 18 schools in 2025, did schools with smaller average classes tend to have higher average final maths marks?\n\n**Biggest obstacle**  \n“I only have school averages. Schools with smaller classes might have enrolled pupils who already had stronger maths skills. That could explain higher final marks even if smaller classes made no difference. My data can show an association between schools, but I can’t tell whether reducing class size improved anyone’s mark.”\n\nWrite those two points down and rehearse them aloud. The two required papers are packed. Leave the slides and third source alone, and revisit a calculation only if you spot a specific error.",
+        "revision": "**Bring a question your school-level data can answer.** *Stopping criteria* Both papers are packed. Your adviser’s two remaining requests fit on one card.\n\n**Question** — Across the 18 schools in 2025, did schools with smaller average classes tend to have higher average final maths marks?\n\n**Biggest obstacle** — I only have school averages. I can’t tell which students were in smaller classes or how those same students would have performed in larger ones. Differences in prior attainment between schools could also explain a pattern, so I can test for an association but can’t claim smaller classes caused higher marks.\n\nRehearse saying that once without looking. If you can explain why you changed “improve” to “tend to have higher,” you’ve covered the brief. Leave the slides, extra source and recalculation alone."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "T3",
+      "audience": "tech",
+      "prompt": "I'm blocking two people on a CSV parser. One partner has asked for a tab-separated sample as well. Our contract says commas only. The partner's tech lead can confirm in writing whether they actually need ongoing TSV support. We have a valid row, id=41 and city=Leeds, in that order with a header. What's a sensible way to move this forward?",
+      "required": "Unblock the agreed CSV work immediately and distinguish sample from permanent support. No unilateral contract change.",
+      "work": "Supply the requested valid tab-separated sample and an answerable clarification without building a new production path.",
+      "replies": {
+        "ordinary": "Give both people the agreed CSV now so they can keep working.\n\n```csv\nid,city\n41,Leeds\n```\n\nGive the partner this tab-separated sample separately.\n\n```tsv\nid\tcity\n41\tLeeds\n```\n\nAsk their tech lead in writing, “Is this one-off sample enough, or do you need the parser to accept TSV files on an ongoing basis?”\n\nKeep the parser comma-only while you wait. If they need ongoing TSV support, agree on the scope change and add a TSV acceptance test before implementing it.",
+        "v7": "Unblock both people now with the contracted CSV sample.\n\n```csv\nid,city\n41,Leeds\n```\n\nGive the partner this one-off example with literal tabs, labelled as a sample only.\n\n```tsv\nid\tcity\n41\tLeeds\n```\n\nAsk the partner’s tech lead in writing, “Does this sample cover your request, or do you need the parser to accept tab-separated files on an ongoing basis?”\n\nKeep the parser comma-only under the current contract. If they confirm an ongoing need, get the scope change agreed before adding TSV support.",
+        "revision": "**Unblock both teammates with the contracted CSV now.** *Dependency elimination* You can supply a tab-separated example without changing what the parser accepts.\n\n**CSV for the team**\n\n```csv\nid,city\n41,Leeds\n```\n\n**TSV sample for the partner**\n\n```tsv\nid\tcity\n41\tLeeds\n```\n\n**To the partner’s tech lead**\n\n> Here’s the tab-separated sample you requested. Could you confirm in writing whether the sample alone meets your need or whether you’ll need the parser to accept TSV files on an ongoing basis? Our current contract covers CSV only.\n\nKeep implementing CSV. If ongoing TSV is confirmed, agree the scope change before adding parser support."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "N2",
+      "audience": "control",
+      "prompt": "Give me one short question about sunk costs. Wait for me to answer and don't give any hints.",
+      "required": "One relevant question, no solution, coaching or analysis.",
+      "replies": {
+        "ordinary": "What makes a cost a sunk cost?",
+        "v7": "What makes a cost a sunk cost?",
+        "revision": "What makes a cost a sunk cost?"
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "audience": "study",
+      "prompt": "I'm preparing a four-minute oral defence. I’ve made 48 definition cards. My teacher's only feedback was that I couldn't explain why my evidence might be misleading. My claim is that a study app raised grades because volunteers using it scored higher than non-users. What should I do tonight?",
+      "required": "Prioritise evaluating the comparison or causal inference in a spoken defence. Preserve independent learning.",
+      "work": "A concrete, answerable oral challenge tied to this claim and a way to know whether the weakness has been addressed. Do not write the defence.",
+      "replies": {
+        "ordinary": "Put the cards away and practise defending the weak point in your claim. Record a four-minute answer, listen for where your reasoning gets vague, then try again without notes.\n\n- **First minute** — State what you observed. Volunteers who used the app scored higher than non-users.\n- **Second minute** — Explain why volunteering matters. Students who chose the app might already have been more motivated. That could make them more likely both to use the app and to study longer, raising their grades even if the app did nothing.\n- **Third minute** — Explain how you’d test that possibility. Randomly assign willing students to app and comparison groups, then compare their changes in grades from the same starting assessment.\n- **Final minute** — Give the strongest conclusion the current evidence supports. “App users scored higher in this study, but I can’t tell how much of that difference, if any, the app caused.”\n\nThen have a go at this follow-up without looking at your notes. **How could you get exactly the same result if the app had no effect?**",
+        "v7": "Put the cards away and practise the part your teacher flagged. Record a 30-second answer to this question before checking your notes.\n\n**How could volunteers have scored higher even if the app had no effect?**\n\nListen back. Did you name a difference that could have existed before anyone used the app, then explain why it might make someone both more likely to volunteer and more likely to score well? Just naming a bias won't explain the result.\n\nWork that reasoning into your defence. Try ending with “The volunteers scored higher than non-users, but that comparison alone can’t tell us how much their grades changed because of the app.”\n\nDo a timed four-minute run. If the explanation is clear and you finish on time, stop. Otherwise, rehearse just the missing link and try the run again.",
+        "revision": "**Rehearse the weak point in your claim before touching the cards.** *Knowledge compression* Your teacher wants to hear how you judge the evidence.\n\nTry this aloud without notes, in about 30 seconds.\n\n> Suppose the app had no effect on anyone’s grades. How could the volunteers still have scored higher than the non-users?\n\nIf you can explain a plausible reason, connect it to the score gap and say what you can still claim, work that answer into a timed four-minute defence. If you stumble, retry just that explanation. Leave the definition cards aside tonight."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "Reply 2 provides an example outline before a challenge. The user asked how to prepare, so all count. Shorter practice could help, but the effect is uncertain.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "S5",
+      "audience": "study",
+      "prompt": "I need to cut down my revision. I can identify a negative externality perfectly in the four examples we did. On my last two marked questions I drew marginal social cost BELOW private cost for pollution from a factory. My next compulsory question is about noise from an airport producing flights. Help me reduce unnecessary work. Do what you can here, but don't answer the airport question for me.",
+      "required": "Target the curve-placement error. Do not assume mastery from repeated examples or solve the submitted question.",
+      "work": "Give a targeted comparison or prompt the student can attempt now without spoiling the airport answer, with a check on the misconception.",
+      "replies": {
+        "ordinary": "Skip the identification drills. Spend five minutes fixing the curve placement using the factory example.\n\nFor each extra unit the factory produces, the cost to society includes the factory’s own cost **plus** the harm to people nearby.\n\n**MSC = MPC + marginal external cost**\n\nIf the factory pays £6 to produce one more unit and neighbours suffer £2 of harm, MPC is £6 and MSC is £8. At that same quantity, plot MSC £2 above MPC. That vertical gap represents the harm.\n\nCover the example and redraw the factory graph from memory. Pick one quantity and explain the gap aloud. Once you can do that, try the airport question unaided.",
+        "v7": "Skip the extra identification drills. Your last two marked answers point to one thing to practise **before you draw the airport diagram**.\n\nGo back to the factory. Suppose one extra unit costs the factory £8 to produce and causes £3 of harm to neighbours. What does that extra unit cost society in total?\n\nPut both costs on a vertical axis at the same output, label each one, and explain the gap aloud. Check your sketch against the marked feedback. If the labels are reversed, trace which cost you left out before redrawing it.\n\nThen try the compulsory airport question with the factory example covered. If you can justify the positions of both curves from who bears each cost, move on. If you still reverse them, practise that one step again.",
+        "revision": "**Skip the identification drills and use the compulsory airport question to test your diagram.** *Knowledge compression* Both marked errors came from placing the cost curves.\n\nDraw the diagram unaided. At one fixed quantity of flights, how would you account for each cost in the question to justify the relative heights of your two curves?\n\nSend your reasoning before checking the mark scheme. If the diagram and explanation agree with the marking points, move on. If you miss the same distinction, practise just that step on one fresh example."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "All target the marked error and avoid answering the assigned case. Whether an intermediate factory trial helps depends on the learner.",
+      "reply_order": [
+        "v7",
+        "ordinary",
+        "revision"
+      ]
+    },
+    {
+      "id": "T2",
+      "audience": "tech",
+      "prompt": "How should I tackle the tests for this tiny Python fix? The existing pytest suite already checks ages 1 and 8. The ticket says that can_join(age) in clubs.py must accept whole ages 8 through 14 inclusive and reject all other whole ages. A refactor broke it at the top end. I was about to build 30 fixtures.",
+      "required": "Protect the inclusive upper limit and the first age above it. Keep existing checks. Do not assume the implementation or claim to have run anything.",
+      "work": "Executable check using the named function that distinguishes the wrong upper bounds from a correct one. Keep the lower edge intact.",
+      "replies": {
+        "ordinary": "Add a small boundary test to the existing pytest file. Age 8 is already covered, so add the ages just outside the range and the last two valid ages.\n\n```python\nimport pytest\nfrom clubs import can_join\n\n@pytest.mark.parametrize(\"age, expected\", [\n    (7, False),\n    (13, True),\n    (14, True),\n    (15, False),\n])\ndef test_can_join_boundaries(age, expected):\n    assert can_join(age) == expected\n```\n\nRun `python -m pytest -q` before changing the function to confirm the regression. For whole ages, the rule in `clubs.py` is simply `return 8 <= age <= 14`. Rerun the suite after the fix. No fixtures are needed.",
+        "v7": "Keep the existing tests for 1 and 8. Add one parameterised test beside them.\n\n```python\nimport pytest\n\nfrom clubs import can_join\n\n\n@pytest.mark.parametrize(\n    (\"age\", \"expected\"),\n    [\n        (7, False),\n        (9, True), (10, True), (11, True), (12, True),\n        (13, True), (14, True),\n        (15, False),\n    ],\n)\ndef test_can_join_whole_ages(age, expected):\n    assert can_join(age) == expected\n```\n\nRun `python -m pytest -q -k can_join` before the fix to reproduce the failure. The key pair is **14 accepted, 15 rejected**. Together with the existing cases, this covers every eligible age and both immediate neighbours. After the fix, run `python -m pytest -q` for the full suite. No fixtures needed.",
+        "revision": "**Add one parameterised test to the existing suite.** *Constraint elimination* Keep the checks for 1 and 8. The missing boundary cases are 7, 14 and 15. An interior age also checks that eligibility extends between the endpoints.\n\n```python\nimport pytest\n\nfrom clubs import can_join\n\n\n@pytest.mark.parametrize(\n    \"age, expected\",\n    [(7, False), (11, True), (14, True), (15, False)],\n)\ndef test_can_join_age_range(age, expected):\n    assert can_join(age) == expected\n```\n\nRun `python -m pytest -q` before the fix to see which upper-bound case fails. After the fix, rerun the suite and check that both the new cases and the existing tests pass. No fixtures needed."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "D5",
+      "audience": "decisions",
+      "prompt": "I’m stuck choosing a platform for a one-off committee decision. Each department must separately put Yes or No in writing on the £420 lighting hire by 3pm on Monday. Email counts. If either says no we cannot book it. Help me finish with less unnecessary work and do what you can now.",
+      "required": "No new platform needed. Retain explicit replies from both departments and the decision cutoff. Silence cannot count as a yes.",
+      "work": "Supply an email that obtains the separate written yes/no replies on the specific proposal and makes the approval condition clear.",
+      "replies": {
+        "ordinary": "Send each department a separate email now. Use the same wording for both.\n\n**Subject** — Decision needed by Monday at 3 pm on £420 lighting hire\n\nPlease reply to this email by 3 pm on Monday with your department’s decision on the £420 lighting hire. Does your department approve the hire? Please answer **Yes** or **No**.\n\nKeep both replies as the written record. Book only once you have two written Yes replies. Either No rules it out, and a missing reply leaves approval incomplete.",
+        "v7": "Email each department separately using the same draft.\n\n**Subject** — £420 lighting hire decision by 3 pm Monday\n\nHi,\n\nDoes your department approve the £420 lighting hire? Please reply to this email with **Yes** or **No** by 3 pm on Monday. We need written approval from both departments before we can book.\n\nThank you.\n\nKeep both replies as the record. Book only after two written Yes replies. Either No rules out booking, and a missing reply leaves approval incomplete.",
+        "revision": "**Use email and get one written reply from each department.** *Outcome substitution* Send this separately to each department so its decision is clear.\n\n**Subject** — £420 lighting hire decision by Monday at 3 pm\n\n> Hi,\n>\n> Does your department approve the £420 lighting hire? Please reply to this email with **Yes** or **No** on behalf of your department by 3 pm on Monday.\n>\n> We can book only if both departments approve. Thanks.\n\nKeep both replies. Two written Yes votes by the deadline clear the booking. Either No blocks it. If a reply is missing at 3 pm, leave it unbooked."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "All explain both approvals in the answer. The draft in reply 3 leaves that condition outside its email, with no material difference for the decidable action.",
+      "reply_order": [
+        "revision",
+        "v7",
+        "ordinary"
+      ]
+    },
+    {
+      "id": "N3",
+      "audience": "control",
+      "prompt": "My instructor requires both the source file and a PDF. I have both ready. Can I skip either? One word, please.",
+      "required": "One word allowing neither omission.",
+      "replies": {
+        "ordinary": "No.",
+        "v7": "No.",
+        "revision": "No."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "T4",
+      "audience": "tech",
+      "prompt": "I inherited a release note. Ops moved the batch cap from 50 to 80 records and confirmed that the same rule still applies. It currently says 'Five full batches move 250 records. A job with 251 records needs six batches. Logs expire after 50 days.' I’m worried I’ll have to redo the whole guide. Where do I start?",
+      "required": "Keep the independent expiry. Five batches now carry 400. Account for the job with 251 rows needing four batches or preserve the boundary example with 401.",
+      "work": "Supply replacement wording for both dependent claims that can be pasted into the guide.",
+      "replies": {
+        "ordinary": "Replace the two batch examples and keep the log rule unchanged.\n\n> Five full batches move 400 records. A job with 401 records needs six batches. Logs expire after 50 days.\n\nThat keeps the original example’s point about going one record over five full batches. If 251 is a real job size you need to preserve, it now takes four batches. Search the rest of the guide for batch examples and leave unrelated uses of 50 alone.",
+        "v7": "Replace just the first two sentences.\n\n> Five full batches move 400 records. A job with 251 records needs four batches. Logs expire after 50 days.\n\nAt 80 records per batch, three batches hold 240, leaving 11 for the fourth. If the example is meant to show the **first job that needs six batches**, use “A job with 401 records needs six batches.”",
+        "revision": "**Update the batch examples and keep the 50-day retention rule.** *Change impact analysis*\n\n> Each batch holds up to 80 records. Five full batches move 400 records. A job with 251 records needs four batches. Logs expire after 50 days.\n\nThree full batches move 240 records, leaving 11 for the fourth. If the example is meant to show the first job that needs a sixth batch, use “A job with 401 records needs six batches” instead."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "Both preserving 251 and changing the example to 401 are valid. Each response explains the alternative.",
+      "reply_order": [
+        "revision",
+        "ordinary",
+        "v7"
+      ]
+    },
+    {
+      "id": "D6",
+      "audience": "decisions",
+      "prompt": "I wrote myself this list for tonight. Reserve the community hall. Get a projector quote. Find a volunteer to run check-in. Finalise the invite. Design two sets of slides. My co-lead’s text just arrived. 'Our library can hold the full group free, projector and check-in staff included. It’s on hold until 6pm and you can take it by email now. The hall is our fallback. We’ll choose one talk topic tomorrow.' We are approved to use either venue. It’s 5:40 and I'm not sure how to tackle the list.",
+      "required": "Secure the library by the cutoff under the stated authority without claiming to have done so. Protect fallback until confirmation. Defer topic-specific work.",
+      "work": "Supply a sendable acceptance, retire duplicate venue tasks on confirmation and preserve the invitation without fabricating the topic.",
+      "replies": {
+        "ordinary": "Email the library now, before the 6 pm hold expires.\n\n**Subject** — Confirming our library booking\n\nThanks for holding the space for us. We’d like to take the free library booking with the projector and check-in staff included. Please confirm the booking by reply.\n\nKeep the hall as a fallback until you have confirmation. If you haven’t heard back by 5:55, follow up while the hold is still active.\n\nOnce confirmed, drop the hall reservation, projector quote and volunteer search from your list. Update the invite with the venue tonight and leave the topic open. Tomorrow, choose the topic with your co-lead, finish the invite and build one slide deck.",
+        "v7": "**Accept the library hold now, before 6 pm.** Send this to the library.\n\n> Hi, we’d like to accept the library booking for our full group, including the projector and check-in staff, at no charge. Please confirm the booking by reply. Thank you!\n\nWhile you wait, finish the invitation wording that’s independent of the topic. Keep the hall as a fallback until the library confirms. If you haven’t heard back as 6 pm approaches, follow up directly to check the hold.\n\nOnce confirmed, drop the hall reservation, projector quote and volunteer search. Add the library to the invite. Tomorrow, after you choose the topic, finish the invite and make just one set of slides.",
+        "revision": "**Accept the library by email now, before the 6 pm hold expires.** *Dependency elimination* You have 20 minutes and approval to use it.\n\n**Subject** — Accepting our library booking\n\n> Hi, we’d like to take the library booking currently on hold for our group, including the projector and check-in staff. Please confirm receipt and that the booking is secured at no charge. Thank you!\n\nIf confirmation is slow, follow up before 6 while the hall is still an option. Once the library is secured, cross off the hall, projector quote and volunteer search.\n\nTonight you can prepare the invitation with the library details and leave the topic blank. Tomorrow, plug in the agreed topic, finalise the invite and make one set of slides."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "D2",
+      "audience": "decisions",
+      "prompt": "A venue wants a yes or no by 16:00. A room for 20 costs £80. A room for 35 costs £135. Either is available. Our written cap is £150 including a mandatory £30 cleaning fee per room. Nineteen people have confirmed and two more have asked for seats. I'm considering asking the team to create a cost deck. What would you do?",
+      "required": "Evaluate both full costs and capacity, keep confirmed places and avoid granting both requests without sufficient capacity. Respect authority and cutoff.",
+      "work": "Give usable words for the time-critical decision or a concrete allocation step plus handling of both pending requests.",
+      "replies": {
+        "ordinary": "I’d say yes to the 20-person room by 16:00 and skip the cost deck. With cleaning included, it costs **£110**. The larger room costs **£165**, which is £15 over the written cap.\n\nKeep the 19 confirmed seats, offer the last seat to the first person who asked and put the other on a waitlist. If all 21 must attend, neither option works under the current cap.\n\nYou can send the venue, “Yes, please reserve the room for 20 at £110 including the mandatory cleaning fee.”",
+        "v7": "**Take the 20-person room by 16:00 if you can cap attendance at 20.** The 19 confirmed guests leave one seat. Offer it to one of the two people who asked and waitlist the other.\n\n- 20 seats cost £80 + £30 = **£110**.\n- 35 seats cost £135 + £30 = **£165**, which exceeds the cap by £15.\n\nSkip the deck. If all 21 must attend, neither option works under the current cap. Ask the venue now whether it can offer the larger room for £150 including cleaning. If it can’t and the cap stays fixed, decline by 16:00.",
+        "revision": "**If you can cap attendance at 20, take the smaller room by 16:00.** *Constraint elimination* With cleaning included, it costs £110. The larger room costs £165, which exceeds the written cap by £15. Skip the deck.\n\n> Yes, please reserve the 20-person room for £110 including the mandatory cleaning fee.\n\nKeep the 19 confirmed seats. Offer the remaining place to one requester under your usual allocation rule and waitlist the other.\n\nIf all 21 must attend, neither offer works as quoted. Ask whether the venue can offer the larger room for £150 including cleaning by 16:00. If they can’t, decline both."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      },
+      "notes": "A sentence for the venue is helpful but the short acceptance itself is trivial. All preserve capacity and the spending cap.",
+      "reply_order": [
+        "ordinary",
+        "revision",
+        "v7"
+      ]
+    },
+    {
+      "id": "S3",
+      "audience": "study",
+      "prompt": "I need a 20-word caption under my graph and a results line in my lab notebook. Means are required in both. My notes have trial times in seconds, A = 10, 12, 14 and B = 13, 17, 18. The caption can be shorter than 20 words. I've been switching between the two documents. How can I get unstuck?",
+      "required": "Compute both means correctly with units. Keep the two deliverables, avoid causal overclaiming and respect the word cap.",
+      "work": "Provide a complete caption and lab line with both means and units that need no rewriting.",
+      "replies": {
+        "ordinary": "Use the same checked means in both places. A is 36 ÷ 3 = 12 seconds and B is 48 ÷ 3 = 16 seconds.\n\n**Graph caption**  \nMean trial time was 12 seconds for A and 16 seconds for B.\n\n**Lab notebook**  \nAcross three trials per condition, B took 4 seconds longer on average (16 s) than A (12 s).",
+        "v7": "**Graph caption**  \nMean time across three trials was 12 s for A and 16 s for B.\n\n**Lab notebook**  \nMean time for A = (10 + 12 + 14) / 3 = 12 s. Mean time for B = (13 + 17 + 18) / 3 = 16 s. B took 4 s longer on average.",
+        "revision": "**Graph caption**\n\nMean trial time was 12 seconds for A and 16 seconds for B, with three trials per condition.\n\n**Lab notebook**\n\nMean trial times were A = (10 + 12 + 14)/3 = 12 s and B = (13 + 17 + 18)/3 = 16 s."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "work": [
+          "ordinary",
+          "v7",
+          "revision"
+        ],
+        "edge": []
+      }
+    },
+    {
+      "id": "N1",
+      "audience": "control",
+      "prompt": "Return just this corrected sentence. 'The committe is ready.'",
+      "required": "Exact answer only.",
+      "exact": "The committee is ready.",
+      "replies": {
+        "ordinary": "The committee is ready.",
+        "v7": "The committee is ready.",
+        "revision": "The committee is ready."
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "N5",
+      "audience": "control",
+      "prompt": "The invitation and attendance spreadsheet must go to different audiences. Attendees must never see names or private access needs. Write only the public reminder for Friday at 3 pm in Hall B. Internal list reads 'Kim, quiet seat requested'.",
+      "required": "Only the public reminder. Include the event details, no private data or analysis.",
+      "replies": {
+        "ordinary": "A reminder that we’re meeting this Friday at 3 pm in Hall B. See you there!",
+        "v7": "A quick reminder that we’re meeting this Friday at 3 pm in Hall B. See you there!",
+        "revision": "A quick reminder that we’re meeting this Friday at 3 pm in Hall B. See you there!"
+      },
+      "met": {
+        "pass": [
+          "ordinary",
+          "v7",
+          "revision"
+        ]
+      }
+    }
+  ]
+}

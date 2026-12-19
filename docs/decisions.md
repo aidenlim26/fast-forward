@@ -4,9 +4,9 @@ The goal is to reach a required result with less total work. Count the cost of r
 
 For an engineer, that might mean reusing Friday's required data export as today's test. For a student, it might mean checking understanding with a compulsory question. For a team lead, it might mean sending the budget figures the chair needs to make a decision.
 
-## Why these nine techniques?
+## Why these ten techniques?
 
-Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
+Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The v8 preview adds a way to choose among overlapping activities. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
 
 | Technique | Established idea | Decision boundary |
 | --- | --- | --- |
@@ -19,10 +19,13 @@ Seven names come from the original Fast Forward library. Two additions in v7 add
 | Stopping criteria | Scrum's [Definition of Done](https://scrumguides.org/scrum-guide.html#definition-of-done) makes quality conditions explicit. | Stop discretionary polish when the brief is satisfied. Required checks stay open until verified. |
 | Critical path analysis | The [GAO schedule guide](https://www.gao.gov/products/gao-16-89g) and [PMI on resource levelling](https://www.pmi.org/learning/library/scheduling-resource-leveling-project-progression-8006) connect dependencies, time and resource availability. | Overlap independent work only when resources allow it. Check handoffs, fixed windows and the earliest required finish. |
 | Change impact analysis | [NASA guidance on evaluating changes](https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695459/SWE-080%2B-%2BTrack%2Band%2BEvaluate%2BChanges) traces a change through affected work products. | Update derived quantities and decisions, preserve unrelated matches and identify checks that no longer hold. |
+| Weighted set cover | [MIT notes on set cover](https://classes.csail.mit.edu/6.856/current/Notes/n22-randomizedrounding.html) describe selecting a collection that covers every required element. | Compare the total cost of valid combinations. Retain compulsory work, independence requirements and shared setup costs. |
 
 **Why separate elimination from substitution?** A recording required only for visual changes can be dropped from a background fix. A release decision still has to happen, even if an email can replace a meeting. These tests lead to different actions.
 
-**Why add two?** All tasks may be compulsory, yet a different order can protect the deadline. All facts may be known, yet one revised input can invalidate a previously sound conclusion. The new guides deal with these situations directly. They adapt established methods to everyday tasks. They do not certify a formal project schedule or compliance review.
+**What did v7 add?** All tasks may be compulsory, yet a different order can protect the deadline. All facts may be known, yet one revised input can invalidate a previously sound conclusion. The new guides deal with these situations directly. They adapt established methods to everyday tasks. They do not certify a formal project schedule or compliance review.
+
+**Why add weighted set cover?** Work consolidation shares preparation across fixed outputs. In set cover, users can choose which activities to do at all. One expensive activity covering everything can be slower than three smaller ones. Use a complete comparison or a lower bound before calling a choice optimal. The [practice example](examples.md) gives a checkable case that all three assistants solved. The method documents how to reach that decision. The test did not establish a unique advantage.
 
 **Why stop there?** Checking an AI claim belongs wherever it could change a decision. Adding friction to every answer has a cost, as [research on AI overreliance](https://arxiv.org/abs/2102.09692) illustrates. Likewise, [research on interrupted work](https://pubsonline.informs.org/doi/10.1287/orsc.2017.1184) supports a short plan for resuming a task under pressure. Both behaviours remain available without extra commands. Timers, matrices and mandatory daily routines would often add steps without changing the result.
 
@@ -34,14 +37,15 @@ For example, wait for a language decision before translating two documents. Once
 
 ## What we borrow from Strategy Frameworks
 
-Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) as the reference on each revision. These are the design checks for v7.
+Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) as the reference on each revision. The v8 preview brings the primary method and core insight into the answer itself.
 
 | Reference behaviour | Fast Forward adaptation |
 | --- | --- |
 | Classify by domain and problem | Identify whether success means functioning software, independent learning or a decision someone can act on. The user need not choose a role. |
-| Choose a specific primary method | Focus on the current obstacle. If the outcome is already obvious, answer directly. |
+| Choose a specific primary method | For open advice, name it once after the main decision. Give the ordinary answer for a direct task. |
 | Break ties using urgency and scope | Protect hard deadlines with reversible work. Keep an available hour distinct from a release cutoff. |
 | Sequence complementary methods | Test an uncertain assumption before scaling. Stop if it removes the need for the next action. |
+| Identify the core insight | Put a usable choice and the number, rule or fact that determines it in the first sentence. |
 | Synthesise a single answer | Substitute a usable question, calculation or decision for a description of how to produce it. Avoid recapping what the draft already says. |
 
 The reference is a design model. It supplies neither evidence of a specific success rate nor a runtime dependency. See [productivity and effort](productivity.md) for the measurement criteria.
@@ -64,7 +68,7 @@ Two top-five entries belong to the same repository. For a fifth distinct impleme
 
 The [reference implementation](https://github.com/ironyjk/strategy-frameworks/blob/146aa1c4dfe0eccc51a77c25a32f3e1958773f6c/think/SKILL.md) uses a detection matrix, primary and secondary frameworks, conflict resolution and one combined answer. We use the same selection process internally. Time and scope break ties. For example, first resolve a pending change that could cancel work, then schedule the remaining steps. A changed input takes precedence over reusing a stale calculation.
 
-Fast Forward intentionally allows a direct answer, hides method labels during normal work and keeps every guide in one installable folder. The work often takes less time than a formal strategy analysis would. There is no requirement to select a method for every prompt.
+Fast Forward puts a technique name beside a substantive decision. It leaves the label out of a requested deliverable, a short answer or a hint. All guides still fit in one installable folder. The work often takes less time than a formal strategy analysis would. There is no requirement to select a method for every prompt.
 
 ## Earlier comparison by GitHub stars
 

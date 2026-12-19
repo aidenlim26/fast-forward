@@ -45,8 +45,28 @@ We only care about total team time.
 
 **Look for** a decision you can use. The presenter saves ten hours, the facilitators spend ten extra hours, and the team loses the four hours of setup.
 
+## Overlapping practice
+
+```text
+Use Fast Forward. I need to practise graphs, evaluating sources,
+theory, counterexamples and conclusions once each.
+Q1 covers graphs, sources and theory in 14 minutes.
+Q2 covers theory, counterexamples and conclusions in 13.
+Q3 covers graphs and counterexamples in 8.
+Q4 covers sources and conclusions in 8.
+Q5 covers theory in 5.
+Q6 covers all five in 30. I have 45 minutes, including dinner.
+All are optional and unseen. Which should I do?
+```
+
+**Do Q3, Q4 and Q5. They cover all five skills in 21 minutes, leaving 24 for dinner.** *Weighted set cover*
+
+Q3 handles graphs and counterexamples, Q4 covers sources and conclusions, and Q5 adds theory. The only pair without Q6 that covers all five takes 27 minutes. A single long question would cost another nine minutes compared with the three shorter ones.
+
+This calculation assumes each skill needs one attempt and exercises can count towards several skills. A compulsory question stays in the plan. Finishing a problem does not prove mastery.
+
 ## When to skip the skill
 
 For a straightforward request such as “Correct the spelling of this sentence”, go straight to the request. When both steps are compulsory, a good answer may simply say to keep both.
 
-[Install options](install.md) · [Research and all nine techniques](productivity.md)
+[Install options](install.md) · [Research and all ten techniques](productivity.md)
