@@ -22,7 +22,7 @@ These distinctions matter in practice.
 
 These sources inform the design. None tested Fast Forward.
 
-## Ten ways to apply it today
+## Twelve ways to apply it today
 
 | Technique | An example of the work the answer should do |
 | --- | --- |
@@ -36,6 +36,8 @@ These sources inform the design. None tested Fast Forward.
 | Critical path analysis | A video is ready to upload. Start it before writing an independent reflection. If a teacher needs the file next, check whether they can open it directly or need you to hand it over. |
 | Change impact analysis | A workshop changes time. Recalculate when doors open and when the reminder goes out. Leave the venue’s fixed closing time alone. |
 | Weighted set cover | Three short questions cover all five required skills in 21 minutes. One question covering everything takes 30. Choose the shorter complete combination if the exercises are interchangeable. |
+| Worked-example fading | The first calculation is demonstrated with a fresh pair of values. You make the next comparison and check which quantity supplied the denominator. |
+| Task resumption | You verified the input before a call. Return to the exact join where the total first changed. Run the check and decide which table to inspect next. |
 
 ## What the 95% target means
 

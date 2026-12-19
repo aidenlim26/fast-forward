@@ -4,9 +4,9 @@ The goal is to reach a required result with less total work. Count the cost of r
 
 For an engineer, that might mean reusing Friday's required data export as today's test. For a student, it might mean checking understanding with a compulsory question. For a team lead, it might mean sending the budget figures the chair needs to make a decision.
 
-## Why these ten techniques?
+## Why these twelve techniques?
 
-Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The v8 preview adds a way to choose among overlapping activities. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
+Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The preview added a way to choose among overlapping activities. Version 13 addresses starting unfamiliar work and resuming interrupted work. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
 
 | Technique | Established idea | Decision boundary |
 | --- | --- | --- |
@@ -20,6 +20,10 @@ Seven names come from the original Fast Forward library. Two additions in v7 add
 | Critical path analysis | The [GAO schedule guide](https://www.gao.gov/products/gao-16-89g) and [PMI on resource levelling](https://www.pmi.org/learning/library/scheduling-resource-leveling-project-progression-8006) connect dependencies, time and resource availability. | Overlap independent work only when resources allow it. Check handoffs, fixed windows and the earliest required finish. |
 | Change impact analysis | [NASA guidance on evaluating changes](https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695459/SWE-080%2B-%2BTrack%2Band%2BEvaluate%2BChanges) traces a change through affected work products. | Update derived quantities and decisions, preserve unrelated matches and identify checks that no longer hold. |
 | Weighted set cover | [MIT notes on set cover](https://classes.csail.mit.edu/6.856/current/Notes/n22-randomizedrounding.html) describe selecting a collection that covers every required element. | Compare the total cost of valid combinations. Retain compulsory work, independence requirements and shared setup costs. |
+| Worked-example fading | The [Institute of Education Sciences practice guide](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf#page=20) recommends alternating worked solutions with independent problems. | Offer a parallel example when needed. Leave the next judgement to the learner. A request for unaided practice takes precedence. |
+| Task resumption | [Leroy and Glomb](https://pubsonline.informs.org/doi/10.1287/orsc.2017.1184) studied short ready-to-resume plans at interruptions. | Leave a specific restart point before leaving. On return, act on it. Check what has changed first. |
+
+[Research on implementation intentions](https://www.tandfonline.com/doi/abs/10.1080/10463283.2024.2334563) suggests tying a response to a concrete cue. In this skill that means giving a useful next step for an actual event, such as “If the query returns no matches, check for missing keys”. This is a design hypothesis. The research did not test Fast Forward.
 
 **Why separate elimination from substitution?** A recording required only for visual changes can be dropped from a background fix. A release decision still has to happen, even if an email can replace a meeting. These tests lead to different actions.
 
@@ -37,7 +41,7 @@ For example, wait for a language decision before translating two documents. Once
 
 ## What we borrow from Strategy Frameworks
 
-Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) as the reference on each revision. The v8 preview brings the primary method and core insight into the answer itself.
+Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) as the reference on each revision. The original preview brought the primary method and core insight into the answer itself.
 
 | Reference behaviour | Fast Forward adaptation |
 | --- | --- |

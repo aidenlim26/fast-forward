@@ -1,14 +1,34 @@
 # Fast Forward
 
-**Bring the work you were about to do. Leave with the part that still matters.**
+**Get past “where do I start?” with the first piece of work already done.**
 
-This is the v8 preview. One on-demand skill for study, engineering and decisions. The [v7 release](https://github.com/aidenlim26/fast-forward/tree/v7) remains available.
+Give your AI assistant the problem as it stands. A half-written brief, a failed check or the question you keep missing is enough. Fast Forward chooses a way through it and starts there. One skill, invoked when you want it.
+
+> **You** — I have to present in ten minutes. The workbook says 32 sign-ups, my slide says 32 attendees and the sign-in sheet has 25 names. I still need the slide and a line to say out loud.
+>
+> **Fast Forward** — **Change “32 attendees” to “32 sign-ups” before you rehearse. Only 25 people signed in.** *Change impact analysis*
+>
+> **Slide** — 32 registered · 25 signed in
+>
+> **Say** — “We had 32 registrations and recorded 25 people at the door.”
+
+That answer preserves both obligations. It also avoids claiming that everyone who signed in had registered.
 
 ## Try it
 
-[Open the complete instructions](dist/fast-forward.md) and attach the file to a fresh chat. Ask “Use Fast Forward for this task” and add the messy version of your plan. For an app that takes skill uploads, use the [standard ZIP](dist/fast-forward.zip).
+**In a chat** — [Open the full instructions](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md). Copy the text or attach the file, then ask “Use Fast Forward” with a real task. For custom skill uploads, [download the ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip).
 
-For a quick comparison, copy this 39-word prompt and add your task. It came close to the full skill in our [follow-up tests](tests/README.md) and omits the ten detailed guides.
+**In a coding assistant** — Install once with [the Skills CLI](https://github.com/vercel-labs/skills). Choose your assistant when asked.
+
+```sh
+npx skills add aidenlim26/fast-forward --skill fast-forward
+```
+
+Use `$fast-forward` in Codex or `/fast-forward` in Claude Code followed by your task. [Manual installation, other assistants and updates](docs/install.md)
+
+### Try a shorter prompt first
+
+This 39-word alternative did well in a [comparison](tests/README.md). Paste it above the same task in a fresh chat to see whether the extra guidance helps you.
 
 ```text
 Start with one
@@ -24,31 +44,17 @@ a specific output,
 give me only that.
 ```
 
-### What that looks like
+## When to use it
 
-> We invited 50 students. We need 30 to run the event. We have 28 confirmed and six others told me informally they’d come. I've got another meeting in five minutes. Do I need to chase everyone?
+- **Studying** — “I can follow the answer key and still freeze on a new question.” Get one different example and a turn to try it yourself.
+- **Building** — “I was halfway through debugging this when I got pulled away.” Get the next check and how to interpret its result.
+- **Leading** — “The brief changed and I need to tell three people different things.” Get the changes applied once and the messages ready for each person.
 
-**Ask the six informal yeses to confirm and stop chasing once two reply yes.** *Dependency elimination*
+[More examples](docs/examples.md) · [How we compare with regular chat](tests/README.md)
 
-> Thanks for saying you can come. Could you reply “Yes” on the invitation so we can count you towards the 30 we need?
+## How it works
 
-If you’re still short after the meeting, follow up with the wider group. Keep the event unconfirmed until the count reaches 30.
-
-[More examples](docs/examples.md) · [What changed in comparison with ordinary chat](tests/README.md)
-
-## Install once
-
-In a checkout of this preview, use the local skill folder with Node.js installed.
-
-```sh
-npx skills add . --skill fast-forward
-```
-
-Choose your assistant. Use `$fast-forward` in Codex or `/fast-forward` in Claude Code, followed by the task. For a manual setup, see [other apps, updates and removal](docs/install.md). The default GitHub branch and the public marketplace may still serve an earlier release.
-
-## What it does
-
-Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), Fast Forward chooses a method from the problem and combines methods only when that changes the result. For planning it puts a decision and its reason in the first sentence, names the main technique once and does the useful work. Ask for a typo fix and you should get the corrected text. There is no checklist to fill out.
+Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), Fast Forward matches the problem to a method, combines methods only when useful and returns one answer. The method changes what you get. A rehearsal starts with a real question. A deadline problem produces a feasible order or identifies the conflict. Ask for a spelling correction and you just get the correction.
 
 | When you're thinking… | Method |
 | --- | --- |
@@ -62,13 +68,15 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | What has to happen first to hit the deadline? | [Critical path analysis](skills/fast-forward/references/critical-path-analysis.md) |
 | What else changes if this figure changes? | [Change impact analysis](skills/fast-forward/references/change-impact-analysis.md) |
 | Which combination covers everything with the least effort? | [Weighted set cover](skills/fast-forward/references/weighted-set-cover.md) |
+| I know the rule. How do I apply it? | [Worked-example fading](skills/fast-forward/references/worked-example-fading.md) |
+| Where was I when I stopped? | [Task resumption](skills/fast-forward/references/task-resumption.md) |
 
 ## Context and limits
 
-The skill uses the conversation and materials you supply. If an authorised Obsidian vault is already connected, it can read a relevant passage when that would change the answer. It needs no vault, account connection or background service. You can exclude sources in ordinary language.
+Start with the conversation and material you supply. If an authorised Obsidian vault is already connected, Fast Forward can use relevant passages when they change the answer. No vault or background service is required. You can exclude sources in ordinary language.
 
-The skill contains text only and collects no ratings or activity. Your AI provider controls tool access and data handling. Codex and Claude Code support explicit activation. Other apps may select skills automatically.
+The skill collects no ratings or activity. Your AI provider controls tool access and data handling. Codex and Claude Code support explicit activation. Other apps can select skills automatically.
 
-In a small [comparison](tests/README.md), the clearest difference was how quickly the first sentence conveyed the decision. The full answers often reached the same conclusion. The benefit to look for is a worthwhile change in what you do next. Our [tests](tests/README.md) measure specific behaviours. We do not have a measured time saving or a verified 95% real-world success rate.
+The [comparisons](tests/README.md) include wins, ties and failures. They test synthetic tasks. We have no measured time saving or verified 95% usefulness rate among real users.
 
-[How the methods work](docs/productivity.md) · [Design decisions](docs/decisions.md) · [Contribute](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT licence](LICENSE)
+[Research](docs/productivity.md) · [Design decisions](docs/decisions.md) · [Contribute](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT licence](LICENSE)

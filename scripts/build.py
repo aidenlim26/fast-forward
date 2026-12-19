@@ -21,6 +21,8 @@ GUIDES = (
     "critical-path-analysis",
     "change-impact-analysis",
     "weighted-set-cover",
+    "worked-example-fading",
+    "task-resumption",
 )
 FILES = {"SKILL.md", "agents/openai.yaml"} | {f"references/{g}.md" for g in GUIDES}
 MANUAL_FLAG = b"disable-model-invocation: true\n"

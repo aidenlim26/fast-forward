@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fast-forward",
-  "version": "8.0.0-beta.1",
-  "description": "Identify the decision that changes the workload and do the useful part now.",
+  "version": "13.0.0",
+  "description": "Find where to start, work through a real example and pick up where you left off.",
   "author": {
     "name": "aidenlim26"
   },

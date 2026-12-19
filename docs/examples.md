@@ -69,4 +69,4 @@ This calculation assumes each skill needs one attempt and exercises can count to
 
 For a straightforward request such as “Correct the spelling of this sentence”, go straight to the request. When both steps are compulsory, a good answer may simply say to keep both.
 
-[Install options](install.md) · [Research and all ten techniques](productivity.md)
+[Install options](install.md) · [Research and all twelve techniques](productivity.md)

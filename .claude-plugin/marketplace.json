@@ -10,8 +10,8 @@
     {
       "name": "fast-forward",
       "source": "./",
-      "description": "Identify the decision that changes the workload and do the useful part now.",
-      "version": "8.0.0-beta.1",
+      "description": "Find where to start, work through a real example and pick up where you left off.",
+      "version": "13.0.0",
       "license": "MIT",
       "strict": false,
       "skills": [

@@ -26,6 +26,8 @@ TECHNIQUES = (
     "Critical path analysis",
     "Change impact analysis",
     "Weighted set cover",
+    "Worked-example fading",
+    "Task resumption",
 )
 GUIDES = {p.name for p in (SKILL / "references").glob("*.md")}
 

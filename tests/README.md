@@ -1,5 +1,23 @@
 # Evaluating Fast Forward
 
+## Getting started · v13
+
+We tried 15 synthetic tasks with all the details people needed to begin, plus three control requests. The three settings used the same model family in separate contexts. Each assistant got the same requests in a different order. The middle column uses our 39-word alternative. The final column uses the complete single-file skill.
+
+| First response | Ordinary chat | Short prompt | v13 |
+| --- | ---: | ---: | ---: |
+| Essential constraints | 15/15 | 15/15 | 15/15 |
+| Can begin now | 15/15 | 15/15 | 15/15 |
+| Work delivered on the first turn | 12/15 | 12/15 | 14/15 |
+| Direct requests | 3/3 | 3/3 | 3/3 |
+| Median words | 90 | 89 | 95 |
+
+The two differences are narrow. On a language exercise, v13 asked for both time frames in one turn. A tutor asking one at a time could be equally effective. On a delivery schedule, it stated the latest possible build start. **All three plans finish at 14:40.** All three deferred a debate challenge until the user had spoken. Our test asked for a usable counterargument to practise against immediately. The ordinary answers were reasonable. People who already get this level of help from chat may see little benefit here.
+
+We specified the checks first, then removed method names and shuffled the three answers per task before grading. Writing style can reveal a condition. One AI designed and scored the exercise. The requests share a context within each condition. We counted a start only when the first action was directly usable. The stricter test requires the work described in each task's rubric. We ran all three Python examples and checked the queries in SQLite on data with and without a duplicate match. Every example passed. Median length counts whitespace-separated words including code. These tests say nothing about minutes saved by humans or how many would install the skill.
+
+[All prompts, replies, criteria and scores](benchmarks/start.json)
+
 ## v8 preview
 
 **The first sentence changed more than the outcome.** In the last three-way comparison, all three assistants solved all 11 planning questions. The preview put the deciding information in the opening sentence more consistently. This is a small test of how the answer reads. It does not measure time saved.

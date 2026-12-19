@@ -1,6 +1,22 @@
 # Changes
 
-## v8 preview · 19 December 2026
+## [v13](https://github.com/aidenlim26/fast-forward/tree/v13) · 19 December 2026
+
+- Start or resume a concrete piece of work while keeping every commitment. A learner can try the next judgement independently. A returning user can continue from the last verified result.
+- Added worked-example fading and task resumption to the same on-demand skill.
+- Restored repository installation and stable plugin metadata. Replace the entire skill on upgrade to include all twelve guides.
+
+## Preview history · 19 December 2026
+
+The five earlier commits are preserved as development snapshots. The original experiments refer to the whole series as the “v8 preview”. The early manifests still carry their build-time versions. Use the current package for installation.
+
+| Tag | Change |
+| --- | --- |
+| [v12](https://github.com/aidenlim26/fast-forward/tree/v12) | Preview packaging and comparisons with the shorter prompt |
+| [v11](https://github.com/aidenlim26/fast-forward/tree/v11) | Keep restricted figures and indirect clues out of drafts |
+| [v10](https://github.com/aidenlim26/fast-forward/tree/v10) | Put the actionable decision in the first sentence |
+| [v9](https://github.com/aidenlim26/fast-forward/tree/v9) | Reconstruct requirements and compare overlapping choices |
+| [v8](https://github.com/aidenlim26/fast-forward/tree/v8) | Show the method behind the decision |
 
 - Reconstruct the work that remains from the acceptance conditions. Lead with the decision and its reason on open planning requests.
 - Name the main technique once when it explains a decision. Preserve clean drafts, short answers and unaided practice.
