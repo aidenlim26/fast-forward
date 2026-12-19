@@ -4,16 +4,23 @@
 
 ## Try it
 
-Copy this short preview into an AI chat and add a real task underneath. No installation needed.
+Copy this preview into an AI chat. Add your task underneath. No installation needed.
 
 ```text
-Help me finish this with less work.
-Keep every real requirement. Reuse what's done.
-If a fact changed, trace what else it affects.
-If time is tight, overlap only independent work.
-Count setup, review and work I pass to others.
-If I’m practising, let me try before you explain.
-Do the useful part now. Skip unnecessary advice.
+Help me finish with
+less effort. Keep
+all requirements.
+Reuse what's done.
+If a fact changed,
+trace its effects.
+Find steps that can
+run in parallel.
+Count setup, review
+and work passed on.
+If I'm practising,
+let me try first.
+Otherwise, give me
+the result first.
 ```
 
 **Want the full skill?** [Open the single file](dist/fast-forward.md) and copy its raw text or attach it to a compatible chat. Ask “Use Fast Forward for this task” and add your request. You can also [download the ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip) for an app that accepts skill uploads.

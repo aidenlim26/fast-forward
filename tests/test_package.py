@@ -122,6 +122,15 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(entry["skills"], ["./skills/fast-forward"])
         self.assertTrue((ROOT / entry["skills"][0] / "SKILL.md").is_file())
 
+    def test_no_install_preview_fits_a_phone(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        # The launch link goes to this heading. GitHub reserves space for Copy.
+        section = readme.split("\n## Try it\n", 1)[1].split("\n## ", 1)[0]
+        prompt = section.split("```text\n", 1)[1].split("\n```", 1)[0]
+        self.assertTrue(prompt.strip())
+        for line in prompt.splitlines():
+            self.assertLessEqual(len(line), 19, f"Wrap the mobile preview line: {line}")
+
     def test_documentation_links(self) -> None:
         pages = [
             ROOT / "README.md",
