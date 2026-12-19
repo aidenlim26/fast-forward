@@ -4,6 +4,20 @@ Use the bundled calculator when an intuitive ordering or selection could cost ti
 
 If Python 3.10+ is available, run `python3 -I -B <skill>/scripts/solve.py`. Pass a single JSON object via standard input as data, keeping shell syntax separate. It reads no other input and writes only a result on standard output or a diagnostic on standard error. Use short unique task names. Do not put secrets or unnecessary personal information in the data.
 
+## Check a changing quantity · switch
+
+Compare 2–8 mutually exclusive ways to handle the same whole quantity. Use this for a one-off choice where costs jump at capacity or batch boundaries. Give low, high and now on one scale (0 to 1,000,000 inclusive, at most 5,000 values). The options must be equally acceptable at any quantity they serve. Use integer costs in one common unit, such as minutes or cents.
+
+```json
+{"kind":"switch","low":1,"high":10,"now":5,"options":[{"name":"Singles","each":3},{"name":"Packs of five","batch":5,"per_batch":12}]}
+```
+
+Total cost is `fixed + each × quantity + per_batch × ceil(quantity / batch)`. Supply at least one charge, even for zero. The other charges default to zero. Supply `batch` and `per_batch` together. Batch size must be positive. A fixed charge applies even at zero. All inputs for an option are whole numbers from 0 to 1,000,000. Use inclusive `min` and `max` on an option to limit availability. A single optional top-level `limit` excludes costs above it.
+
+The result gives feasible `now_costs`, every contiguous range with the same cheapest options and two separate lists. `feasible_throughout` includes options that work everywhere. `best_throughout` identifies those always at least tied for best. An empty winner list means no option works at those quantities. Here, five singles cost 15 versus one pack at 12. At six, singles cost 18 versus two packs at 24. At eight the options tie again. If the decision is binding now, do not assume a switch remains possible.
+
+Check the actual terms. This model cannot mix options, waive a fee at a subtotal or represent arbitrary changes in price. For those, check the full rule separately. Never substitute this simpler model.
+
 ## Choose activities · cover
 
 Use up to 16 simultaneous choices for **serial effort** measured in whole minutes. Give every required outcome a minimum count. An option contributes at most one attempt to each outcome it covers. All selected options must be eligible. A named setup is paid once across options. Any pair listed in `excludes` cannot be selected together, in either order. Keep compulsory work even if covered elsewhere. If the person has already done a required task and it counts, keep it at zero remaining minutes. Do not double-count shared evidence.

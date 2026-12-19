@@ -24,6 +24,7 @@ GUIDES = (
     "worked-example-fading",
     "task-resumption",
     "standard-work",
+    "sensitivity-analysis",
 )
 WORKSHEETS = {
     "references/worksheets.md",
@@ -108,12 +109,12 @@ def single_file(content: dict[str, bytes]) -> bytes:
     )
     if body.count("`references/solve.md`") != 1:
         raise ValueError("Missing route calculator guide")
-    first = body.index("When timing or coverage is tight,")
+    first = body.index("For tight schedules, overlapping choices")
     body = (
         body[:first]
         + (
             "For competing plans, compare complete combinations including shared setup, "
-            "required repetitions, scarce resources and availability. Use calculation tools "
+            "required repetitions, scarce resources, changing quantities and availability. Use calculation tools "
             "if available. Check the plan against the brief before claiming a minimum.\n\n"
         )
         + body[body.index("## Get the person", first) :]

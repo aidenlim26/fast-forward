@@ -93,8 +93,9 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | I know the rule. How do I apply it? | [Worked-example fading](skills/fast-forward/references/worked-example-fading.md) |
 | Where was I when I stopped? | [Task resumption](skills/fast-forward/references/task-resumption.md) |
 | How do I avoid rebuilding this every week? | [Standard work](skills/fast-forward/references/standard-work.md) |
+| What can I decide before the numbers are final? | [Sensitivity analysis](skills/fast-forward/references/sensitivity-analysis.md) |
 
-Where local calculations are available, the [plan checker](skills/fast-forward/references/solve.md) compares up to nine required tasks or sixteen overlapping activities. It distinguishes a late finish from a missed review window. [See the actual comparisons](tests/README.md).
+Where local calculations are available, the [plan checker](skills/fast-forward/references/solve.md) compares up to nine required tasks or sixteen overlapping activities. It also checks which choice wins at each possible group size, even when costs jump in batches. [See the actual comparisons](tests/README.md).
 
 ## Context and limits
 

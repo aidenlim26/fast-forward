@@ -204,6 +204,158 @@ class ExactRoutes(unittest.TestCase):
                 lengths[arm] += len(reply.split())
         self.assertEqual(lengths, {"chat": 828, "prompt": 806, "skill": 923})
 
+    def test_recorded_decisions_and_exact_controls(self) -> None:
+        report = json.loads(
+            (ROOT / "tests/benchmarks/decisions.json").read_text(encoding="utf-8")
+        )
+        rows = report["cases"]
+        self.assertEqual(
+            (len(rows), sum(row["next"] is not None for row in rows.values())), (12, 6)
+        )
+        for name, row in rows.items():
+            self.assertCountEqual(row["order"], report["conditions"])
+            self.assertCountEqual(row["answers"], row["order"])
+            self.assertEqual(len(row["grades"]), len(row["order"]))
+            for arm, grade in zip(row["order"], row["grades"]):
+                reply = row["answers"][arm]
+                self.assertTrue(reply.strip())
+                if name in {"W6E", "A4Z"}:
+                    self.assertEqual(
+                        reply, {"W6E": "bell lights curtain", "A4Z": "BX-0094-K"}[name]
+                    )
+                self.assertTrue(grade["current"])
+                self.assertIs(grade["later"], True if row["next"] else None)
+
+    def test_switches_ties_and_an_unavailable_option(self) -> None:
+        request = {
+            "kind": "switch",
+            "low": 1,
+            "high": 12,
+            "now": 5,
+            "options": [
+                {"name": "Singles", "each": 3},
+                {"name": "Packs", "batch": 5, "per_batch": 12, "max": 10},
+            ],
+            "limit": 30,
+        }
+        result = self.run_solver(request)
+        self.assertEqual(result["now_costs"], {"Singles": 15, "Packs": 12})
+        self.assertEqual(result["feasible_throughout"], [])
+        self.assertEqual(result["best_throughout"], [])
+        self.assertEqual(
+            result["ranges"],
+            [
+                {"from": 1, "to": 3, "best": ["Singles"]},
+                {"from": 4, "to": 4, "best": ["Singles", "Packs"]},
+                {"from": 5, "to": 5, "best": ["Packs"]},
+                {"from": 6, "to": 7, "best": ["Singles"]},
+                {"from": 8, "to": 8, "best": ["Singles", "Packs"]},
+                {"from": 9, "to": 10, "best": ["Packs"]},
+                {"from": 11, "to": 12, "best": []},
+            ],
+        )
+
+    def test_switch_range_matches_all_inputs(self) -> None:
+        rng = random.Random(5274)
+        for _ in range(36):
+            offers: list[dict[str, Any]] = [
+                {
+                    "name": name,
+                    "fixed": rng.randrange(7),
+                    "each": rng.randrange(6),
+                    "batch": rng.randrange(1, 12),
+                    "per_batch": rng.randrange(16),
+                    "min": rng.randrange(3),
+                    "max": rng.randrange(30, 51),
+                }
+                for name in ("A", "B", "C")
+            ]
+            request: dict[str, Any] = {
+                "kind": "switch",
+                "low": 0,
+                "high": 40,
+                "now": rng.randrange(41),
+                "options": offers,
+                "limit": rng.randrange(45, 300),
+            }
+            result = self.run_solver(request)
+            expected = []
+            feasible = {"A", "B", "C"}
+            always = {"A", "B", "C"}
+            for n in range(41):
+                costs = {}
+                for row in offers:
+                    blocks = len(range(0, n, int(row["batch"])))
+                    amount = (
+                        int(row["fixed"])
+                        + int(row["each"]) * n
+                        + blocks * int(row["per_batch"])
+                    )
+                    if int(row["min"]) <= n <= int(row["max"]) and amount <= int(
+                        request["limit"]
+                    ):
+                        costs[str(row["name"])] = amount
+                if n == request["now"]:
+                    self.assertEqual(result["now_costs"], costs)
+                names = [k for k, v in costs.items() if v == min(costs.values())]
+                expected.append((n, names))
+                feasible.intersection_update(costs)
+                always.intersection_update(names)
+            self.assertEqual(result["feasible_throughout"], sorted(feasible))
+            self.assertEqual(result["best_throughout"], sorted(always))
+            actual = [
+                (n, r["best"])
+                for r in result["ranges"]
+                for n in range(r["from"], r["to"] + 1)
+            ]
+            self.assertEqual(actual, expected)
+            for a, b in zip(result["ranges"], result["ranges"][1:]):
+                self.assertNotEqual(a["best"], b["best"])
+
+    def test_only_one_option_works_before_the_count_is_known(self) -> None:
+        d = {
+            "kind": "switch",
+            "low": 5,
+            "high": 8,
+            "now": 5,
+            "options": [
+                {"name": "Room", "fixed": 100},
+                {"name": "Booth", "fixed": 10, "max": 5},
+            ],
+        }
+        result = self.run_solver(d)
+        self.assertEqual(result["feasible_throughout"], ["Room"])
+        self.assertEqual(result["best_throughout"], [])
+        d["options"] = [{"name": "Room", "fixed": 100}, {"name": "Booth", "fixed": 110}]
+        self.assertEqual(self.run_solver(d)["best_throughout"], ["Room"])
+
+    def test_reject_unsupported_switch_inputs(self) -> None:
+        base = {"kind": "switch", "low": 0, "high": 6, "now": 3}
+        offers = [{"name": "A", "each": 3}, {"name": "B", "fixed": 5}]
+        for patch in (
+            {"now": 7},
+            {"low": 7},
+            {"high": 5001},
+            {"now": True},
+            {"limit": -1},
+            {"options": offers[:1]},
+            {"options": offers * 5},
+        ):
+            self.run_solver({**base, "options": offers, **patch}, False)
+        for change in (
+            {"name": "a"},
+            {"batch": 0, "per_batch": 1},
+            {"batch": 2},
+            {"per_batch": 2},
+            {"each": -1},
+            {"fixed": 2.5},
+            {"min": 10, "max": 9},
+            {"unknown": True},
+        ):
+            self.run_solver(
+                {**base, "options": [offers[0], {**offers[1], **change}]}, False
+            )
+
     def test_malformed_unknown_or_oversized_inputs(self) -> None:
         tasks = [{"name": "A", "minutes": 8}]
         plan = {"kind": "order", "start": "07:30", "due": "09:00", "tasks": tasks}

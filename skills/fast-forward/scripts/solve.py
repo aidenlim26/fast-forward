@@ -1,4 +1,4 @@
-"""Check a small choice of activities or the order of required work. JSON in, JSON out."""
+"""Check activity selection, task order or a decision over a range of demand. JSON in, JSON out."""
 
 import json
 import re
@@ -289,16 +289,81 @@ def timeline(
     }
 
 
+def switching(data: Row) -> Row:
+    """Sweep whole quantities. A winning choice can switch back at a batch boundary."""
+    fields(data, "kind low high now options", "limit")
+    low = count(data["low"])
+    high = count(data["high"], low, min(low + 4999, 1_000_000))
+    now = count(data["now"], low, high)
+    limit = count(data["limit"], high=10**13) if "limit" in data else None
+    names = named_rows(data["options"], 8)
+    require(len(names) >= 2, "Compare at least two alternatives")
+    offers = []
+    for name, option in zip(names, data["options"]):
+        fields(option, "name", "fixed each batch per_batch min max")
+        require(
+            ("batch" in option) == ("per_batch" in option),
+            "Provide both batch size and cost per batch",
+        )
+        require(
+            option.keys() & {"fixed", "each", "per_batch"},
+            "Specify the cost, including zero",
+        )
+        minimum = count(option.get("min", 0))
+        maximum = count(option.get("max", 1_000_000), minimum)
+        offers.append(
+            (
+                name,
+                minimum,
+                maximum,
+                count(option.get("fixed", 0)),
+                count(option.get("each", 0)),
+                count(option.get("batch", 1), 1),
+                count(option.get("per_batch", 0)),
+            )
+        )
+    feasible = set(names)
+    always = set(names)
+    ranges: list[Row] = []
+    current: dict[str, int] = {}
+    for n in range(low, high + 1):
+        costs: dict[str, int] = {}
+        for name, start, end, fixed, each, batch, per_batch in offers:
+            if start <= n <= end:
+                cost = fixed + each * n + per_batch * ((n + batch - 1) // batch)
+                if limit is None or cost <= limit:
+                    costs[name] = cost
+        if n == now:
+            current = costs
+        least = min(costs.values(), default=None)
+        winners = [key for key, value in costs.items() if value == least]
+        feasible.intersection_update(costs)
+        always.intersection_update(winners)
+        if ranges and winners == ranges[-1]["best"]:
+            ranges[-1]["to"] = n
+        else:
+            ranges.append({"from": n, "to": n, "best": winners})
+    return {
+        "now_costs": current,
+        "ranges": ranges,
+        "feasible_throughout": [k for k in names if k in feasible],
+        "best_throughout": [k for k in names if k in always],
+    }
+
+
 def main() -> None:
     try:
         raw = sys.stdin.buffer.read(LIMIT + 1)
         require(len(raw) <= LIMIT, "Input exceeds 128 KiB")
         request = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+        solvers = {"cover": cover, "order": order, "switch": switching}
         require(
-            isinstance(request, dict) and request.get("kind") in ("order", "cover"),
-            "Use order or cover",
+            isinstance(request, dict)
+            and isinstance(request.get("kind"), str)
+            and request["kind"] in solvers,
+            "Use order, cover or switch",
         )
-        result = cover(request) if request["kind"] == "cover" else order(request)
+        result = solvers[request["kind"]](request)
         print(json.dumps(result, ensure_ascii=True))
     except (ValueError, UnicodeError, RecursionError) as error:
         print(f"Cannot solve: {error}", file=sys.stderr)

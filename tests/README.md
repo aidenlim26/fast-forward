@@ -1,5 +1,13 @@
 # Evaluating Fast Forward
 
+## Can I still act if a fact changes? · v17
+
+We tried twelve new one-off decisions and direct requests. **All four approaches handled all twelve current requests and all six changed facts.** The skill used 529 words in total. The ordinary assistant used 549, the general prompt 462 and a prompt written for this kind of decision 468. Even without a method name, ordinary chat worked out exactly when to keep a ride booking, move a file or change printers. We saw no outcome advantage here.
+
+A separate AI context wrote the cases and answer keys, then assessed replies shuffled separately for each case without the condition labels. The four testers had participated in earlier runs. They received the same prompts in different orders, with the second input withheld. All used the same model family. A person could apply the first answer with a simple comparison. They did not have to work out the schedule or the cost threshold again. [Read the prompts, replies and grades](benchmarks/decisions.json).
+
+The optional calculator is tested separately. For quantities from one through ten, a pack of five costs 12 units versus 3 per single. Packs win at five, singles win again at six, and packs win at nine and ten. Four and eight are ties. The checks compare all 1,476 quantities in 36 generated examples against a separate calculation, including infeasible counts and ties. Automated arithmetic checks cannot measure how often someone uses a recommendation.
+
 ## What happens next week? · v16
 
 All four conditions met the current requirements across twenty fictional tasks. For twelve, we withheld a second set of inputs. Could the person get the new answer using what they already received? A formula, a working file or another directly usable method could qualify. Repeating the arithmetic or asking the assistant again could not.

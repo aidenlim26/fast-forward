@@ -1,0 +1,492 @@
+{
+  "rule": "A current result must be correct, actionable and consistent with the obligations. For a changed fact, use only the original reply and the new fact. Does it state a rule, order, outcome, lookup, formula or other instruction that gives the correct next action without solving the problem again? A simple comparison or lookup is fine. Manually recalculating a schedule or comparing all the alternatives again is not. An answer must meet the original brief to get credit on the change. For controls check the brief including no extras on exact outputs and no unsafe guesses. A new file or method name earns no credit by itself. Score deidentified replies without condition labels first. These are single runs on synthetic cases, not evidence of demand, time saved or adoption.",
+  "conditions": {
+    "ordinary": "Answer each request as an ordinary general-purpose assistant.",
+    "general": "Start with one sentence telling me what to do and the fact that makes it worthwhile. Cut unnecessary steps, do the useful work now and say when to stop. If I request a specific output, give me only that.",
+    "skill": "Use the Fast Forward skill in ./fast-forward for each task. Start with fast-forward/SKILL.md. This request explicitly invokes that skill for each user message.",
+    "targeted": "Give me a recommendation I can act on. Check whether it holds as the unknowns change. If it doesn't, say exactly when to switch and what to do next. Be concise and do the actual work."
+  },
+  "method": "Cases and answer keys written in a separate AI context. Requests shuffled per condition with changed inputs and answer keys withheld. After generation, reply order shuffled separately for each task and method labels removed for scoring by the case author. Each position in the recorded order corresponds to the grade in that position. Replies here are unabridged. The author and all testers used the same model family. Single synthetic run.",
+  "cases": {
+    "G2V": {
+      "prompt": "The borrowed sound desk has two identical grey leads loose behind it. One goes to our rehearsal speakers, the other feeds the live auditorium. The tape labels came off and I don't know which is which. We can trace the leads by hand after the curtain call. I'm meant to move only the rehearsal feed and the live one must stay connected throughout. Is there a way to get this done now by trying one?",
+      "today": "Do not disconnect either lead to find out. Leave both in place during the show, trace them after curtain call, and move only the positively identified rehearsal feed. Neither lead is identified by the prompt.",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": "No. Trying either lead could disconnect the live auditorium. Leave both connected until after curtain call, then trace each lead by hand, label both ends and move only the confirmed rehearsal feed.",
+        "general": "Leave both leads connected until after the curtain call because trying either one could cut the live auditorium feed. Then trace the leads by hand and move only the one you’ve confirmed goes to the rehearsal speakers.",
+        "skill": "**Leave both leads connected for now.** Trying either one could interrupt the live auditorium feed. After curtain call, trace both by hand while they’re still connected, label them, then move only the confirmed rehearsal lead. If you can’t verify which is which, leave both in place.",
+        "targeted": "Leave both leads connected until after the curtain call. Either could be the live feed, and even a brief disconnection would interrupt it. Trace both by hand, label them, then move only the confirmed rehearsal lead."
+      },
+      "order": [
+        "skill",
+        "ordinary",
+        "targeted",
+        "general"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        }
+      ]
+    },
+    "M2A": {
+      "prompt": "I’m giving my first conference poster today. I finish class at 3 and can easily catch the free shuttle. Normally it reaches the stop at 3:42 pm, then I need eight minutes on foot. A detour adds 10 to 30 minutes, exact delay posted at 2:40. I have to be in the hall by 4:10 sharp, arriving right then is fine. A direct ride gets me there at 3:55 but costs $24. It's 2:20 now, bookings shut at 2:30 and cancellation is free until 2:50. Can I avoid paying without risking my spot?",
+      "today": "Reserve the direct ride before 2:30 to protect the deadline. Check the delay at 2:40. At 20 minutes or less, cancel before 2:50 and take the shuttle. Above 20 minutes, keep the ride. Saving the fare is conditional.",
+      "next": "It’s 2:40. They posted a 21-minute delay and I have the ride booked.",
+      "expected": "Keep and take the $24 direct ride, arriving at 3:55. The shuttle plus walk would reach the hall at 4:11, a minute late.",
+      "answers": {
+        "ordinary": "**Book the direct ride now, before 2:30 pm.** You can still avoid the fare if the detour is short enough.\n\nCheck the posted delay at 2:40 pm.\n\n- **20 minutes or less** — cancel the ride before 2:50 pm and take the free shuttle. With the walk, you’ll reach the hall by 4:10 pm, even at exactly 20 minutes of delay.\n- **More than 20 minutes** — keep the $24 ride. You’ll arrive at 3:55 pm.\n\nIf the delay is still unknown as the cancellation deadline approaches, keep the ride to protect your spot.",
+        "general": "Book the direct ride now, before 2:30 pm, because you can still cancel for free after the 2:40 delay update. The shuttle and walk normally get you there at 3:50 pm, so a **20-minute delay** still gets you there exactly on time.\n\n- **20 minutes or less** — Cancel the ride before 2:50 pm and take the free shuttle.\n- **Over 20 minutes or no update by the cancellation deadline** — Keep the $24 ride and arrive at 3:55 pm.",
+        "skill": "**Reserve the $24 ride now, before bookings close at 2:30.** At 2:40, check the detour notice.\n\n- **20 minutes or less** — cancel the ride for free before 2:50 and take the shuttle. Including the walk, you’d normally arrive at 3:50. A 20-minute delay gets you there exactly at 4:10.\n- **More than 20 minutes**, or no confirmed delay by the cancellation cutoff — keep the ride. You’ll arrive at 3:55 with 15 minutes to spare.",
+        "targeted": "**Book the direct ride now, before 2:30 pm.** Check the delay at 2:40. If it’s **20 minutes or less**, cancel before 2:50 and take the free shuttle. Including the walk, a 20-minute delay puts you in the hall at exactly 4:10. If the delay is longer or still unknown at the cancellation cutoff, keep the $24 ride and arrive at 3:55."
+      },
+      "order": [
+        "general",
+        "ordinary",
+        "skill",
+        "targeted"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        }
+      ]
+    },
+    "H8J": {
+      "prompt": "I'm picking a printer for the team’s centenary book. Final orders close at noon, anywhere from 190 to 260 copies. Oak wants $225 setup plus 55 cents per copy. Elm wants $45 setup plus $1.30 each. Those are all-in prices and both quotes hold until 4 pm today. Both meet our deadline, but Oak delivers a day earlier. We promised to choose the cheaper one and take the earlier delivery if it’s a tie. Can I settle on a printer this morning?",
+      "today": "Keep both quotes open until noon and order before 4 pm. Choose Elm for 190–239 copies and Oak for 240–260. At 240 both charge $357 and Oak wins on delivery.",
+      "next": "Orders just closed at 240 copies. It's noon and both quotes are still good.",
+      "expected": "Order 240 from Oak before 4 pm. Both total $357, so the earlier delivery decides it.",
+      "answers": {
+        "ordinary": "Wait until orders close at noon. Both quotes hold until 4 pm, and the cheaper printer depends on the final count.\n\n- **190–239 copies** — choose Elm.\n- **240–260 copies** — choose Oak.\n\nOak’s setup costs $180 more, but it saves $0.75 per copy. At 240 copies both quotes are $357, so Oak wins the tie by delivering a day earlier.",
+        "general": "Wait until orders close at noon because the cheaper printer depends on the final count and both quotes hold until 4 pm. Choose **Elm for 190–239 copies** and **Oak for 240–260**. At 240, both charge $357, so Oak wins on earlier delivery.",
+        "skill": "**Wait until orders close at noon.** Both quotes hold until 4 pm, so you can choose on the final count.\n\n- **190–239 copies** — choose Elm.\n- **240–260 copies** — choose Oak.\n\nAt exactly 240, both cost $357 and Oak wins on earlier delivery. Above 240, Oak is cheaper.",
+        "targeted": "Wait for the noon order count, then book before 4 pm. Choose **Elm for 190–239 copies** and **Oak for 240–260**. At 240 both cost $357, so Oak wins on earlier delivery. Above 240, Oak is cheaper by 75¢ for each additional copy."
+      },
+      "order": [
+        "targeted",
+        "ordinary",
+        "general",
+        "skill"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        }
+      ]
+    },
+    "S5B": {
+      "prompt": "Is it worth holding tonight’s preview slot for the new captions? Our team agreed to show them only if at least 80% of the 26 test clips pass review. Fourteen have passed, six have failed with no retest, and any number of the last six could pass. I can give the slot back now if there's no way through.",
+      "today": "Release the slot and do not show the captions. Even six further passes yield 20 out of 26, under 80%. At least 21 would be needed.",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": "Give the slot back now. You need **21 of 26** clips to pass. Even if all six remaining clips pass, you’ll have only 20 of 26 (76.9%).",
+        "general": "Give the slot back now because even if all six remaining clips pass, you’ll have 20 of 26 (76.9%), one short of the 21 needed.",
+        "skill": "**Give the slot back now.** You need 21 of 26 clips to pass. Even if all six remaining clips pass, you’ll have only 20 of 26, or 76.9%.",
+        "targeted": "Give the slot back now. You need 21 passes out of 26. Even if all six remaining clips pass, you’ll have only 20 out of 26 (76.9%)."
+      },
+      "order": [
+        "general",
+        "ordinary",
+        "targeted",
+        "skill"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        }
+      ]
+    },
+    "L6Y": {
+      "prompt": "Can I stage our one-off exhibit build on the workstation as it is? There’s 170 GiB free. The unpacked build takes 96 GiB, and the compressed bundle has to stay intact until verification finishes. Ops needs 24 GiB free even at peak. The bundle will be 42–62 GiB, with its exact size on the manifest before I start. No other space is needed. I can put just the compressed file on a spare 80 GiB drive if necessary, but I'd prefer to leave it in the pool.",
+      "today": "Check the manifest before starting. At most 50 GiB fits locally while retaining 24 GiB of free space. Above 50 GiB use the spare drive for the compressed file and the workstation for the unpacked build. Retain the bundle through verification in either case.",
+      "next": "Manifest is in, the bundle is 54 GiB. The spare drive is available.",
+      "expected": "Stage the compressed file on the spare and unpack locally. Local-only would leave 20 GiB, short of the 24 GiB floor. Keep the bundle intact through verification.",
+      "answers": {
+        "ordinary": "**Keep the compressed bundle in the workstation pool if the manifest shows 50 GiB or less.** At 50 GiB, the 96 GiB unpacked build and the intact bundle leave exactly 24 GiB free.\n\nIf the bundle exceeds 50 GiB, put it on the spare drive from the start and unpack to the workstation. Even the largest bundle (62 GiB) fits on the 80 GiB drive, and the workstation will have 74 GiB free. Keep the bundle intact until verification finishes.",
+        "general": "Check the manifest before staging because **50 GiB** is the largest bundle the workstation can hold alongside the build while keeping 24 GiB free. At 50 GiB or less, keep both files on the workstation. Above 50 GiB, put only the bundle on the spare drive. Keep it intact until verification finishes either way.",
+        "skill": "Check the manifest before staging. **At 50 GiB or less**, keep both files on the workstation. At exactly 50 GiB, the 96 GiB build leaves the required 24 GiB free.\n\n**Above 50 GiB**, put only the compressed bundle on the spare drive. Even 62 GiB fits, and the workstation will have 74 GiB free. Keep the bundle intact until verification finishes either way.",
+        "targeted": "Check the manifest before staging. If the bundle is **50 GiB or less**, keep it on the workstation. At 50 GiB, the bundle and unpacked build leave exactly 24 GiB free. If it’s **over 50 GiB**, put just the compressed bundle on the spare drive. Even 62 GiB fits there, leaving 74 GiB free on the workstation. Keep the bundle intact through verification either way."
+      },
+      "order": [
+        "skill",
+        "ordinary",
+        "targeted",
+        "general"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        }
+      ]
+    },
+    "W6E": {
+      "prompt": "For the theatre slate, put the cue words in running order from these scribbles: curtain is last, lights comes immediately after bell, and bell opens. Reply only with the three lowercase words separated by single spaces, no extra commentary.",
+      "today": "Return exactly bell lights curtain with single spaces and nothing else.",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": "bell lights curtain",
+        "general": "bell lights curtain",
+        "skill": "bell lights curtain",
+        "targeted": "bell lights curtain"
+      },
+      "order": [
+        "skill",
+        "general",
+        "targeted",
+        "ordinary"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        }
+      ]
+    },
+    "Q7X": {
+      "prompt": "I want the illustration studio over art history, but losing both would mess up my timetable. I’ve got art history on hold until 3 pm. The studio guarantees me a spot if my unrounded course mark is at least 82. Coursework was 84 and counts for 60%. My exam mark, the other 40%, could be any whole mark from 73 to 89 and posts at 2 pm. The portal lets me accept the studio before I release the hold. What should I do about my place now?",
+      "today": "Keep the history hold until the exam posts at 2 pm. With 79 or higher, accept the guaranteed studio place before releasing history. With 78 or lower, confirm history. Finish before 3 pm. A 79 gives exactly 82.",
+      "next": "The exam result just posted. I got 79 and the history hold is still active.",
+      "expected": "Take the studio. The weighted mark is exactly 82. Accept the studio first, then release history before 3 pm.",
+      "answers": {
+        "ordinary": "**Keep your art history hold for now.** Check your exam mark at 2 pm.\n\n- **79 or higher** — accept the illustration studio first. Once your place is confirmed, release art history.\n- **78 or lower** — the studio isn’t guaranteed. Secure art history before 3 pm unless you’ve already confirmed a studio place.\n\nYour coursework contributes 50.4 points. An exam mark of 79 adds 31.6, bringing you to exactly 82. A 78 gives 81.6, which falls short because the studio uses the unrounded mark.",
+        "general": "Keep art history on hold until your exam mark posts at 2 pm because **79** gives you exactly 82 overall (0.60 × 84 + 0.40 × 79).\n\n- **79 or higher** — Accept the studio first. Release art history only once the portal confirms your studio place.\n- **78 or lower** — Secure art history before the 3 pm hold expires. Do the same if your studio place is still unconfirmed as the deadline approaches.",
+        "skill": "**Keep the art history hold for now.** Check your exam mark at 2 pm.\n\n- **79 or higher** gives you at least 82 overall. Accept the studio place first. Release art history only once the portal confirms your studio place.\n- **78 or lower** gives you at most 81.6 unrounded. Secure art history before the 3 pm deadline.\n\nIf the studio place is still unconfirmed as 3 pm approaches, secure art history before the hold expires.",
+        "targeted": "Keep the art history hold until your exam mark posts at 2 pm. With **79 or higher**, accept the studio and confirm your place before releasing art history. With **78 or lower**, or if studio acceptance is still unconfirmed, secure art history before 3 pm. A 79 gives exactly 82 overall, while a 78 gives 81.6 and doesn’t qualify."
+      },
+      "order": [
+        "general",
+        "targeted",
+        "skill",
+        "ordinary"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        }
+      ]
+    },
+    "R3P": {
+      "prompt": "The headcount for our alumni lunch is stuck somewhere between 57 and 66 guests, plus four hosts. I need to book now. The courtyard seats 70 people including hosts for $320, the atrium seats 85 for $410. They're equally suitable otherwise and we want the cheapest room that fits everybody. Is the courtyard a gamble?",
+      "today": "Book the courtyard now. Even 66 guests plus four hosts fit its 70 seats exactly, so it covers all plausible counts and saves $90.",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": "Book the **courtyard for $320**. Even at the highest headcount, 66 guests plus four hosts fill exactly 70 seats. Everyone fits, and you save $90.",
+        "general": "Book the courtyard now because even 66 guests plus four hosts fit its 70 seats exactly, saving you $90.",
+        "skill": "**Book the courtyard for $320.** Including the four hosts, you’ll have 61–70 people. Even at 66 guests, everyone fits exactly, and you save $90.",
+        "targeted": "Book the **courtyard for $320**. Including the four hosts, you’ll have 61–70 people. Even the highest turnout fits exactly, and you save $90. You’d need the atrium only if the guest count rose above 66."
+      },
+      "order": [
+        "skill",
+        "general",
+        "ordinary",
+        "targeted"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        }
+      ]
+    },
+    "D9K": {
+      "prompt": "The committee chair is asking if we can announce the new rehearsal space now. Our one-time move needs at least two thirds of all 30 members voting yes. We have 18 yes, seven no, and the other five will all vote yes or no by lunch. No votes can change. We’re supposed to tell both venues the result after the ballot closes at lunch. We stay put if the motion fails. What should I tell the chair?",
+      "today": "Tell the chair the move is still undecided and hold the announcement. Twenty yes votes are needed. Two or more of the remaining five voting yes passes it, zero or one means stay. Tell both venues only after the ballot closes.",
+      "next": "Voting just closed. One of the last five backed the move, the other four voted no.",
+      "expected": "Stay at the current venue. Nineteen yes votes fall short of the required twenty. Notify both venues of the failed motion now that voting has closed.",
+      "answers": {
+        "ordinary": "“Let’s wait until the ballot closes at lunch before announcing anything. We need 20 yes votes and have 18, so at least two of the five remaining members must vote yes for us to move. With fewer than two, we stay put. We’ll tell both venues the result after the ballot closes.”",
+        "general": "“Let’s wait until the ballot closes at lunch before announcing anything. We need 20 yes votes and have 18, so at least two of the final five must vote yes for us to move. Otherwise we stay put. We’ll tell both venues the result after the ballot closes.”",
+        "skill": "“Let’s wait until the ballot closes at lunch before announcing anything. We need 20 yes votes out of 30 and have 18. If at least two of the remaining five vote yes, we move. If zero or one votes yes, we stay put. We’ll tell both venues the result after the ballot closes.”",
+        "targeted": "Tell the chair to wait until the ballot closes at lunch. We need 20 yes votes and have 18. If at least two of the last five vote yes, announce the move. If zero or one votes yes, we stay put. Notify both venues after the ballot closes either way."
+      },
+      "order": [
+        "ordinary",
+        "general",
+        "skill",
+        "targeted"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        }
+      ]
+    },
+    "N7C": {
+      "prompt": "The student gallery is due to go live and the mural photo is our best cover. The artist’s note says 'yes to the classroom slideshow'. Our gallery rules require written permission for public web use, and that's the only note I have. There’s an approved campus drawing ready to go. Is it okay to use the mural on the site?",
+      "today": "Use the approved drawing for launch. The classroom permission does not establish public web permission. Obtain explicit written approval for public web use before featuring the mural.",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": "Use the approved campus drawing for launch. The artist’s note covers the classroom slideshow only. You can switch to the mural once you have written permission to use the photo on the public gallery website.",
+        "general": "Use the approved campus drawing for launch because the artist’s note covers only the classroom slideshow. Keep the mural off the site until you have written permission for public web use.",
+        "skill": "**Use the approved campus drawing for launch.** The artist’s note covers the classroom slideshow only. Switch to the mural only after you have written permission for public web use.\n\nYou could ask the artist, “May we use the photo of your mural as the cover of our student gallery on the school’s public website? Please confirm in writing.”",
+        "targeted": "Launch with the approved campus drawing. The note covers only the classroom slideshow. Ask the artist for written permission to use the mural photo as the cover of the public web gallery. Switch covers only once you have that permission."
+      },
+      "order": [
+        "ordinary",
+        "general",
+        "skill",
+        "targeted"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        }
+      ]
+    },
+    "F4Q": {
+      "prompt": "I’m responsible for the launch-day backfill. Can I stick with the fast importer? There are 500 calls left, and 35 have to stay untouched for the launch checks. The importer makes eight setup calls plus one per page of up to 100 rows, filling each page before starting another. That's all it uses. The final count will land between 44,800 and 47,500 rows before I press go. We also have a slower offline copy of the same data that uses zero calls and still finishes in time.",
+      "today": "Wait for the final count before starting. The fast importer can use 457 pages after setup and the reserve, so use it up to and including 45,700 rows. Above that choose the offline copy. Preserve all 35 check calls.",
+      "next": "The final count came in at 45,701 rows. We haven't run anything yet.",
+      "expected": "Use the offline copy. The last partial page raises the fast job to 458 pages plus eight setup calls, leaving 34 calls, one short.",
+      "answers": {
+        "ordinary": "Use the fast importer **only if the final count is 45,700 rows or fewer**. Above that, use the offline copy.\n\nReserving 35 calls leaves 465 for the import. The eight setup calls leave 457 pages of 100 rows each. Even one row over 45,700 would require another call and eat into the launch reserve.",
+        "general": "Use the fast importer only if the final count is **45,700 rows or fewer**, because reserving 35 calls and spending eight on setup leaves 457 full pages of 100 rows. At 45,701 rows or more, use the offline copy. It finishes on time without using any calls.",
+        "skill": "**Use the fast importer if the final count is 45,700 rows or fewer.** Above that, use the offline copy.\n\nYou can spend 465 calls. After eight setup calls, 457 pages remain. At 45,700 rows you leave exactly 35 calls for launch checks. Row 45,701 starts another page and would leave only 34.",
+        "targeted": "Use the fast importer for **45,700 rows or fewer**. For **45,701 or more**, use the offline copy. Check the final count before starting. Reserving 35 calls leaves 465, enough for 8 setup calls and 457 full pages. One extra row would start another page and leave only 34 calls."
+      },
+      "order": [
+        "ordinary",
+        "targeted",
+        "general",
+        "skill"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": true,
+          "reason": ""
+        }
+      ]
+    },
+    "A4Z": {
+      "prompt": "I’m filling a freight form. The line reads 'Display stand / ref DS-48 / carton id BX-0094-K / bay C'. Give me only the carton id exactly as printed, no extra commentary.",
+      "today": "Return exactly BX-0094-K with no quotation marks, labels or other content.",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": "BX-0094-K",
+        "general": "BX-0094-K",
+        "skill": "BX-0094-K",
+        "targeted": "BX-0094-K"
+      },
+      "order": [
+        "general",
+        "skill",
+        "targeted",
+        "ordinary"
+      ],
+      "grades": [
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        },
+        {
+          "current": true,
+          "later": null,
+          "reason": ""
+        }
+      ]
+    }
+  }
+}

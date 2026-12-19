@@ -1,5 +1,11 @@
 # Changes
 
+## [v17](https://github.com/aidenlim26/fast-forward/tree/v17) · 19 December 2026
+
+- Added [sensitivity analysis](skills/fast-forward/references/sensitivity-analysis.md) for decisions that depend on a changing fact. Separate a commitment due now from choices that can wait.
+- Extended the optional calculator to compare up to eight options over 5,000 possible quantities, including ties, whole batches, capacity and unavailable routes.
+- Tightened the reuse check to include the reason behind an answer. Added [twelve independently written cases](tests/benchmarks/decisions.json). The four conditions tied.
+
 ## [v16](https://github.com/aidenlim26/fast-forward/tree/v16) · 19 December 2026
 
 - Added [standard work](skills/fast-forward/references/standard-work.md). Do today's task first. When the rules repeat, leave something the person can use on the next set of inputs.

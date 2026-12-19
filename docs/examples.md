@@ -32,6 +32,14 @@ The planner uses a fixed task order per person and one day. The comparison assum
 
 This preserves both tasks without assuming everyone who signed in had registered.
 
+## A decision you can make before the numbers are final
+
+> We need between 190 and 260 books. We promised to choose the cheaper printer. Oak is a day earlier and wins a tie. Oak charges $225 plus $0.55 each, Elm $45 plus $1.30 each. The final count arrives at noon. Both quotes hold until 4 pm. Should I book now?
+
+**Wait for the noon count.** Order from Elm through 239 copies and Oak at 240 or more, before 4 pm. At 240 both cost $357 and Oak delivers earlier.
+
+If the quote expired before noon, that answer would no longer work. Check what can be held open before committing.
+
 ## Study
 
 ```text
@@ -99,4 +107,4 @@ This calculation assumes each skill needs one attempt and exercises can count to
 
 For a straightforward request such as “Correct the spelling of this sentence”, go straight to the request. When both steps are compulsory, a good answer may simply say to keep both.
 
-[Install options](install.md) · [Research and all thirteen techniques](productivity.md)
+[Install options](install.md) · [Research and all fourteen techniques](productivity.md)

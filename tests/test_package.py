@@ -29,6 +29,7 @@ TECHNIQUES = (
     "Worked-example fading",
     "Task resumption",
     "Standard work",
+    "Sensitivity analysis",
 )
 GUIDES = {
     p.name
