@@ -160,6 +160,8 @@ class FileTests(unittest.TestCase):
             {**vals, "options": [vals["options"][0]] * 2},
             {**plan, "start": "23:18"},
             {**plan, "due": "25:09"},
+            {**plan, "progress": {"at": "14:22", "done": [1]}},
+            {**plan, "tasks": [{**first, "done": True}]},
             {**plan, "tasks": [{**first, "after": [1]}]},
             {**plan, "tasks": [{**first, "after": [0]}]},
             {**plan, "tasks": [{**first, "minutes": -3}]},

@@ -47,6 +47,12 @@ This is a small, one-day model with fixed durations. A later final deadline migh
 
 For example, wait for a language decision before translating two documents. Once confirmed, translate the shared paragraph once. That leaves all unique text in both documents to finish. Each technique has [its own guide](../skills/fast-forward/references/) with selection criteria, a method, a stopping rule and an example.
 
+## How to handle an interrupted deadline
+
+A half-finished schedule exposes a gap between task resumption and critical path analysis. The first establishes what is done. The second uses what remains to find the limiting handoff. Following the [Strategic Thinking selector](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), use the second technique only when timing can change what the person does. A request to continue writing a paragraph needs no calendar.
+
+[Parnin and Rugaber](https://chrisparnin.me/pdf/parnin-sqj11.pdf) describe how developers recover context when they resume programming. [Leroy and Glomb](https://pubsonline.informs.org/doi/10.1287/orsc.2017.1184) examined making a brief plan when interrupted. Neither study tested this worksheet. The test here is narrower. An interrupted user should be able to change the time, keep confirmed progress, see an impossible handoff and take the revised plan into their existing workflow.
+
 ## What we borrow from Strategy Frameworks
 
 Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) as the reference on each revision. The original preview brought the primary method and core insight into the answer itself.

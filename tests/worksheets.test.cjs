@@ -15,7 +15,7 @@ function source(kind) {
 function fixture(kind) {
   return JSON.parse(readFileSync(join(__dirname, "examples", kind + ".json"), "utf8"));
 }
-const { schedule, stamp, toMinutes } = source("deadline");
+const { schedule, stamp, toMinutes, planText } = source("deadline");
 const { compare } = source("compare");
 
 test("the same build can meet the final deadline and miss a required review", () => {
@@ -162,4 +162,96 @@ test("only the selected data can enter a saved document", () => {
   assert.equal(out.split("</script>").length, 3);
   assert.deepEqual(JSON.parse(out.split("<script id=data>")[1].split("</script>")[0]), data);
   assert.ok(out.endsWith("</script>constant"));
+});
+
+test("resuming a release drops only confirmed steps and keeps the review cutoff", () => {
+  const { tasks } = fixture("deadline");
+  const done = new Set([0, 1, 2]);
+  const resume = schedule(tasks, toMinutes("14:22"), 885, done);
+  assert.equal(resume.finish, toMinutes("14:41"));
+  assert.equal(resume.latest, toMinutes("14:23"));
+  assert.equal(resume.first, 3);
+  assert.deepEqual(Array.from(resume.rows).slice(0, 3), [null, null, null]);
+  assert.deepEqual(Array.from(resume.misses), []);
+  const late = schedule(tasks, toMinutes("14:24"), 885, done);
+  assert.equal(late.rows[3].finish, toMinutes("14:36"));
+  assert.ok(late.finish < 885);
+  assert.deepEqual(Array.from(late.misses), [3]);
+  assert.equal(schedule(tasks, 862, 885).finish, 902);
+  const finished = schedule(tasks, 886, 885, new Set([0, 1, 2, 3, 4]));
+  assert.equal(finished.first, null);
+  assert.equal(finished.finish, null, "Actual delivery time is unknown");
+});
+
+test("reject inconsistent progress before offering any result", () => {
+  const { tasks } = fixture("deadline");
+  for (const [done, blocked, needs] of [[[1], 1, 0], [[2], 2, 0], [[0, 2, 4], 4, 3]]) {
+    const result = schedule(tasks, 866, 885, new Set(done));
+    assert.equal(result.conflict.task, blocked);
+    assert.equal(result.conflict.needs, needs);
+    assert.equal(result.rows, undefined);
+  }
+  const early = schedule(tasks, 860, 885, new Set([0, 1, 3]));
+  assert.equal(early.conflict.task, 3);
+  assert.equal(early.conflict.opens, "14:20");
+  assert.equal(early.rows, undefined);
+});
+
+test("remaining work matches exhaustive placement for every completion subset", () => {
+  const tasks = [
+    { minutes: 2, owner: "A", after: [] },
+    { minutes: 2, owner: "B", after: [1], by: "00:07" },
+    { minutes: 3, owner: "A", after: [] },
+    { minutes: 1, owner: "C", after: [2], by: "00:08" },
+    { minutes: 1, owner: "A", after: [3,4] }
+  ];
+  let feasible = 0, blocked = 0, late = 0;
+  for (let mask = 0; mask < (1 << tasks.length); mask++) {
+    const indices = tasks.map((_, i) => i);
+    const done = new Set(indices.filter(i => mask & (1 << i)));
+    const left = indices.filter(i => !done.has(i));
+    const conflict = Array.from(done).some(i => left.some(j => j < i &&
+      (tasks[i].after.includes(j + 1) || tasks[i].owner === tasks[j].owner)));
+    for (let from = 1; from <= 9; from++) {
+      const plan = schedule(tasks, from, 9, done);
+      assert.equal(Boolean(plan.conflict), conflict);
+      if (conflict) { blocked++; continue; }
+      for (const i of done) assert.equal(plan.rows[i], null);
+      if (!left.length) { assert.equal(plan.first, null); continue; }
+      const reduced = left.map(i => ({...tasks[i],
+        after: left.flatMap((p,j) => tasks[i].after.includes(p+1) ? [j+1] : [])}));
+      const valid = placements(reduced, from, 9);
+      assert.equal(!plan.misses.length, valid.length > 0);
+      if (!valid.length) { late++; continue; }
+      feasible++;
+      left.forEach((i, j) => {
+        assert.equal(plan.rows[i].begin, Math.min(...valid.map(v => v[j])));
+        assert.equal(plan.rows[i].latest, Math.max(...valid.map(v => v[j])));
+      });
+    }
+  }
+  assert.ok(feasible > 0 && blocked > 0 && late > 0);
+});
+
+test("a copied handoff keeps the binding review and excludes completed items", () => {
+  const tasks = fixture("deadline").tasks;
+  const done = new Set([0,1,2]);
+  const early = planText(tasks, schedule(tasks, 862, 885, done), 885);
+  assert.equal(early, [
+    "Remaining plan · finish 14:41 · due 14:45",
+    "Start QA review by 14:23.",
+    "14:22–14:34  QA review · QA · from 14:20 · by 14:35",
+    "14:34–14:41  Demo packaging"
+  ].join("\n"));
+  const late = planText(tasks, schedule(tasks, 864, 885, done), 885);
+  assert.match(late, /^Needs a change/);
+  assert.match(late, /QA review would miss 14:35 by 1 min/);
+  assert.doesNotMatch(late, /Build|Slide|Start QA/);
+  assert.equal(planText(tasks, schedule(tasks, 861, 885, new Set([2])), 885), "");
+  assert.equal(planText(tasks, schedule(tasks, 875, 885, new Set([0,1,2,3,4])), 885), "");
+  const multiple = planText(tasks, schedule(tasks, 885, 885, done), 885);
+  assert.match(multiple, /Demo packaging would miss 14:45/);
+  const independent = [{name:"Later", opens:"11:00", minutes:3}, {name:"Earlier",owner:"Desk",minutes:1}];
+  const text = planText(independent, schedule(independent, 640, 720), 720);
+  assert.ok(text.indexOf("  Earlier") < text.indexOf("  Later"));
 });

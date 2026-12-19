@@ -2,15 +2,22 @@
 
 **Bring the work you're stuck on. Get the first useful part done.**
 
-Fast Forward is one on-demand AI skill for students, engineers and people leading projects. It chooses how to start and works through the first task with you. If the job repeats, it can leave you a tool to handle next time yourself.
+Fast Forward is one on-demand AI skill for students, engineers and project leads. It starts with the part you can do now, keeps your commitments intact and can leave you something you can use after you close the chat.
 
 > **You** — After every workshop I add up the attendance by hand. I need one sentence for the team with turnout and any session below 80%. Design 18/20, Policy 8/10, Robotics 15/24.
 >
 > **Fast Forward** — Overall turnout was **76%** (41 of 54 booked), and only **Robotics** fell below 80% (15 of 24, or 62.5%).
 >
-> [Paste the next batch into the turnout calculator](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) · `turnout.html`
+> [Get the offline calculator in the examples ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) · `turnout.html`
 
-Next week, paste the new rows and copy the new sentence. The file runs offline. If you just want a sentence, that's all you should get.
+Both ordinary chat and Fast Forward got the answer. In [this trial](tests/README.md), Fast Forward also made a small file. Next week, paste the new rows and copy the new sentence. If you only want a sentence, that's all you should get.
+
+<details>
+<summary>See the result with next week's numbers</summary>
+
+![Workshop calculator with two new rows, 15 out of 21 attending and only Team B below the target](docs/turnout.png)
+
+</details>
 
 ## Try it
 
@@ -26,7 +33,7 @@ Team B | 7 | 11
 You should get **71%** and **Team B only**. Exactly 80% is fine. You can also try these two files from the same folder.
 
 - **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
-- **Building** — Open `deadline.html` and change the build to 22 minutes. You'll miss the review even though the final delivery still looks possible. Save your revised timings to take them into the meeting.
+- **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Can you spot the missed handoff before you promise delivery? Choose “Copy as text” for just the remaining plan.
 
 [See all eight examples](docs/examples.md)
 
@@ -42,9 +49,11 @@ Use `$fast-forward` in Codex or `/fast-forward` in Claude Code followed by your 
 
 ### How does it compare with regular chat?
 
-A good prompt can do this too. In [a small test](tests/README.md), all four approaches answered today's questions. When we changed the inputs on six independently written tasks, Fast Forward handled four new batches without another chat. Ordinary chat and our general prompt handled none. **A prompt written specifically for reuse matched the skill.** These are simulated tasks on one model family with file tools.
+In a [small simulation](tests/README.md), all four approaches answered the 20 initial requests. We changed the inputs on 11 tasks and tried using just the first reply. Ordinary chat handled **1**, a general productivity prompt **2**, Fast Forward v16 **9** and a prompt written specifically for reuse **9**. We wrote that last prompt after seeing the first results.
 
-Try that prompt first if your only goal is to repeat a job.
+A fresh run of the **v18 download** handled **8 of 11**. We did not rerun the other conditions. One model family had access to file tools throughout. Separate checks on one-off decisions ended in a tie. The tests cannot tell you how much time you personally will save.
+
+For a recurring job, try the 36-word prompt from the test in any chat.
 
 > Do the task now. If this keeps coming up, give me the simplest way to handle the next batch without AI, in the format I already use. Test it on changed inputs. Skip extras for one-offs.
 

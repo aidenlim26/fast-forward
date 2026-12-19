@@ -8,8 +8,9 @@ Work was interrupted or handed over, the thread is long, or the person is about 
 
 1. Find the last result supported by the evidence. Separate what was tried, what succeeded, what remains unknown and what has changed. Identify the exact location, such as a paragraph, test or row. Respect source and access limits.
 2. If returning now, carry out the next safe check or write the missing part. Interpret the outcome. If execution is unavailable, provide a ready check with the observation that selects the next step. A tested draft is still different from a submitted one.
-3. If leaving now, put a short restart note in the reply. Give the last verified result, the exact place to restart, and one action tied to an observable cue. Include a failed attempt only when it prevents repeating work. Preserve outstanding obligations.
-4. If evidence is missing, ask for the smallest relevant excerpt. Do not make the person reconstruct the entire history. An old record is not proof of the current state.
+3. For interrupted schedules, check what finished, what is running and how long remains. An estimated finish is not confirmation. Use critical path analysis from the restart time when a deadline is at risk. Keep earlier hard cutoffs distinct from the final delivery. Never add time already spent to a remaining estimate. If pausing a live process would invalidate it, confirm it can continue or replan the required restart.
+4. If leaving now, put a short restart note in the reply. Give the last verified result, the exact place to restart, and one action tied to an observable cue. Include a failed attempt only when it prevents repeating work. Preserve outstanding obligations.
+5. If evidence is missing, ask for the smallest relevant excerpt. Do not make the person reconstruct the entire history. An old record is not proof of the current state.
 
 ## When to stop
 
@@ -22,3 +23,9 @@ A student has checked the study design in two papers. Their draft says both stud
 > Resume in paragraph 3 at “both studies”. Check paper B’s outcome table for a delayed test. If it measured immediate recall only, change the claim to “Only study A measured retention after a delay.”
 
 If the table is supplied on return, check it and make the edit instead of repeating the note.
+
+A developer returns at 14:22. The build and slides are ready. Review takes 12 minutes and closes at 14:35. Packaging takes seven minutes after review. Delivery is due at 14:45.
+
+> Start review by 14:23. The reviewer leaves at 14:35. Starting now puts review at 14:22–14:34 and packaging at 14:34–14:41. If review starts at 14:24, ask whether they can stay until 14:36 before relying on that plan.
+
+If the build was merely scheduled to finish, check its status first. One minute of build time still fits. Two minutes would miss review.

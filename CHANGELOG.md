@@ -1,5 +1,11 @@
 # Changes
 
+## [v19](https://github.com/aidenlim26/fast-forward/tree/v19) · 19 December 2026
+
+- Resume an interrupted plan without repeating completed work. Report a new start time, tick finished steps and enter remaining minutes for work in progress. The worksheet rechecks prerequisites, resource order and hard handoffs.
+- Copy a plain-text schedule that includes any missed cutoff. Save a local copy to keep progress. The portable chat instructions apply the same decision rule.
+- Included the [published v18 retest](tests/README.md) and a [preview of the workshop calculator](docs/turnout.png) you can inspect before downloading.
+
 ## [v18](https://github.com/aidenlim26/fast-forward/tree/v18) · 19 December 2026
 
 - Reopen a revised plan or cost comparison with your latest numbers. Reset in a saved copy returns to those numbers.

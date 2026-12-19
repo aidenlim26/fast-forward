@@ -88,3 +88,47 @@ class RepeatTests(unittest.TestCase):
                 )
                 cells.append(f"{n}/{len(subset)}")
             self.assertIn("| " + " | ".join([caption, *cells]) + " |", docs)
+
+    def test_installed_retest_links_each_count_to_the_original_questions(self) -> None:
+        data = experiment("installed-v18")
+        self.assertEqual(data["package"], "v18/dist/fast-forward.zip")
+        sources = {name: experiment(name)["cases"] for name in ("carry", "validation")}
+        rows = data["cases"]
+        self.assertEqual(set(rows), set(sources["carry"]) | set(sources["validation"]))
+        for key, row in rows.items():
+            with self.subTest(key=key):
+                ref = sources[row["source"].removesuffix(".json")][key]
+                self.assertTrue(row["current"] and row["reply"].strip())
+                mark = row["follow_up"]
+                self.assertIn(
+                    mark, ("direct", "manual", "complete", "partial", "formula")
+                )
+                self.assertEqual(mark == "direct", ref["next"] is None)
+                self.assertEqual(mark == "formula", key == "S1")
+                if mark in ("complete", "partial"):
+                    self.assertIn(".html", row["reply"])
+                    self.assertNotEqual(
+                        row["observed"]["first"], row["observed"]["next"]
+                    )
+                    self.assertRegex(row["file_sha256"], r"^[0-9a-f]{64}$")
+                else:
+                    self.assertNotIn("observed", row)
+                    self.assertNotIn(".html", row["reply"])
+        self.assertEqual(rows["C8N"]["follow_up"], "partial")
+        self.assertEqual(rows["K4R"]["follow_up"], "manual")
+        docs = (HERE / "README.md").read_text(encoding="utf-8")
+        table = docs.split("## Retesting the public v18 download")[1].split("\n## ")[0]
+        for name, caption in (
+            ("carry", "first set, excluding Sheets"),
+            ("validation", "independent set"),
+        ):
+            marks = [
+                rows[k]["follow_up"]
+                for k, ref in sources[name].items()
+                if ref["next"] and k != "S1"
+            ]
+            score = f"{marks.count('complete')}/{len(marks)}"
+            self.assertIn(f"| New batch in the {caption} | {score} |", table)
+        direct = sum(row["follow_up"] == "direct" for row in rows.values())
+        self.assertIn(f"without an extra file | {direct}/{direct} |", table)
+        self.assertIn(f"Current requests | {len(rows)}/{len(rows)} |", table)

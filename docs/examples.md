@@ -23,6 +23,17 @@ The first five are actual [outputs from the v16 trial](../tests/examples/v16/). 
 
 **Keep a revised plan.** After changing figures in `deadline.html` or `compare.html`, choose “Save a copy”. Open the downloaded file to continue. Reset will restore the values you saved. The original file stays intact.
 
+### Come back after a break
+
+Open a fresh `deadline.html`. Imagine the build and slides are done. You have one reviewer until 14:35 and a final deadline at 14:45.
+
+1. Set “Resume at” to 14:22. Tick Build setup, Build and Slide preparation. For a step in progress, leave it unticked and enter its remaining minutes.
+2. The review can run from 14:22 to 14:34. Packaging ends at 14:41. There are four minutes left at the end, but you can only delay the start by one minute.
+3. Try 14:24. Now review would end at 14:36. Packaging would still finish by 14:43. “Copy as text” keeps the warning and both outstanding steps. You can check that text before you share it.
+4. Save a copy and reopen it. The ticks and the changed time are still there. If you untick Build setup while Build is marked done, the calculator asks you to resolve the conflict. It never silently marks work complete.
+
+In a text chat, try “I'm back at 14:22. Build and slides are ready. Review takes 12 minutes and the reviewer leaves at 14:35. Packaging takes 7 minutes after review. Delivery is at 14:45. What should I do first?” A useful reply should identify **14:23** as the latest safe start and the handoff that sets it.
+
 The planner uses a fixed task order per person and one day. The comparison assumes two equally acceptable approaches with constant effort per use. The practice file is a self-check. An assistant with file tools can prepare your own version. You can also ask for a direct answer.
 
 ## A changed figure just before a presentation

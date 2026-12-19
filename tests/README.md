@@ -1,5 +1,27 @@
 # Evaluating Fast Forward
 
+## Can I resume halfway through? · v19
+
+We tested the [release rehearsal](../docs/examples.md) at 14:22 with steps 1–3 finished. Moving the start time on the old sheet rescheduled all five steps, ending at 15:02. The new sheet schedules the two remaining tasks and ends at 14:41. At 14:24 the 14:35 review cutoff fails even though final delivery still fits. The 21-minute difference measures a forecast error. Human working time was not measured.
+
+The [calculation tests](worksheets.test.cjs) try all 32 subsets of completed tasks in a five-step fixture at nine times. Inconsistent histories must be blocked. For valid ones, compare the remaining work with exhaustive placement. The [browser check](browser/check.cjs) opens the real ZIP, tests ticking and undoing, keeps warnings in a text handoff, tries a denied clipboard and reopens saved progress. Neither the code nor a tick proves that a past deadline was met.
+
+## Retesting the public v18 download
+
+We downloaded the [tagged ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/v18/dist/fast-forward.zip) and gave the same twenty requests to a separate AI session. The tester saw the nine independent questions first, then the eleven development questions, without the second inputs or earlier grades. It had local file tools, as in the original comparison. We kept the same rubric and checked the new files in Chrome and WebKit. The original four runs are below. We did not rerun the baselines. This is a retest of v18, separate from the v19 worksheet checks.
+
+| What we checked | Public v18 download |
+| --- | ---: |
+| Current requests | 20/20 |
+| New batch in the first set, excluding Sheets | 5/5 |
+| New batch in the independent set | 3/6 |
+| Direct requests without an extra file | 8/8 |
+| Sheets ranking checked by inspection | 1/1 |
+
+**Eight of eleven** changed batches passed in browsers. The new run returned only the requested reading ranges and total. That respects “just” in the request, but leaves nothing reusable. The soil order still lacked a lower-subtotal comparison. A human still had to interpret revised club announcements. We kept the spreadsheet formula separate because we checked its ranking logic without running Google Sheets.
+
+[Replies and browser observations](benchmarks/installed-v18.json) use the case IDs from the [development questions](benchmarks/carry.json) and [independent questions](benchmarks/validation.json). The observations preserve visible results and file hashes. These are synthetic tasks on one model family, assessed without blinding. A different run can yield different results. No human preference, time saving or adoption rate was measured.
+
 ## Can I close the tab? · v18
 
 The earlier worksheets lost edits on reload. We now test downloading a copy and opening it in a fresh browser context. The test checks the original plan, a revised estimate that misses a review, the changed cost winner, a partially finished deck and a second export with one remaining question. It also checks for leaked typed responses, previously completed cards, malformed input and unexpected network requests. [Run the browser test](../CONTRIBUTING.md).

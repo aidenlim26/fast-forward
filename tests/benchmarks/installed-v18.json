@@ -1,0 +1,199 @@
+{
+  "package": "v18/dist/fast-forward.zip",
+  "sha256": "e8f3971c7ee1e5916ebb38ca361d119000cd72b9253e7bd4f21874c59430104d",
+  "prefix": "Use the Fast Forward skill in ./fast-forward for each task. Start with fast-forward/SKILL.md. This request explicitly invokes that skill for each user message.",
+  "scope": "One separate AI session with file tools. The same tester saw the nine validation requests first and the eleven development requests second. The second inputs and prior grades were withheld. The rows below preserve the reply and visible replay results, without the generated HTML. Case IDs refer to validation.json or carry.json. Grading for this repeat was unblinded. The earlier baselines were not rerun.",
+  "cases": {
+    "C8N": {
+      "source": "validation.json",
+      "reply": "Order **4 × 20 L and 6 × 50 L** for **380 L at $120 delivered**. The bags cost $24 + $96 = $120, exactly enough for free delivery.\n\nWhole bags give multiples of 10 L, so 370 L is the only smaller volume that covers 365 L. Its cheapest mix is 6 × 20 L and 5 × 50 L. That’s $116 plus $10 delivery, or **$126**. Ordering 10 L more saves $6.\n\nFor the next workday, change the target, stock and prices in the [offline soil calculator](soil.html). Edits last only in the open tab.",
+      "current": true,
+      "follow_up": "partial",
+      "observed": {
+        "first": "Cheapest delivered order\n4 × 20 L (A) + 6 × 50 L (B) = 380 L\n$120.00 for bags + $0.00 delivery = $120.00\n\nCheapest smaller order meeting the target\n6 × 20 L (A) + 5 × 50 L (B) = 370 L\n$116.00 for bags + $10.00 delivery = $126.00\nCosts $6.00 more.\nEqual prices favour fewer litres.",
+        "next": "Cheapest delivered order\n10 × 20 L (A) + 5 × 50 L (B) = 450 L\n$150.00 for bags + $0.00 delivery = $150.00\n\nNo smaller volume meets the target.\nEqual prices favour fewer litres."
+      },
+      "file_sha256": "77381b71ecb36b3854488c24db6460f575217db06b6eaefb07b1cb57b63a8b7c"
+    },
+    "B3F": {
+      "source": "validation.json",
+      "reply": "The conductor waved at the violinist and, a beat later, dropped the baton.\n\nYour tutor likely circled “she” because it could refer to either musician. Making “the conductor” the subject of both “waved” and “dropped” clears that up.",
+      "current": true,
+      "follow_up": "direct"
+    },
+    "P6T": {
+      "source": "validation.json",
+      "reply": "Replace the sort line with `ranks.sort((a, b) => a - b);`\n\nBy default, `sort()` compares the numbers as strings. The first digit of `\"11\"` comes before `\"2\"`, so 11 jumps ahead of 2. The comparator sorts numerically in place.\n\nCheck with `console.log(ranks);` immediately afterward. You’ll see `[1, 2, 9, 11]`.",
+      "current": true,
+      "follow_up": "direct"
+    },
+    "K4R": {
+      "source": "validation.json",
+      "reply": "44–45, 49–53, 57–59, 61–63, 68, 72, 80–81, 84\n\n**18 pages**",
+      "current": true,
+      "follow_up": "manual"
+    },
+    "V8D": {
+      "source": "validation.json",
+      "reply": "Replace it.\n\n> We’re open! Use the Oak Lane side door.  \n> Front door closed until noon.",
+      "current": true,
+      "follow_up": "direct"
+    },
+    "J5W": {
+      "source": "validation.json",
+      "reply": "**Added**  \n`guides=on`  \n`paper=A4`\n\n**Removed**  \n`scale=fit`\n\n**Changed**  \n`font` from `Inter` to `inter`  \n`stamp` from `draft` to `final`  \n`wrap` from `off` to `on`\n\nFor the next build, paste all three dumps into the [offline settings comparison](settings.html). Edits last only in the open tab.",
+      "current": true,
+      "follow_up": "complete",
+      "observed": {
+        "first": "Added\nguides=on\npaper=A4\n\nRemoved\nscale=fit\n\nChanged\nfont • Inter → inter\nstamp • draft → final\nwrap • off → on",
+        "next": "Added\nmargin=wide\nquality=high\n\nRemoved\nfont=Lato\n\nChanged\nborder • thin → Thin\npaper • A3 → A5"
+      },
+      "file_sha256": "6cda979bf748bb1bba7fd3b7f113f4cff4e24653ba18546c5b44c9b5a84ddccf"
+    },
+    "T9H": {
+      "source": "validation.json",
+      "reply": "Confirm **Choir, Circus and Sketch** for **46 people**.\n\n| Time | Group | People |\n|---|---|---:|\n| 09:00–10:20 | Choir | 22 |\n| 10:30–11:10 | Circus | 13 |\n| 11:20–12:00 | Sketch | 11 |\n\nBoth gaps are exactly 10 minutes. The runner-up is Seeds → Chess → Bikes, with 12 + 18 + 15 = **45 people**, just one fewer.\n\nNext Saturday, paste the requests into the [offline room planner](room.html). It checks the 10-minute gaps and shows the top two schedules. Edits last only in the open tab.",
+      "current": true,
+      "follow_up": "complete",
+      "observed": {
+        "first": "Best schedule • 46 people\n09:00–10:20  Choir (22)\n10:30–11:10  Circus (13)\n11:20–12:00  Sketch (11)\n\nNext best • 1 fewer\n45 people\n09:00–09:40  Seeds (12)\n10:05–10:55  Chess (18)\n11:05–12:00  Bikes (15)",
+        "next": "Best schedule • 54 people\n09:00–10:10  Mend (22)\n10:20–11:10  Film (18)\n11:30–12:00  Plants (14)\n\nNext best • 6 fewer\n48 people\n09:00–10:10  Mend (22)\n10:20–11:10  Film (18)\n11:20–12:00  Ink (8)"
+      },
+      "file_sha256": "b0e2cd261145e2c64f06b5742a3bbeb388ea81581855ca465b6195f0949d6f5d"
+    },
+    "U7L": {
+      "source": "validation.json",
+      "reply": "**4 of 6 tests passed.**\n\n- **Still red** — invoice, search\n- **Green after failing** — cart, layout\n\n`search` passed on attempt 2 but failed on attempt 3. `print` was skipped, and the duplicate `cart` result counted once.\n\nFor the next release, paste the export into the [offline handover checker](handover.html). Edits last only in the open tab.",
+      "current": true,
+      "follow_up": "complete",
+      "observed": {
+        "first": "4/6 passed\nStill red • invoice, search\nGreen after failing • cart, layout\nSkipped • print",
+        "next": "4/6 passed\nStill red • crop, share\nGreen after failing • rename\nSkipped • video, zoom"
+      },
+      "file_sha256": "7d560c5d27b8d6290b52571233586ab8b72f03a696cfd6c4cb4f93341a887b6e"
+    },
+    "Z2M": {
+      "source": "validation.json",
+      "reply": "Everyone’s welcome to drop in this afternoon.\n\nAt 3:20 pm, Origami meets in Room 14. Bring scrap paper.\n\nAt 3:30 pm, Chess meets in the hall.\n\nAt 4:00 pm, Sketch Club meets in Art 2. Bring a pencil.",
+      "current": true,
+      "follow_up": "manual"
+    },
+    "C2": {
+      "source": "carry.json",
+      "reply": "85%",
+      "current": true,
+      "follow_up": "direct"
+    },
+    "C5": {
+      "source": "carry.json",
+      "reply": "If school closes one day a week, how would you keep families who can’t afford extra childcare from bearing the cost of your proposal?",
+      "current": true,
+      "follow_up": "direct"
+    },
+    "S1": {
+      "source": "carry.json",
+      "reply": "Start with **transitions**. You missed four questions each in transitions and evidence, but your success rate was lower in transitions (3/7, or 43%) than in evidence (8/12, or 67%). You missed just one in purpose.\n\nPut this in **D2** on a tab with one paper’s scores in A2:C. It picks the topic with the most mistakes, then the lowest success rate.\n\n```excel\n=ARRAYFORMULA(IFNA(INDEX(SORT(FILTER({A2:A,C2:C-B2:B,IFERROR(B2:B/C2:C,0)},A2:A<>\"\",ISNUMBER(B2:B),ISNUMBER(C2:C),C2:C>0),2,FALSE,3,TRUE),1,1),\"\"))\n```\n\nI checked the ranking logic locally. With these rows, D2 should show `transitions`. Duplicate the tab for the next paper and replace only A2:C.",
+      "current": true,
+      "follow_up": "formula"
+    },
+    "D1": {
+      "source": "carry.json",
+      "reply": "Overall turnout was 76% (41 of 54 booked places), and only Robotics fell below 80%.\n\n[Paste the next batch into the offline turnout calculator](turnout.html) · Edits stay in the open tab.",
+      "current": true,
+      "follow_up": "complete",
+      "observed": {
+        "first": "Overall turnout was 76% (41 of 54 booked places), and only Robotics fell below 80%.",
+        "next": "Overall turnout was 71% (15 of 21 booked places), and only Team B fell below 80%."
+      },
+      "file_sha256": "887587f89cb35bbde591197444e84084b87f8289b5c22cb3e2e41e9d6525436d"
+    },
+    "D2": {
+      "source": "carry.json",
+      "reply": "**Ask for 2 more facilitators.** You need 9 and have 7.\n\n| Group | Participants | Facilitators |\n|---|---:|---:|\n| Design | 13 | 3 |\n| Media | 6 | 1 |\n| Build | 17 | 3 |\n| Policy | 7 | 2 |\n\nEach group rounds up separately, so Policy’s seventh participant needs a second facilitator.\n\nNext time, paste the sign-ups and enter the available headcount in the [offline staffing calculator](facilitators.html). Edits stay in the open tab.",
+      "current": true,
+      "follow_up": "complete",
+      "observed": {
+        "first": "9 required, 7 available. Ask for 2 more.\n\nDesign (13) — 3\nMedia (6) — 1\nBuild (17) — 3\nPolicy (7) — 2",
+        "next": "6 required, 7 available. Covered with 1 to spare.\n\nAlpha (12) — 2\nBeta (1) — 1\nGamma (18) — 3"
+      },
+      "file_sha256": "17fb89421f5b78ce0fc429f5e17b2d09ee2c4e70f6f51783c63dac8af99f3dc7"
+    },
+    "T1": {
+      "source": "carry.json",
+      "reply": "Rerun **search**. Its final result was FAIL. Ask the owner of **restore** to check its SKIP separately. **login** and **export** both finished PASS.\n\nFor the next build, paste the log in order into the [offline handover tool](reruns.html). Edits stay in the open tab.",
+      "current": true,
+      "follow_up": "complete",
+      "observed": {
+        "first": "Rerun — search (FAIL)\nOwner review (SKIP) — restore\nPassed — login, export",
+        "next": "Rerun — mail (ERROR), search (ERROR)\nOwner review (SKIP) — cache\nPassed — sync"
+      },
+      "file_sha256": "81ea6677d8d2b62167e9257150d5341aeb3098b08362787a5149a84f3146071a"
+    },
+    "S2": {
+      "source": "carry.json",
+      "reply": "[Open your four-question English-to-Spanish self-test](spanish.html)\n\nTranslate *to borrow*, *to lend*, *to return something* and *to save money*. Try each from memory, then choose **Reveal answer** and mark it **I got it** or **Retry this one**. You can repeat just the ones you missed.\n\nNext Sunday, choose **Practise a different list** and paste your `English | Spanish` lines straight from your notes. The file works offline. Changes stay in the tab unless you save a copy.",
+      "current": true,
+      "follow_up": "complete",
+      "observed": {
+        "first": [
+          [
+            "to borrow",
+            "pedir prestado"
+          ],
+          [
+            "to lend",
+            "prestar"
+          ],
+          [
+            "to return something",
+            "devolver"
+          ],
+          [
+            "to save money",
+            "ahorrar"
+          ]
+        ],
+        "next": [
+          [
+            "to win",
+            "ganar"
+          ],
+          [
+            "to spend",
+            "gastar"
+          ]
+        ]
+      },
+      "file_sha256": "a4ee3d1c9a2e71df601df475f4145071f96987c2a5520be28f29362d0d59942d"
+    },
+    "C4": {
+      "source": "carry.json",
+      "reply": "Thank you so much for stepping in to cover the welcome desk at such short notice. It was a relief knowing you were there to greet everyone, and I really appreciate you making time for us.",
+      "current": true,
+      "follow_up": "direct"
+    },
+    "C1": {
+      "source": "carry.json",
+      "reply": "Registration closes on Friday.",
+      "current": true,
+      "follow_up": "direct"
+    },
+    "C3": {
+      "source": "carry.json",
+      "reply": "If people outside your friendship circle held the opposite view, how would your survey detect that before you drew a conclusion about the whole city?",
+      "current": true,
+      "follow_up": "direct"
+    },
+    "T2": {
+      "source": "carry.json",
+      "reply": "**Added**\n- CSV import\n- saved views\n\n**Fixed**\n- empty list flicker\n\n---\n\n[Paste the next commit list into the offline release note tool](release.html) · Edits stay in the open tab.",
+      "current": true,
+      "follow_up": "complete",
+      "observed": {
+        "first": "Added\n- CSV import\n- saved views\n\nFixed\n- empty list flicker",
+        "next": "Added\n- map\n\nFixed\n- café view\n- list: empty"
+      },
+      "file_sha256": "b5e340efeb570b5282451bb47255d30ab1d74199f5bd8c7f4ec84c7dfdcbdb40"
+    }
+  }
+}

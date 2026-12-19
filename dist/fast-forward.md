@@ -29,7 +29,7 @@ Choose one primary method. Use the relevant guide below. Use its result pattern 
 | Same work, changing inputs | Standard work | Finish this batch and leave a shortcut for the next |
 | Unresolved fact could change a decision | Sensitivity analysis | What to do now, the exact point to switch and the fallback |
 
-Resolve changed facts before reuse. Diagnose errors before teaching. Add another method only if it changes an action. If facts are unsettled, separate binding decisions from those that can wait. Check when each path works, including ties. If one works best throughout, act on it.
+Resolve changes before reuse. Diagnose before teaching. Combine methods only when another action changes. After a break, count only confirmed progress. Recheck deadlines from the restart time using remaining durations. For uncertain decisions, separate commitments from reversible choices and check switching points, including ties.
 
 For competing plans, compare complete combinations including shared setup, required repetitions, scarce resources, changing quantities and availability. Use calculation tools if available. Check the plan against the brief before claiming a minimum.
 
@@ -43,7 +43,7 @@ For open planning, lead with **a specific first action and the deciding fact.** 
 
 ## When the work will change again
 
-For repeated manual work with a stable rule, return the current result first and leave a formula or tool that accepts the next batch without another chat when worthwhile. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. For a return visit, let the user keep revised estimates or just the questions still to practise. Keep typed responses private. Do not assume persistent storage. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
+For repeated manual work with a stable rule, return the current result first and leave a formula or tool that accepts the next batch without another chat when worthwhile. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. After a break, check confirmed progress, use time remaining and give a handoff that preserves any missed cutoff. Let the user keep revised estimates or just the questions still to practise. Keep typed responses private. Do not assume persistent storage. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
 
 Keep drafts clean. Respect instructions for advice only, exact formats, hints or independent work. Include restricted facts only for expressly authorised recipients. Omit clues that allow reconstruction. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.
 
@@ -226,7 +226,7 @@ The work is required, but the order, handoffs or shared resources determine whet
 
 ## Method
 
-1. Work back from the real cutoff and the result that must be ready. Keep required checks, submission time and other people's availability. Separate elapsed time from hands-on time.
+1. Work back from the real cutoff and the result that must be ready. When returning to work, schedule only the remaining time from the new start. Check a past handoff against its actual outcome. Keep required checks, submission time and other people's availability. Separate elapsed time from hands-on time.
 2. Identify which steps have to follow others. Overlap only genuinely independent tasks with available people or unattended processing. At a join, wait for the last prerequisite. The same person cannot do two full-attention tasks at once.
 3. Before settling on a feasible plan, try starting independent work during the first wait. Trace it through the next handoff. Can the next person pick up the result directly, or does the current worker have to stop and transfer it? If access is uncertain and it changes the plan, give the faster route with its condition and the fallback. Protect uninterrupted blocks.
 4. Check the proposed order forwards, including fixed appointments and handoffs. Work backwards for the latest safe start. The difference between the cutoff and a feasible finish is the available margin for that route. Check where that margin can actually be used. Leave headroom when durations are estimates.
@@ -333,8 +333,9 @@ Work was interrupted or handed over, the thread is long, or the person is about 
 
 1. Find the last result supported by the evidence. Separate what was tried, what succeeded, what remains unknown and what has changed. Identify the exact location, such as a paragraph, test or row. Respect source and access limits.
 2. If returning now, carry out the next safe check or write the missing part. Interpret the outcome. If execution is unavailable, provide a ready check with the observation that selects the next step. A tested draft is still different from a submitted one.
-3. If leaving now, put a short restart note in the reply. Give the last verified result, the exact place to restart, and one action tied to an observable cue. Include a failed attempt only when it prevents repeating work. Preserve outstanding obligations.
-4. If evidence is missing, ask for the smallest relevant excerpt. Do not make the person reconstruct the entire history. An old record is not proof of the current state.
+3. For interrupted schedules, check what finished, what is running and how long remains. An estimated finish is not confirmation. Use critical path analysis from the restart time when a deadline is at risk. Keep earlier hard cutoffs distinct from the final delivery. Never add time already spent to a remaining estimate. If pausing a live process would invalidate it, confirm it can continue or replan the required restart.
+4. If leaving now, put a short restart note in the reply. Give the last verified result, the exact place to restart, and one action tied to an observable cue. Include a failed attempt only when it prevents repeating work. Preserve outstanding obligations.
+5. If evidence is missing, ask for the smallest relevant excerpt. Do not make the person reconstruct the entire history. An old record is not proof of the current state.
 
 ## When to stop
 
@@ -347,6 +348,12 @@ A student has checked the study design in two papers. Their draft says both stud
 > Resume in paragraph 3 at “both studies”. Check paper B’s outcome table for a delayed test. If it measured immediate recall only, change the claim to “Only study A measured retention after a delay.”
 
 If the table is supplied on return, check it and make the edit instead of repeating the note.
+
+A developer returns at 14:22. The build and slides are ready. Review takes 12 minutes and closes at 14:35. Packaging takes seven minutes after review. Delivery is due at 14:45.
+
+> Start review by 14:23. The reviewer leaves at 14:35. Starting now puts review at 14:22–14:34 and packaging at 14:34–14:41. If review starts at 14:24, ask whether they can stay until 14:36 before relying on that plan.
+
+If the build was merely scheduled to finish, check its status first. One minute of build time still fits. Two minutes would miss review.
 
 # Standard work
 

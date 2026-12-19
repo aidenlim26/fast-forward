@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fast-forward",
-  "version": "18.0.0",
-  "description": "Turn a real task into a finished first step. Keep a working plan, a focused practice set or a way to repeat the work.",
+  "version": "19.0.0",
+  "description": "Start a task, resume a plan after a break or keep a tool for next time. One on-demand skill for study, engineering and project work.",
   "author": {
     "name": "aidenlim26"
   },

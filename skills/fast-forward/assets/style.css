@@ -38,6 +38,22 @@ label input,label textarea { font-size:1rem;font-weight:500 }
 .row { border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(8rem,1.3fr) minmax(4.2rem,.55fr) 2.3fr; gap:1.1rem;align-items:center;padding:.75rem 0 }
 .row small { display:block; line-height:1.4;margin-top:.08rem }
 .row input { max-width:6.25rem }
+.timing { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:.6rem }
+.note.return { margin:0 0 .7rem }
+.tick { display:flex; align-items:center; gap:.5rem; min-height:44px; width:fit-content; cursor:pointer }
+.tick input { height:1.25rem; width:1.25rem; min-height:0; margin:0; padding:0; accent-color:var(--teal) }
+.row .tick:has([aria-invalid=true]) { color:var(--rust) }
+.tick input[aria-invalid=true] { accent-color:var(--rust) }
+.row.finished { display:block; padding:.45rem 0 }
+.finished>label { display:none }
+.finished>div:first-child { display:grid; grid-template-columns:1fr auto; gap:0 1rem }
+.finished h3 { font-size:1rem; color:var(--muted) }
+.finished .tick { grid-column:2; grid-row:1/3; color:var(--teal) }
+.handoff:not([hidden]) { display:flex; gap:.6rem 1rem; margin:-.55rem 0 1.3rem; flex-wrap:wrap; align-items:center }
+.handoff small { flex:1 1 12rem }
+.handoff button { min-height:44px; padding:.45rem .75rem }
+.handoff textarea { min-height:9rem }
+.handoff textarea[hidden] { display:none }
 .warn { color:var(--rust);font-weight:650 }
 .track { position:relative; height:.7rem; background:#dae2e7; border-radius:3px; overflow:hidden; margin:.38rem 0 }
 .fill { position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px }
@@ -89,12 +105,14 @@ summary { color:var(--blue);padding:.45rem 0 }
   .row { grid-template-columns:1fr 5.4rem; gap:.45rem .8rem }
   .row>div:last-child { grid-column:1/-1 }
   .grid { gap:.65rem }
+  .timing { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .timing label:last-child { grid-column:1/-1 }
   .grid input[type=time] { min-width:0; padding:.42rem .3rem }
   .actions button { flex:auto }
 }
 @media(max-width:380px) { .grid {grid-template-columns:1fr} }
 @media print {
-  .reset,.actions,.editor,.save,footer {display:none}
+  .reset,.actions,.editor,.save,.handoff:not([hidden]),footer {display:none}
   body {font-size:11pt}
   .row,.call,.option {break-inside:avoid}
 }

@@ -6,7 +6,7 @@ The work is required, but the order, handoffs or shared resources determine whet
 
 ## Method
 
-1. Work back from the real cutoff and the result that must be ready. Keep required checks, submission time and other people's availability. Separate elapsed time from hands-on time.
+1. Work back from the real cutoff and the result that must be ready. When returning to work, schedule only the remaining time from the new start. Check a past handoff against its actual outcome. Keep required checks, submission time and other people's availability. Separate elapsed time from hands-on time.
 2. Identify which steps have to follow others. Overlap only genuinely independent tasks with available people or unattended processing. At a join, wait for the last prerequisite. The same person cannot do two full-attention tasks at once.
 3. Before settling on a feasible plan, try starting independent work during the first wait. Trace it through the next handoff. Can the next person pick up the result directly, or does the current worker have to stop and transfer it? If access is uncertain and it changes the plan, give the faster route with its condition and the fallback. Protect uninterrupted blocks.
 4. Check the proposed order forwards, including fixed appointments and handoffs. Work backwards for the latest safe start. The difference between the cutoff and a feasible finish is the available margin for that route. Check where that margin can actually be used. Leave headroom when durations are estimates.

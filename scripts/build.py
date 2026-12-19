@@ -130,7 +130,7 @@ def single_file(content: dict[str, bytes]) -> bytes:
         + section
         + """
 
-For repeated manual work with a stable rule, return the current result first and leave a formula or tool that accepts the next batch without another chat when worthwhile. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. For a return visit, let the user keep revised estimates or just the questions still to practise. Keep typed responses private. Do not assume persistent storage. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
+For repeated manual work with a stable rule, return the current result first and leave a formula or tool that accepts the next batch without another chat when worthwhile. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. After a break, check confirmed progress, use time remaining and give a handoff that preserves any missed cutoff. Let the user keep revised estimates or just the questions still to practise. Keep typed responses private. Do not assume persistent storage. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
 
 """
         + body[end:]

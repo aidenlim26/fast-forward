@@ -29,7 +29,11 @@ Use whole minutes on one day with a single clock. Number tasks from 1 in list or
 }
 ```
 
-The worksheet adjusts durations, start and due time. It checks the given order. Choose an order that fits before rendering. It does not search other orders, handle interruptions, multiple simultaneous resource requirements, changes of day or uncertainty in durations. Do not force a task into an inaccurate model. For unsupported cases, give the order and decision boundaries directly. Name the limiting handoff, how much delay it tolerates and the fallback.
+Choose a workable order before rendering. For work already underway, start with only the outstanding work and its remaining minutes. Renumber dependencies. A completed task only releases its successors if its output is usable. If this is a fixed answer and the person has no use for an editable plan, give the remaining schedule directly.
+
+After another interruption the reader can enter “Resume at”, tick finished steps and adjust remaining minutes on active ones. Only the reader records completion on this sheet. Do not add progress fields to the generator input. Completion requires every prerequisite, including earlier work by the same resource. Check actual completion times separately. “Save a copy” preserves the full plan, including checked tasks. “Copy as text” copies the remaining times, task names, named owners and constraints to the clipboard on request. Check suitability for the recipient. It never sends a message.
+
+The worksheet checks one supplied order. It does not search other orders, infer ongoing progress, model a future pause within a task, handle multiple simultaneous resource requirements or cross midnight. Do not force a task into an inaccurate model. For unsupported cases, give the order and decision boundaries directly. Name the limiting handoff, how much delay it tolerates and the fallback.
 
 ## Repeated decision · compare
 

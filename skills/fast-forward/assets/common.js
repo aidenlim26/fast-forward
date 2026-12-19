@@ -111,7 +111,12 @@ function monitor(refresh) {
   }
   reset.textContent = "Reset values";
   reset.addEventListener("click", () => {
-    for (const input of controls) input.value = input.defaultValue;
+    const changed = controls.some(input => input.type === "checkbox" && input.checked !== input.defaultChecked);
+    if (changed && !window.confirm("Reset times and completed steps to the values in this file?")) return;
+    for (const input of controls) {
+      if (input.type === "checkbox") input.checked = input.defaultChecked;
+      else input.value = input.defaultValue;
+    }
     update();
   });
   workspace.addEventListener("input", update);

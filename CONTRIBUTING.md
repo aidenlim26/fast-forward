@@ -54,11 +54,18 @@ The original never changes. A new practice copy contains only the title, missed 
 ```text
 Plan edit → Valid inputs → Save → Open new file → Revised defaults
           → Invalid inputs → Save disabled → Correct → Save available
+Resume → Enter time and tick finished work → Check order and any opening times
+       → Conflict → No plan to copy or save → Correct and recalculate
+       → Valid → Copy remaining times and any missed cutoffs
+               → Save → Reopen with ticks and estimates intact
+               → Undo → Recheck outstanding prerequisites
 Practise → Rate → Continue or save unfinished and missed cards
                 → End of round → Retry or save misses → Open reduced set
 New list → Invalid row → Show location and preserve current round
          → Valid rows → Confirm if in progress → Fresh round
 ```
+
+Completed work must never reappear as pending unless the reader unticks it or confirms a reset. Elapsed time does not mark anything done. Never infer a past finish time or certify an earlier deadline. Test clipboard behaviour with a substitute in the page so a test cannot change the user's clipboard.
 
 ## Trust and privacy
 
