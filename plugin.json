@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fast-forward",
-  "version": "15.0.0",
-  "description": "Start, resume or finish the task. Check competing plans, practise independently and keep repeat work reusable.",
+  "version": "16.0.0",
+  "description": "Finish today's task. For work that keeps coming back, get a way to handle the next batch without another chat.",
   "author": {
     "name": "aidenlim26"
   },

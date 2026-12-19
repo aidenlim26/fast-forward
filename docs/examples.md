@@ -4,15 +4,33 @@ Pick the example closest to your work and replace its details. In a chat, attach
 
 ## Try a change offline
 
-[Download the three examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Open each HTML file locally. The examples use fictional inputs.
+[Download the eight examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Open each HTML file locally. The examples use fictional inputs.
 
 | File | Try this | What to check |
 | --- | --- | --- |
+| turnout.html | Replace the rows with `Team A \| 8 \| 10` and `Team B \| 7 \| 11` on separate lines. | 71% total turnout. Only Team B is below 80%. |
+| spanish.html | Choose “Paste a new list” and enter `to win \| ganar` and `to spend \| gastar` on separate lines. | Two new questions, with answers hidden until you choose to check them. |
+| handoff.html | Enter `login FAIL` followed by `login PASS` and `export SKIP` on separate lines. | No reruns. Only the owner of export needs to check. |
+| facilitators.html | Replace the groups with `Alpha: 12`, `Beta: 1` and `Gamma: 18` on separate lines. | Six facilitators needed. One spare out of seven. |
+| release.html | Paste `fix: café view`, `feat: map`, `feat: map` and `fix: list: empty` on separate lines. | One addition and both fixes in order, including the second colon. |
 | deadline.html | Set the build to 22 minutes. | The reviewer would have to finish at 14:36. Their window closes at 14:35, even though packaging could finish by 14:45. |
 | practice.html | Answer before revealing the check. Mark the first and third for another try. | Only those two return. You judge the reasoning yourself. |
 | compare.html | Change the number of uses from eight to nine. | Manual work takes 180 minutes. The template takes 179 including setup and review. |
 
+The first five are actual [outputs from the v16 trial](../tests/examples/v16/). Each uses the rules of its own example. They are separate from the installed skill. The last three come from built-in templates.
+
 The planner uses a fixed task order per person and one day. The comparison assumes two equally acceptable approaches with constant effort per use. The practice file is a self-check. An assistant with file tools can prepare your own version. You can also ask for a direct answer.
+
+## A changed figure just before a presentation
+
+> I have to present in ten minutes. The workbook says 32 sign-ups, my slide says 32 attendees and the sign-in sheet has 25 names. I still need the slide and a line to say out loud.
+
+**Fix the slide before you rehearse. Only 25 people signed in.** *Change impact analysis*
+
+- **Slide** — 32 registered · 25 signed in
+- **Say** — “We had 32 registrations and recorded 25 people at the door.”
+
+This preserves both tasks without assuming everyone who signed in had registered.
 
 ## Study
 
@@ -81,4 +99,4 @@ This calculation assumes each skill needs one attempt and exercises can count to
 
 For a straightforward request such as “Correct the spelling of this sentence”, go straight to the request. When both steps are compulsory, a good answer may simply say to keep both.
 
-[Install options](install.md) · [Research and all twelve techniques](productivity.md)
+[Install options](install.md) · [Research and all thirteen techniques](productivity.md)

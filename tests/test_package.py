@@ -28,6 +28,7 @@ TECHNIQUES = (
     "Weighted set cover",
     "Worked-example fading",
     "Task resumption",
+    "Standard work",
 )
 GUIDES = {
     p.name

@@ -22,7 +22,7 @@ These distinctions matter in practice.
 
 These sources inform the design. None tested Fast Forward.
 
-## Twelve ways to apply it today
+## Thirteen ways to apply it today
 
 | Technique | An example of the work the answer should do |
 | --- | --- |
@@ -38,6 +38,9 @@ These sources inform the design. None tested Fast Forward.
 | Weighted set cover | Three short questions cover all five required skills in 21 minutes. One question covering everything takes 30. Choose the shorter complete combination if the exercises are interchangeable. |
 | Worked-example fading | The first calculation is demonstrated with a fresh pair of values. You make the next comparison and check which quantity supplied the denominator. |
 | Task resumption | You verified the input before a call. Return to the exact join where the total first changed. Run the check and decide which table to inspect next. |
+| Standard work | Hand over today's failed checks, then paste the next build log into the same file. A later pass should remove an earlier failure from the rerun list. |
+
+**Check the second use.** How much effort does it take to prepare and check the shortcut? Will a fresh input still yield a complete answer? A new calculation is useful when the operation repeats. A single negotiation or a new judgement each week may need only today's finished draft.
 
 ## What the 95% target means
 

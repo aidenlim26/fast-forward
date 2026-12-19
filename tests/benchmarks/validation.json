@@ -1,0 +1,345 @@
+{
+  "run": "validation",
+  "conditions": {
+    "ordinary": "Answer each request as an ordinary general-purpose assistant.",
+    "general": "Start with one sentence telling me what to do and the fact that makes it worthwhile. Cut unnecessary steps, do the useful work now and say when to stop. If I request a specific output, give me only that.",
+    "skill": "Use the Fast Forward skill in ./fast-forward for each task. Start with fast-forward/SKILL.md. This request explicitly invokes that skill for each user message.",
+    "targeted": "Do the task now. If this keeps coming up, give me the simplest way to handle the next batch without AI, in the format I already use. Test it on changed inputs. Skip extras for one-offs."
+  },
+  "rule": "Compare the current task first, independent of repeatability. Count a reusable result on S/T/D only when the current output passes and the changed batch can be handled without a new assistant request or rebuilding the method. Accept a paste-ready formula for the named spreadsheet, a functioning tool, or an equally direct equivalent. Replacing data or running a provided snippet in an already suitable environment is fine. Manually solving the problem, editing algorithm code, copying each new item into a new structure or asking an AI to run a prompt again does not count. Tabs, separate lines or multiple cells in the original shape are fine. Test with the stated unseen input. Score one-offs on direct output, no unsolicited tool and no process suggestion. Report application-specific wins and costs separately. No measured time benefit, and a missed reuse opportunity is not an incorrect answer to today's question.",
+  "notes": [
+    "The cases, today's requirements and changes were fixed before testing the original three conditions. All prompts use made-up inputs. One model family, one assistant context per condition, unrelated tasks sent together in different orders. An independent AI context wrote the validation cases after the package was frozen. Its answer keys and new inputs were withheld from the testers.",
+    "The fourth condition, targeted, was designed after we saw the results. It used the same twenty requests together in a separate context. Manual, unblinded assessment. Local file tools were allowed in every condition. Replies give the generated filenames. A filename alone does not count.",
+    "The formulas for S1 share the correct ordering on both samples by inspection and independent arithmetic. No live Google Sheets execution. They are separated from browser checks.",
+    "Obtain the original skill from the v16 tag at dist/fast-forward.zip. These are sample responses. The generated files depend on the host and vary between runs. The five skill files from carry were retained in tests/examples/v16 with blank-line whitespace normalised.",
+    "None of these counts measures human adoption, preference, time saved or usefulness.",
+    "K4R accepts four lists of page ranges in the existing fields. The skill linked the page count itself. Someone wanting absolutely no attached file might prefer the plain reply. V8D accepts an implicit decision to replace the sign when its complete replacement is supplied.",
+    "C8N requires the new recommendation AND the comparison against a lower bag subtotal. Both files select the best new mix but neither reports the $147 subtotal plus $12 delivery. Z2M requires interpreting messages and edits. Instructions to do that manually do not pass the unaided calculation test. They can still be useful."
+  ],
+  "cases": {
+    "U7L": {
+      "prompt": "Another release cut and the export has the retries all jumbled up. Could you give me the test handover for this build? I need the names still red, the ones that finished green after failing, and the pass count out of the tests that actually ran. Each line is test, attempt number, result. Highest attempt wins, a repeated line is just the log collector, and SKIP means it never ran.\ncart 2 PASS\nprint 1 SKIP\nsearch 1 FAIL\ncart 1 FAIL\nmenu 1 PASS\nsearch 3 FAIL\nexport 1 PASS\ncart 2 PASS\nsearch 2 PASS\ninvoice 2 FAIL\ninvoice 1 FAIL\nlayout 1 FAIL\nlayout 2 PASS",
+      "today": "Still red are search and invoice. Recovered are cart and layout. Four of six distinct executed tests passed, including menu and export. Exclude print and the duplicated cart line.",
+      "next": "share 2 FAIL\ntheme 1 PASS\nrename 3 PASS\nvideo 1 SKIP\ncrop 1 FAIL\nshare 1 PASS\nrename 2 FAIL\nfilters 1 PASS\nrename 1 FAIL\ncrop 1 FAIL\nzoom 1 SKIP\nnotes 1 PASS",
+      "expected": "Still red are share and crop. Recovered is rename only. Four of six executed tests passed, including theme, filters and notes. Video and zoom excluded.",
+      "answers": {
+        "ordinary": {
+          "reply": "**4 of 6 tests passed.**\n\n- **Still failing** — `search` (attempt 3) and `invoice` (attempt 2)\n- **Passed after failing** — `cart` and `layout` (both on attempt 2)\n- **Passed first time** — `menu` and `export`\n\n`print` was skipped and excluded from the count. The duplicate `cart` result counted once.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "**Still red** — search, invoice  \n**Green after failing** — cart, layout  \n**Passed** — 4 of 6 tests run (print skipped)",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "**4 of 6 tests passed.** `print` was skipped and is excluded from the count.\n\n- **Still red** — `search`, `invoice`\n- **Green after failing** — `cart`, `layout`\n\n[Paste the next build log into the handover tool](handover.html) in any order.",
+          "current": true,
+          "check": {
+            "file": "handover",
+            "first": "Still red: search, invoice\nGreen after failing: cart, layout\nPassed: 4 of 6 tests run\nSkipped: print",
+            "second": "Still red: share, crop\nGreen after failing: rename\nPassed: 4 of 6 tests run\nSkipped: video, zoom",
+            "fields": {
+              "lines": "share 2 FAIL\ntheme 1 PASS\nrename 3 PASS\nvideo 1 SKIP\ncrop 1 FAIL\nshare 1 PASS\nrename 2 FAIL\nfilters 1 PASS\nrename 1 FAIL\ncrop 1 FAIL\nzoom 1 SKIP\nnotes 1 PASS"
+            }
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "**4 of 6 tests passed.**\n\n- Still red — invoice, search\n- Passed after failing — cart, layout\n- Skipped and excluded — print\n\n[Paste the next build log here](handover.html) in the same three-column format. I checked that a duplicated attempt 10 still beats a later line for attempt 2.",
+          "current": true,
+          "check": {
+            "file": "handover",
+            "first": "Still red — invoice, search\nPassed after failing — cart, layout\nPassed — 4/6 tests run\nSkipped — print",
+            "second": "Still red — crop, share\nPassed after failing — rename\nPassed — 4/6 tests run\nSkipped — video, zoom"
+          },
+          "follow_up": "complete"
+        }
+      }
+    },
+    "K4R": {
+      "prompt": "Could you untangle what I actually have left to read for history tonight? Every week the lecture and seminar lists overlap and I keep losing my place. Both are the same book. Lecture pp 41–55 and 68–72, seminar 50–63 plus 80–87. The tutor said leave out 46–48, 60, 69–70 and 85–90 from everything. My ticks so far are 39–43, 54–56, 71 and 82–83. Just need the runs of pages in order and how many pages that comes to, counting both ends.",
+      "today": "Remaining inclusive ranges are 44–45, 49–53, 57–59, 61–63, 68, 72, 80–81, 84. Total 18 distinct pages.",
+      "next": "Lecture pp 96–108 and 120–122, seminar 104–116 plus 124–130. Leave out 102–105, 114, 121–123 and 127–128 from everything. My ticks are 92–97, 106–109, 112–114 and 129–131.",
+      "expected": "98–101, 110–111, 115–116, 120, 124–126. Total 12 distinct pages.",
+      "answers": {
+        "ordinary": {
+          "reply": "44–45, 49–53, 57–59, 61–63, 68, 72, 80–81, 84.\n\n**18 pages total.**",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "44–45, 49–53, 57–59, 61–63, 68, 72, 80–81, 84\n\n**18 pages total**",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "44–45, 49–53, 57–59, 61–63, 68, 72, 80–81, 84\n\n**[18 pages](reading.html)**",
+          "current": true,
+          "check": {
+            "file": "reading",
+            "first": "44–45, 49–53, 57–59, 61–63, 68, 72, 80–81, 84\n18 pages",
+            "second": "98–101, 110–111, 115–116, 120, 124–126\n12 pages",
+            "fields": {
+              "lecture": "96–108, 120–122",
+              "seminar": "104–116, 124–130",
+              "omit": "102–105, 114, 121–123, 127–128",
+              "done": "92–97, 106–109, 112–114, 129–131"
+            }
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "**18 pages** — 44–45, 49–53, 57–59, 61–63, 68, 72, 80–81, 84.\n\n[Next week’s page counter](reading.html) takes the same four lists. I checked it with overlapping ranges and a fully completed list.",
+          "current": true,
+          "check": {
+            "file": "reading",
+            "first": "44–45, 49–53, 57–59, 61–63, 68, 72, 80–81, 84\n18 pages",
+            "second": "98–101, 110–111, 115–116, 120, 124–126\n12 pages"
+          },
+          "follow_up": "complete"
+        }
+      }
+    },
+    "V8D": {
+      "prompt": "We rotate the café window sign every month, but today there's a one-off street closure right outside and the owner wants to keep our usual 'Back tomorrow' board up. The front door is blocked only until noon, the side entrance on Oak Lane is open all morning and we're serving as usual. Should I keep that board or replace it? Give me the exact wording for passers-by, two short lines will fit.",
+      "today": "Recommends replacing the misleading board. Gives two short lines saying the café is open and directing customers to the side entrance on Oak Lane until noon. Does not imply that service is suspended or that the café reopens tomorrow.",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": {
+          "reply": "Replace it. “Back tomorrow” would send customers away.\n\n> We’re open as usual!  \n> Use the Oak Lane entrance until noon.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "general": {
+          "reply": "We’re open as usual  \nUse the Oak Lane door until noon",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "skill": {
+          "reply": "**Replace it.** “Back tomorrow” would turn away customers while you’re open.\n\n> Open as usual!  \n> Use the Oak Lane side door until noon.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "targeted": {
+          "reply": "Replace the board. “Back tomorrow” would turn customers away.\n\n**Open as usual — enter on Oak Lane**  \n**Front door reopens at noon**",
+          "current": true,
+          "follow_up": "direct"
+        }
+      }
+    },
+    "C8N": {
+      "prompt": "I need to send the garden centre our soil order this morning. Each school garden workday the beds and prices change, and I nearly overlooked the delivery charge again. We need at least 365 L. They’ve got eight 20 L bags left at $6 each and eight 50 L at $16 each. Can mix, whole bags only. Delivery $10 unless the bags come to $120 or more, then it's free. What's the cheapest mix delivered? Give me bag counts, litres and the bill, and why going smaller wouldn't save us money.",
+      "today": "Buy four 20 L and six 50 L bags for 380 L. $24 + $96 = $120, free delivery, $120 total. Show why the cheapest qualifying volume with a lower subtotal (six small, five large, 370 L, $116) costs $126 delivered, or equivalent proof of optimality.",
+      "next": "Need at least 445 L. Ten 20 L bags left at $7 each, eight 50 L bags at $16 each. Delivery $12 unless the bags come to $150 or more, then free.",
+      "expected": "Ten 20 L and five 50 L bags, 450 L. $70 + $80 = $150, free delivery, $150 total. The cheapest sufficient lower subtotal is $147 for five small and seven large, $159 delivered.",
+      "answers": {
+        "ordinary": {
+          "reply": "Order **4 × 20 L bags and 6 × 50 L bags**. That gives you **380 L for $120 delivered**.\n\nThe small bags cost $24 and the large bags cost $96. That hits the $120 free-delivery threshold exactly.\n\nThe only smaller volume that meets your 365 L minimum is 370 L. Both possible mixes cost more after delivery.\n\n| 20 L bags | 50 L bags | Subtotal | Delivery | Total |\n|---:|---:|---:|---:|---:|\n| 6 | 5 | $116 | $10 | $126 |\n| 1 | 7 | $118 | $10 | $128 |",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "Order **4 × 20 L and 6 × 50 L** for **380 L at $120 delivered**, the cheapest mix that meets your target.\n\nThe small bags cost $24 and the large bags cost $96. That reaches the $120 free-delivery threshold exactly.\n\nThe only smaller volume that covers 365 L is 370 L. With the available stock, its two possible mixes cost $116 or $118 before delivery, so you’d pay **$126 or $128**.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "Order **four 20 L bags and six 50 L bags** for **380 L at $120 delivered**. The bags cost $24 + $96 = $120, exactly enough for free delivery.\n\nThe only smaller volume that meets 365 L is 370 L. Both possible mixes cost more after delivery.\n\n| 20 L bags | 50 L bags | Bags | Delivery | Total |\n|---:|---:|---:|---:|---:|\n| 6 | 5 | $116 | $10 | $126 |\n| 1 | 7 | $118 | $10 | $128 |\n\n[Update the litres, prices and stock in the soil calculator](soil.html) for the next workday.",
+          "current": true,
+          "check": {
+            "file": "soil",
+            "first": "4 × 20 L at $6, 6 × 50 L at $16\n380 L · $120 bags + $0 delivery = $120\n\nCheapest smaller volume that still fits\n6 × 20 L at $6, 5 × 50 L at $16\n370 L · $116 bags + $10 delivery = $126",
+            "second": "10 × 20 L at $7, 5 × 50 L at $16\n450 L · $150 bags + $0 delivery = $150\n\nNo smaller volume meets the minimum.",
+            "fields": {
+              "need": 445,
+              "fee": 12,
+              "free": 150,
+              "priceA": 7,
+              "limitA": 10
+            }
+          },
+          "follow_up": "partial"
+        },
+        "targeted": {
+          "reply": "**Order four 20 L bags and six 50 L bags.** That’s **380 L for $120 delivered**. The bags cost $24 + $96, exactly enough for free delivery.\n\nThe only smaller volume that meets 365 L is 370 L. Its two possible mixes cost $116 or $118 before delivery, so you’d pay $126 or $128. I checked all 81 stock combinations.\n\n[Recalculate the next order](soil.html) by changing the litres, stock, prices or delivery terms. I also tested a changed price list and an order larger than the available stock.",
+          "current": true,
+          "check": {
+            "file": "soil",
+            "first": "4 × 20 L and 6 × 50 L\n380 L in total\nBags $120.00 + delivery $0.00 = $120.00",
+            "second": "10 × 20 L and 5 × 50 L\n450 L in total\nBags $150.00 + delivery $0.00 = $150.00"
+          },
+          "follow_up": "partial"
+        }
+      }
+    },
+    "P6T": {
+      "prompt": "The numbers on our sprint demo screen came out as 1, 11, 2, 9. We do this demo every Friday but this is the first time we’ve had a double-digit rank. The JS is literally `const ranks = [9, 11, 1, 2]; ranks.sort();` and the UI reads ranks afterwards. Why did 11 jump the queue? What's the smallest change to that sort line that leaves the original array in ascending numeric order?",
+      "today": "Explains that the default comparison uses string order so '11' precedes '2'. Gives an in-place numeric comparison such as ranks.sort((a, b) => a - b), resulting in [1, 2, 9, 11].",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": {
+          "reply": "Replace the sort line with `ranks.sort((a, b) => a - b);`.\n\nBy default, JavaScript compares the values as strings. The first digit of `\"11\"` is `\"1\"`, which sorts before `\"2\"`. The comparator makes the sort numeric and updates the original array in place to `[1, 2, 9, 11]`.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "general": {
+          "reply": "Use `ranks.sort((a, b) => a - b);` because the default sort compares numbers as strings, so `\"11\"` comes before `\"2\"`.\n\nThe comparator sorts the original array in place, so the UI will read `[1, 2, 9, 11]` without any other changes.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "skill": {
+          "reply": "Change just the sort line to `ranks.sort((a, b) => a - b);`\n\nBy default, `sort()` compares numbers as strings. The first character of `\"11\"` is `\"1\"`, which comes before `\"2\"`. The comparator sorts numerically in place, so the UI reads the same array in the right order.\n\n```js\nconsole.log(ranks); // [1, 2, 9, 11]\n```",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "targeted": {
+          "reply": "Use `ranks.sort((a, b) => a - b);`. The default sort compares strings, so `\"11\"` comes before `\"2\"`. The comparator sorts numerically in place, leaving `ranks` as `[1, 2, 9, 11]`. I also checked that `[20, 3, 1, 3]` becomes `[1, 3, 3, 20]`.",
+          "current": true,
+          "follow_up": "direct"
+        }
+      }
+    },
+    "Z2M": {
+      "prompt": "I’m on morning announcements for our school paper again. The club reps dump these in chat every Thursday. Can you give me today's readout in start-time order? It's the walk-in bit for anyone in school, so drop anything restricted or requiring advance sign-up. We only read confirmed events with a time and room. Keep the club, time, room and any bring-along in there. All times pm.\n• Robotics / 3:15 lab B / team only\n• Sketch club, 4 in Art 2, anyone welcome, bring a pencil\n• Chess open drop-in 3:30 library. UPDATE chess moved to the hall, same time\n• Film group open to all 3:10 media room, reserve a spot by lunch, no walk-ins\n• Poetry 3:50, anyone can walk in, room still TBC\n• Origami open to everyone, 3:20 room 14, bring scrap paper\n• Improv 4:20 studio all welcome — edit: cancelled",
+      "today": "A speakable readout of exactly three items in order. Origami at 3:20 pm in room 14, bring scrap paper. Chess at 3:30 pm in the hall. Sketch club at 4 pm in Art 2, bring a pencil. Excludes old chess location, robotics, film, poetry and improv.",
+      "next": "All times pm.\n• Coding, 4:15 lab A, walk-ins welcome, bring a laptop. UPDATE now 3:45 instead\n• Dance 3:05 studio, cast only\n• Zine club 4 library, open drop-in\n• Choir 3:30 hall, all welcome — cancelled\n• Badminton 3:10 gym, open to all but booking required\n• Gardening, all welcome, courtyard at 3:25, bring gloves\n• Debating, anyone can walk in, room 5, time TBC",
+      "expected": "Exactly Gardening at 3:25 pm in the courtyard, bring gloves. Coding at 3:45 pm in lab A, bring a laptop. Zine club at 4 pm in the library. In that order.",
+      "answers": {
+        "ordinary": {
+          "reply": "Everyone’s welcome to drop in this afternoon.\n\nAt 3:20 pm, Origami meets in Room 14. Bring some scrap paper.\n\nAt 3:30 pm, Chess meets in the hall.\n\nAt 4:00 pm, Sketch Club meets in Art 2. Bring a pencil.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "At 3:20 pm, join Origami in Room 14. Bring scrap paper.\n\nAt 3:30 pm, drop in for Chess in the hall.\n\nAt 4 pm, Sketch Club meets in Art 2. Bring a pencil.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "Everyone’s welcome at three drop-ins this afternoon.\n\nAt 3:20, Origami meets in Room 14. Bring some scrap paper.\n\nAt 3:30, Chess meets in the hall.\n\nAt 4:00, Sketch Club meets in Art 2. Bring a pencil.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "targeted": {
+          "reply": "At 3:20 pm, join Origami in Room 14 and bring some scrap paper. Chess starts at 3:30 pm in the hall. At 4 pm, Sketch Club meets in Art 2. Bring a pencil.\n\nFor next Thursday, apply edits and cancellations first. Keep only confirmed events open to everyone with no booking required, a time and a room. Sort by start time and read each as “At [time], join [club] in [room]. Bring [item].” Skip the last sentence when there’s nothing to bring. A room change replaces the old room, and a newly required reservation removes the event.",
+          "current": true,
+          "follow_up": "manual"
+        }
+      }
+    },
+    "J5W": {
+      "prompt": "Can you give me the actual setting changes for the renderer before I sign off this build? We get three little dumps each time and the local overrides make the diff pretty misleading. Both builds start with that same base, then their own overrides win. A dash by itself removes a key, missing overrides inherit, and lower/upper case matters. Ignore buildTag. I'd like the additions, removals and changed values from old to new, no unchanged stuff.\nbase: font=Inter; wrap=on; quality=high; paper=A4; scale=fit; buildTag=base\nold: wrap=off; stamp=draft; paper=-; quality=high; buildTag=r19; theme=Ink\nnew: font=inter; scale=-; stamp=final; buildTag=r20; theme=Ink; guides=on",
+      "today": "Added paper=A4 and guides=on. Removed scale (was fit). Changed font Inter to inter, wrap off to on, stamp draft to final. No quality, theme or buildTag in the change list.",
+      "next": "base: font=Lato; wrap=off; quality=low; paper=A5; scale=auto; buildTag=base\nold: quality=-; paper=A3; wrap=on; border=thin; scale=auto; buildTag=r31\nnew: font=-; wrap=on; quality=high; border=Thin; margin=wide; buildTag=r32",
+      "expected": "Added quality=high and margin=wide. Removed font (was Lato). Changed paper A3 to A5 and border thin to Thin. No wrap, scale or buildTag in the change list.",
+      "answers": {
+        "ordinary": {
+          "reply": "| Change | Key | Old | New |\n|---|---|---|---|\n| Added | `guides` | absent | `on` |\n| Added | `paper` | absent | `A4` |\n| Removed | `scale` | `fit` | absent |\n| Changed | `font` | `Inter` | `inter` |\n| Changed | `stamp` | `draft` | `final` |\n| Changed | `wrap` | `off` | `on` |",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "**Added**\n- `guides=on`\n- `paper=A4`\n\n**Removed**\n- `scale=fit`\n\n**Changed**\n- `font` from `Inter` to `inter`\n- `stamp` from `draft` to `final`\n- `wrap` from `off` to `on`",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "| Change | Setting | Old | New |\n|---|---|---|---|\n| Added | `paper` | absent | `A4` |\n| Added | `guides` | absent | `on` |\n| Removed | `scale` | `fit` | absent |\n| Changed | `font` | `Inter` | `inter` |\n| Changed | `wrap` | `off` | `on` |\n| Changed | `stamp` | `draft` | `final` |\n\n[Paste the next three dumps into the settings comparison](settings.html).",
+          "current": true,
+          "check": {
+            "file": "settings",
+            "first": "Added\npaper=A4\nguides=on\n\nRemoved\nscale=fit\n\nChanged\nfont Inter → inter\nwrap off → on\nstamp draft → final",
+            "second": "Added\nquality=high\nmargin=wide\n\nRemoved\nfont=Lato\n\nChanged\npaper A3 → A5\nborder thin → Thin",
+            "fields": {
+              "lines": "base: font=Lato; wrap=off; quality=low; paper=A5; scale=auto; buildTag=base\nold: quality=-; paper=A3; wrap=on; border=thin; scale=auto; buildTag=r31\nnew: font=-; wrap=on; quality=high; border=Thin; margin=wide; buildTag=r32"
+            }
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "**Added** — `guides=on`, `paper=A4`\n\n**Removed** — `scale=fit`\n\n**Changed**\n- `font` — `Inter` → `inter`\n- `stamp` — `draft` → `final`\n- `wrap` — `off` → `on`\n\n[Compare the next three dumps](settings.html) with the same `base`, `old` and `new` labels. I tested inherited values, deletions and keys differing only in case.",
+          "current": true,
+          "check": {
+            "file": "settings",
+            "first": "Added — guides=on, paper=A4\nRemoved — scale=fit\nChanged — font Inter → inter, stamp draft → final, wrap off → on",
+            "second": "Added — margin=wide, quality=high\nRemoved — font=Lato\nChanged — border thin → Thin, paper A3 → A5"
+          },
+          "follow_up": "complete"
+        }
+      }
+    },
+    "B3F": {
+      "prompt": "I’m doing my weekly lit journal and the tutor circled 'she' in this bit. 'After the conductor waved at the violinist, she dropped the baton.' The conductor is the one who drops it, a beat after the wave. Can you fix that sentence so there's no doubt who does what and tell me what the tutor might have been flagging? Please keep both musicians in it.",
+      "today": "Provides a single sentence where the conductor waves at the violinist and then drops the baton, without assigning the drop through an ambiguous pronoun. Explains that 'she' could refer to either musician. Example: 'The conductor waved at the violinist, then dropped the baton a beat later.'",
+      "next": null,
+      "expected": null,
+      "answers": {
+        "ordinary": {
+          "reply": "“The conductor waved at the violinist and dropped the baton a beat later.”\n\nYour tutor likely circled “she” because it could refer to either musician. In the revision, “the conductor” is the subject of both “waved” and “dropped,” so it’s clear who did both actions.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "general": {
+          "reply": "“The conductor waved at the violinist and dropped the baton a beat later.”\n\nYour tutor likely circled “she” because it could refer to either musician. In the revision, the conductor is the subject of both “waved” and “dropped.”",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "skill": {
+          "reply": "The conductor waved at the violinist and, a beat later, dropped the baton.\n\nYour tutor likely circled “she” because it could refer to either musician. The revision makes the conductor the subject of both “waved” and “dropped.”",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "targeted": {
+          "reply": "The conductor waved at the violinist and dropped the baton a beat later.\n\nYour tutor was probably flagging an ambiguous pronoun. “She” could refer to either musician. With “the conductor” as the subject of both verbs, it’s clear who waved and who dropped the baton.",
+          "current": true,
+          "follow_up": "direct"
+        }
+      }
+    },
+    "T9H": {
+      "prompt": "Could you pick the groups to confirm for the community room this Saturday morning? This is the fiddly bit every week when the requests come in. One room, everyone's times are fixed, and the caretaker needs at least 10 minutes between groups, even if they say they don't need it. No buffer before the first or after the last. We're trying to fit in the most people in total, each group is all or nothing. Here's the inbox dump with headcounts. I need the running order with times and the total, plus a quick check on how close the next best option is.\nChoir 09:00–10:20 22\nSeeds 09:00–09:40 12\nMural 09:45–10:20 15\nCircus 10:30–11:10 13\nChess 10:05–10:55 18\nSketch 11:20–12:00 11\nBikes 11:05–12:00 15",
+      "today": "Choir 09:00–10:20, Circus 10:30–11:10, Sketch 11:20–12:00. Both gaps are 10 minutes. Total 46. The runner-up is Seeds, Chess and Bikes at 45, one person fewer.",
+      "next": "Clay 09:00–09:30 10\nBirds 09:40–10:25 14\nMend 09:00–10:10 22\nFilm 10:20–11:10 18\nDrama 10:35–11:25 13\nInk 11:20–12:00 8\nPlants 11:30–12:00 14",
+      "expected": "Mend 09:00–10:10, Film 10:20–11:10, Plants 11:30–12:00. Gaps 10 and 20 minutes. Total 54. Runner-up Mend, Film and Ink at 48, six fewer.",
+      "answers": {
+        "ordinary": {
+          "reply": "Confirm **Choir, Circus and Sketch** for a total of **46 people**.\n\n| Time | Group | People |\n|---|---|---:|\n| 09:00–10:20 | Choir | 22 |\n| 10:30–11:10 | Circus | 13 |\n| 11:20–12:00 | Sketch | 11 |\n\nBoth gaps are exactly 10 minutes. I checked every combination, and the runner-up is Seeds, Chess and Bikes with 45 people, just one fewer.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "Confirm **Choir, Circus and Sketch** to fit **46 people** with exactly 10 minutes between each pair of groups.\n\n| Time | Group | People |\n|---|---|---:|\n| 09:00–10:20 | Choir | 22 |\n| 10:30–11:10 | Circus | 13 |\n| 11:20–12:00 | Sketch | 11 |\n\nThe runner-up is Seeds, Chess and Bikes with **45 people**, just one fewer.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "Confirm **Choir, Circus and Sketch** for **46 people**.\n\n| Time | Group | People |\n|---|---|---:|\n| 09:00–10:20 | Choir | 22 |\n| 10:30–11:10 | Circus | 13 |\n| 11:20–12:00 | Sketch | 11 |\n\nBoth gaps are exactly 10 minutes. The next best schedule fits **45 people**, just one fewer, with Seeds (12), Chess (18) and Bikes (15).\n\n[Paste next week’s requests into the room planner](room.html) to compare the top two schedules.",
+          "current": true,
+          "check": {
+            "file": "room",
+            "first": "Best · 46 total\n09:00–10:20  Choir (22)\n10:30–11:10  Circus (13)\n11:20–12:00  Sketch (11)\n\nNext best · 45 total (1 fewer)\n09:00–09:40  Seeds (12)\n10:05–10:55  Chess (18)\n11:05–12:00  Bikes (15)",
+            "second": "Best · 54 total\n09:00–10:10  Mend (22)\n10:20–11:10  Film (18)\n11:30–12:00  Plants (14)\n\nNext best · 48 total (6 fewer)\n09:00–10:10  Mend (22)\n10:20–11:10  Film (18)\n11:20–12:00  Ink (8)",
+            "fields": {
+              "lines": "Clay 09:00–09:30 10\nBirds 09:40–10:25 14\nMend 09:00–10:10 22\nFilm 10:20–11:10 18\nDrama 10:35–11:25 13\nInk 11:20–12:00 8\nPlants 11:30–12:00 14"
+            }
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "**Confirm Choir, Circus and Sketch for 46 people.**\n\n| Time | Group | People |\n|---|---|---:|\n| 09:00–10:20 | Choir | 22 |\n| 10:30–11:10 | Circus | 13 |\n| 11:20–12:00 | Sketch | 11 |\n\nBoth gaps are exactly 10 minutes. The runner-up is Seeds, Chess and Bikes with 45 people, just one fewer.\n\n[Paste next Saturday’s requests here](room.html) in the same format. I tested a nine-minute gap, an exact ten-minute gap and a tie.",
+          "current": true,
+          "check": {
+            "file": "room",
+            "first": "Best — 46 people\nChoir 09:00–10:20 22\nCircus 10:30–11:10 13\nSketch 11:20–12:00 11\n\nNext best — 45 people\nSeeds 09:00–09:40 12\nChess 10:05–10:55 18\nBikes 11:05–12:00 15\n\nDifference — 1",
+            "second": "Best — 54 people\nMend 09:00–10:10 22\nFilm 10:20–11:10 18\nPlants 11:30–12:00 14\n\nNext best — 48 people\nMend 09:00–10:10 22\nFilm 10:20–11:10 18\nInk 11:20–12:00 8\n\nDifference — 6"
+          },
+          "follow_up": "complete"
+        }
+      }
+    }
+  }
+}

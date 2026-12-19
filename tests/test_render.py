@@ -76,7 +76,27 @@ class FileTests(unittest.TestCase):
     def test_public_examples_are_reproducible_offline(self) -> None:
         with ZipFile(ROOT / "dist/examples.zip") as archive:
             self.assertIsNone(archive.testzip())
-            self.assertEqual(len(archive.namelist()), 3)
+            snapshots = {"turnout", "facilitators", "handoff", "release", "spanish"}
+            self.assertEqual(len(archive.namelist()), 3 + len(snapshots))
+            for name in snapshots:
+                snapshot = HERE / "examples" / "v16" / (name + ".html")
+                self.assertEqual(
+                    archive.read(f"Fast Forward/{name}.html"), snapshot.read_bytes()
+                )
+                page = snapshot.read_text(encoding="utf-8")
+                code = page.split("<script>", 1)[1].split("</script>", 1)[0]
+                digest = base64.b64encode(
+                    hashlib.sha256(code.encode()).digest()
+                ).decode()
+                self.assertIn("default-src 'none'", page)
+                self.assertIn("script-src 'sha256-" + digest + "'", page)
+                self.assertNotRegex(
+                    page,
+                    r"(?i)\b(innerHTML|outerHTML|fetch|XMLHttpRequest|localStorage|eval)\b",
+                )
+                self.assertNotRegex(
+                    page, r"(?i)<(iframe|script|link|img) [^>]*(src|href)="
+                )
             for kind in ("compare", "deadline", "practice"):
                 self.assertEqual(self.make(example(kind)).returncode, 0)
                 self.assertEqual(

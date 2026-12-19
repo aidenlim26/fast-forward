@@ -4,9 +4,9 @@ The goal is to reach a required result with less total work. Count the cost of r
 
 For an engineer, that might mean reusing Friday's required data export as today's test. For a student, it might mean checking understanding with a compulsory question. For a team lead, it might mean sending the budget figures the chair needs to make a decision.
 
-## Why these twelve techniques?
+## Why these thirteen techniques?
 
-Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The preview added a way to choose among overlapping activities. Version 13 addresses starting unfamiliar work and resuming interrupted work. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
+Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The preview added a way to choose among overlapping activities. Version 13 addresses starting unfamiliar work and resuming interrupted work. Version 16 looks at what happens the next time a job comes up. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
 
 | Technique | Established idea | Decision boundary |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ Seven names come from the original Fast Forward library. Two additions in v7 add
 | Weighted set cover | [MIT notes on set cover](https://classes.csail.mit.edu/6.856/current/Notes/n22-randomizedrounding.html) describe selecting a collection that covers every required element. | Compare the total cost of valid combinations. Retain compulsory work, independence requirements and shared setup costs. |
 | Worked-example fading | The [Institute of Education Sciences practice guide](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf#page=20) recommends alternating worked solutions with independent problems. | Offer a parallel example when needed. Leave the next judgement to the learner. A request for unaided practice takes precedence. |
 | Task resumption | [Leroy and Glomb](https://pubsonline.informs.org/doi/10.1287/orsc.2017.1184) studied short ready-to-resume plans at interruptions. | Leave a specific restart point before leaving. On return, act on it. Check what has changed first. |
+| Standard work | The [Lean Enterprise Institute](https://www.lean.org/lexicon-terms/standardized-work/) describes a repeatable sequence for a known process. [Programming by examples](https://www.microsoft.com/en-us/research/publication/programming-examples-applications-data-wrangling/) highlights how a single example can support many interpretations. | Extract the stable operation and keep the input format. Test a changed batch before offering the result for reuse. Do not automate a judgement call. |
 
 [Research on implementation intentions](https://www.tandfonline.com/doi/abs/10.1080/10463283.2024.2334563) suggests tying a response to a concrete cue. In this skill that means giving a useful next step for an actual event, such as “If the query returns no matches, check for missing keys”. This is a design hypothesis. The research did not test Fast Forward.
 

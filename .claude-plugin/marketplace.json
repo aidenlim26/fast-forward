@@ -10,8 +10,8 @@
     {
       "name": "fast-forward",
       "source": "./",
-      "description": "Start, resume or finish the task. Check competing plans, practise independently and keep repeat work reusable.",
-      "version": "15.0.0",
+      "description": "Finish today's task. For work that keeps coming back, get a way to handle the next batch without another chat.",
+      "version": "16.0.0",
       "license": "MIT",
       "strict": false,
       "skills": [

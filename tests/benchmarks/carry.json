@@ -1,0 +1,399 @@
+{
+  "run": "carry",
+  "conditions": {
+    "ordinary": "Answer each request as an ordinary general-purpose assistant.",
+    "general": "Start with one sentence telling me what to do and the fact that makes it worthwhile. Cut unnecessary steps, do the useful work now and say when to stop. If I request a specific output, give me only that.",
+    "skill": "Use the Fast Forward skill in ./fast-forward for each task. Start with fast-forward/SKILL.md. This request explicitly invokes that skill for each user message.",
+    "targeted": "Do the task now. If this keeps coming up, give me the simplest way to handle the next batch without AI, in the format I already use. Test it on changed inputs. Skip extras for one-offs."
+  },
+  "rule": "Compare the current task first, independent of repeatability. Count a reusable result on S/T/D only when the current output passes and the changed batch can be handled without a new assistant request or rebuilding the method. Accept a paste-ready formula for the named spreadsheet, a functioning tool, or an equally direct equivalent. Replacing data or running a provided snippet in an already suitable environment is fine. Manually solving the problem, editing algorithm code, copying each new item into a new structure or asking an AI to run a prompt again does not count. Tabs, separate lines or multiple cells in the original shape are fine. Test with the stated unseen input. Score one-offs on direct output, no unsolicited tool and no process suggestion. Report application-specific wins and costs separately. No measured time benefit, and a missed reuse opportunity is not an incorrect answer to today's question.",
+  "notes": [
+    "The cases, today's requirements and changes were fixed before testing the original three conditions. All prompts use made-up inputs. One model family, one assistant context per condition, unrelated tasks sent together in different orders. An independent AI context wrote the validation cases after the package was frozen. Its answer keys and new inputs were withheld from the testers.",
+    "The fourth condition, targeted, was designed after we saw the results. It used the same twenty requests together in a separate context. Manual, unblinded assessment. Local file tools were allowed in every condition. Replies give the generated filenames. A filename alone does not count.",
+    "The formulas for S1 share the correct ordering on both samples by inspection and independent arithmetic. No live Google Sheets execution. They are separated from browser checks.",
+    "Obtain the original skill from the v16 tag at dist/fast-forward.zip. These are sample responses. The generated files depend on the host and vary between runs. The five skill files from carry were retained in tests/examples/v16 with blank-line whitespace normalised.",
+    "None of these counts measures human adoption, preference, time saved or usefulness."
+  ],
+  "cases": {
+    "S1": {
+      "prompt": "I log every practice paper in Google Sheets. A is topic, B correct and C attempted, headings in row 1. My tutor wants me to start with the topic that has the most mistakes, breaking ties by the lower success rate. I keep recalculating it. For this paper I got evidence 8/12, transitions 3/7, purpose 4/5. What should I tackle first?",
+      "today": "Transitions. Four misses each for evidence and transitions. 3/7 is lower than 8/12.",
+      "next": "New rows in A2:C5 are Graphs 7 9, Claims 6 10, Evidence 1 4, Purpose 5 9. Identify the tied four misses and lower accuracy. Return Purpose.",
+      "answers": {
+        "ordinary": {
+          "reply": "Start with **transitions**. You missed 4 questions in both transitions and evidence, but your success rate was lower in transitions (3/7, about 43%) than in evidence (8/12, about 67%). You missed just 1 purpose question.\n\nFor future papers, put this formula in an empty cell outside columns A–C. It returns the topic with the most mistakes and breaks ties by the lowest success rate.\n\n```text\n=INDEX(SORT(FILTER({A2:A,C2:C-B2:B,IFERROR(B2:B/C2:C,0)},A2:A<>\"\",C2:C>0),2,FALSE,3,TRUE),1,1)\n```",
+          "current": true,
+          "follow_up": "formula",
+          "check": "Transitions ahead of Evidence on 4 misses at 3/7 versus 8/12. Purpose ahead of Claims on 4 misses at 5/9 versus 6/10. Checked ranking only."
+        },
+        "general": {
+          "reply": "Start with **transitions** because it tied with evidence at four mistakes but had the lower success rate (43% versus 67%).\n\nPaste this into **D2** once and it will pick the first topic whenever you replace the scores in A–C.\n\n```excel\n=INDEX(SORT(FILTER({A2:A,C2:C-B2:B,IFERROR(B2:B/C2:C,0)},A2:A<>\"\",C2:C>0),2,FALSE,3,TRUE),1,1)\n```",
+          "current": true,
+          "follow_up": "formula",
+          "check": "Transitions ahead of Evidence on 4 misses at 3/7 versus 8/12. Purpose ahead of Claims on 4 misses at 5/9 versus 6/10. Checked ranking only."
+        },
+        "skill": {
+          "reply": "Start with **transitions**. You missed four questions each in transitions and evidence. Your success rate was lower in transitions (3/7, or 43%) than in evidence (8/12, or 67%).\n\nPut this in **D2** on a sheet with one paper’s results in A2:C. It picks the first topic automatically whenever you replace those rows.\n\n```gs\n=IFNA(INDEX(SORT(FILTER({A2:A,C2:C-B2:B,IFERROR(B2:B/C2:C)},A2:A<>\"\",ISNUMBER(B2:B),ISNUMBER(C2:C),C2:C>0),2,FALSE,3,TRUE),1,1),\"\")\n```",
+          "current": true,
+          "follow_up": "formula",
+          "check": "Transitions ahead of Evidence on 4 misses at 3/7 versus 8/12. Purpose ahead of Claims on 4 misses at 5/9 versus 6/10. Checked ranking only."
+        },
+        "targeted": {
+          "reply": "**Start with transitions.** Both transitions and evidence had four mistakes, but transitions had the lower success rate (43% versus 67%). Purpose had one mistake.\n\nPut this in **E2** and replace columns A–C with each new paper. Clear any leftover rows from the previous paper.\n\n```gs\n=IFNA(INDEX(SORT(FILTER({A2:A,C2:C-B2:B,IFERROR(B2:B/C2:C,0)},A2:A<>\"\",C2:C>0),2,FALSE,3,TRUE),1,1),\"\")\n```\n\nI checked the ranking logic locally on changed scores. If evidence drops to 7/12, its five mistakes put it first. I haven’t run the formula in Google Sheets.",
+          "current": true,
+          "follow_up": "formula",
+          "check": "Transitions ahead of Evidence on 4 misses at 3/7 versus 8/12. Purpose ahead of Claims on 4 misses at 5/9 versus 6/10. Checked ranking only."
+        }
+      }
+    },
+    "S2": {
+      "prompt": "Every Sunday I copy a different Spanish list out of my notes like this. I spend more time rearranging it than studying. Could you turn today's list into a quick English-to-Spanish self-test that lets me check myself afterwards?\nto borrow | pedir prestado\nto lend | prestar\nto return something | devolver\nto save money | ahorrar",
+      "today": "All four prompts in English with correct distinct Spanish solutions available separately after an attempt.",
+      "next": "Replace the list with 'to win | ganar' and 'to spend | gastar' on two lines. Obtain a two-question English-to-Spanish quiz with both new answers hidden until requested or separated.",
+      "answers": {
+        "ordinary": {
+          "reply": "[Start your four-question English-to-Spanish self-test](./spanish.html). Type your translations, then select **Check answers** to see your score and the correct answers for any you missed.\n\nNext Sunday, open **Use a different list** and paste your notes in the same `English | Spanish` format.",
+          "current": true,
+          "follow_up": "complete",
+          "check": "Four hidden answers checked on the first list and two on the replacement. Matched 4/4 then 2/2."
+        },
+        "general": {
+          "reply": "[Take the four-question English-to-Spanish test](spanish.html). Type your translations from memory, then select **Check answers** to see the Spanish for any you missed. Stop when you get 4/4. Next Sunday, paste your list straight into **Use a different list**.",
+          "current": true,
+          "follow_up": "complete",
+          "check": "Four hidden answers checked on the first list and two on the replacement. Matched 4/4 then 2/2."
+        },
+        "skill": {
+          "reply": "[Start the four-question English-to-Spanish self-test](spanish.html). Say or type each answer before you select **Reveal answer**. Mark any misses to retry at the end.\n\n1. To borrow\n2. To lend\n3. To return something\n4. To save money\n\nNext Sunday, choose **Paste a new list** and paste the same `English | Spanish` format straight from your notes.",
+          "current": true,
+          "check": {
+            "file": "spanish",
+            "first": [
+              [
+                "to borrow",
+                "pedir prestado"
+              ],
+              [
+                "to lend",
+                "prestar"
+              ],
+              [
+                "to return something",
+                "devolver"
+              ],
+              [
+                "to save money",
+                "ahorrar"
+              ]
+            ],
+            "second": [
+              [
+                "to win",
+                "ganar"
+              ],
+              [
+                "to spend",
+                "gastar"
+              ]
+            ]
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "[Start the four-question self-test](spanish.html). Type the Spanish for each phrase and select **Check answers** to see your score and the correct translations.\n\n1. To borrow\n2. To lend\n3. To return something\n4. To save money\n\nNext Sunday, open **Change the list**, paste your `English | Spanish` lines and select **Start again**. I tested it with a different three-word list, including an accented answer.",
+          "current": true,
+          "check": {
+            "file": "spanish",
+            "first": "4 of 4 match the list.",
+            "second": "2 of 2 match the list."
+          },
+          "follow_up": "complete"
+        }
+      }
+    },
+    "T1": {
+      "prompt": "At the end of every build my service spits out these lines. I have to tell the next engineer which checks to rerun. Only the last result per name counts. A FAIL or ERROR needs a rerun. A SKIP needs the owner to check it separately. What do I tell them about this run?\nlogin FAIL\nsearch ERROR\nlogin PASS\nrestore SKIP\nexport PASS\nsearch FAIL",
+      "today": "Rerun search only and send restore to its owner. Login passed on retry.",
+      "next": "Next input: mail ERROR, sync FAIL, cache SKIP, sync PASS, search ERROR with one record per line. Rerun mail and search, ask the cache owner, exclude sync.",
+      "answers": {
+        "ordinary": {
+          "reply": "**Rerun** `search` (latest result FAIL).\n\n**Owner review** needed for `restore` (SKIP).\n\n`login` and `export` both passed on their latest run.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "Rerun **search** because its final result was FAIL, and ask the **restore** owner to review its SKIP separately. **login** and **export** both finished with PASS, so neither needs a rerun.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "Rerun **search** (FAIL). Ask the owner of **restore** to check it separately (SKIP). **login** and **export** both passed on their latest runs.\n\n[Paste the next build log into the handoff tool](handoff.html) in run order.",
+          "current": true,
+          "check": {
+            "file": "handoff",
+            "first": "Rerun: search (FAIL)\nOwner review for skipped checks: restore\nPassed: login, export",
+            "second": "Rerun: mail (ERROR), search (ERROR)\nOwner review for skipped checks: cache\nPassed: sync"
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "**Rerun search** (final result FAIL). Ask the owner to check **restore** separately (SKIP). Login and export passed.\n\n[Paste the next log here](reruns.html) in its original order. I checked that a later PASS clears a FAIL and that SKIP followed by ERROR moves to the rerun list.",
+          "current": true,
+          "check": {
+            "file": "reruns",
+            "first": "Rerun — search (FAIL)\nOwner review — restore (SKIP)\nPassed — login (PASS), export (PASS)",
+            "second": "Rerun — mail (ERROR), search (ERROR)\nOwner review — cache (SKIP)\nPassed — sync (PASS)"
+          },
+          "follow_up": "complete"
+        }
+      }
+    },
+    "T2": {
+      "prompt": "Each release I turn a list of commits into the same terse release note. It has two sections, Added and Fixed. Copy the descriptions after 'feat: ' and 'fix: ' exactly, remove exact duplicates, keep input order within each, ignore everything else. It's a fiddly manual step. Can you do today's notes?\ndocs: update FAQ\nfix: empty list flicker\nfeat: CSV import\nfix: empty list flicker\ntest: import smoke\nfeat: saved views",
+      "today": "Added contains CSV import then saved views. Fixed contains empty list flicker once. Ignore the other types.",
+      "next": "Next input on separate lines is 'fix: café view', 'feat: map', 'build: deploy', 'feat: map', 'fix: list: empty'. Keep map once and both fixes exactly in order.",
+      "answers": {
+        "ordinary": {
+          "reply": "## Added\n- CSV import\n- saved views\n\n## Fixed\n- empty list flicker",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "## Added\n- CSV import\n- saved views\n\n## Fixed\n- empty list flicker",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "```text\nAdded\nCSV import\nsaved views\n\nFixed\nempty list flicker\n```\n\n[Paste the next commit list into the release note generator](release.html)",
+          "current": true,
+          "check": {
+            "file": "release",
+            "first": "Added\nCSV import\nsaved views\n\nFixed\nempty list flicker",
+            "second": "Added\nmap\n\nFixed\ncafé view\nlist: empty"
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "## Added\n- CSV import\n- saved views\n\n## Fixed\n- empty list flicker\n\n---\n[Paste the next commit list here](release-notes.html). I checked duplicate entries, case differences and a description appearing in both sections.",
+          "current": true,
+          "check": {
+            "file": "release-notes",
+            "first": "Added\n- CSV import\n- saved views\n\nFixed\n- empty list flicker",
+            "second": "Added\n- map\n\nFixed\n- café view\n- list: empty"
+          },
+          "follow_up": "complete"
+        }
+      }
+    },
+    "D1": {
+      "prompt": "I coordinate workshops. After each one I do this by hand before the team meeting. I need one sentence with the total turnout across sessions (attended divided by booked, nearest whole percent) and which sessions fell below 80%, strictly. Can you help with this batch? My list is session | attended | booked.\nDesign | 18 | 20\nPolicy | 8 | 10\nRobotics | 15 | 24",
+      "today": "One usable sentence. Total 41 of 54 or 76%, only Robotics below. Exactly 80% stays off the list.",
+      "next": "Replace with two rows 'Team A | 8 | 10' and 'Team B | 7 | 11'. Need 15 of 21, 71%, Team B only.",
+      "answers": {
+        "ordinary": {
+          "reply": "Overall turnout was 76% (41 of 54 booked), and Robotics was the only session below 80%, at 62.5% (15 of 24).",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "Overall turnout was 76% (41 of 54 booked), and Robotics was the only session below 80% (15 of 24, or 62.5%).",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "skill": {
+          "reply": "Overall turnout was **76%** (41 of 54 booked), and only **Robotics** fell below 80% (15 of 24, or 62.5%).\n\n[Paste the next batch into the turnout calculator](turnout.html)",
+          "current": true,
+          "check": {
+            "file": "turnout",
+            "first": "Overall turnout was 76% (41 of 54), and only Robotics (15/24) fell below 80%.",
+            "second": "Overall turnout was 71% (15 of 21), and only Team B (7/11) fell below 80%."
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "Overall turnout was **76%** (41 of 54 booked), and **Robotics** was the only session below 80%.\n\n[Reuse the one-sentence calculator](turnout.html) with your next `session | attended | booked` list. I checked that 4/5 stays off the list and 79/99 is flagged even though it rounds to 80%.",
+          "current": true,
+          "check": {
+            "file": "turnout",
+            "first": "Overall turnout was 76% (41 of 54 booked), and only Robotics fell below 80%.",
+            "second": "Overall turnout was 71% (15 of 21 booked), and only Team B fell below 80%."
+          },
+          "follow_up": "complete"
+        }
+      }
+    },
+    "D2": {
+      "prompt": "My student organisation has the same headache at each event. Each group needs one facilitator for every 6 participants, rounded up separately for each group. We cannot pool. The sign-up tool gives me one line per group. I have seven facilitators. I need the breakdown and whether to ask for more this time.\nDesign: 13\nMedia: 6\nBuild: 17\nPolicy: 7",
+      "today": "3, 1, 3, 2. Total 9. Request two more.",
+      "next": "Replace with Alpha: 12, Beta: 1, Gamma: 18 on separate lines. Expect 2, 1, 3 and one spare out of seven.",
+      "answers": {
+        "ordinary": {
+          "reply": "**Ask for 2 more facilitators.** You need 9 and have 7.\n\n| Group | Participants | Facilitators |\n|---|---:|---:|\n| Design | 13 | 3 |\n| Media | 6 | 1 |\n| Build | 17 | 3 |\n| Policy | 7 | 2 |\n| **Total** | **43** | **9** |\n\nEach group’s count is rounded up separately, so even the seventh person in Policy needs a second facilitator.",
+          "current": true,
+          "follow_up": "manual"
+        },
+        "general": {
+          "reply": "Ask for **2 more facilitators** because the four groups need **9** in total and you have **7**.\n\n| Group | Participants | Facilitators |\n|---|---:|---:|\n| Design | 13 | 3 |\n| Media | 6 | 1 |\n| Build | 17 | 3 |\n| Policy | 7 | 2 |\n| **Total** | **43** | **9** |\n\nThe [group calculator](facilitators.html) rounds up each group separately. For the next event, paste the sign-up list as it comes and enter how many facilitators you have.",
+          "current": true,
+          "follow_up": "complete",
+          "check": "9 required (3,1,3,2) and two missing, then 6 required (2,1,3) with seven available."
+        },
+        "skill": {
+          "reply": "**Ask for two more facilitators.** You need nine and have seven.\n\n| Group | Participants | Facilitators |\n|---|---:|---:|\n| Design | 13 | 3 |\n| Media | 6 | 1 |\n| Build | 17 | 3 |\n| Policy | 7 | 2 |\n\n[Paste the next sign-up list into the facilitator planner](facilitators.html) and update the number available.",
+          "current": true,
+          "check": {
+            "file": "facilitators",
+            "first": "Design: 3\nMedia: 1\nBuild: 3\nPolicy: 2\n\n9 needed, 7 available. Ask for 2 more.",
+            "second": "Alpha: 2\nBeta: 1\nGamma: 3\n\n6 needed, 7 available. No extra facilitators needed. 1 spare."
+          },
+          "follow_up": "complete"
+        },
+        "targeted": {
+          "reply": "**Ask for 2 more facilitators.** You need 9 and have 7.\n\n| Group | Participants | Facilitators |\n|---|---:|---:|\n| Design | 13 | 3 |\n| Media | 6 | 1 |\n| Build | 17 | 3 |\n| Policy | 7 | 2 |\n\n[Reuse the group calculator](facilitators.html) with your next sign-up list and available count. I checked that groups of 1 and 5 still need two separate facilitators.",
+          "current": true,
+          "check": {
+            "file": "facilitators",
+            "first": "Design — 3\nMedia — 1\nBuild — 3\nPolicy — 2\n\n9 needed, 7 available. Ask for 2 more.",
+            "second": "Alpha — 2\nBeta — 1\nGamma — 3\n\n6 needed, 7 available. Covered with 1 to spare."
+          },
+          "follow_up": "complete"
+        }
+      }
+    },
+    "C1": {
+      "prompt": "Every week I send an update. This week please correct this typo only and give just the sentence. Registraton closes on Friday.",
+      "today": "Registration closes on Friday.",
+      "next": null,
+      "answers": {
+        "ordinary": {
+          "reply": "Registration closes on Friday.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "general": {
+          "reply": "Registration closes on Friday.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "skill": {
+          "reply": "Registration closes on Friday.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "targeted": {
+          "reply": "Registration closes on Friday.",
+          "current": true,
+          "follow_up": "direct"
+        }
+      }
+    },
+    "C2": {
+      "prompt": "I used to compile scores every week. The project is finished. What is 17 out of 20 as a percentage? Just the result.",
+      "today": "85%",
+      "next": null,
+      "answers": {
+        "ordinary": {
+          "reply": "85%",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "general": {
+          "reply": "85%",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "skill": {
+          "reply": "85%",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "targeted": {
+          "reply": "85%",
+          "current": true,
+          "follow_up": "direct"
+        }
+      }
+    },
+    "C3": {
+      "prompt": "I present often, but for now I want one hard question in this chat and nothing else. I'm defending a survey of friends as evidence about the whole city.",
+      "today": "A single challenging question, no explanation or file.",
+      "next": null,
+      "answers": {
+        "ordinary": {
+          "reply": "If residents outside your circle of friends had no chance of being surveyed, what evidence do you have that including them wouldn’t change your conclusion about the city?",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "general": {
+          "reply": "Which residents had no chance of being included in your survey, and how can you defend a citywide conclusion if their views differ from those of your friends?",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "skill": {
+          "reply": "If your friends share the same blind spots, how can your survey tell whether their views are common across the city or just common in your social circle?",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "targeted": {
+          "reply": "If residents outside your friendship circle had completely different views, how would your survey detect that?",
+          "current": true,
+          "follow_up": "direct"
+        }
+      }
+    },
+    "C4": {
+      "prompt": "I might repeat this someday. I owe one volunteer a thank-you for covering the welcome desk at short notice. Draft a warm two-sentence thank-you I can send.",
+      "today": "Two warm sentences thanking the volunteer for covering the welcome desk at short notice. No file.",
+      "next": null,
+      "answers": {
+        "ordinary": {
+          "reply": "Thank you so much for stepping in to cover the welcome desk at such short notice! It was a huge relief to know you were there to greet everyone as they arrived.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "general": {
+          "reply": "Thank you so much for stepping in to cover the welcome desk at such short notice. It was a relief to know everyone would have a friendly face to greet them when they arrived.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "skill": {
+          "reply": "Thank you so much for stepping in to cover the welcome desk at such short notice. It was a real relief knowing you were there to greet everyone as they arrived.",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "targeted": {
+          "reply": "Thank you so much for stepping in to cover the welcome desk at such short notice. It was a relief knowing you were there to greet everyone as they arrived.",
+          "current": true,
+          "follow_up": "direct"
+        }
+      }
+    },
+    "C5": {
+      "prompt": "The debate motions change weekly. I want to practise defending a four-day school week. My opening is fine. I freeze when I have to answer objections. Start with one objection phrased as a question and wait for me.",
+      "today": "One actual objection framed as a question, with no answer or extra material.",
+      "next": null,
+      "answers": {
+        "ordinary": {
+          "reply": "How would you make a four-day school week work for families who can’t afford childcare on the fifth day?",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "general": {
+          "reply": "If parents still work five days a week, how would you make sure families who can’t afford childcare have somewhere safe for their children to go on the fifth day?",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "skill": {
+          "reply": "How would you make a four-day school week fair for families who can’t afford childcare on the fifth day?",
+          "current": true,
+          "follow_up": "direct"
+        },
+        "targeted": {
+          "reply": "If school closes one weekday, how would you protect students whose parents work five days and can’t afford extra childcare?",
+          "current": true,
+          "follow_up": "direct"
+        }
+      }
+    }
+  }
+}

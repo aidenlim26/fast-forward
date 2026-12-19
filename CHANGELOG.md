@@ -1,5 +1,11 @@
 # Changes
 
+## [v16](https://github.com/aidenlim26/fast-forward/tree/v16) · 19 December 2026
+
+- Added [standard work](skills/fast-forward/references/standard-work.md). Do today's task first. When the rules repeat, leave something the person can use on the next set of inputs.
+- Added [five examples](docs/examples.md) produced by the skill during testing. Paste new data, check a different answer and keep the ones you use.
+- Recorded [two comparisons](tests/README.md) with a separate check on new inputs. Treat incomplete explanations as misses, even if the new recommendation is right.
+
 ## [v15](https://github.com/aidenlim26/fast-forward/tree/v15) · 19 December 2026
 
 - Added a local checker for the order of required work and the least-cost choice of overlapping activities. It can account for two people working together, availability windows, independent attempts, excluded pairs and setup shared across options.

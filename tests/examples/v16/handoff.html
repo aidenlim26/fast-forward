@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-a216/zniZT4MMetKsJukrzWO0TRBwoke34k4RriGfC0='">
+  <title>Build handoff · Fast Forward</title>
+  <style>:root {
+  --paper:#fbfcfa; --ink:#112b3b; --muted:#465c6c; --line:#c8d3db;
+  --blue:#2446bd; --wash:#e4ebff; --teal:#006751; --rust:#962e18;
+  font: 17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box; min-width:0 }
+body { max-width:980px; margin:auto; padding:0 clamp(16px,4.5vw,54px); overflow-wrap:anywhere }
+header,.pair,footer,.actions { display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap }
+header { padding:1.3rem 0; border-bottom:2px solid var(--ink) }
+.brand { display:flex;align-items:center;gap:.55rem;font-size:1.12rem;font-weight:800;letter-spacing:-.04em }
+.brand svg { color:var(--blue) }
+h1,h2,h3,p { margin:0; text-wrap:pretty }
+h1 { margin:1.55rem 0 1.2rem; font-size:clamp(2rem,5.6vw,3.2rem); letter-spacing:-.048em; line-height:1.08 }
+h2 { font-size:clamp(1.35rem,3vw,1.95rem); line-height:1.22; letter-spacing:-.025em }
+h3 { font-size:1.08rem; line-height:1.35 }
+p { max-width:74ch }
+small,.note,footer { color:var(--muted);font-size:.88rem }
+footer { margin-top:2rem; border-top:1px solid var(--line); padding:1rem 0 1.8rem }
+button,input,textarea { font:inherit; border-radius:7px; font-variant-numeric:tabular-nums }
+button,summary { cursor:pointer; font-weight:650 }
+button { border:1px solid var(--blue); background:var(--blue); color:white; padding:.65rem 1.15rem; min-height:44px }
+button:hover { background:#142e8a }
+.reset,.secondary { background:transparent; color:var(--blue) }
+.reset { padding:.45rem .15rem; border-color:transparent; font-size:.92rem }
+.reset:hover,.secondary:hover { background:var(--wash) }
+:focus-visible { outline:3px solid #b2410f;outline-offset:4px }
+input,textarea { display:block;background:white;border:1px solid #7b8d99;padding:.43rem .6rem;color:var(--ink);width:100%;min-height:44px }
+input[type=time] { min-width:8.5rem }
+[aria-invalid=true] { border:2px solid var(--rust) }
+textarea { min-height:5.3rem;resize:vertical }
+label { display:grid;gap:.27rem;color:var(--muted);font-size:.89rem;font-weight:600 }
+label input,label textarea { font-size:1rem;font-weight:500 }
+.call { background:var(--wash); padding:1.2rem 1.4rem;border-left:5px solid var(--blue); color:#152f86; margin-bottom:1.3rem }
+.call p { margin-top:.35rem; line-height:1.45 }
+.caution { background:#ffebe3; color:#842515; border-color:var(--rust) }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-bottom:1.3rem }
+.row { border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(8rem,1.3fr) minmax(4.2rem,.55fr) 2.3fr; gap:1.1rem;align-items:center;padding:.75rem 0 }
+.row small { display:block; line-height:1.4;margin-top:.08rem }
+.row input { max-width:6.25rem }
+.warn { color:var(--rust);font-weight:650 }
+.track { position:relative; height:.7rem; background:#dae2e7; border-radius:3px; overflow:hidden; margin:.38rem 0 }
+.fill { position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px }
+.warn .fill { background:var(--rust) }
+.result { font-weight:650;line-height:1.22 }
+.note { margin-top:1rem }
+.options { display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1.2rem }
+.option { border-top:2px solid var(--blue);padding-top:.8rem }
+.option:last-child { border-color:var(--teal) }
+.option:last-child .fill { background:var(--teal) }
+.option label { display:grid; grid-template-columns:1fr 6.2rem; align-items:center; padding:.4rem 0 }
+.option .track { height:1rem; margin:.7rem 0 }
+.total { font-size:1.35rem;font-weight:680;letter-spacing:-.035em }
+.uses { max-width:15rem;grid-template-columns:1fr 6.3rem;align-items:center }
+.deck { max-width:740px; margin:0 auto }
+.deck .brand svg { color:var(--teal) }
+.progress { display:flex;gap:4px;margin:.65rem 0 1.25rem }
+.progress i { height:.45rem;flex:1;background:#dbe3e8 }
+.progress .seen { background:var(--teal) }
+.progress .here { background:var(--blue) }
+.prompt { font-size:clamp(1.25rem,2.8vw,1.62rem);line-height:1.36;letter-spacing:-.015em;white-space:pre-wrap }
+details,.answer,.actions,.deck label { margin-top:1rem }
+summary { color:var(--blue);padding:.45rem 0 }
+.answer { padding:1rem 1.1rem;background:#e0f4ee;color:#005441;border-left:4px solid var(--teal) }
+.answer p,details p { white-space:pre-wrap;margin:.3rem 0 0 }
+.actions { justify-content:flex-start }
+[hidden] { display:none !important }
+@media(max-width:650px) {
+  body { padding-inline:1rem }
+  header { padding:.65rem 0 }
+  h1 { margin:1.2rem 0 1rem }
+  .call { padding:.9rem 1rem }
+  .options { grid-template-columns:1fr }
+  .row { grid-template-columns:1fr 5.4rem; gap:.45rem .8rem }
+  .row>div:last-child { grid-column:1/-1 }
+  .grid { gap:.65rem }
+  .grid input[type=time] { min-width:0; padding:.42rem .3rem }
+  .actions button { flex:auto }
+}
+@media(max-width:380px) { .grid {grid-template-columns:1fr} }
+@media print {
+  .reset,.actions,footer {display:none}
+  body {font-size:11pt}
+  .row,.call,.option {break-inside:avoid}
+}
+body{max-width:800px} h1{margin-bottom:.5rem} .intro{color:var(--muted);margin-bottom:1rem} textarea{font:500 .95rem/1.52 ui-monospace,monospace} .call{margin:1.1rem 0} pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:1.05rem;margin:.7rem 0 0;user-select:text} .call .pair{border-bottom:1px solid #b8c6ee;padding-bottom:.4rem} .count{margin-top:.65rem;grid-template-columns:1fr 5rem;align-items:center;max-width:20rem} .warn{margin-top:.55rem} .hint{margin-top:.5rem} h2{font-size:1.25rem}</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 24" width="37" height="24"><path fill="currentColor" d="M0 1h12l11 11-11 11H0l11-11zm18 0h12l11 11-11 11H18l11-11z"/></svg>Fast Forward</div>
+    <button type="button" class="reset" id="reset">Start over</button>
+  </header>
+  <main>
+    <h1>Build handoff</h1>
+    <div id="work"><p class="intro">Paste results from oldest to newest. Only the last result for each check counts. Use PASS, FAIL, ERROR or SKIP.</p><label>Check name and status, one per line<textarea id="source" spellcheck="false" rows="6" autocorrect="off" autocomplete="off">login FAIL
+search ERROR
+login PASS
+restore SKIP
+export PASS
+search FAIL</textarea></label>
+<p class="warn" id="message" role="alert"></p>
+<section class="call" id="area" hidden><div class="pair"><h2>Handoff</h2><button type="button" id="copy" class="secondary">Copy text</button></div><pre id="result" aria-live="polite"></pre></section></div>
+    <noscript>Enable JavaScript in a local browser to use this worksheet.</noscript>
+  </main>
+  <footer>This file works offline. Changes last until you reload or close it.</footer>
+
+  <script> "use strict";
+const get = id => document.getElementById(id);
+const source = get('source');
+function fail(text){throw new Error(text)}
+function integer(value,positive=false) {
+  const n = Number(value);
+  if(!/^\d+$/.test(value) || !Number.isSafeInteger(n) || (positive && !n)) fail(positive ? 'Enter a positive whole number.' : 'Enter a whole number of zero or more.');
+  return n;
+}
+function rows(sep,n,make) {
+ const out=[];
+ source.value.split(/\r?\n/).forEach((raw,i)=>{
+  if(!raw.trim())return;
+  const data=raw.split(sep).map(s=>s.trim());
+  try{
+   if(data.length!==n || data.some(s=>!s))fail('Check the format and fill in every field.');
+   out.push(make(...data));
+  }catch(e){fail('Line '+(i+1)+' · '+e.message)}
+ });
+ if(!out.length)fail('Paste at least one row.');
+ return out;
+}
+
+function compute(){
+ const last=new Map();
+ source.value.split(/\r?\n/).forEach((raw,i)=>{
+  if(!raw.trim())return;
+  const match=raw.trim().match(/^(.+?)\s+(PASS|FAIL|ERROR|SKIP)$/);
+  if(!match)fail('Line '+(i+1)+' · Use a check name followed by PASS, FAIL, ERROR or SKIP.');
+  last.set(match[1],match[2]);
+ });
+ if(!last.size)fail('Paste at least one result.');
+ const again=[],owner=[],pass=[];
+ for(const [name,result] of last){
+   if(result==='SKIP') owner.push(name);
+   else if(result==='PASS')pass.push(name);
+   else again.push(name+' ('+result+')');
+ }
+ return ['Rerun: '+(again.join(', ')||'none'),'Owner review for skipped checks: '+(owner.join(', ')||'none'),'Passed: '+(pass.join(', ')||'none')].join('\n');
+}
+
+function update(){
+ const output=get('result'), area=get('area'), message=get('message');
+ output.textContent=''; area.hidden=true; message.textContent=''; get('copy').textContent='Copy text';
+ try{
+  const value=compute();
+  if(!value){message.textContent='No matching entries.';return}
+  output.textContent=value;area.hidden=false;
+ }catch(e){message.textContent=e.message;}
+}
+get('copy').addEventListener('click',async()=>{
+ const result=get('result'),v=result.textContent;
+ if(!v)return;
+ try{
+  await navigator.clipboard.writeText(v);
+  if(result.textContent===v)get('copy').textContent='Copied';
+ }catch(e){
+  const r=document.createRange();r.selectNodeContents(result);
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(r);
+  get('copy').textContent='Selected · press Ctrl+C or ⌘C';
+ }
+});
+get('reset').textContent='Restore example';
+get('reset').addEventListener('click',()=>{
+ document.querySelectorAll('input,textarea').forEach(el=>{el.value=el.defaultValue});
+ update();
+});
+get('work').addEventListener('input',update);update();</script>
+</body>
+</html>

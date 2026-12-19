@@ -1,5 +1,33 @@
 # Evaluating Fast Forward
 
+## What happens next week? · v16
+
+All four conditions met the current requirements across twenty fictional tasks. For twelve, we withheld a second set of inputs. Could the person get the new answer using what they already received? A formula, a working file or another directly usable method could qualify. Repeating the arithmetic or asking the assistant again could not.
+
+| Observation | Ordinary chat | General prompt | v16 | Targeted prompt¹ |
+| --- | ---: | ---: | ---: | ---: |
+| Current task met the brief | 20/20 | 20/20 | 20/20 | 20/20 |
+| New batch in the first set, excluding Sheets | 1/5 | 2/5 | 5/5 | 5/5 |
+| New batch in the independent set | 0/6 | 0/6 | 4/6 | 4/6 |
+| Sheets ranking checked by inspection | 1/1 | 1/1 | 1/1 | 1/1 |
+| Direct requests without an extra file | 8/8 | 8/8 | 8/8 | 8/8 |
+
+¹ **We wrote the targeted prompt after seeing the initial results.** It matched Fast Forward on both sets. The [README](../README.md) includes both short prompts. A person who already asks for a reusable solution may have little to gain on these tasks.
+
+The difference appears when the user mentions a repeated headache and asks only for today's work. Every assistant made a reusable Spanish test. The general prompt also produced a staffing calculator. Fast Forward and the targeted prompt supplied working tools for the build handoff, workshop summary and release notes too. Try the [five files from the skill run](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) with the [changed examples](../docs/examples.md).
+
+### Where reuse broke down
+
+- **Soil order.** Both calculators picked the cheapest new mix at $150. Neither explained why a smaller bag subtotal of $147 cost $159 delivered. The correct choice alone did not meet the complete check.
+- **Club announcements.** No approach transformed next week's free-form updates without interpretation. A manual checklist may help. A file that silently misreads a cancellation would be worse.
+- **Effort.** The skill produced ten files versus one for ordinary chat. It used 785 whitespace-separated words across the replies, compared with 758 for ordinary chat, 641 for the general prompt and 912 for the targeted prompt. This omits file contents and the cost of generating and inspecting them. The page-range answer links directly from the total. Some readers asking for “just” the result would prefer no file. We did not measure time or preference.
+
+### How we checked
+
+The first [eleven cases and replies](benchmarks/carry.json) include a Google Sheets ranking. We independently calculated both rankings and inspected the formulas, without running Google Sheets. The other [nine cases and replies](benchmarks/validation.json) came from a separate AI context after the v16 package was frozen. We checked the independent answer keys with range arithmetic and exhaustive searches for the orders and schedules. For each file we tried the original and changed inputs in an offline Chrome profile. Some needed a handful of fields instead of a single paste.
+
+All four assistants used the same model family with access to local tools. The first three worked in separate contexts, returning across sets with a different task order. They had also taken part in earlier testing. The targeted comparison used a fresh context for all twenty. We supplied the requests without answer keys or changed inputs. The scoring was unblinded. All of these are single runs. They test unaided reuse on selected tasks. They do not establish wider productivity, demand or a 95% success rate.
+
 ## Finding a defensible first step · v15
 
 All three conditions chose a valid minimum on **8 of 8** problems and met **4 of 4** direct requests. None saved any additional minutes over the others. Across the eight substantive requests the skill used 923 whitespace-separated words, ordinary chat 828 and the 39-word alternative 806. A more explicit bound can be useful. It can also make the answer longer.

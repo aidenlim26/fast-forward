@@ -23,6 +23,7 @@ GUIDES = (
     "weighted-set-cover",
     "worked-example-fading",
     "task-resumption",
+    "standard-work",
 )
 WORKSHEETS = {
     "references/worksheets.md",
@@ -127,7 +128,7 @@ def single_file(content: dict[str, bytes]) -> bytes:
         + section
         + """
 
-For repeat use, give the current result and a way to update it. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
+For repeated manual work with a stable rule, return the current result first and leave a formula or tool that accepts the next batch without another chat when worthwhile. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
 
 """
         + body[end:]

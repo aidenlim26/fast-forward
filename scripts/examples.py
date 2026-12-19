@@ -10,6 +10,8 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "dist" / "examples.zip"
 KINDS = ("deadline", "compare", "practice")
+# Audited, replies to synthetic prompts. Keep them out of the installed skill.
+SNAPSHOTS = ("turnout", "facilitators", "handoff", "release", "spanish")
 
 
 def build(output: Path) -> None:
@@ -37,10 +39,13 @@ def build(output: Path) -> None:
                     timeout=10,
                     check=True,
                 )
+            for kind in KINDS + SNAPSHOTS:
+                name = kind + ".html"
+                source = temp if kind in KINDS else ROOT / "tests" / "examples" / "v16"
                 entry = ZipInfo("Fast Forward/" + name)
                 entry.create_system = 3
                 entry.external_attr = 0o100644 << 16
-                bundle.writestr(entry, (temp / name).read_bytes())
+                bundle.writestr(entry, (source / name).read_bytes())
         (temp / "bundle.zip").replace(output)
 
 

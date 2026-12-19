@@ -1,26 +1,31 @@
 # Fast Forward
 
-**Get past “where do I start?” with the first piece of work already done.**
+**Bring the work you're stuck on. Get the first useful part done.**
 
-Give your AI assistant the problem as it stands. A half-written brief, a failed check or the question you keep missing is enough. Fast Forward chooses a way through it and starts there. One skill, invoked when you want it.
+When the same job keeps coming back, Fast Forward can also give you a way to do the next round without another chat.
 
-> **You** — I have to present in ten minutes. The workbook says 32 sign-ups, my slide says 32 attendees and the sign-in sheet has 25 names. I still need the slide and a line to say out loud.
+> **You** — After every workshop I add up the attendance by hand. I need one sentence for the team with turnout and any session below 80%. Design 18/20, Policy 8/10, Robotics 15/24.
 >
-> **Fast Forward** — **Change “32 attendees” to “32 sign-ups” before you rehearse. Only 25 people signed in.** *Change impact analysis*
+> **Fast Forward** — Overall turnout was **76%** (41 of 54 booked), and only **Robotics** fell below 80% (15 of 24, or 62.5%).
 >
-> **Slide** — 32 registered · 25 signed in
->
-> **Say** — “We had 32 registrations and recorded 25 people at the door.”
+> [Paste the next batch into the turnout calculator](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) · `turnout.html`
 
-That answer preserves both obligations. It also avoids claiming that everyone who signed in had registered.
+Next week, paste the new rows and copy the new sentence. The file runs offline. If you just want a sentence, that's all you should get.
 
 ## Try it
 
-**See a result before installing** — [Download three examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Unzip, open `deadline.html` in a browser and change the build from 19 to 22 minutes. The final deadline still looks possible. What happens to the review?
+**[Try the examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip)** · **[Download the skill](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip)** · **[Use in a chat](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md)**
 
-The other two examples let you repeat just the questions you missed and test when a template pays for itself. These files run offline. Edits last for the current tab.
+Unzip the examples and open `turnout.html`. Replace its rows with these two.
 
-**In a chat** — [Open the full instructions](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md). Copy the text or attach the file, then ask “Use Fast Forward” with a real task. For custom skill uploads, [download the ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip).
+```
+Team A | 8 | 10
+Team B | 7 | 11
+```
+
+You should get **71%** and **Team B only**. Exactly 80% is fine. [Try a different example](docs/examples.md) for studying, software or planning.
+
+**In a chat** — Attach the Markdown file or paste its contents. Ask “Use Fast Forward” with a task. For assistants that accept custom skills, upload the skill ZIP once.
 
 **In a coding assistant** — Install once with [the Skills CLI](https://github.com/vercel-labs/skills). Choose your assistant when asked.
 
@@ -30,9 +35,20 @@ npx skills add aidenlim26/fast-forward --skill fast-forward
 
 Use `$fast-forward` in Codex or `/fast-forward` in Claude Code followed by your task. [Manual installation, other assistants and updates](docs/install.md)
 
-### Try a shorter prompt first
+### How does it compare with regular chat?
 
-This 39-word alternative did well in a [comparison](tests/README.md). Paste it above the same task in a fresh chat to see whether the extra guidance helps you.
+A good prompt can do this too. In [a small test](tests/README.md), all four approaches answered today's questions. When we changed the inputs on six independently written tasks, Fast Forward handled four new batches without another chat. Ordinary chat and our general prompt handled none. **A prompt written specifically for reuse matched the skill.** These are simulated tasks on one model family with file tools.
+
+Try that prompt first if your only goal is to repeat a job.
+
+> Do the task now. If this keeps coming up, give me the simplest way to handle the next batch without AI, in the format I already use. Test it on changed inputs. Skip extras for one-offs.
+
+Install the skill if you want the assistant to choose between a reusable tool, a focused exercise, a checked plan or just the finished answer.
+
+<details>
+<summary>Try the original 39-word prompt without installing anything</summary>
+
+Paste this above your task in a fresh chat.
 
 ```text
 Start with one
@@ -48,6 +64,8 @@ a specific output,
 give me only that.
 ```
 
+</details>
+
 ## When to use it
 
 - **Studying** — “I can follow the answer key and still freeze on a new question.” Get one different example and a turn to try it yourself.
@@ -62,7 +80,7 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 
 | When you're thinking… | Method |
 | --- | --- |
-| Do I really have to do this? | [Constraint elimination](skills/fast-forward/references/constraint-elimination.md) |
+| Which requirements came from the brief? | [Constraint elimination](skills/fast-forward/references/constraint-elimination.md) |
 | Can I start before someone replies? | [Dependency elimination](skills/fast-forward/references/dependency-elimination.md) |
 | Which part do I still need to practise? | [Knowledge compression](skills/fast-forward/references/knowledge-compression.md) |
 | Do they actually need a dashboard? | [Outcome substitution](skills/fast-forward/references/outcome-substitution.md) |
@@ -74,6 +92,7 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | Which combination covers everything with the least effort? | [Weighted set cover](skills/fast-forward/references/weighted-set-cover.md) |
 | I know the rule. How do I apply it? | [Worked-example fading](skills/fast-forward/references/worked-example-fading.md) |
 | Where was I when I stopped? | [Task resumption](skills/fast-forward/references/task-resumption.md) |
+| How do I avoid rebuilding this every week? | [Standard work](skills/fast-forward/references/standard-work.md) |
 
 Where local calculations are available, the [plan checker](skills/fast-forward/references/solve.md) compares up to nine required tasks or sixteen overlapping activities. It distinguishes a late finish from a missed review window. [See the actual comparisons](tests/README.md).
 

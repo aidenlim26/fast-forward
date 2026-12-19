@@ -20,7 +20,7 @@ Include the regenerated `dist/` files and explain what work the change avoids or
 
 ## Offline worksheets
 
-The Node tests use built-in modules. The shipped pages need no Node installation. Use the JSON in `tests/examples/` to exercise `skills/fast-forward/scripts/render.py` through standard input. Run from a temporary directory with a fresh output name. Validate the current result and test one changed input. Repeat on a phone-sized screen with the network disabled. Check invalid values, keyboard access and restarting practice.
+The Node tests use built-in modules. The five files in `tests/examples/v16/` are snapshots of synthetic task outputs. Keep the original trial reproducible. Review any additional file for input handling, network access, storage, mobile use and a second batch before distribution. The shipped pages need no Node installation. Use the JSON in `tests/examples/` to exercise `skills/fast-forward/scripts/render.py` through standard input. Run from a temporary directory with a fresh output name. Validate the current result and test one changed input. Repeat on a phone-sized screen with the network disabled. Check invalid values, keyboard access and restarting practice.
 
 ```text
 Input → Validate → New file → Ready
