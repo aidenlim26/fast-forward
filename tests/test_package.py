@@ -25,6 +25,7 @@ TECHNIQUES = (
     "Stopping criteria",
     "Critical path analysis",
     "Change impact analysis",
+    "Weighted set cover",
 )
 GUIDES = {p.name for p in (SKILL / "references").glob("*.md")}
 
@@ -188,7 +189,7 @@ class PackageTests(unittest.TestCase):
 
     def test_productivity_fixtures(self) -> None:
         self.check_coverage("productivity.json", TECHNIQUES[:7], 11)
-        self.check_coverage("v7/cases.json", TECHNIQUES, 13)
+        self.check_coverage("v7/cases.json", TECHNIQUES[:9], 13)
 
     def check_coverage(
         self, file: str, techniques: tuple[str, ...], count: int
