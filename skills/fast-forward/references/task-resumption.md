@@ -13,7 +13,7 @@ Work was interrupted or handed over, the thread is long, or the person is about 
 
 ## When to stop
 
-Leave out the project recap, a second tracker or a new reminder. If the next action has already been completed, continue from there. A request to record a checkpoint does not give permission to write to a connected vault.
+If an editable plan or exercise already lets the user save precisely what remains, use that instead of writing a second handoff. Leave out the project recap, a second tracker or a new reminder. If the next action has already been completed, continue from there. A request to record a checkpoint does not give permission to write to a connected vault.
 
 ## Example
 

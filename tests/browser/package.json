@@ -1,0 +1,11 @@
+{
+  "name": "fast-forward-browser-checks",
+  "private": true,
+  "description": "Development only. Check the public HTML examples in a clean browser.",
+  "scripts": {
+    "test": "node check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

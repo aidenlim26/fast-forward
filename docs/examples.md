@@ -14,10 +14,14 @@ Pick the example closest to your work and replace its details. In a chat, attach
 | facilitators.html | Replace the groups with `Alpha: 12`, `Beta: 1` and `Gamma: 18` on separate lines. | Six facilitators needed. One spare out of seven. |
 | release.html | Paste `fix: café view`, `feat: map`, `feat: map` and `fix: list: empty` on separate lines. | One addition and both fixes in order, including the second colon. |
 | deadline.html | Set the build to 22 minutes. | The reviewer would have to finish at 14:36. Their window closes at 14:35, even though packaging could finish by 14:45. |
-| practice.html | Answer before revealing the check. Mark the first and third for another try. | Only those two return. You judge the reasoning yourself. |
+| practice.html | Mark the first and third questions for another try. Choose “Save missed questions”. | Open the saved file. Only those two return, without your typed attempts. You judge your reasoning yourself. |
 | compare.html | Change the number of uses from eight to nine. | Manual work takes 180 minutes. The template takes 179 including setup and review. |
 
 The first five are actual [outputs from the v16 trial](../tests/examples/v16/). Each uses the rules of its own example. They are separate from the installed skill. The last three come from built-in templates.
+
+**Use your own questions.** Open `practice.html` and choose “Practise a different list”. Paste two spreadsheet columns or one pair per line, such as `to lend | prestar`. Choose “Start new list”. You can save the remaining questions midway through, or save just the misses after one round.
+
+**Keep a revised plan.** After changing figures in `deadline.html` or `compare.html`, choose “Save a copy”. Open the downloaded file to continue. Reset will restore the values you saved. The original file stays intact.
 
 The planner uses a fixed task order per person and one day. The comparison assumes two equally acceptable approaches with constant effort per use. The practice file is a self-check. An assistant with file tools can prepare your own version. You can also ask for a direct answer.
 

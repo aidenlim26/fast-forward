@@ -81,6 +81,7 @@ function showSchedule() {
       return;
     }
     const tasks = model.tasks.map((item, i) => ({...item, minutes:+view[i].input.value}));
+    const snapshot = {...model, start:start.value.slice(0,5), due:due.value.slice(0,5), tasks};
     const { rows, finish, misses, latest, first } = schedule(tasks, from, stop);
     const length = Math.max(stop, finish) - from;
     rows.forEach((row, i) => {
@@ -100,7 +101,7 @@ function showSchedule() {
            "Earliest finish for this step is " + stamp(m.finish) + " in this order. " +
            (misses.length > 1 ? "There are " + misses.length + " missed cutoffs. " : "") +
            "Check the order or agree a new window before committing.", true);
-      return;
+      return snapshot;
     }
     const bound = rows[first].bound;
     const constraint = rows[bound].limit < stop
@@ -108,6 +109,7 @@ function showSchedule() {
       : "The final deadline limits the start.";
     tell(stamp(latest) + " is the latest start for “" + tasks[first].name + "”.",
       constraint + " With a " + stamp(from) + " start you finish at " + stamp(finish) + ". You have " + minutes(stop - finish) + " to spare at the end. The start can slip by " + minutes(latest - from) + ".");
+    return snapshot;
   });
 }
 

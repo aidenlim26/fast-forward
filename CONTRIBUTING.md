@@ -20,7 +20,7 @@ Include the regenerated `dist/` files and explain what work the change avoids or
 
 ## Offline worksheets
 
-The Node tests use built-in modules. The five files in `tests/examples/v16/` are snapshots of synthetic task outputs. Keep the original trial reproducible. Review any additional file for input handling, network access, storage, mobile use and a second batch before distribution. The shipped pages need no Node installation. Use the JSON in `tests/examples/` to exercise `skills/fast-forward/scripts/render.py` through standard input. Run from a temporary directory with a fresh output name. Validate the current result and test one changed input. Repeat on a phone-sized screen with the network disabled. Check invalid values, keyboard access and restarting practice.
+The calculation tests use built-in Node modules. The five files in `tests/examples/v16/` are snapshots of synthetic task outputs. Keep the original trial reproducible. Review any additional file for input handling, network access, storage, mobile use and a second batch before distribution. The shipped pages need no Node installation. Use the JSON in `tests/examples/` to exercise `skills/fast-forward/scripts/render.py` through standard input. Run from a temporary directory with a fresh output name. Validate the current result and test one changed input. Repeat on a phone-sized screen with the network disabled. Check invalid values, keyboard access and restarting practice.
 
 ```text
 Input → Validate → New file → Ready
@@ -35,6 +35,30 @@ Question → Reveal → Self-rating → Next question → Retry misses
 ```
 
 The installed helper reads one supplied object and bundled assets. Keep user data separate from code, require a new local output name and prevent external requests. Never put hidden notes or private source passages in an export.
+
+### Reopen saved copies
+
+The calculation and package tests require no npm installation. To test the actual files in Firefox, use the pinned development dependencies in `tests/browser`. The installed skill does not include them.
+
+```sh
+cd tests/browser
+npm ci --ignore-scripts
+./node_modules/.bin/playwright install firefox
+npm test
+```
+
+For a local Chrome installation run `npm test -- chrome`. For WebKit install that Playwright engine and run `npm test -- webkit`. The browser check uses a new temporary directory and intercepts network requests.
+
+The original never changes. A new practice copy contains only the title, missed or unfinished cards and their hints and answers. Export from the static shell, never the live page or form text. Check these paths when changing the feature.
+
+```text
+Plan edit → Valid inputs → Save → Open new file → Revised defaults
+          → Invalid inputs → Save disabled → Correct → Save available
+Practise → Rate → Continue or save unfinished and missed cards
+                → End of round → Retry or save misses → Open reduced set
+New list → Invalid row → Show location and preserve current round
+         → Valid rows → Confirm if in progress → Fresh round
+```
 
 ## Trust and privacy
 

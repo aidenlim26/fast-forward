@@ -122,3 +122,44 @@ test("compare both directions, ties, zero costs and the first strict win", () =>
     }
   assert.equal(checked, 29160);
 });
+
+const { readPairs, pendingCards, copyPage } = source("copy");
+
+test("new study lists accept two spreadsheet columns or a question | answer pair", () => {
+  const list = readPairs("uno | one\n\n  dos\ttwo \nred | blue\tcolour");
+  assert.deepEqual(JSON.parse(JSON.stringify(list)), [
+    { question: "uno", answer: "one" },
+    { question: "dos", answer: "two" },
+    { question: "red | blue", answer: "colour" },
+  ]);
+  for (const input of ["", "a", "x | ", "x|y|z", "a\tb\tc", "n\0x|yes", "x|y\nbad", "a".repeat(2501) + "|b", "x|y\n".repeat(61)]) {
+    assert.throws(() => readPairs(input), /line|pair|60/i);
+  }
+  assert.equal(readPairs("a|b\n".repeat(60)).length, 60);
+});
+
+test("save unattempted and missed questions exactly once across retries", () => {
+  const cards = fixture("practice").cards;
+  for (let mask = 0; mask < 8; mask++) {
+    for (let index = 0; index <= cards.length; index++) {
+      const missed = cards.slice(0, index).filter((_, i) => mask & (1 << i));
+      const remaining = pendingCards(cards, index, missed);
+      assert.deepEqual(Array.from(remaining), cards.filter((_, i) => i >= index || (mask & (1 << i))));
+      if (remaining.length) {
+        assert.deepEqual(Array.from(pendingCards(remaining, 1, [])), Array.from(remaining).slice(1));
+      }
+    }
+  }
+});
+
+test("only the selected data can enter a saved document", () => {
+  const frame = "<title>{{TITLE}}</title><script id=data>{{PAYLOAD}}</script><script>{{APP}}</script>{{HASH}}";
+  const text = "</script><img src=x onerror=alert(1)> & {{APP}} $&";
+  const data = {kind:"practice",title:text,cards:[{question:"<b>字</b>", answer:text}]};
+  const out = copyPage(frame, "constant", "signedCode", data);
+  assert.ok(!out.includes("<img") && !out.includes("<b>"));
+  assert.equal(out.split("signedCode").length, 2);
+  assert.equal(out.split("</script>").length, 3);
+  assert.deepEqual(JSON.parse(out.split("<script id=data>")[1].split("</script>")[0]), data);
+  assert.ok(out.endsWith("</script>constant"));
+});

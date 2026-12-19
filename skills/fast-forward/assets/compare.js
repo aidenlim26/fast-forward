@@ -58,6 +58,7 @@ function showComparison() {
       rule += (firstWin === 1 ? "From the first use" : "From use " + num(firstWin) + " onwards") + ", “" + options[fast].name + "” takes less time overall.";
     }
     tell(result, rule);
+    return {...model, uses:n, options};
   });
 }
 

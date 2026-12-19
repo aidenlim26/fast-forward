@@ -2,7 +2,7 @@
 
 **Bring the work you're stuck on. Get the first useful part done.**
 
-When the same job keeps coming back, Fast Forward can also give you a way to do the next round without another chat.
+Fast Forward is one on-demand AI skill for students, engineers and people leading projects. It chooses how to start and works through the first task with you. If the job repeats, it can leave you a tool to handle next time yourself.
 
 > **You** — After every workshop I add up the attendance by hand. I need one sentence for the team with turnout and any session below 80%. Design 18/20, Policy 8/10, Robotics 15/24.
 >
@@ -14,7 +14,7 @@ Next week, paste the new rows and copy the new sentence. The file runs offline. 
 
 ## Try it
 
-**[Try the examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip)** · **[Download the skill](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip)** · **[Use in a chat](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md)**
+**[Download the examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip)** · **[Download the skill](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip)** · **[Use in a chat](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md)**
 
 Unzip the examples and open `turnout.html`. Replace its rows with these two.
 
@@ -23,7 +23,12 @@ Team A | 8 | 10
 Team B | 7 | 11
 ```
 
-You should get **71%** and **Team B only**. Exactly 80% is fine. [Try a different example](docs/examples.md) for studying, software or planning.
+You should get **71%** and **Team B only**. Exactly 80% is fine. You can also try these two files from the same folder.
+
+- **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
+- **Building** — Open `deadline.html` and change the build to 22 minutes. You'll miss the review even though the final delivery still looks possible. Save your revised timings to take them into the meeting.
+
+[See all eight examples](docs/examples.md)
 
 **In a chat** — Attach the Markdown file or paste its contents. Ask “Use Fast Forward” with a task. For assistants that accept custom skills, upload the skill ZIP once.
 
@@ -101,7 +106,7 @@ Where local calculations are available, the [plan checker](skills/fast-forward/r
 
 Start with the conversation and material you supply. If an authorised Obsidian vault is already connected, Fast Forward can use relevant passages when they change the answer. No vault or background service is required. You can exclude sources in ordinary language.
 
-Assistants with file tools can create an optional offline worksheet. It includes the supplied data and any answers. The text version can give a formula, a rehearsal or a cutoff in chat. [How files work](docs/install.md)
+Assistants with file tools can create an offline worksheet with the relevant inputs and answer keys. You decide whether to save a copy. Keep the contents private when they include personal material. The text version can give a formula, a rehearsal or a cutoff in chat. [How files work](docs/install.md)
 
 The skill collects no ratings or activity. Your AI provider controls tool access and data handling. Codex and Claude Code support explicit activation. Other apps can select skills automatically.
 

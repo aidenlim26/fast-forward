@@ -1,5 +1,11 @@
 # Changes
 
+## [v18](https://github.com/aidenlim26/fast-forward/tree/v18) · 19 December 2026
+
+- Reopen a revised plan or cost comparison with your latest numbers. Reset in a saved copy returns to those numbers.
+- Take only missed and unfinished practice questions into the next study session. Typed attempts stay out of the new file. Bring a new list from two spreadsheet columns or paste one question and answer per line.
+- Added browser tests that close and reopen the actual downloads, including malformed lists, invalid inputs, multiple saves and text that looks like markup. No installed dependency is required to open the files.
+
 ## [v17](https://github.com/aidenlim26/fast-forward/tree/v17) · 19 December 2026
 
 - Added [sensitivity analysis](skills/fast-forward/references/sensitivity-analysis.md) for decisions that depend on a changing fact. Separate a commitment due now from choices that can wait.

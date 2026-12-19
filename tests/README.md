@@ -1,5 +1,11 @@
 # Evaluating Fast Forward
 
+## Can I close the tab? · v18
+
+The earlier worksheets lost edits on reload. We now test downloading a copy and opening it in a fresh browser context. The test checks the original plan, a revised estimate that misses a review, the changed cost winner, a partially finished deck and a second export with one remaining question. It also checks for leaked typed responses, previously completed cards, malformed input and unexpected network requests. [Run the browser test](../CONTRIBUTING.md).
+
+This is a functional check of the shipped files. It is separate from the model comparisons below. It does not establish that people prefer the feature or that a particular assistant will choose it.
+
 ## Can I still act if a fact changes? · v17
 
 We tried twelve new one-off decisions and direct requests. **All four approaches handled all twelve current requests and all six changed facts.** The skill used 529 words in total. The ordinary assistant used 549, the general prompt 462 and a prompt written for this kind of decision 468. Even without a method name, ordinary chat worked out exactly when to keep a ride booking, move a file or change printers. We saw no outcome advantage here.
@@ -276,6 +282,6 @@ python3 -B -m unittest discover -s tests -v
 
 After editing the skill, run `python3 scripts/build.py` and repeat the tests. Commit the refreshed files in `dist/` with the source. The build validates the allowed files and invocation settings before replacing existing downloads. Two ZIPs and a self-contained Markdown version are generated from one source.
 
-GitHub Actions checks discovery metadata, guide links, distribution contents, repeatable builds, fixture integrity and failure handling. It does not call a model or grade replies. Python is only needed for development.
+GitHub Actions checks discovery metadata, guide links, distribution contents, repeatable builds, fixture integrity and failure handling. It does not call a model or grade replies. The browser checks have separate development dependencies. Python 3.10+ is optional at runtime for the helper scripts.
 
 For host checks, use a temporary profile, confirm the assistant lists one Fast Forward skill, and compare a routine task with its explicitly invoked equivalent. Check whether the host actually loaded the instructions. A terse answer alone cannot establish this.

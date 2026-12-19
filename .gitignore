@@ -7,3 +7,6 @@ __pycache__/
 .venv/
 # Private outcome records belong outside this repository.
 *.csv
+
+# Optional browser checks
+tests/browser/node_modules/

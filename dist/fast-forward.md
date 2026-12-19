@@ -43,7 +43,7 @@ For open planning, lead with **a specific first action and the deciding fact.** 
 
 ## When the work will change again
 
-For repeated manual work with a stable rule, return the current result first and leave a formula or tool that accepts the next batch without another chat when worthwhile. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
+For repeated manual work with a stable rule, return the current result first and leave a formula or tool that accepts the next batch without another chat when worthwhile. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. For a return visit, let the user keep revised estimates or just the questions still to practise. Keep typed responses private. Do not assume persistent storage. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
 
 Keep drafts clean. Respect instructions for advice only, exact formats, hints or independent work. Include restricted facts only for expressly authorised recipients. Omit clues that allow reconstruction. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.
 
@@ -338,7 +338,7 @@ Work was interrupted or handed over, the thread is long, or the person is about 
 
 ## When to stop
 
-Leave out the project recap, a second tracker or a new reminder. If the next action has already been completed, continue from there. A request to record a checkpoint does not give permission to write to a connected vault.
+If an editable plan or exercise already lets the user save precisely what remains, use that instead of writing a second handoff. Leave out the project recap, a second tracker or a new reminder. If the next action has already been completed, continue from there. A request to record a checkpoint does not give permission to write to a connected vault.
 
 ## Example
 

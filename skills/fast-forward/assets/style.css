@@ -59,11 +59,26 @@ label input,label textarea { font-size:1rem;font-weight:500 }
 .progress .seen { background:var(--teal) }
 .progress .here { background:var(--blue) }
 .prompt { font-size:clamp(1.25rem,2.8vw,1.62rem);line-height:1.36;letter-spacing:-.015em;white-space:pre-wrap }
+.prompt.reading { font-size:1.04rem; font-weight:500; line-height:1.55; letter-spacing:0; scroll-margin-top:1rem }
+.reading p { margin:.85rem 0; white-space:pre-wrap }
+.reading .passage { font-size:.92rem; font-weight:750; letter-spacing:.015em; color:var(--teal); margin:1rem 0 .23rem }
+.reading .passage + p { margin-top:0 }
+.reading .question { font-size:1.13rem; font-weight:750; margin:1.4rem 0 .7rem }
+.reading .choice { display:grid; grid-template-columns:1.55rem 1fr; margin:.6rem 0; gap:.15rem }
+.reading .choice b { color:var(--blue) }
 details,.answer,.actions,.deck label { margin-top:1rem }
 summary { color:var(--blue);padding:.45rem 0 }
 .answer { padding:1rem 1.1rem;background:#e0f4ee;color:#005441;border-left:4px solid var(--teal) }
 .answer p,details p { white-space:pre-wrap;margin:.3rem 0 0 }
 .actions { justify-content:flex-start }
+.save { margin-top:1.5rem; border-top:1px solid var(--line); padding-top:1.2rem; display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem }
+.save small { flex:1 1 16rem }
+.save [role=status]:empty { display:none }
+.save button:disabled { opacity:.6; cursor:default; background:transparent }
+.editor { margin-top:.8rem }
+.editor p { color:var(--muted); font-size:.93rem }
+.editor .warn { color:var(--rust) }
+.editor button { margin-top:1rem }
 [hidden] { display:none !important }
 @media(max-width:650px) {
   body { padding-inline:1rem }
@@ -79,7 +94,7 @@ summary { color:var(--blue);padding:.45rem 0 }
 }
 @media(max-width:380px) { .grid {grid-template-columns:1fr} }
 @media print {
-  .reset,.actions,footer {display:none}
+  .reset,.actions,.editor,.save,footer {display:none}
   body {font-size:11pt}
   .row,.call,.option {break-inside:avoid}
 }

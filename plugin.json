@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fast-forward",
-  "version": "17.0.0",
-  "description": "Start with the work that matters. Make a decision that holds up as facts change, or get a shortcut for the next batch.",
+  "version": "18.0.0",
+  "description": "Turn a real task into a finished first step. Keep a working plan, a focused practice set or a way to repeat the work.",
   "author": {
     "name": "aidenlim26"
   },

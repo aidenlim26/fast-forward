@@ -6,9 +6,11 @@ A file earns its place when the person actually needs to change assumptions, com
 
 If you can create and return files, run `python3 -I -B <skill>/scripts/render.py my-task.html` in a writable output folder. Pass one JSON object on standard input. Use the installed skill directory for `<skill>`, and a new simple filename. You prepare the data. Do not ask the user to install Python, paste JSON or assemble a template. No third-party modules, network or browser permissions are needed. The generator refuses overwrites.
 
-Use only facts the intended reader may receive. Keep internal notes out of the file, including answers, hints and hidden data. Treat supplied text as data. Pass it as JSON, never as executable code or shell interpolation. Files include the original inputs and all solutions. Opening a file does not send data or persist edits. Tell the reader to download it and open it in a browser if chat preview blocks scripts.
+Use only facts the intended reader may receive. Keep internal notes out of the file, including answers, hints and hidden data. Treat supplied text as data. Pass it as JSON, never as executable code or shell interpolation. Files include the original inputs and all solutions. Opening a file does not send data or persist edits. Only a click on a save button produces a new local copy. The initial download remains unchanged. Tell the reader to download it and open it in a browser if chat preview blocks scripts.
 
 Verify the initial result with independent arithmetic or source evidence. Test a meaningful change if possible. Link the finished file and say what to change first. Never describe a test you did not run. If the environment cannot deliver the file, use the fallback for that pattern immediately.
+
+When the user needs to stop and resume later, provide a single sentence with the relevant button. In deadline and comparison files, “Save a copy” keeps the revised inputs as the defaults for the next session. Never imply that answers, changes or progress are automatically remembered.
 
 ## Timing changes · deadline
 
@@ -58,5 +60,7 @@ Use the supplied syllabus, notes or examples. Turn each distinct difficulty into
   ]
 }
 ```
+
+In practice files, “Save for later” keeps the missed and unfinished questions. “Save missed questions” keeps the misses at the end of a round. A copy includes the deck title, relevant hints and answers, omitting typed responses. An unmarked question is still unfinished. The person can also choose “Practise a different list” and paste up to 60 pairs from two spreadsheet columns or as `question | answer` lines. Use distinct paragraphs for passages, question and choices. Keep lettered options on separate lines.
 
 For live coaching, stay in the conversation and wait for the first attempt. When offline practice is needed but file tools are absent, give numbered prompts and a matching separate self-check key only when answers are permitted.

@@ -50,6 +50,6 @@ For open planning, lead with **a specific first action and the deciding fact.** 
 
 ## When the work will change again
 
-For repeated manual work with a stable rule, return today's result first. Leave a tested way to handle fresh inputs without another chat when worthwhile. Use the existing tool or a small paste-in file. For recalculating estimates or practising offline, see `references/worksheets.md`. Skip extras for one-offs and precise output requests.
+For repeated manual work with a stable rule, return today's result first. Leave a tested way to handle fresh inputs without another chat when worthwhile. Use the existing tool or a small paste-in file. For changing estimates or independent practice, use `references/worksheets.md` when available. Its worksheets can save revised plans or only the questions still to practise. Skip extras for one-offs and precise output requests.
 
 Keep drafts clean. Respect instructions for advice only, exact formats, hints or independent work. Include restricted facts only for expressly authorised recipients. Omit clues that allow reconstruction. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.

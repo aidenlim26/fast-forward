@@ -19,6 +19,7 @@ These distinctions matter in practice.
 - **Activity alone is a poor target.** The [SPACE framework](https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/) considers performance, collaboration, efficiency, flow and well-being alongside activity. Fewer steps for one person can create more interruptions for the team.
 - **For learning, check transfer.** A [review of 222 classroom studies](https://pubmed.ncbi.nlm.nih.gov/33683913/) found benefits from quizzing. [Research on transfer](https://pubmed.ncbi.nlm.nih.gov/29733621/) shows the effect depends on how practice and later tasks relate. A fresh variation is a better reason to trim repetition than recognising a worked example.
 - **Make the next move specific.** A [review covering 642 tests of implementation intentions](https://doi.org/10.1080/10463283.2024.2334563) found stronger effects for plans tied to a condition. Use a concrete trigger when the next action depends on an event.
+- **Let a person return later.** [Research on distributed practice](https://pubmed.ncbi.nlm.nih.gov/16719566/) links recall to the spacing of study sessions and the subsequent test. Saving missed questions makes another session easier. A correct self-rating today cannot establish long-term mastery. Revisit important material with unfamiliar examples too.
 
 These sources inform the design. None tested Fast Forward.
 

@@ -1,5 +1,3 @@
-"use strict";
-
 const model = JSON.parse(document.getElementById("data").textContent);
 const workspace = document.getElementById("work");
 const controls = [];
@@ -64,7 +62,41 @@ function track(parent) {
   };
 }
 
+// Only a click can export a copy. Reuse the exact script covered by this page's CSP.
+const signedCode = document.currentScript.textContent;
+const savedPolicy = document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
+let downloadURL;
+
+function saveButton(where, label, filename, selection) {
+  const message = el(where, "small");
+  message.setAttribute("role", "status");
+  const save = button(where, label, () => {
+    const data = selection();
+    if (!data) return;
+    try {
+      const match = savedPolicy.match(/script-src 'sha256-([A-Za-z0-9+/]{43}=)'/);
+      if (!match) throw new Error("Missing script policy");
+      const page = copyPage(sheetFrame, match[1], signedCode, data);
+      if (downloadURL) URL.revokeObjectURL(downloadURL);
+      downloadURL = URL.createObjectURL(new Blob([page], { type: "text/html;charset=utf-8" }));
+      const link = el(where, "a");
+      link.download = filename;
+      link.href = downloadURL;
+      link.click();
+      link.remove();
+      message.textContent = "Check your downloads for the new copy.";
+    } catch {
+      message.textContent = "Open this file in a browser that allows local downloads.";
+    }
+  }, true);
+  where.append(message);
+  return {save, message};
+}
+
 function monitor(refresh) {
+  const block = el(workspace, "div", "", "save");
+  const {save, message} = saveButton(block, "Save a copy", model.kind + ".html", update);
+  el(block, "small", "Download this worksheet with the current figures.");
   function update() {
     let valid = true;
     for (const input of controls) {
@@ -72,7 +104,10 @@ function monitor(refresh) {
       input.setAttribute("aria-invalid", String(!good));
       if (!good) valid = false;
     }
-    refresh(valid);
+    const snapshot = refresh(valid);
+    save.disabled = !snapshot;
+    message.textContent = "";
+    return snapshot;
   }
   reset.textContent = "Reset values";
   reset.addEventListener("click", () => {

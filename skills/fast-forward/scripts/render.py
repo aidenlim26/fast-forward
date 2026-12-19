@@ -110,7 +110,24 @@ def render(data: Any) -> str:
     def asset(name: str) -> str:
         return (ASSETS / name).read_text(encoding="utf-8")
 
-    code = "\n".join(asset(name) for name in ("common.js", kind + ".js"))
+    # Keep an inert, data-free shell inside the signed script. A browser export
+    # always starts from this shell rather than a copy of a live document.
+    frame = asset("sheet.html").replace("{{STYLE}}", asset("style.css"))
+    literal = (
+        json.dumps(frame, ensure_ascii=True)
+        .replace("<", r"\u003c")
+        .replace(">", r"\u003e")
+        .replace("{", r"\u007b")
+    )
+    code = "\n".join(
+        [
+            '"use strict";',
+            "const sheetFrame = " + literal + ";",
+            asset("copy.js"),
+            asset("common.js"),
+            asset(kind + ".js"),
+        ]
+    )
     digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
     payload = json.dumps(
         data, ensure_ascii=True, allow_nan=False, separators=(",", ":")
@@ -122,11 +139,10 @@ def render(data: Any) -> str:
         "TITLE": html.escape(data["title"]),
         "PAYLOAD": payload,
         "HASH": digest,
-        "STYLE": asset("style.css"),
         "APP": code,
     }
     # One substitution pass keeps marker-like input literal.
-    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: parts[m[1]], asset("sheet.html"))
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: parts[m[1]], frame)
 
 
 def main() -> None:
