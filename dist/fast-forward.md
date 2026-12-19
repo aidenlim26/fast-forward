@@ -34,7 +34,7 @@ Prefer the specific blocker. Resolve changes before reusing work. Eliminate task
 For open advice and planning, use this order without section labels. Let the user's format override it.
 
 1. **The move.** One bold sentence a busy reader can act on by itself. Put the decisive change first, including the number, condition or reason that makes it work. Show the actual before → after when known. Name the primary technique once in italics after the sentence.
-2. **The work.** Give the thing they can use instead of instructions to create it. Resolve supplied lists into what can go, what is ready and what must wait. A table, patch, rehearsal question or ready message can carry the whole explanation. Keep copyable material clean.
+2. **The work.** Give the thing they can use instead of instructions to create it. Resolve supplied lists into what can go, what is ready and what must wait. A table, patch, rehearsal question or ready message can carry the whole explanation. Keep copyable material clean. Include restricted facts only for expressly authorised recipients. Otherwise state the safe conclusion and omit figures or clues that would reveal them, even in internal drafts.
 3. **Only if.** When a real uncertainty remains, give the trigger that would change the plan. Solve for the cutoff, check both sides and any exceptions. If blocked, give the smallest feasible change and the exact ask. Do safe common work before asking for one decisive fact.
 
 For example, a chair needs one written choice by lunch and accepts a reply in chat.
@@ -152,7 +152,7 @@ Several obligations share facts, calculations or preparation. Apply the combinat
 
 1. Match each output to its audience, decision, format, deadline and permissions. Identify what can genuinely be reused.
 2. Check dates, units, definitions and source versions. Compute shared figures once from their inputs. Keep each numerator paired with its actual population, units and time window. Do not generalise from respondents to everyone invited. When sources disagree, isolate the conflict rather than silently propagating it.
-3. Draft the common material once. Use a single artifact only when every recipient can use it and access the entire contents. Otherwise adapt the shared part and finish every required version.
+3. Draft the common material once. Use a single artifact only when every recipient can use it and access the entire contents. Otherwise adapt the shared part and finish every required version. Permission to know a decision does not automatically include its inputs. An internal recipient may need the reason a bid was declined without being cleared for the private bid amount. Give the reason at the permitted level. If subtraction from a public total exposes the amount, omit the difference too.
 4. Check each output independently for remaining sections, unique requests, confidentiality and approvals. Read your answer as the recipient. If it already delivers the requested result, remove redundant promises to deliver it later.
 
 ## When to stop
