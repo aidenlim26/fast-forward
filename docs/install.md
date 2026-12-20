@@ -1,6 +1,6 @@
 # Install Fast Forward
 
-Choose one route per assistant. The full downloads contain the same fifteen guides.
+Choose one route per assistant. The full downloads contain the same sixteen guides.
 
 **No installation** — Open the [single file](../dist/fast-forward.md), copy its raw text into a new chat or attach the file where supported, then ask “Use Fast Forward” followed by your task. If a chat has a small context limit, use the short [README preview](../README.md). The preview demonstrates the approach and omits the detailed guides.
 
@@ -54,11 +54,11 @@ The ZIP also contains a Python 3.10+ checker for the order of up to nine require
 
 ## When the assistant can make files
 
-Both installable ZIPs include a small Python 3 generator and local HTML, CSS and JavaScript. Only the assistant making a custom worksheet needs a compatible file tool. Nothing runs during installation. A browser can open the finished file without a connection or an account. Download it first if your chat preview blocks scripts. The [eight working examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) need no AI assistant.
+Both installable ZIPs include a small Python 3 generator and local HTML, CSS and JavaScript. Only the assistant making a custom worksheet needs a compatible file tool. Nothing runs during installation. A browser can open the finished file without a connection or an account. Download it first if your chat preview blocks scripts. The [nine working examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) need no AI assistant.
 
 A file-capable assistant can also produce a small, task-specific tool from an example you supply. A spreadsheet formula is usually easier if you already work in a spreadsheet. Pure text chats can give that formula or a rule but cannot deliver a running file. Check the first result and one different input before relying on a generated tool.
 
-Use a worksheet for a repeated decision, a timing estimate that will change or independent practice. Each retains the original inputs and any answer keys in the file itself. Keep restricted information out of files people will share. Reloading discards unsaved edits. In the three built-in worksheets you can download a copy and open that file to continue. The saved plan or comparison includes the revised numbers. A saved schedule also retains the resume time and every task, including completed ones. “Copy as text” puts the remaining schedule and any missed cutoffs on your clipboard. If clipboard access is unavailable, copy the selected text manually. Review it before sharing. The practice copy includes the title, outstanding questions, hints and solutions. It omits your typed responses. Browser downloads may sync through your own storage settings. Keep files containing private information to yourself. Most requests need only a direct answer. Hosts that cannot run the helper can use the [single Markdown file](../dist/fast-forward.md) instead. Script support depends on the host, account and permissions.
+Use a worksheet for a repeated decision, a comparison across observations, a timing estimate that will change or independent practice. Each retains the original inputs and any answer keys in the file itself. Keep restricted information out of files people will share. Reloading discards unsaved edits. In the three built-in worksheets you can download a copy and open that file to continue. The saved plan or comparison includes the revised numbers. A saved schedule also retains the resume time and every task, including completed ones. “Copy as text” puts the remaining schedule and any missed cutoffs on your clipboard. If clipboard access is unavailable, copy the selected text manually. Review it before sharing. The practice copy includes the title, outstanding questions, hints and solutions. It omits your typed responses. Browser downloads may sync through your own storage settings. Keep files containing private information to yourself. Most requests need only a direct answer. Hosts that cannot run the helper can use the [single Markdown file](../dist/fast-forward.md) instead. Script support depends on the host, account and permissions.
 
 ## Check your setup
 

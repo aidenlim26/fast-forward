@@ -9,7 +9,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "dist" / "examples.zip"
-KINDS = ("deadline", "compare", "practice")
+KINDS = ("deadline", "compare", "practice", "measure")
 # Audited, replies to synthetic prompts. Keep them out of the installed skill.
 SNAPSHOTS = ("turnout", "facilitators", "handoff", "release", "spanish")
 

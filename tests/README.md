@@ -1,5 +1,21 @@
 # Evaluating Fast Forward
 
+## Where does ordinary chat tie? · v23
+
+The [second independent set](benchmarks/everyday.json) used the same procedure below with 18 fresh requests. A different model session graded the anonymised answers. The three conditions each met all 45 checks and all three direct controls. Each handled 14 of 15 later inputs unaided. All three left a fixed-width grid that overflowed a narrower panel. The median substantive reply took 105 whitespace-separated words for ordinary chat, 127 for v21 and 105 for v23, with the technique line removed.
+
+**The 10-win target was missed.** Against ordinary chat, v23 won three, tied eleven and lost one. Against v21 it had the same counts. v21 beat ordinary chat once and tied fourteen times. The saved v23 maths reply broke an inequality over two lines. That loss stays in the record even though the explanation was correct.
+
+- The v23 recommendation kept an observation of discovery distinct from an accidental game action. It also supplied a working recipe rescaler. The ordinary answer already had the right quantities.
+- In the file picker, all three solutions prevented old requests overwriting newer results across 24 possible finish orders. Only v23 cleared the previous matches immediately when another nonempty search started.
+- All three clip checks matched an independent frame count on 64,009 interval pairs apiece. The Git commands kept the intended index and left two unrelated working edits out in disposable repositories. The score gives no extra credit for a longer explanation.
+
+These broad requests rarely required a productivity intervention. Keep the ties in the sample. Test the specific uses in the public README separately and report the population. There is no evidence here that a technical question alone is a reason to invoke this skill.
+
+### Try a repeated comparison
+
+Open `measure.html` from the examples ZIP. Enter Friday's first score. The totals should still cover only the two observations with both scores. Enter the other. Check the pooled counts against the original figures, try a score over the number attempted and make sure invalid totals disappear. Save with one blank and reopen it. A blank and a zero have different meanings. Run the [offline browser checks](../CONTRIBUTING.md) and the enumeration of all 1,024 five-observation sequences in `worksheets.test.cjs`.
+
 ## Does the work stand out without its heading? · v22
 
 The [development cases](benchmarks/diagnosis.json) check when to investigate a symptom, skip diagnosis or preserve an explicit requirement. Also compare a timed retry with a revealed solution, and test a technical probe against a batch containing both missing and extra records. A plausible total can hide both.

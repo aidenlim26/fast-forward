@@ -12,7 +12,7 @@ from typing import Any
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 LIMIT = 128 * 1024
-KINDS = ("compare", "deadline", "practice")
+KINDS = ("compare", "deadline", "practice", "measure")
 
 
 def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -61,11 +61,55 @@ def check_list(rows: Any, name: str, low: int, high: int) -> None:
         raise ValueError(f"{name} needs {low}–{high} items")
 
 
+def validate_measurement(data: dict[str, Any]) -> None:
+    record(data, "kind title mode outcome total groups rows")
+    if data["mode"] not in ("percent", "rate"):
+        raise ValueError("Use percent for a share or rate for output per unit")
+    for key in ("outcome", "total"):
+        text(data[key], key, 40)
+    if data["outcome"].strip().casefold() == data["total"].strip().casefold():
+        raise ValueError("Give the outcome and denominator different labels")
+    groups = data["groups"]
+    check_list(groups, "groups", 1, 2)
+    for group in groups:
+        text(group, "group", 50)
+    if len({name.strip().casefold() for name in groups}) != len(groups):
+        raise ValueError("Give the groups distinct names")
+    check_list(data["rows"], "rows", 1, 24)
+    names: set[str] = set()
+    for row in data["rows"]:
+        record(row, "name values", "note")
+        text(row["name"], "observation", 60)
+        key = row["name"].strip().casefold()
+        if key in names:
+            raise ValueError("Give each observation a different name")
+        names.add(key)
+        note = row.get("note", "")
+        if note != "":
+            text(note, "note", 180)
+        check_list(row["values"], "values", len(groups), len(groups))
+        for pair in row["values"]:
+            check_list(pair, "outcome and total", 2, 2)
+            for item in pair:
+                if item is not None:
+                    integer(item, "observation", 0, 1000000)
+            count, total = pair
+            if count is not None and total is not None:
+                if total == 0 and count:
+                    raise ValueError("An outcome needs a positive denominator")
+                if data["mode"] == "percent" and count > total:
+                    raise ValueError("A part cannot exceed the whole")
+
+
 def validate(data: Any) -> None:
     if not isinstance(data, dict) or data.get("kind") not in KINDS:
-        raise ValueError("Unknown worksheet. Use compare, deadline or practice")
+        raise ValueError(
+            "Unknown worksheet. Use compare, deadline, practice or measure"
+        )
     text(data.get("title"), "title")
-    if data["kind"] == "practice":
+    if data["kind"] == "measure":
+        validate_measurement(data)
+    elif data["kind"] == "practice":
         record(data, "kind title cards")
         check_list(data["cards"], "cards", 1, 60)
         for card in data["cards"]:
@@ -112,7 +156,10 @@ def render(data: Any) -> str:
 
     # Keep an inert, data-free shell inside the signed script. A browser export
     # always starts from this shell rather than a copy of a live document.
-    frame = asset("sheet.html").replace("{{STYLE}}", asset("style.css"))
+    styles = asset("style.css")
+    if kind == "measure":
+        styles += asset("measure.css")
+    frame = asset("sheet.html").replace("{{STYLE}}", styles)
     literal = (
         json.dumps(frame, ensure_ascii=True)
         .replace("<", r"\u003c")

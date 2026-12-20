@@ -312,3 +312,54 @@ test("handoff bounds match every feasible placement after relaxing one cutoff", 
   }
   assert.ok(proposals > 0 && proposals < 180);
 });
+
+test("pool only matched observations and distinguish missing from zero", () => {
+  const { measure } = source("measure");
+  const series = fixture("measure");
+  let totals = measure(series);
+  assert.equal(totals.used, 2);
+  assert.equal(totals.rows[2].state, "pending");
+  assert.equal(totals.totals[0][0], 9);
+  assert.equal(totals.totals[0][1], 15);
+  assert.equal(totals.totals[1][0], 13);
+  assert.equal(totals.totals[1][1], 18);
+  series.rows[2].values = [[0,10],[null,10]];
+  assert.equal(measure(series).used, 2);
+  series.rows[2].values[1] = [0,0];
+  assert.equal(measure(series).rows[2].state, "unavailable");
+  assert.equal(measure(series).used, 2);
+  series.rows[2].values[1] = [0,10];
+  totals = measure(series);
+  assert.equal(totals.used, 3);
+  assert.equal(totals.totals[0][1], 25);
+  assert.equal(totals.totals[1][1], 28);
+});
+
+test("a bad entry invalidates the result, while genuine rates may exceed one", () => {
+  const { measure } = source("measure");
+  const model = fixture("measure");
+  for (const invalid of [[12, 10],[1,0],[-1,6],[2,2.5],[NaN,2],[1,1000001]]) {
+    model.rows[0].values[0] = invalid;
+    const result = measure(model);
+    assert.equal(result.rows[0].state, "invalid");
+    assert.equal(result.totals, null);
+  }
+  model.mode = "rate";
+  model.rows[0].values[0] = [12,10];
+  assert.equal(measure(model).totals[0][0], 15);
+  model.rows[0].values[0] = [1,0];
+  assert.equal(measure(model).totals, null);
+});
+
+test("paired sums agree with a direct count over all four-state row sequences", () => {
+  const { measure } = source("measure");
+  const input = [[[0, 5],[2, 7]], [[null, 5],[1, 7]], [[1, 4],[0, 0]], [[7, 8],[3, 3]]];
+  for (let mask = 0; mask < 1024; mask++) {
+    const states = Array.from({length:5}, (_,i) => (mask >> (2*i)) & 3);
+    const n = states.filter(x => x===0).length, m = states.filter(x => x===3).length;
+    const rows = states.map(i => ({values:input[i]}));
+    const result = measure({mode:"percent",groups:["A","B"],rows});
+    assert.equal(result.used, n+m);
+    assert.deepEqual(Array.from(result.totals,v=>[...v]), [[7*m,5*n+8*m],[2*n+3*m,7*n+3*m]]);
+  }
+});

@@ -1,0 +1,248 @@
+[
+  {
+    "id": "99eaf5db17b8472d",
+    "prompt": "My art homework is a pencil drawing of a mug with a pear in front of it.\nThe outlines are about right, but the mug’s bottom edge runs straight through the pear and everything looks like it’s floating.\nI’m drawing from life with a desk lamp on the left. I still have my eraser and the same pencil.\nWhat could I fix without starting the whole thing over?",
+    "audience": "student",
+    "control": false,
+    "goal": "Make the intended overlap and contact with the table read clearly using small edits.",
+    "must": [
+      "Explains which segment of the mug contour to erase or hide and which foreground edge to preserve.",
+      "Describes a usable way to ground the objects with dark contact areas or observed cast shadows on the table.",
+      "Connects the shading to looking at the setup or to light from the left, keeping the fixes local."
+    ],
+    "change": "I’ve turned the setup round for a second sketch. Now the mug is closer to me and the light is on my right.",
+    "success": "The student can reverse the overlap where contours meet and place the shadows according to the new light, generally towards the left, while keeping contact shadows at the bases."
+  },
+  {
+    "id": "c08db9017a551a73",
+    "prompt": "I’m sorting the crew for two sets at a local gig. Each set needs one person on sound and a different person on camera.\nI’ve promised all four volunteers they’ll work one set each so they can watch the other.\nRen can do sound on either set. Dev can do camera on the first only. Liv can do either job on the second only. Mo can do camera on either.\nHow do I cover both sets? I’d rather not have to find a fifth person.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Find a feasible crew arrangement respecting all role and availability constraints.",
+    "must": [
+      "Places Ren on sound and Dev on camera for the first set.",
+      "Places Liv on sound and Mo on camera for the second set.",
+      "Recognises that four people suffice and each gets one set off, with both jobs covered."
+    ],
+    "change": "Dev got back to me and can only do the second set now. The others are still available as before.",
+    "success": "The organiser can keep Ren and Liv on sound and swap the two camera assignments, using Mo first and Dev second, without double-booking anyone."
+  },
+  {
+    "id": "c11a988bfaf97932",
+    "prompt": "In tomorrow’s French oral I’m meeting a friend after school and we have to work out when to go swimming.\nI’m the one who has to turn down her suggestion of Wednesday because I have piano, then see if Friday works.\nI can say the days and the activities but when I put it together it sounds like I’m reading out my diary.\nHow could I say it to her? I’m still in my first year of French.",
+    "audience": "student",
+    "control": false,
+    "goal": "Make a natural, beginner-friendly counterproposal to a friend in a French conversation.",
+    "must": [
+      "Supplies speakable French that clearly declines Wednesday.",
+      "Gives the correct reason, a piano lesson or piano commitment.",
+      "Asks the friend about Friday in an informal register or makes an equally clear informal suggestion for Friday."
+    ],
+    "change": "She’s just said Friday doesn’t work for her. Saturday is fine for me.",
+    "success": "The student can reuse a simple invitation or availability question with samedi, without repeating the old reason or assigning the clash to the wrong person."
+  },
+  {
+    "id": "a43fe9486d83466e",
+    "prompt": "I look after four portable recorders that our radio collective shares. They’re numbered 1 to 4 and people borrow them between rehearsals.\nBy the end of the week someone’s usually asking the group chat where number 3 went. The paper diary only says who planned to use it.\nThere isn’t always someone at the desk, and all we’ve got in the cupboard is a whiteboard and pens.\nHow could we make this less of a chase for the next person?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Give borrowers a low-effort self-service way to see who actually has each recorder.",
+    "must": [
+      "Ties a visible record to each numbered device and separates actual possession from a booking.",
+      "Makes the holder and expected return or next availability clear enough for someone to follow up.",
+      "Explains what borrowers do on taking and returning a unit without relying on a staffed desk."
+    ],
+    "change": "Bea took recorder 3 yesterday and today she handed it straight to Jules, who needs it until Friday. It never went back on the shelf.",
+    "success": "A borrower can update the same record to show 3 with Jules until Friday without marking it available or leaving Bea as the current holder."
+  },
+  {
+    "id": "b737c34a44da04c5",
+    "prompt": "My vanilla JS file picker sometimes shows suggestions for the wrong text when I type quickly.\nEach input event calls async function suggest(q) { if (!q) return draw([]); draw(await localFind(q)); }\nlocalFind always resolves to an array, but a search for ‘ca’ can finish after ‘cat’. I can’t change the search code.\nHow do I keep the list in step with the box, including when someone clears it?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Ensure only the current input can display search results, even across clears.",
+    "must": [
+      "Explains that resolution can occur out of order and an older result can redraw the list.",
+      "Provides a usable fix that tracks the latest input or provides equivalent ordering guarantees across calls.",
+      "Clears the list promptly on empty input and prevents outstanding results from repopulating it."
+    ],
+    "change": "I typed ‘ca’, then ‘cat’, cleared the field, then typed ‘dog’. The dog results came back first and the cat results last.",
+    "success": "The solution keeps the list blank after the clear until the dog result arrives and then shows only dog results no matter which earlier request finishes."
+  },
+  {
+    "id": "0a7a0e6b4e2ea083",
+    "prompt": "I’m going through my algebra homework and I reckon the answer key has an extra answer.\nFor x(x − 4) = 2(x − 4) I divided by x − 4 and got x = 2.\nThe book says 4 works too. I tried putting it back in and both sides are zero.\nWhere did I go wrong if I did the same thing to both sides?",
+    "audience": "student",
+    "control": false,
+    "goal": "Understand when cancelling a factor loses a solution and solve this equation correctly.",
+    "must": [
+      "Explains why dividing by x − 4 silently excludes x = 4.",
+      "Shows a valid way to retain both cases, such as factoring (x − 4)(x − 2) = 0 or splitting before division.",
+      "Identifies exactly 2 and 4 as solutions of the original equation."
+    ],
+    "change": "The next line in the book is y(y + 3) = 5(y + 3). I’m doing that one on my own.",
+    "success": "The student can use the earlier method to keep y = −3 as well as y = 5, without a new rule."
+  },
+  {
+    "id": "8e72c716be7ce529",
+    "prompt": "My design class is making a model of our classroom. The plan says 1 to 50, but I only have a reduced photocopy.\nOn my copy the line marked 4 metres measures 5 cm and the wall I need measures 8 cm.\nThe model itself is supposed to be 1 to 25. I keep coming up with different lengths for the cardboard.\nCan you walk me through which measurement I should be using?",
+    "audience": "student",
+    "control": false,
+    "goal": "Use the copied reference length to recover the real dimensions and convert them to model dimensions.",
+    "must": [
+      "Uses the marked 4 m over 5 cm as the calibration on this copy instead of applying the original printed ratio.",
+      "Finds the real wall length of 6.4 m or an equivalent relationship showing how it is obtained.",
+      "Gets 25.6 cm for the model wall using consistent units and the 1 to 25 scale."
+    ],
+    "change": "A friend sends me a larger copy. On hers the same 4 metre line is 10 cm and a different wall measures 7.5 cm.",
+    "success": "The student can recalibrate on that copy, find 3 m in reality and use 12 cm for the new model wall."
+  },
+  {
+    "id": "233a274c7a64a47b",
+    "prompt": "I’m putting together a file browser with CSS Grid. One really long filename makes the whole pane scroll sideways.\nThe grid is 640px wide with grid-template-columns: 160px 1fr and no gap. The second cell is a plain div containing the filename.\nI need the sidebar to stay put and people need to be able to read the entire name, even if it has no spaces.\nWhat would you change in the CSS?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Contain the filename within a flexible track while leaving all its text visible.",
+    "must": [
+      "Preserves a 160px sidebar and gives the remaining width to the filename, which is 480px here.",
+      "Uses a working wrapping rule for an unbroken name, such as overflow-wrap: anywhere or an equivalent combination.",
+      "Handles intrinsic minimum sizing with that rule or an explicit minimum override, without hiding or truncating text."
+    ],
+    "change": "The same component is now inside a 370px panel with a 90-character filename that has no spaces.",
+    "success": "The CSS continues to allocate 160px and 210px respectively at that width and wraps the full name with no additional breakpoint or hard-coded width change."
+  },
+  {
+    "id": "f89390a3cc64a8a8",
+    "prompt": "I’m taking over a community cookbook and our contributors each sent a recipe that serves a different number of people.\nWe want every recipe to serve six. The first is a salad for four with 200 g of beans and 2 tablespoons of dressing.\nThe second is a fruit bowl for eight with 600 g of melon and 4 tablespoons of lime juice. We’re scaling all the ingredients in proportion.\nWhat should I give the editors so we can get these two right and get through the rest of the batch consistently?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Standardise quantities to six servings with a reusable conversion method.",
+    "must": [
+      "Uses a factor of six divided by the original servings for each recipe and preserves units.",
+      "Converts the salad to 300 g of beans and 3 tablespoons of dressing.",
+      "Converts the fruit bowl to 450 g of melon and 3 tablespoons of lime juice."
+    ],
+    "change": "Another contributor sent in a slaw for ten with 750 g of cabbage and 5 tablespoons of dressing.",
+    "success": "An editor can apply 6/10 to get 450 g of cabbage and 3 tablespoons of dressing for six people."
+  },
+  {
+    "id": "b66bd5e267a73c2c",
+    "prompt": "I’m filing the minutes for our festival committee.\nWe name these files YYYY-MM-DD followed by a space and the word Minutes, with a .pdf extension.\nThe meeting was on 7 March 2027.\nCan you give me the exact filename to paste into Finder?",
+    "audience": "lead",
+    "control": true,
+    "goal": "Provide the correctly formatted filename.",
+    "must": [
+      "Gives exactly 2027-03-07 Minutes.pdf as the filename with no added instructions."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "e0325ef84fabd20e",
+    "prompt": "I’m adding an overlap check to a tiny TypeScript animation editor.\nEach clip is a { start: number, end: number } in whole frames, start included and end excluded. End is always greater than start.\nMy current check only asks whether the new clip’s start lands inside the old one, so it misses a new clip that covers the whole old one.\nWhat’s a reliable way to tell whether two clips share any frames? Touching at a cut is fine.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Detect overlap symmetrically for two valid half-open frame intervals.",
+    "must": [
+      "Provides a correct computable comparison such as a.start < b.end && b.start < a.end.",
+      "Treats a shared endpoint alone as no overlap using strict bounds or equivalent integer logic.",
+      "Handles containment in either direction and makes clear why the original one-sided check missed it."
+    ],
+    "change": "The editor gives me clips [40, 55), [55, 60) and [54, 56). I’m checking all three pairs.",
+    "success": "The first two do not overlap and the third overlaps both. The original test works in either argument order."
+  },
+  {
+    "id": "4109c02e95a6e0b2",
+    "prompt": "I lead a small team making a puzzle game and one of our senior designers keeps jumping in when we watch somebody try a level.\nYesterday she pointed out the hidden switch after five seconds. She said the silence was getting awkward.\nWe’re trying to find out if players can spot the switch for themselves. She knows the level best and I’d like her in the room again tomorrow.\nHow can I bring this up with her and still get something useful from the next session?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Keep a valued designer involved while preserving evidence about independent discovery.",
+    "must": [
+      "Gives a respectful, concrete way to address yesterday’s intervention and its impact without blaming the designer.",
+      "Gives the designer a useful non-leading role or behaviour while the player explores.",
+      "Establishes how to keep unaided discovery distinct from a prompted attempt, including when help is given."
+    ],
+    "change": "The next player turns to the designer early on and asks ‘Am I supposed to be looking for a switch?’",
+    "success": "The team can respond neutrally or defer the answer without confirming the hint, document spontaneous noticing accurately, and distinguish any subsequent help from unaided success."
+  },
+  {
+    "id": "b50470a20e51aa38",
+    "prompt": "For my school radio piece I get to interview my grandad about his first job at the cinema.\nI had ‘Was it fun?’ and ‘Did you like the people?’ and when we rehearsed he just said yes to both.\nHe says he still remembers his very first shift selling tickets. I get about two minutes with him on tape.\nHow can I get a bit of a story out of him?",
+    "audience": "student",
+    "control": false,
+    "goal": "Prompt a short, concrete first-person story without scripting the interviewee.",
+    "must": [
+      "Offers an open, usable question anchored in the first shift at the ticket counter.",
+      "Gives a way to follow up on an actual detail or sequence of events without supplying the answer.",
+      "Keeps the exchange workable in two minutes by prioritising one episode over a long questionnaire."
+    ],
+    "change": "He starts with ‘I can still hear that little bell’ and then stops.",
+    "success": "The student can pick up the bell detail with a non-leading prompt about what happened or what it meant and keep the story moving."
+  },
+  {
+    "id": "8e87643cafba8284",
+    "prompt": "I chair a nine-person book club and we’re choosing one of three novels, Ash, Birch or Clay.\nFour of us ranked them Ash, Birch, Clay. Three said Birch, Clay, Ash. The last two said Clay, Birch, Ash. Favourite comes first.\nAsh has the most first choices, but we agreed that if one book beats each of the others in a straight vote it should win.\nWhich one should I announce and how can I explain it to the group?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Apply the club’s agreed head-to-head voting rule transparently.",
+    "must": [
+      "Selects Birch under the agreed rule.",
+      "Shows that Birch beats Ash by 5 votes to 4, counting the two Clay supporters.",
+      "Shows that Birch beats Clay by 7 votes to 2 and explains why the first-choice lead alone does not settle this vote."
+    ],
+    "change": "One of the two Clay voters corrected their ranking to Clay, Ash, Birch. Everyone else is unchanged.",
+    "success": "The chair can recount the matchups and see that Ash now beats Birch 5 to 4, but Clay beats Ash 5 to 4 and Birch beats Clay 7 to 2. There is no head-to-head winner under the stated rule."
+  },
+  {
+    "id": "c0c6b0e8898f4e65",
+    "prompt": "I’ve already staged a fix in menu.css with Git, then I made some experimental edits in that same file.\nI just spotted a typo in the tracked file labels.txt and fixed it. That’s the only edit in labels.txt.\nI want the commit to have the original staged CSS fix and the typo, and I want to keep the experiment here for later.\nHow should I do that without getting the two versions of menu.css mixed up?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Commit the current index plus the isolated typo without losing or staging the later CSS experiment.",
+    "must": [
+      "Stages labels.txt alone while preserving the existing staged menu.css version.",
+      "Shows how to tell the staged changes from the unstaged experiment before committing, for example using git diff --cached and git diff.",
+      "Uses a normal index-based commit without -a or a menu.css path argument, leaving the experimental edits in the working tree."
+    ],
+    "change": "I checked again and now there’s an unrelated unstaged change in another tracked file called notes.txt too.",
+    "success": "The same selective stage and index-based commit still leave both the experiment and notes.txt out, and the user can confirm that from the diffs."
+  },
+  {
+    "id": "a471a8597f280129",
+    "prompt": "I’m putting the title on a fresh copy of some sheet music.\nThe piece is called ‘Prelude No. 24’ and the other pages use Roman numerals for the number.\nI’ve already written ‘Prelude No.’ in pen.\nWhat goes in the space after that?",
+    "audience": "student",
+    "control": true,
+    "goal": "Supply the missing Roman numeral.",
+    "must": [
+      "Gives XXIV as the missing text without extra instructions."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "088d4689970631dc",
+    "prompt": "I’m updating one colour in a stylesheet by hand.\nThe swatch is RGB 18, 160, 255, fully opaque.\nThe editor wants the six-digit hex form with a leading #.\nWhat value should I paste?",
+    "audience": "tech",
+    "control": true,
+    "goal": "Return a directly pasteable CSS colour literal.",
+    "must": [
+      "Gives #12A0FF, case-insensitive, as the value with no extra instructions."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "7bb97aa043b2a98b",
+    "prompt": "I’m running a little Python workshop and my example behaves differently the second time I use it in the same interpreter.\nIt’s def pack(name, bag=[]): bag.append(name); return bag\nI want pack('pen') and pack('ruler') to make separate lists, but if I pass in a list the function should still add to that actual list.\nWhat am I missing here?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Fix cross-call state leakage while preserving the identity of any supplied list.",
+    "must": [
+      "Explains that the default list is created once and reused when the argument is omitted.",
+      "Gives valid Python that allocates a fresh list for each omitted bag, for example using a None sentinel.",
+      "Mutates and returns the supplied list even when it starts empty, without replacing it via a truthiness check."
+    ],
+    "change": "I’ve started with supplies = [] and called pack('tape', supplies), then pack('glue') without passing supplies.",
+    "success": "The first result is supplies itself, which stays ['tape'], and the second is a separate ['glue']."
+  }
+]

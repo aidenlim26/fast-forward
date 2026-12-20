@@ -4,9 +4,9 @@ The goal is to reach a required result with less total work. Count the cost of r
 
 For an engineer, that might mean reusing Friday's required data export as today's test. For a student, it might mean checking understanding with a compulsory question. For a team lead, it might mean sending the budget figures the chair needs to make a decision.
 
-## Why these fifteen techniques?
+## Why these sixteen techniques?
 
-Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The preview added a way to choose among overlapping activities. Version 13 addresses starting unfamiliar work and resuming interrupted work. Version 16 looks at what happens the next time a job comes up. Version 17 separates what to commit to now from what to do once an unknown is settled. Version 22 addresses failures with competing explanations. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
+Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The preview added a way to choose among overlapping activities. Version 13 addresses starting unfamiliar work and resuming interrupted work. Version 16 looks at what happens the next time a job comes up. Version 17 separates what to commit to now from what to do once an unknown is settled. Version 22 addresses failures with competing explanations. Version 23 checks whether a measure can improve while the actual goal stalls. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
 
 | Technique | Established idea | Decision boundary |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Seven names come from the original Fast Forward library. Two additions in v7 add
 | Standard work | The [Lean Enterprise Institute](https://www.lean.org/lexicon-terms/standardized-work/) describes a repeatable sequence for a known process. [Programming by examples](https://www.microsoft.com/en-us/research/publication/programming-examples-applications-data-wrangling/) highlights how a single example can support many interpretations. | Extract the stable operation and keep the input format. Test a changed batch before offering the result for reuse. Do not automate a judgement call. |
 | Sensitivity analysis | [HM Treasury’s Green Book, sections 6.102–6.104](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026) describes the values at which the preferred option changes. | Check which options work across the stated range, including exact ties. Distinguish a decision that must hold throughout from a choice that can wait. |
 | Root cause analysis | [ASQ](https://asq.org/quality-resources/root-cause-analysis) describes finding causes. [Google SRE](https://sre.google/sre-book/effective-troubleshooting/) tests hypotheses against observations. | Find one safe check whose outcomes send the person to different fixes. Avoid claiming the check establishes a sole cause. |
+| Performance measurement | [GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service) starts with the service purpose. [IHI](https://www.ihi.org/library/model-for-improvement/establishing-measures) distinguishes outcomes, processes and adverse effects. | Measure success for the intended recipient and check a side effect if it could reverse the choice. Compare like populations. |
 
 [Research on implementation intentions](https://www.tandfonline.com/doi/abs/10.1080/10463283.2024.2334563) suggests tying a response to a concrete cue. In this skill that means giving a useful next step for an actual event, such as “If the query returns no matches, check for missing keys”. This is a design hypothesis. The research did not test Fast Forward.
 
@@ -47,6 +48,12 @@ This is a small, one-day model with fixed durations. A later final deadline migh
 [Strategy Frameworks](https://github.com/ironyjk/strategy-frameworks) uses `/think` to classify a request, choose relevant frameworks, apply them and synthesise the result. Fast Forward follows that sequence with a check before selection. If doing the task directly is cheapest, do it. Otherwise start with one technique. Add another only when a separate action changes.
 
 For example, wait for a language decision before translating two documents. Once confirmed, translate the shared paragraph once. That leaves all unique text in both documents to finish. Each technique has [its own guide](../skills/fast-forward/references/) with selection criteria, a method, a stopping rule and an example.
+
+## Which comparison answers the question?
+
+In the [Strategy Frameworks selector](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), a performance question has a different starting point from a causal investigation. Here the test is whether a better number could still leave the user worse off. When output rises along with rework, count accepted output per unit of labour, including corrections. When a sample changes composition, report the observed averages and compare equivalent groups. Applying the same weights to both sets of group rates follows the logic of [direct standardisation](https://fingertips.phe.org.uk/static-reports/public-health-technical-guidance/Standardisation/Overview_standardisation.html).
+
+For repeated counts the worksheet divides the sum of outcomes by the sum of eligible units over complete observations. A day with 50 attempts carries more weight than a day with five. Check whether that is the comparison the person needs. A missing day could change the conclusion. Do not present a pooled rate as an equally weighted mean of days.
 
 ## When a result is surprising
 

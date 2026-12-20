@@ -1,5 +1,11 @@
 # Changes
 
+## v23 · 20 December 2026
+
+- Compare the outcome that matters with the activity being counted. Include effort, a fair denominator and any downside that changes the decision.
+- Prepare a reusable offline sheet for repeated observations. Enter one or two groups, keep incomplete rows, save progress and distinguish an actual zero from an unknown result.
+- Put the next stage of a handoff in the right person's hands. Preserve open decisions and track the replies needed before committing.
+
 ## v22 · 20 December 2026
 
 - Add root cause analysis for a failure with competing explanations. Start with a safe check whose result changes the fix.

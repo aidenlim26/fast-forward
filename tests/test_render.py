@@ -47,7 +47,7 @@ class FileTests(unittest.TestCase):
         )
 
     def test_each_example_opens_with_its_own_data_and_code(self) -> None:
-        for kind in ("compare", "deadline", "practice"):
+        for kind in ("compare", "deadline", "practice", "measure"):
             with self.subTest(kind=kind):
                 data = example(kind)
                 result = self.make(data)
@@ -73,11 +73,43 @@ class FileTests(unittest.TestCase):
                 )
                 self.page.unlink()
 
+    def test_measurement_rejects_ambiguous_or_invalid_observations(self) -> None:
+        sample = example("measure")
+        bad_inputs: list[dict[str, Any]] = [
+            {"mode": "guess"},
+            {"groups": ["one", " ONE "]},
+            {"groups": ["one"]},
+            {"rows": []},
+            {"outcome": sample["total"]},
+            {"rows": [sample["rows"][0]] * 2},
+            {"rows": [{"name": "a", "values": [[1, 10], [2, 4]], "note": 5}]},
+        ]
+        for pair in ([3, 2], [True, 1], [1, -3], [2.5, 9], [1, 0], [1], [1, 2, 3]):
+            bad_inputs.append({"rows": [{"name": "a", "values": [pair, [1, 1]]}]})
+        for fields in bad_inputs:
+            with self.subTest(fields=fields):
+                r = self.make({**sample, **fields})
+                self.assertNotEqual(r.returncode, 0)
+                self.assertNotIn(b"Traceback", r.stderr)
+                self.assertFalse(self.page.exists())
+        valid = {
+            **sample,
+            "mode": "rate",
+            "groups": ["Day shift"],
+            "rows": [
+                {"name": "Day 1", "values": [[12, 2]]},
+                {"name": "Day 2", "values": [[0, 0]]},
+                {"name": "Day 3", "values": [[None, None]]},
+            ],
+        }
+        result = self.make(valid)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_public_examples_are_reproducible_offline(self) -> None:
         with ZipFile(ROOT / "dist/examples.zip") as archive:
             self.assertIsNone(archive.testzip())
             snapshots = {"turnout", "facilitators", "handoff", "release", "spanish"}
-            self.assertEqual(len(archive.namelist()), 3 + len(snapshots))
+            self.assertEqual(len(archive.namelist()), 4 + len(snapshots))
             for name in snapshots:
                 snapshot = HERE / "examples" / "v16" / (name + ".html")
                 self.assertEqual(
@@ -97,7 +129,7 @@ class FileTests(unittest.TestCase):
                 self.assertNotRegex(
                     page, r"(?i)<(iframe|script|link|img) [^>]*(src|href)="
                 )
-            for kind in ("compare", "deadline", "practice"):
+            for kind in ("compare", "deadline", "practice", "measure"):
                 self.assertEqual(self.make(example(kind)).returncode, 0)
                 self.assertEqual(
                     archive.read("Fast Forward/" + kind + ".html"),

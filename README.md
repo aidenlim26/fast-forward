@@ -2,7 +2,7 @@
 
 **Know what you need to finish, but unsure what to do next?**
 
-Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 15 techniques and gets the next piece of work started.
+Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 16 techniques and gets the next piece of work started.
 
 > **You**<br>
 > I’m back at 14:24. The build and slides are done.<br>
@@ -28,6 +28,7 @@ Fast Forward is one on-demand AI skill for students, engineers and project leads
 
 | If this sounds familiar | What to bring | What to expect |
 | --- | --- | --- |
+| “Our numbers are up. Is it actually working?” | Two samples and the decision they affect | A fair comparison and a way to check the outcome next time |
 | “I don’t know why my result got worse.” | Expected and actual results, plus one sample | A check that tells you which fix to try first |
 | “I keep making the same mistake.” | Your attempt and where it went wrong | One fresh question at that step, with time to try it yourself |
 | “I got pulled away in the middle of debugging.” | Last passing check and first failure | A check to run now and what each result means |
@@ -93,7 +94,7 @@ Two more files from the same folder are worth trying.
 - **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
 - **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Choose “Copy as text” to keep the missed cutoff and the proposed change with the remaining plan.
 
-[See all eight examples](docs/examples.md)
+[See all nine examples](docs/examples.md)
 
 ### How does it compare with regular chat?
 
@@ -151,6 +152,7 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | How do I avoid rebuilding this every week? | [Standard work](skills/fast-forward/references/standard-work.md) |
 | What can I decide before the numbers are final? | [Sensitivity analysis](skills/fast-forward/references/sensitivity-analysis.md) |
 | Which explanation should I test before I start fixing things? | [Root cause analysis](skills/fast-forward/references/root-cause-analysis.md) |
+| Did we actually improve the outcome? | [Performance measurement](skills/fast-forward/references/performance-measurement.md) |
 
 Where local calculations are available, the [plan checker](skills/fast-forward/references/solve.md) compares up to nine required tasks or sixteen overlapping activities. It also checks which choice wins at each possible group size, even when costs jump in batches. [See the actual comparisons](tests/README.md).
 

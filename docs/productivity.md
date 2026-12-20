@@ -23,7 +23,7 @@ These distinctions matter in practice.
 
 These sources inform the design. None tested Fast Forward.
 
-## Fifteen ways to apply it today
+## Sixteen ways to apply it today
 
 | Technique | An example of the work the answer should do |
 | --- | --- |
@@ -42,6 +42,7 @@ These sources inform the design. None tested Fast Forward.
 | Standard work | Hand over today's failed checks, then paste the next build log into the same file. A later pass should remove an earlier failure from the rerun list. |
 | Sensitivity analysis | Hold the refundable ride before bookings close. Once the delay is known, take the shuttle if it will still arrive in time and cancel the ride before the refund deadline. |
 | Root cause analysis | A report lost 18 entries. Trace one missing record before and after the filter. If it never reached the filter, check the source export. If it did, test the filter against a record that survived. |
+| Performance measurement | Sign-ups grew, but how many people could finish setup alone? Compare completions per invitation and check a second time on a fresh task. |
 
 **Check the second use.** How much effort does it take to prepare and check the shortcut? Will a fresh input still yield a complete answer? A new calculation is useful when the operation repeats. A single negotiation or a new judgement each week may need only today's finished draft.
 

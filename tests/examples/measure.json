@@ -1,0 +1,53 @@
+{
+  "kind": "measure",
+  "title": "Next-day recall",
+  "mode": "percent",
+  "outcome": "Correct next day",
+  "total": "Tried unaided",
+  "groups": [
+    "Rereading",
+    "Self-testing"
+  ],
+  "rows": [
+    {
+      "name": "Monday",
+      "values": [
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "note": "Same topic and study time"
+    },
+    {
+      "name": "Wednesday",
+      "values": [
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "name": "Friday",
+      "values": [
+        [
+          null,
+          10
+        ],
+        [
+          null,
+          10
+        ]
+      ]
+    }
+  ]
+}

@@ -11,6 +11,8 @@ An accepted draft, decision, test result or plan already exists and a specific f
 3. Recompute from source inputs. Follow each consequence until it stops changing the result. Keep unaffected evidence, previous decisions and independent obligations intact. Affected approvals or tests may need to be renewed.
 4. Deliver the corrected artifact or precise replacements in the requested format. Recheck the links between affected items and a nearby item that must remain unchanged. Preserve historical facts as history. Flag unresolved conflicts instead of quietly choosing a convenient version.
 
+For several responses to reconcile, make the return path as usable as the outgoing message. Give recipients short, unambiguous ways to reply. Leave decisions pending until confirmed. If replies must be tracked individually, set up the working list in the existing format or a small private blank template without personal data. Include a check that the totals reconcile to the original group.
+
 ## When to stop
 
 Stop at the last affected result. Do not expand a narrow edit into a general review or imply that an unseen artifact was updated. If the user limits what may change, honour that scope and flag material knock-on effects separately when their requested format allows.

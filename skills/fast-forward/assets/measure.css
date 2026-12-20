@@ -1,0 +1,41 @@
+.reading-summary { padding:1.15rem 1.3rem; border-top:4px solid var(--blue); color:var(--ink); background:#edf2fb }
+.reading-summary h2 { font-size:1.04rem; letter-spacing:0 }
+.reading-summary>p { max-width:none; margin-top:.7rem; font-size:.86rem; color:#344e6a }
+.reading-summary.error { background:#fff0e9; border-color:var(--rust) }
+.reading-summary.error h2,.measurement .invalid,.field-error { color:var(--rust) }
+.rollup,.readings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1.6rem }
+.rollup { margin-top:1.05rem }
+.rollup h3 { font-size:.94rem }
+.rollup strong { font-size:clamp(1.65rem,4vw,2.5rem); line-height:1.24; letter-spacing:-.035em }
+.rollup>div:first-child strong,.readings>div:first-child span { color:var(--blue) }
+.rollup>div:nth-child(2) strong,.readings>div:nth-child(2) span,.measurement .complete { color:var(--teal) }
+.rollup>div:nth-child(2) .fill { background:var(--teal) }
+.rollup p { display:inline; margin-left:.6rem; font-size:.9rem }
+.measurement { padding:1.4rem 0 1.1rem; border-bottom:1px solid var(--line); break-inside:avoid }
+.measurement:last-child { border-bottom:0; padding-bottom:0 }
+.measurement h2 { font-size:1.23rem }
+.measurement>.pair { margin-bottom:.75rem }
+.measurement>.pair span { font-size:.82rem; font-weight:700 }
+.pending,.unavailable { color:var(--muted) }
+.measurement h3 { font-size:.98rem; font-weight:600 }
+.readings .pair { align-items:baseline; margin-bottom:.35rem }
+.readings span { font-size:1.18rem; font-weight:750 }
+.counts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end; column-gap:.7rem }
+.observation-note { margin-top:.75rem }
+.observation-note input { font-size:.94rem }
+.field-error:empty { display:none }
+.observations button:disabled { color:var(--muted); background:transparent; border-color:var(--muted); opacity:1 }
+@media(max-width:650px) {
+  .reading-summary { padding:.82rem }
+  .rollup { grid-template-columns:1fr 1fr; gap:.8rem }
+  .rollup p { display:block; margin-left:0 }
+  .readings { gap:.7rem }
+  .measurement { padding:1rem 0 }
+}
+@media(max-width:370px) {
+  .rollup strong { font-size:1.35rem }
+}
+@media print {
+  .reading-summary { break-inside:avoid }
+  .readings { grid-template-columns:1fr 1fr }
+}

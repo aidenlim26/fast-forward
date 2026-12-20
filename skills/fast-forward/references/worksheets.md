@@ -12,6 +12,28 @@ Verify the initial result with independent arithmetic or source evidence. Test a
 
 When the user needs to stop and resume later, provide a single sentence with the relevant button. In deadline and comparison files, “Save a copy” keeps the revised inputs as the defaults for the next session. Never imply that answers, changes or progress are automatically remembered.
 
+## Repeated observations · measure
+
+Use for repeated counts with one group or two groups observed under the same conditions. Use whole numbers from zero through 1,000,000. Set `mode` to `percent` for a part of a whole, or `rate` for output per unit such as approved reports per hour. Give a short label for each quantity. Keep group names and row names distinct.
+
+```json
+{
+  "kind": "measure", "title": "First independent attempt", "mode": "percent",
+  "outcome": "Completed unaided", "total": "Tried",
+  "groups": ["Morning", "Afternoon"],
+  "rows": [
+    {"name": "Day 1", "values": [[4, 8], [5, 12]], "note": "Same exercise"},
+    {"name": "Day 2", "values": [[null, 8], [null, 12]]}
+  ]
+}
+```
+
+Each row contains one `[outcome, total]` pair per group in order. Use `null` for unknowns. Prepare the planned observations, up to 24 rows. Notes are optional and saved in the file. Avoid private details. For one group, use `"groups": ["Team"]` with `"values": [[null, null]]`.
+
+The result pools counts over complete rows only. Day 1 above gives 50% and 41.67%. Entering 0 and 12 on day 2 changes the totals to 4/16 and 17/24. A zero denominator has no rate and excludes the whole row. Keep the observed scope visible. Missing observations may change the interpretation. Never pool unrelated groups, use these totals for an equal-weight average or infer a cause. Save a copy to continue later.
+
+If the file cannot be delivered, give ready rows in the reader's tool with a tested formula. Check for blank inputs, zero denominators and invalid counts. A single percentage needs no file.
+
 ## Timing changes · deadline
 
 Use whole minutes on one day with a single clock. Number tasks from 1 in list order. `after` names earlier task numbers, never the current row. Each `owner` is one person or resource that works in list order, defaulting to “You”. A task can start after all of its prerequisites and the previous task for its owner. Split setup from unattended work. Include the reviewer's actual availability via `opens` and `by` when known.

@@ -31,6 +31,7 @@ TECHNIQUES = (
     "Standard work",
     "Sensitivity analysis",
     "Root cause analysis",
+    "Performance measurement",
 )
 GUIDES = {
     p.name
@@ -147,14 +148,14 @@ class PackageTests(unittest.TestCase):
             for entry in archive.infolist():
                 self.assertRegex(
                     entry.filename,
-                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:style\.css|sheet\.html|(?:common|copy|practice|deadline|compare)\.js)|scripts/(?:render|solve)\.py)$",
+                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:(?:style|measure)\.css|sheet\.html|(?:common|copy|practice|deadline|compare|measure)\.js)|scripts/(?:render|solve)\.py)$",
                 )
                 self.assertEqual(entry.external_attr >> 16, 0o100644)
                 self.assertEqual(
                     archive.read(entry), expected[entry.filename].read_bytes()
                 )
             archive.extractall(install)
-            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 11)
+            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 13)
             for name, path in expected.items():
                 self.assertEqual((Path(install) / name).read_bytes(), path.read_bytes())
 
