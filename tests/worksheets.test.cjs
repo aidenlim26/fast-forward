@@ -15,7 +15,7 @@ function source(kind) {
 function fixture(kind) {
   return JSON.parse(readFileSync(join(__dirname, "examples", kind + ".json"), "utf8"));
 }
-const { schedule, stamp, toMinutes, planText } = source("deadline");
+const { schedule, stamp, toMinutes, planText, handoffWindow } = source("deadline");
 const { compare } = source("compare");
 
 test("the same build can meet the final deadline and miss a required review", () => {
@@ -254,4 +254,61 @@ test("a copied handoff keeps the binding review and excludes completed items", (
   const independent = [{name:"Later", opens:"11:00", minutes:3}, {name:"Earlier",owner:"Desk",minutes:1}];
   const text = planText(independent, schedule(independent, 640, 720), 720);
   assert.ok(text.indexOf("  Earlier") < text.indexOf("  Later"));
+});
+
+test("only propose a changed handoff when that single change can work", () => {
+  const { tasks } = fixture("deadline");
+  const done = new Set([0, 1, 2]);
+  function at(from) {
+    const plan = schedule(tasks, from, 885, done);
+    return handoffWindow(plan, 885);
+  }
+  assert.equal(at(863), null); // Still on time.
+  for (const from of [864, 865, 866]) {
+    const proposal = at(from);
+    assert.equal(proposal.earliest, from + 12);
+    assert.equal(proposal.latest, 878);
+    const plan = schedule(tasks, from, 885, done);
+    assert.match(planText(tasks, plan, 885), /If .*14:3[678]/);
+    assert.equal(plan.rows[3].limit, 875); // The proposal never replaces the cutoff.
+  }
+  assert.equal(at(867), null); // Delivery also fails.
+  assert.equal(handoffWindow(schedule(tasks, 862, 885, new Set([1])), 885), null);
+  assert.equal(handoffWindow(schedule(tasks, 880, 885, new Set([0,1,2,3,4])), 885), null);
+  assert.equal(handoffWindow(schedule([{minutes:8}], 12, 19), 19), null);
+  const separate = [{minutes:5, by:"00:03"}, {minutes:4, by:"00:03", owner:"B"}];
+  assert.equal(handoffWindow(schedule(separate, 0, 20), 20), null);
+});
+
+test("handoff bounds match every feasible placement after relaxing one cutoff", () => {
+  // A has another job even without an explicit dependency. B has an opening
+  // time and an earlier cutoff. Both branches must feed the final step.
+  const tasks = [
+    {owner:"A", minutes:2, after:[], by:"00:01"},
+    {owner:"A", minutes:2, after:[]},
+    {owner:"B", minutes:1, after:[1], opens:"00:04"},
+    {owner:"C", minutes:1, after:[2,3]}
+  ];
+  const open = tasks.map(t => ({...t}));
+  delete open[0].by;
+  let proposals = 0;
+  for (let from = 0; from <= 4; from++) {
+    for (let by = 4; by <= 9; by++) {
+      tasks[2].by = open[2].by = stamp(by);
+      for (let due = 5; due <= 10; due++) {
+        const valid = placements(open, from, due);
+        const proposal = handoffWindow(schedule(tasks, from, due), due);
+        if (!valid.length) {
+          assert.equal(proposal, null);
+          continue;
+        }
+        proposals++;
+        const ends = new Set(valid.map(starts => starts[0] + tasks[0].minutes));
+        assert.equal(proposal.earliest, Math.min(...ends));
+        assert.equal(proposal.latest, Math.max(...ends));
+        assert.equal(ends.size, proposal.latest - proposal.earliest + 1);
+      }
+    }
+  }
+  assert.ok(proposals > 0 && proposals < 180);
 });

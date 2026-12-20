@@ -126,6 +126,13 @@ async function check(browser, folder) {
   assert.equal(await page.locator(".track:visible").count(), 2);
   await resume().fill("14:24");
   assert.match(await verdict(), /misses 14:35 by 1 min/);
+  const proposal = /If .*14:36.*14:43.*14:38/s;
+  assert.match(await verdict(), proposal);
+  await resume().fill("14:26");
+  assert.match(await verdict(), /14:38.*14:45/s);
+  await resume().fill("14:27");
+  assert.doesNotMatch(await verdict(), /If the cutoff/);
+  await resume().fill("14:24");
   // Do not touch the computer's clipboard in tests. Exercise both paths.
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
     configurable:true, value:{writeText: async text => { window.lastCopy = text; }}
@@ -133,10 +140,12 @@ async function check(browser, folder) {
   await tap("Copy as text");
   assert.match(await page.evaluate(() => window.lastCopy), /QA review would miss 14:35/);
   assert.doesNotMatch(await page.evaluate(() => window.lastCopy), /Slide preparation/);
+  assert.match(await page.evaluate(() => window.lastCopy), proposal);
   const late = await save("Save a copy");
   assert.deepEqual(late.data.progress, {at:"14:24", done:[1,2,3]});
   await open(late.file);
   assert.match(await verdict(), /misses 14:35 by 1 min/);
+  assert.match(await verdict(), proposal);
   assert.equal(await done(2).isChecked(), true);
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {value:undefined}));
   await tap("Copy as text");
@@ -145,6 +154,7 @@ async function check(browser, folder) {
   assert.equal(await page.getByLabel("Build · minutes", {exact:true}).isDisabled(), true);
   await page.getByLabel("QA review · minutes", {exact:true}).fill("11");
   assert.match(await verdict(), /14:42/);
+  assert.doesNotMatch(await verdict(), /If the cutoff/);
   assert.ok(await manual.isHidden());
   assert.equal(await manual.inputValue(), "");
   await tap("Copy as text");

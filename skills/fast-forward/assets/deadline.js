@@ -59,6 +59,30 @@ function schedule(tasks, start, due, done = new Set()) {
   return { rows, finish, misses, latest, first };
 }
 
+// A later cutoff can help only if every other obligation still fits. The
+// earliest pass ignores cutoffs. The latest starts of direct successors
+// already include all downstream limits and the owner's next job.
+function handoffWindow(plan, due) {
+  if (plan.conflict || plan.misses.length !== 1 || plan.finish > due) return null;
+  const i = plan.misses[0];
+  const earliest = plan.rows[i].finish;
+  let latest = due;
+  for (const row of plan.rows) {
+    if (row?.parents.has(i)) latest = Math.min(latest, row.latest);
+  }
+  return {earliest, latest};
+}
+
+function handoffRequest(plan, due) {
+  const window = handoffWindow(plan, due);
+  if (!window) return "";
+  const {earliest, latest} = window;
+  return "If the cutoff can move, ask for " + stamp(earliest) + ". That would put delivery at " +
+    stamp(plan.finish) + ". " + (latest === earliest
+      ? "There is no room for any further delay."
+      : "The latest handoff that still works is " + stamp(latest) + ".");
+}
+
 // Plain text for a handoff. Include the constraints whoever takes over needs,
 // even if the projected finish still falls before the overall deadline.
 function planText(tasks, plan, due) {
@@ -71,6 +95,8 @@ function planText(tasks, plan, due) {
     for (const i of misses) {
       lines.push(tasks[i].name + " would miss " + stamp(rows[i].limit) + " by " + (rows[i].finish - rows[i].limit) + " min.");
     }
+    const request = handoffRequest(plan, due);
+    if (request) lines.push(request);
   } else {
     lines.push("Start " + tasks[first].name + " by " + stamp(latest) + ".");
   }
@@ -218,9 +244,10 @@ function showSchedule() {
       const i = misses[0];
       const m = rows[i];
       tell("“" + tasks[i].name + "” misses " + stamp(m.limit) + " by " + minutes(m.finish - m.limit) + ".",
-           "Earliest finish for this step is " + stamp(m.finish) + " in this order. " +
-           (misses.length > 1 ? "There are " + misses.length + " missed cutoffs. " : "") +
-           "Check the order or agree a new window before committing.", true);
+           handoffRequest(plan, stop) ||
+           ("Earliest finish for this step is " + stamp(m.finish) + " in this order. " +
+            (misses.length > 1 ? "There are " + misses.length + " missed cutoffs. " : "") +
+            "Check the order or agree a new window before committing."), true);
       return snapshot;
     }
     const bound = rows[first].bound;

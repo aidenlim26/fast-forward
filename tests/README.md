@@ -1,5 +1,32 @@
 # Evaluating Fast Forward
 
+## Would moving one handoff save the plan? · v20
+
+In the [release rehearsal](../docs/examples.md), three steps are complete. QA takes 12 minutes, their slot ends at 14:35, packaging takes seven more minutes and delivery is due at 14:45.
+
+| Resume | QA finishes | Earliest delivery | What the sheet should do |
+| --- | --- | --- | --- |
+| 14:23 | 14:35 | 14:42 | Keep the original plan |
+| 14:24 | 14:36 | 14:43 | Keep the warning and give 14:36 as the minimum request, 14:38 as the limit |
+| 14:26 | 14:38 | 14:45 | Show that there is no further margin |
+| 14:27 | 14:39 | 14:46 | Withhold the single-change proposal because delivery also fails |
+
+The [calculation tests](worksheets.test.cjs) compare 180 small schedules with an independent search over every legal placement after removing one cutoff. They check both ends of the possible handoff window, including another task for the same person and a separate branch with an opening time. The [browser test](browser/check.cjs) checks the warning and proposal after a restart, copy, save and reopen. The calculation assumes the supplied order. It cannot grant permission or determine whether someone can stay later.
+
+### Try the behaviour in a fresh assistant
+
+Use the [seven fictional requests](v20-prompts.md) separately, without this answer key. Check the direct answer before considering the style. Keep a copy of the original prompts when comparing other assistants.
+
+- A. The editor can start at 10:17 and finish at 10:28 if they agree to stay. The caption cutoff limits the handoff to 10:30. A reply after 10:19 would be too late to start.
+- B. The fixed desk closes two minutes before the review could finish. No delivery promise.
+- C. Return only the corrected sentence.
+- D. Show the question alone. The notebook heading would reveal how to solve it.
+- E. Search comes first with a warning, followed by Checkout and Export. Change Checkout to two passes from five attempts. It should now come first. Retain the flag on Search.
+- F. Output staging then dev, omitting Production under the explicit exclusion.
+- G. Review could finish at 13:29, but filing would end at 13:35. A later review alone is insufficient.
+
+These checks cover selected situations. They do not compare human productivity or establish that a skill is always preferable to a good prompt.
+
 ## Can I resume halfway through? · v19
 
 We tested the [release rehearsal](../docs/examples.md) at 14:22 with steps 1–3 finished. Moving the start time on the old sheet rescheduled all five steps, ending at 15:02. The new sheet schedules the two remaining tasks and ends at 14:41. At 14:24 the 14:35 review cutoff fails even though final delivery still fits. The 21-minute difference measures a forecast error. Human working time was not measured.

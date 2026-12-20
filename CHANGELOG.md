@@ -1,5 +1,11 @@
 # Changes
 
+## [v20](https://github.com/aidenlim26/fast-forward/tree/v20) · 20 December 2026
+
+- When one review window fails, check whether shifting it alone would protect delivery. The deadline worksheet and copied plan show the smallest request and the last workable handoff. They keep the original warning.
+- Resume unaided exercises without adding a heading that gives the reasoning away. Keep flagged rows in recurring rankings unless the rule excludes them.
+- Added a [guide to when to use Fast Forward](README.md) and [boundary checks](tests/README.md). The skill stays on demand with 14 techniques.
+
 ## [v19](https://github.com/aidenlim26/fast-forward/tree/v19) · 19 December 2026
 
 - Resume an interrupted plan without repeating completed work. Report a new start time, tick finished steps and enter remaining minutes for work in progress. The worksheet rechecks prerequisites, resource order and hard handoffs.

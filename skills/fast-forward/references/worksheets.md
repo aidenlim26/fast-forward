@@ -33,6 +33,8 @@ Choose a workable order before rendering. For work already underway, start with 
 
 After another interruption the reader can enter “Resume at”, tick finished steps and adjust remaining minutes on active ones. Only the reader records completion on this sheet. Do not add progress fields to the generator input. Completion requires every prerequisite, including earlier work by the same resource. Check actual completion times separately. “Save a copy” preserves the full plan, including checked tasks. “Copy as text” copies the remaining times, task names, named owners and constraints to the clipboard on request. Check suitability for the recipient. It never sends a message.
 
+If just one interim cutoff fails and final delivery still fits, the sheet shows the earliest finish to request and the latest handoff that keeps the other constraints. The warning stays in the copied plan. This is a conditional calculation. A fixed cutoff still blocks the plan.
+
 The worksheet checks one supplied order. It does not search other orders, infer ongoing progress, model a future pause within a task, handle multiple simultaneous resource requirements or cross midnight. Do not force a task into an inaccurate model. For unsupported cases, give the order and decision boundaries directly. Name the limiting handoff, how much delay it tolerates and the fallback.
 
 ## Repeated decision · compare

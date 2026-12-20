@@ -10,7 +10,8 @@ The work is required, but the order, handoffs or shared resources determine whet
 2. Identify which steps have to follow others. Overlap only genuinely independent tasks with available people or unattended processing. At a join, wait for the last prerequisite. The same person cannot do two full-attention tasks at once.
 3. Before settling on a feasible plan, try starting independent work during the first wait. Trace it through the next handoff. Can the next person pick up the result directly, or does the current worker have to stop and transfer it? If access is uncertain and it changes the plan, give the faster route with its condition and the fallback. Protect uninterrupted blocks.
 4. Check the proposed order forwards, including fixed appointments and handoffs. Work backwards for the latest safe start. The difference between the cutoff and a feasible finish is the available margin for that route. Check where that margin can actually be used. Leave headroom when durations are estimates.
-5. If the plan fails, name the first conflict and show a feasible change to request. A later final deadline alone cannot reopen a missed review window. Preserve required steps until a change is agreed.
+5. If one handoff fails but delivery still fits, compute the earliest possible handoff in this order. Work backwards through all remaining obligations to find the last handoff that works. A later sign-off, another job for the same person or an earlier cutoff can leave less room than the final deadline suggests.
+6. If that window exists and the cutoff is negotiable, draft the smallest request, give the latest acceptable alternative and keep the original plan marked late until confirmed. If the cutoff is fixed, identify an allowed alternative or explain what blocks delivery. Never offer one extension as a fix for several missed cutoffs. Keep every required check.
 
 ## When to stop
 
@@ -23,3 +24,5 @@ At 12:00 a club has a submission due at 13:00. A rehearsal takes 30 minutes. Exp
 > Start the export first and rehearse while it runs. The video will be ready at 12:40. The final check finishes at 12:50, leaving ten minutes. Rehearsing first would put you twenty minutes past the deadline.
 
 If the same laptop must stay dedicated to each task, the overlap disappears. Flag the conflict before recommending that route.
+
+A reviewer can finish at 10:08. Their slot ends at 10:05. A mandatory five-minute upload must finish by 10:15, even though the event starts at 10:30. If the slot can move, ask “Could you stay until 10:08 to finish the review?” That gives a 10:13 upload. A 10:10 handoff just works. At 10:11 the upload misses its cutoff.

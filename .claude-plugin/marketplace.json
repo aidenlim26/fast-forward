@@ -10,8 +10,8 @@
     {
       "name": "fast-forward",
       "source": "./",
-      "description": "Start a task, resume a plan after a break or keep a tool for next time. One on-demand skill for study, engineering and project work.",
-      "version": "19.0.0",
+      "description": "Pick up interrupted work, recover a tight schedule, practise one difficult step or simplify the next batch. One on-demand skill.",
+      "version": "20.0.0",
       "license": "MIT",
       "strict": false,
       "skills": [

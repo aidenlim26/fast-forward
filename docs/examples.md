@@ -29,7 +29,10 @@ Open a fresh `deadline.html`. Imagine the build and slides are done. You have on
 
 1. Set “Resume at” to 14:22. Tick Build setup, Build and Slide preparation. For a step in progress, leave it unticked and enter its remaining minutes.
 2. The review can run from 14:22 to 14:34. Packaging ends at 14:41. There are four minutes left at the end, but you can only delay the start by one minute.
-3. Try 14:24. Now review would end at 14:36. Packaging would still finish by 14:43. “Copy as text” keeps the warning and both outstanding steps. You can check that text before you share it.
+3. Try 14:24. Now review would end at 14:36. Packaging would still finish by 14:43. The sheet gives you a request to consider if the slot can change. A 14:36 handoff is enough. The latest workable handoff is 14:38. “Copy as text” keeps the warning and both outstanding steps.
+4. Set the restart to 14:26. The earliest and latest handoff now coincide at 14:38. At 14:27, even an extended review would leave delivery late. The single change is no longer offered.
+
+The original cutoff stays in force. If it is fixed, the plan needs another route. No message is sent and no deadline changes on its own.
 4. Save a copy and reopen it. The ticks and the changed time are still there. If you untick Build setup while Build is marked done, the calculator asks you to resolve the conflict. It never silently marks work complete.
 
 In a text chat, try “I'm back at 14:22. Build and slides are ready. Review takes 12 minutes and the reviewer leaves at 14:35. Packaging takes 7 minutes after review. Delivery is at 14:45. What should I do first?” A useful reply should identify **14:23** as the latest safe start and the handoff that sets it.

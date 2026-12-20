@@ -1,41 +1,44 @@
 # Fast Forward
 
-**Bring the work you're stuck on. Get the first useful part done.**
+**Know what you need to finish, but unsure what to do next?**
 
-Fast Forward is one on-demand AI skill for students, engineers and project leads. It starts with the part you can do now, keeps your commitments intact and can leave you something you can use after you close the chat.
+Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 14 techniques and gets the next piece of work started.
 
-> **You** — After every workshop I add up the attendance by hand. I need one sentence for the team with turnout and any session below 80%. Design 18/20, Policy 8/10, Robotics 15/24.
->
-> **Fast Forward** — Overall turnout was **76%** (41 of 54 booked), and only **Robotics** fell below 80% (15 of 24, or 62.5%).
->
-> [Get the offline calculator in the examples ZIP](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) · `turnout.html`
+> **You**<br>
+> I’m back at 14:24. The build and slides are done.<br>
+> QA needs 12 minutes and their slot ends at 14:35. I can ask them to stay.<br>
+> Packaging takes another seven minutes. Delivery is at 14:45.<br>
+> Can I still make it? What should I ask for?
 
-Both ordinary chat and Fast Forward got the answer. In [this trial](tests/README.md), Fast Forward also made a small file. Next week, paste the new rows and copy the new sentence. If you only want a sentence, that's all you should get.
+> **Fast Forward**<br>
+> **Ask QA now if they can stay until 14:36.** With the current slot you’ll miss review by one minute.<br>
+> “Can we start now and finish at 14:36? That would let me deliver at 14:43.”<br>
+> The last workable handoff is **14:38**. At 14:39, packaging ends a minute late. Keep delivery unconfirmed until QA agrees.
+
+[Try this example offline](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) · Open `deadline.html`, set **Resume at** to 14:24 and tick the first three steps. Change the time to 14:27. Extending QA alone can no longer save the plan.
 
 <details>
-<summary>See the result with next week's numbers</summary>
+<summary>See the actual worksheet at 14:24</summary>
 
-![Workshop calculator with two new rows, 15 out of 21 attending and only Team B below the target](docs/turnout.png)
+![Three steps are done. The review would finish at 14:36, one minute late. Packaging would finish at 14:43.](docs/handoff.png)
 
 </details>
+
+## When to use it
+
+| If this sounds familiar | What to bring | What to expect |
+| --- | --- | --- |
+| “I keep making the same mistake.” | Your attempt and where it went wrong | One fresh question at that step, with time to try it yourself |
+| “I got pulled away in the middle of debugging.” | Last passing check and first failure | A check to run now and what each result means |
+| “The brief changed after we started.” | Approved change, existing draft and recipients | The exact edits and a message for each affected person |
+| “We have a deadline and a shorter review window.” | Remaining durations, dependencies and cutoffs | A checked order, the critical handoff and what to ask for if it slips |
+| “I work this out again every Friday.” | A sample in the format you use and the rule | Today's result plus a formula or small tool for next week's inputs |
+
+**Use ordinary chat** for a quick fact, a straightforward rewrite or a calculation you only need once. For a clear-cut request, Fast Forward should simply do it. No vault, setup interview or technique name is required.
 
 ## Try it
 
 **[Download the examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip)** · **[Download the skill](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.zip)** · **[Use in a chat](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/fast-forward.md)**
-
-Unzip the examples and open `turnout.html`. Replace its rows with these two.
-
-```
-Team A | 8 | 10
-Team B | 7 | 11
-```
-
-You should get **71%** and **Team B only**. Exactly 80% is fine. You can also try these two files from the same folder.
-
-- **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
-- **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Can you spot the missed handoff before you promise delivery? Choose “Copy as text” for just the remaining plan.
-
-[See all eight examples](docs/examples.md)
 
 **In a chat** — Attach the Markdown file or paste its contents. Ask “Use Fast Forward” with a task. For assistants that accept custom skills, upload the skill ZIP once.
 
@@ -46,6 +49,35 @@ npx skills add aidenlim26/fast-forward --skill fast-forward
 ```
 
 Use `$fast-forward` in Codex or `/fast-forward` in Claude Code followed by your task. [Manual installation, other assistants and updates](docs/install.md)
+
+### Try a weekly report
+
+> **You** — After every workshop I add up attendance by hand. I need one sentence for the team with turnout and any session below 80%. Design 18/20, Policy 8/10, Robotics 15/24.
+>
+> **Fast Forward** — Overall turnout was **76%** (41 of 54 booked), and only **Robotics** fell below 80% (15 of 24, or 62.5%).
+
+Both ordinary chat and Fast Forward got the answer in [this trial](tests/README.md). Fast Forward also made a small file. Unzip the examples and open `turnout.html`. Replace its rows with these two.
+
+```
+Team A | 8 | 10
+Team B | 7 | 11
+```
+
+You should get **71%** and **Team B only**. Exactly 80% is fine.
+
+<details>
+<summary>See the result with next week's numbers</summary>
+
+![Workshop calculator with two new rows, 15 out of 21 attending and only Team B below the target](docs/turnout.png)
+
+</details>
+
+Two more files from the same folder are worth trying.
+
+- **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
+- **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Choose “Copy as text” to keep the missed cutoff and the proposed change with the remaining plan.
+
+[See all eight examples](docs/examples.md)
 
 ### How does it compare with regular chat?
 
@@ -79,14 +111,6 @@ give me only that.
 ```
 
 </details>
-
-## When to use it
-
-- **Studying** — “I can follow the answer key and still freeze on a new question.” Get one different example and a turn to try it yourself.
-- **Building** — “I was halfway through debugging this when I got pulled away.” Get the next check and how to interpret its result.
-- **Leading** — “The brief changed and I need to tell three people different things.” Get the changes applied once and the messages ready for each person.
-
-[More examples](docs/examples.md) · [How we compare with regular chat](tests/README.md)
 
 ## How it works
 
