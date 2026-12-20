@@ -110,10 +110,15 @@ def validate(data: Any) -> None:
     if data["kind"] == "measure":
         validate_measurement(data)
     elif data["kind"] == "practice":
-        record(data, "kind title cards")
+        record(data, "kind title cards", "retryBeforeReveal")
+        retry = data.get("retryBeforeReveal", False)
+        if not isinstance(retry, bool):
+            raise ValueError("retryBeforeReveal must be a boolean")
         check_list(data["cards"], "cards", 1, 60)
         for card in data["cards"]:
             record(card, "question answer", "hint")
+            if retry and "hint" in card:
+                raise ValueError("Omit hints when using an unaided retry")
             for key, value in card.items():
                 text(value, key, 2500)
     elif data["kind"] == "compare":

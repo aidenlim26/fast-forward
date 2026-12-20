@@ -11,6 +11,8 @@ Several optional activities meet overlapping requirements. The choice is which a
 3. Solve the remaining choice. For a short list, compare complete combinations, including one broad option and combinations of narrower ones. For each choice first check coverage, independence, resources and deadlines, then total cost. Selecting the single biggest option first can be expensive. If a decision depends on an uncertain cost, solve for where the choice changes.
 4. Check the winner by tracing every requirement back to its evidence. Can any chosen item be removed, or replaced with a cheaper combination? For many choices, use available calculation tools if appropriate. Otherwise choose a strong feasible route and state its limits. Claim a minimum only with a complete comparison or a matching lower bound.
 
+When each choice consumes a unique person or slot, check those limits directly. A coverage calculation can double-book a resource. Show which assignment is forced by the scarcest requirement and recheck every remaining choice. Do not use the bundled coverage tool for constraints it cannot represent.
+
 ## When to stop
 
 Show the selected work, the cost and a compact explanation of what it covers. Prefer an easier handoff when costs tie. If a required item has no valid source, name the gap. If no combination fits, retain the requirement and identify the smallest change you can support. Never silently turn a practice target, a mandated test or a sign-off into an optional extra.

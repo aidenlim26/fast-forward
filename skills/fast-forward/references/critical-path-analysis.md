@@ -15,6 +15,8 @@ The work is required, but the order, handoffs or shared resources determine whet
 
 If someone wants to squeeze in a call or another optional job, put it in a real gap. Give them an actionable cutoff for ending it. Distinguish a convenient stopping time from the last feasible one. Check that the same person remains available for any required handoff. If waiting for a reply could close the window, include the exact ask and what to do before the window closes.
 
+Give a plan that can survive a slip. Identify where one more minute would force a different choice. If the user will receive a new estimate or has already been interrupted, let them recalculate at that point. Preserve the decision rule in the answer even when you can also deliver an editable plan. For settled times one short schedule is enough.
+
 ## When to stop
 
 Give the move that protects the result, its time limit if useful, and just enough arithmetic to check it. Avoid claiming the optimal schedule unless verified. If a duration is missing, give the threshold that decides feasibility.

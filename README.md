@@ -89,18 +89,19 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 </details>
 
-Two more files from the same folder are worth trying.
+**Three more examples you can try offline**
 
+- **Exam prep** — Open `retry.html`. Give a first answer, choose “Try again before checking” and explain it without a time limit. Save the questions that still need work. Your typed attempts stay out of the download.
 - **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
 - **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Choose “Copy as text” to keep the missed cutoff and the proposed change with the remaining plan.
 
-[See all nine examples](docs/examples.md)
+[See all ten examples](docs/examples.md)
 
 ### How does it compare with regular chat?
 
-In a [small simulation](tests/README.md), all four approaches answered the 20 initial requests. We changed the inputs on 11 tasks and tried using just the first reply. Ordinary chat handled **1**, a general productivity prompt **2**, Fast Forward v16 **9** and a prompt written specifically for reuse **9**. We wrote that last prompt after seeing the first results.
+Ordinary chat can often get the same answer. In a [blind model comparison](tests/README.md), three assistants each met all 45 requirements on 15 on-demand tasks. Without method names, a reviewer preferred the finished v24 work to ordinary chat on six tasks, tied eight and preferred ordinary chat on one. Two broader trials also missed our target of ten wins. These trials cannot predict your time savings.
 
-A fresh run of the **v18 download** handled **8 of 11**. We did not rerun the other conditions. One model family had access to file tools throughout. Separate checks on one-off decisions ended in a tie. The tests cannot tell you how much time you personally will save.
+Try it when the **next step is hard to carry out**. Can you actually rehearse the weak part, recover from a late handoff or reuse the work when the numbers change? Try the examples above with a new input.
 
 For a recurring job, try the 36-word prompt from the test in any chat.
 

@@ -11,6 +11,8 @@ Multiple tasks are blocked or might become unnecessary after one answer. Borrow 
 3. Test whether the uncertainty can actually change the decision. Endpoints suffice only for a monotonic relationship. Check middle bands, thresholds and exceptions. If every allowed value gives the same action, proceed without waiting. Otherwise write the question that unlocks it and identify the decision owner.
 4. Do the common work now. Give the shortest useful fallback instead of developing every branch. When waiting could miss a deadline, work backwards from the last safe decision point. If the answer arrives in time, act on it. If it does not, use a reversible fallback within the user's authority. Never treat silence as approval.
 
+A request for information should make the response cheap. Offer the two concrete answers the owner can choose between when those really cover the options. If the clock matters, include the reply deadline and explain what can still proceed without a response. An unanswered question never creates new authority.
+
 ## When to stop
 
 Keep required dependencies and approvals. If a decision is late, name the reversible fallback and what still needs confirmation. Once the constraint changes, reconsider the remaining work.

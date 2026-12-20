@@ -1,5 +1,11 @@
 # Changes
 
+## v24 · 20 December 2026
+
+- Let learners try again before seeing a solution. A saved set puts questions still needing work ahead of recoveries and leaves out both typed attempts. Ordinary one-pass practice stays available.
+- Start from the user's intended move. Test it against the goal, complete the next usable piece and preserve a way to recover from a likely change.
+- Vary example inputs when testing a fix, keep real constraints and verify the handoff.
+
 ## v23 · 20 December 2026
 
 - Compare the outcome that matters with the activity being counted. Include effort, a fair denominator and any downside that changes the decision.

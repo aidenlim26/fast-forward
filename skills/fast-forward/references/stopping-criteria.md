@@ -11,6 +11,8 @@ A result already exists and the user is unsure whether another pass is worthwhil
 3. If a requirement fails, fix it when possible or draft the exact request that clears it. If all conditions hold, stop. Distinguish ready for review, approved, submitted and received. Stop there. Never imply a wider audit than you performed.
 4. At an interruption, leave only the last verified result, anything already tried that matters, and the next concrete check. If the user has returned, continue from there.
 
+Apply the stop rule to the supplied work before recommending another pass. For a quality check, identify one plausible failure that the current evidence would miss. If possible, try it and report whether it actually fails. When it passes and nothing else is required, stop.
+
 ## When to stop
 
 An unresolved material risk or missing sign-off stays open. Do not append a checklist to a finished reply or recommend a review solely out of habit.

@@ -9,7 +9,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "dist" / "examples.zip"
-KINDS = ("deadline", "compare", "practice", "measure")
+EXAMPLES = ("deadline", "compare", "practice", "measure", "retry")
 # Audited, replies to synthetic prompts. Keep them out of the installed skill.
 SNAPSHOTS = ("turnout", "facilitators", "handoff", "release", "spanish")
 
@@ -20,11 +20,12 @@ def build(output: Path) -> None:
     with TemporaryDirectory(dir=output.parent) as tmp:
         temp = Path(tmp)
         with ZipFile(temp / "bundle.zip", "w", compression=ZIP_STORED) as bundle:
-            for kind in KINDS:
+            for kind in EXAMPLES:
                 name = kind + ".html"
                 sample = ROOT / "tests" / "examples" / f"{kind}.json"
                 raw = sample.read_bytes()
-                if json.loads(raw)["kind"] != kind:
+                expected = "practice" if kind == "retry" else kind
+                if json.loads(raw)["kind"] != expected:
                     raise ValueError(f"Check example type: {kind}")
                 subprocess.run(
                     [
@@ -39,9 +40,11 @@ def build(output: Path) -> None:
                     timeout=10,
                     check=True,
                 )
-            for kind in KINDS + SNAPSHOTS:
+            for kind in EXAMPLES + SNAPSHOTS:
                 name = kind + ".html"
-                source = temp if kind in KINDS else ROOT / "tests" / "examples" / "v16"
+                source = (
+                    temp if kind in EXAMPLES else ROOT / "tests" / "examples" / "v16"
+                )
                 entry = ZipInfo("Fast Forward/" + name)
                 entry.create_system = 3
                 entry.external_attr = 0o100644 << 16

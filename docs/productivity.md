@@ -23,6 +23,8 @@ These distinctions matter in practice.
 
 These sources inform the design. None tested Fast Forward.
 
+**When should I practise again?** Keep the first attempt hidden and work through a second one before seeing the key. A correction before feedback tells you what you can do with another look. It cannot establish why the first attempt failed. Return to the first broken step if it persists. Test a recovery with a fresh question at the original pace. [Try the offline example](examples.md).
+
 ## Sixteen ways to apply it today
 
 | Technique | An example of the work the answer should do |

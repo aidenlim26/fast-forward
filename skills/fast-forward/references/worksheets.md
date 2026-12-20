@@ -89,6 +89,10 @@ Use the supplied syllabus, notes or examples. Turn each distinct difficulty into
 }
 ```
 
-In practice files, “Save for later” keeps the missed and unfinished questions. “Save missed questions” keeps the misses at the end of a round. A copy includes the deck title, relevant hints and answers, omitting typed responses. An unmarked question is still unfinished. The person can also choose “Practise a different list” and paste up to 60 pairs from two spreadsheet columns or as `question | answer` lines. Use distinct paragraphs for passages, question and choices. Keep lettered options on separate lines.
+When it matters whether the learner recovers without feedback, add `"retryBeforeReveal": true` at the top level of the practice object. Omit all hints. Use an untimed second attempt before showing the solution. Keep attempts unaided. This file does not run a clock or grade anyone.
+
+“Try again before checking” hides the first answer until the learner chooses “Reveal answer”. They rate the item correct first try, correct on retry or still needing work. A recovered item needs a fresh check at the original pace before drawing a conclusion about timing. “Save for later” puts unresolved items first, followed by unfinished items and recoveries, leaving typed responses and ratings out of the saved file. A new copy starts a fresh round. If the user wants no solutions even in the file, stay in chat.
+
+For ordinary practice, “Save for later” keeps the missed and unfinished questions. “Save missed questions” keeps the misses at the end of a round. A copy includes the deck title, relevant hints and answers, omitting typed responses. An unmarked question is still unfinished. The person can also choose “Practise a different list” and paste up to 60 pairs from two spreadsheet columns or as `question | answer` lines. Use distinct paragraphs for passages, question and choices. Keep lettered options on separate lines.
 
 For live coaching, stay in the conversation and wait for the first attempt. When offline practice is needed but file tools are absent, give numbered prompts and a matching separate self-check key only when answers are permitted.

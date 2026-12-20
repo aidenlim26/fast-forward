@@ -12,6 +12,8 @@ Work was interrupted or handed over, the thread is long, or the person is about 
 4. If leaving now, put a short restart note in the reply. Give the last verified result, the exact place to restart, and one action tied to an observable cue. Include a failed attempt only when it prevents repeating work. Preserve outstanding obligations.
 5. If evidence is missing, ask for the smallest relevant excerpt. Do not make the person reconstruct the entire history. An old record is not proof of the current state.
 
+Do one step someone could otherwise only do after reopening the work. Restore the exact starting material or reconcile a discrepancy. Give a concrete acceptance check. When testing a technical change, distinguish fixed constraints from example inputs such as the current container width. Change an example input without hard-coding it into the solution.
+
 ## When to stop
 
 If an editable plan or exercise already lets the user save precisely what remains, use that instead of writing a second handoff. Leave out the project recap, a second tracker or a new reminder. If the next action has already been completed, continue from there. A request to record a checkpoint does not give permission to write to a connected vault.

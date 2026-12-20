@@ -47,7 +47,7 @@ class FileTests(unittest.TestCase):
         )
 
     def test_each_example_opens_with_its_own_data_and_code(self) -> None:
-        for kind in ("compare", "deadline", "practice", "measure"):
+        for kind in ("compare", "deadline", "practice", "measure", "retry"):
             with self.subTest(kind=kind):
                 data = example(kind)
                 result = self.make(data)
@@ -105,11 +105,23 @@ class FileTests(unittest.TestCase):
         result = self.make(valid)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_retry_requires_boolean_and_keeps_the_second_attempt_unaided(self) -> None:
+        invalid: tuple[object, ...] = ("true", 1, None, {}, [])
+        for value in invalid:
+            r = self.make({**example("retry"), "retryBeforeReveal": value})
+            self.assertNotEqual(r.returncode, 0)
+            self.assertFalse(self.page.exists())
+            self.assertIn(b"retryBeforeReveal", r.stderr)
+        r = self.make({**example("practice"), "retryBeforeReveal": True})
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn(b"hint", r.stderr)
+        self.assertFalse(self.page.exists())
+
     def test_public_examples_are_reproducible_offline(self) -> None:
         with ZipFile(ROOT / "dist/examples.zip") as archive:
             self.assertIsNone(archive.testzip())
             snapshots = {"turnout", "facilitators", "handoff", "release", "spanish"}
-            self.assertEqual(len(archive.namelist()), 4 + len(snapshots))
+            self.assertEqual(len(archive.namelist()), 5 + len(snapshots))
             for name in snapshots:
                 snapshot = HERE / "examples" / "v16" / (name + ".html")
                 self.assertEqual(
@@ -129,7 +141,7 @@ class FileTests(unittest.TestCase):
                 self.assertNotRegex(
                     page, r"(?i)<(iframe|script|link|img) [^>]*(src|href)="
                 )
-            for kind in ("compare", "deadline", "practice", "measure"):
+            for kind in ("compare", "deadline", "practice", "measure", "retry"):
                 self.assertEqual(self.make(example(kind)).returncode, 0)
                 self.assertEqual(
                     archive.read("Fast Forward/" + kind + ".html"),

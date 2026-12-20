@@ -13,6 +13,8 @@ The person needs to learn a process and cannot begin, even with the rules in fro
 
 Choose the next numbers or wording so that copying the worked answer or using the old wrong rule would fail. When possible let the learner change just the decisive part. If the learner is confused about direction, reverse the given condition while keeping the facts. Avoid examples whose symmetry gives both directions the same answer.
 
+When the learner has offered their own reasoning, use their first unsupported step. Demonstrate the repair in that example, then let them try the same judgement with a changed surface detail. Check the actual rendered notation. Prefer simple symbols such as ≠ or plain words if the delivery format could break an equation.
+
 ## When to stop
 
 Do not manufacture homework. If someone wants finished work rather than instruction, deliver it. Honour requests for a hint, an unanswered question or an exact output. Never give away the answer in the check itself.

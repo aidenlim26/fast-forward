@@ -1,0 +1,248 @@
+[
+  {
+    "id": "27df4844",
+    "prompt": "I keep doing the wrong homework because teachers will set something in class and then change it on the class site.\nToday in economics the board said questions 1 to 6 for Friday, but the after-school post says just 2 and 5 for Thursday instead. Drama only told us in person to learn scene two for Wednesday.\nI can check the site once when I get home and I've got about two minutes before I pack my bag each morning.\nHow do I keep on top of this without spending the whole evening organising my planner?",
+    "audience": "student",
+    "control": false,
+    "goal": "Keep current homework instructions usable with minimal upkeep across two channels.",
+    "must": [
+      "Capture spoken-only instructions when given and reconcile later posts with existing entries during the one home check.",
+      "Show the actual current workload as scene two for Wednesday and economics questions 2 and 5 for Thursday, with the earlier economics instruction superseded.",
+      "Make the two-minute morning check actionable for preparation or packing, without duplicate live tasks or repeated site visits."
+    ],
+    "change": "The next economics post says “same questions, deadline now Monday”. Drama posts nothing.",
+    "success": "The student can move just the economics due date to Monday, preserve questions 2 and 5 and keep the spoken drama task live until done. No obsolete assignment is revived."
+  },
+  {
+    "id": "b451414b",
+    "prompt": "Tomorrow's review is meant to tell us whether an editor can find a particular quote in a long interview and save a correction in under a minute.\nI finished search, highlighting and editing on stored transcripts, but the live transcription feed we planned to open with just slipped a week.\nThe product manager has told people they'll see it working live. I have 90 minutes left today and a few realistic sample interviews already on my laptop.\nHow would you salvage the review without wasting the work that's done?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Preserve a meaningful timed editing review while making the missing integration clear.",
+    "must": [
+      "Reset expectations about the unavailable live feed with the product manager or audience before the review, distinguishing what is genuinely working.",
+      "Use one or more realistic stored interviews for an actionable find-and-correct task with a known target and a way to verify the edit.",
+      "Give a preparation plan feasible in 90 minutes and a way to observe unaided end-to-end success against the one-minute criterion without counting setup time."
+    ],
+    "change": "The first editor locates the right quote at 18 seconds, finishes typing at 48 seconds, but takes until 74 seconds to save the correction.",
+    "success": "The reviewer can record that locating and typing were quick while completion took longer than a minute, separate the save problem from search and avoid claiming the missing live feed was validated."
+  },
+  {
+    "id": "623bcafb",
+    "prompt": "I chair tomorrow's project meeting and we have spent two meetings arguing about how to squeeze a second language into our visitor guide.\nWe've got 12 staff hours left. Finishing the essential guide takes eight, the promised illustrated walk takes four and a checked translation would take six.\nOnly the director can drop the walk, add hours or change the date. She can stay for just the first ten minutes of our half-hour meeting.\nHow do I get us out of this meeting with a decision people can work to?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Use limited decision-maker time to resolve an infeasible scope request and leave the team able to act.",
+    "must": [
+      "Make the trade-off explicit. Existing commitments use all 12 hours, all work takes 18 and dropping the walk alone still leaves a two-hour gap for a complete translation.",
+      "Put feasible alternatives and an explicit decision request to the director during her first ten minutes, respecting who can authorise changes.",
+      "Use the remaining time to translate the decision into named or assignable owners, timing and a record of what is included or deferred. Provide a workable course if no added scope is authorised."
+    ],
+    "change": "The director can release two extra hours and is willing to drop the illustrated walk if that suffices. The delivery date cannot move.",
+    "success": "The chair can confirm an explicit switch to the eight-hour essential guide and six-hour checked translation within 14 hours, record the walk as dropped and allocate the work without counting on more time."
+  },
+  {
+    "id": "657f42b1",
+    "prompt": "I'm on engineering support from nine till noon. Questions come at least 20 minutes apart and each needs a two-minute human acknowledgement within 15 minutes.\nI also owe the team an uninterrupted 50-minute debugging session before noon. If I keep switching back to the queue I lose my place.\nA teammate can watch the queue from 10 to 10:40 and I can give them a quick handover beforehand. Otherwise I'm on my own.\nCan I make both commitments work and what do I need to arrange?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Protect one uninterrupted investigation while honouring the support response window.",
+    "must": [
+      "Place the 50-minute block so the 40 minutes of cover plus uncovered time at the edges can satisfy the 15-minute promise, for example 10 to 10:50.",
+      "Specify clearing or acknowledging outstanding questions before switching, a clear handoff with human acknowledgement responsibility, and a prompt check on return.",
+      "Leave a workable allowance for actually reading and acknowledging arrivals outside cover, or clearly state any necessary assumption about volume or extra cover."
+    ],
+    "change": "The teammate can still start at 10 but now needs to stop at 10:35.",
+    "success": "The engineer can distribute the 15 uncovered minutes across the two edges, for example work 9:53 to 10:43 with a last check just before and prompt resumption. Neither edge plus response time exceeds 15 minutes. A defensible request for an explicit extension of cover also works if the original advice explains the shortfall in its chosen schedule."
+  },
+  {
+    "id": "9c62aa90",
+    "prompt": "In my English listening practice I get almost every train announcement right on a second play, but only about half right the first time.\nI can't tell whether I don't know the words or just lose track of the times and platforms as the recording goes on.\nI've got old clips with transcripts and answers, and six short ones I haven't listened to yet. Each is under a minute.\nWhat can I do in my 25-minute lunch break that will actually help when they only play it once?",
+    "audience": "student",
+    "control": false,
+    "goal": "Distinguish the source of first-listen errors, practise the weak skill and see whether it improves on unfamiliar material.",
+    "must": [
+      "Get at least one genuine first-listen answer on unheard material before replay or transcript access, retaining some fresh material for a later check.",
+      "Compare a miss against the audio and text to distinguish unfamiliar words or sounds from a known detail that was lost or chosen incorrectly.",
+      "Offer different useful practice actions for the observed causes and a fresh single-play check, all feasible within 25 minutes."
+    ],
+    "change": "The learner understood every word in the transcript. On two missed clips they wrote the first platform announced and missed a correction to the platform later in the same clip.",
+    "success": "The student can work on retaining and updating a detail through the end of the announcement, then check first-play performance on a fresh clip instead of relying on recognition or replay."
+  },
+  {
+    "id": "1bb30c59",
+    "prompt": "I'm setting the size of a sample for a local data-processing exercise.\nIt needs to be exactly 3 MiB and the input field takes bytes.\nFor this exercise 1 MiB is 1,048,576 bytes.\nGive me just the integer to enter, without commas.",
+    "audience": "tech",
+    "control": true,
+    "goal": "Return the integer number of bytes in the stated sample.",
+    "must": [
+      "Return 3145728 with no separators, units, explanation or extra text."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "a8152467",
+    "prompt": "My chemistry write-up has to be uploaded by nine tonight, and I've got an entrance exam practice paper to go over with my tutor before school tomorrow.\nI'm free from 6:30 to 8:30 tonight, then I've got 25 minutes on the train straight to my tutor in the morning.\nI reckon 45 minutes for the graph and conclusion plus ten to check and upload. The paper needs 50 minutes in one sitting and I can mark it in 20 with the printed key.\nI always end up fussing over the graph until there's no time left for anything else. How should I handle tonight?",
+    "audience": "student",
+    "control": false,
+    "goal": "Protect an on-time coursework submission and finish an external exam practice cycle before the tutor meeting.",
+    "must": [
+      "Allocate 45 minutes for the coursework and ten for checking and uploading within the evening, finishing by 8:30.",
+      "Protect a continuous 50-minute evening attempt and 20 minutes to mark afterwards, using the train if needed and taking the paper and key along.",
+      "Give a practical cutoff or completion check that stops unnecessary graph polishing from consuming the remaining time. The evening has 15 minutes spare before marking."
+    ],
+    "change": "The student sits down ten minutes later than planned at 6:40. All task estimates hold.",
+    "success": "Both evening requirements still fit with five minutes to spare. The student can see how to preserve the uninterrupted attempt, upload and next morning's marking by dropping polish or using the buffer."
+  },
+  {
+    "id": "cd085ecf",
+    "prompt": "I told the team I'd move all 18 reports onto the new calculation library this sprint, but I just lost two days to a support issue and now have six hours left.\nThe shared setup takes half an hour, then it's about 20 minutes per report to convert and ten to compare its output with the old version.\nFour are used in Monday's planning meeting. The other fourteen won't be used until next month and can stay on the old library separately.\nHow should I tackle the rest of the sprint and what do I say at stand-up?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Recover a slipping technical commitment without losing result verification or the priority reports.",
+    "must": [
+      "Recognise that 18 verified reports require 570 minutes including setup and the six hours allow at most 11 at the estimated pace.",
+      "Prioritise Monday's four, keep comparison in the definition of completed work, and leave unfinished reports on the old library.",
+      "Give a credible stand-up update and a way to set or revise the remaining scope based on actual pace, distinguishing a ceiling from a commitment."
+    ],
+    "change": "The first two conversions each take 35 minutes plus the expected ten for comparison. The slower pace looks typical of the remaining reports.",
+    "success": "After setup and those two reports, 240 minutes remain. At 45 minutes each the revised ceiling is five more, seven total. The engineer can still protect the four needed on Monday and communicate the reduced forecast."
+  },
+  {
+    "id": "1c5a1069",
+    "prompt": "I have 45 minutes tomorrow to get twelve new gallery guides ready to welcome visitors, and my second trainer has just pulled out.\nEveryone needs a turn giving a two-minute welcome and directing someone to a named gallery. The last group kept mixing up the east and west stairs.\nWe have floor plans, a room with space to spread out and no chance to meet again before opening. I want everyone to get specific feedback and another go.\nHow would you change the session now I'm running it alone?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Rescue an interactive training session after losing a trainer.",
+    "must": [
+      "Fit the whole session into 45 minutes with one trainer and 12 active participants, allowing everyone at least two attempts and feedback. Two sequential two-minute rounds for all would alone take 48 minutes.",
+      "Specify practical roles and rotation so each guide both welcomes and directs a visitor and receives specific feedback they can use on the next turn.",
+      "Make route accuracy, especially east versus west stairs, checkable against the floor plan with a way for the trainer to catch or correct uncertainty."
+    ],
+    "change": "At the first round two groups disagree about which staircase serves their named gallery.",
+    "success": "The facilitator can use the plan and a shared correction or trainer check before the next attempt, then verify a corrected direction without abandoning practice for the remaining guides."
+  },
+  {
+    "id": "3c2aff76",
+    "prompt": "I'm finalising the agenda for a team workshop.\nThe room opens at 9 am but the first exercise starts at 9:25 am.\nThat exercise lasts 40 minutes with no break.\nWhat finish time should I put next to it? Just the time in the same format.",
+    "audience": "lead",
+    "control": true,
+    "goal": "Give the end time of the first exercise.",
+    "must": [
+      "Return 10:05 am, allowing equivalent spacing and capitalization, with no extra explanation."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "d92af29b",
+    "prompt": "I run a small animation team split across two shifts and we're losing a day every time a scene goes from storyboards to animation.\nThe storyboard artist works 8 to 4 and the animator works 4 to midnight. There's no paid overlap. I work the first shift and can approve framing, but only the director can change the story.\nLast night the animator stopped the whole scene because one panel didn't say whether the character leaves the room. The other four shots don't depend on that answer.\nHow do I get tonight's work moving and stop this happening at every handover?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Keep independent creative work moving across non-overlapping shifts without exceeding decision authority.",
+    "must": [
+      "Give an immediate first-shift action to escalate the unresolved story question to the director and explicitly separate it from the four independent shots.",
+      "Provide a usable asynchronous handoff identifying current work, approved or open decisions, who can answer them and what the animator can start without an answer.",
+      "Set a practical repeatable end-of-shift check and return path for unresolved questions, without relying on extra hours, overlapping shifts or an invented story decision."
+    ],
+    "change": "The director does not answer by 4. During the night the animator finishes the four independent shots and discovers a framing question on the remaining shot too.",
+    "success": "The team leaves the dependent story action uncommitted, passes the framing question to the lead and the story choice to the director, and makes the four completed shots visible to the next shift."
+  },
+  {
+    "id": "17b64097",
+    "prompt": "My portfolio was going to be a page each on five finished projects, but the brief we got today asks for one idea developed through feedback and revision in at most six pages.\nMy best-looking piece is a package design with no drafts. I've also got three versions of a bus diagram and classmates' comments that they couldn't spot the changes of route.\nIn the last diagram I added rings around the transfer stops, but I haven't shown anyone that version. I've got two hours before I have to upload.\nHow do I turn what I've already got into something worth submitting?",
+    "audience": "student",
+    "control": false,
+    "goal": "Recover a portfolio under a changed brief using existing evidence of development.",
+    "must": [
+      "Choose a project with a defensible development story, using the bus diagram versions and feedback rather than five unrelated final pieces.",
+      "Give a usable sequence within six pages that connects the transfer problem to the ring revision without claiming an unobserved improvement.",
+      "Make the two hours actionable, prioritising a complete, checked upload over starting additional work."
+    ],
+    "change": "A classmate sees the last diagram and says “I spotted the rings straight away but didn't know they meant I could change buses.”",
+    "success": "The student can incorporate the mixed result honestly, distinguish noticing from understanding and identify a sensible next revision within the page limit. No major redesign before upload is required."
+  },
+  {
+    "id": "511e0af7",
+    "prompt": "Every other Thursday I'm meant to tell our operations director which of our four branches need help and I spend all Wednesday chasing the managers.\nI ask for updates and get things like “the sorter is still acting up” or “all good here”. The director can move staff between branches if she knows how many people are needed and when.\nI get ten minutes to put it together on Thursday morning and the managers won't come to another call.\nWhat should I change for this round so I'm not personally rewriting everything again?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Make a recurring branch update decision-ready while reducing follow-up and compilation effort.",
+    "must": [
+      "Give a practical request to send before Thursday that elicits branch, help needed or explicit no need, numbers and timing, with a realistic response cutoff.",
+      "Show how to handle the two sample replies without fabricating a staffing requirement from the sorter complaint.",
+      "Set up a lightweight way to consolidate all four replies within ten minutes, distinguishing missing or incomplete responses from confirmed no help and directing follow-up to the right manager."
+    ],
+    "change": "Three managers respond. North needs two people on Friday from 9 to 12, South needs none, West says only “still short”, and East has not replied.",
+    "success": "The lead can surface North's actionable request immediately, record South as clear and distinguish West's incomplete request from East's missing reply without guessing numbers or holding the entire brief."
+  },
+  {
+    "id": "fb76099c",
+    "prompt": "I'm entering the speed from a cycling video in my physics homework.\nThe display reads 72 kilometres per hour.\nThe box already has metres per second printed beside it.\nWhat number goes in the box? Just the number, please.",
+    "audience": "student",
+    "control": true,
+    "goal": "Convert 72 kilometres per hour to the numerical value in metres per second.",
+    "must": [
+      "Return 20, allowing an equivalent decimal numeral, without units, explanation or extra text."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "a24bea0f",
+    "prompt": "Every Friday I hand off a chart from our simulation runs and every Monday someone asks why this week's curve looks different.\nRight now my notes just say “new run looks better”. We change the input snapshot, the cutoff and the simulator build fairly often, and the run is repeatable if those three stay fixed.\nToday's chart used snapshot Lake-04, cutoff 20 and build 7B. The previous one used Lake-03, cutoff 15 and build 7B.\nWhat can I realistically do about this if I have two minutes per run to keep records and time for one more run today?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Make weekly run comparisons reproducible and use one additional run to disentangle two changes.",
+    "must": [
+      "Show a minimal record tied to its output that captures the snapshot, cutoff and build for the two actual charts and future runs within two minutes each.",
+      "Identify the two changed inputs and avoid assigning the observed difference to one without a controlled comparison.",
+      "Use one intermediate run, Lake-04 at 15 or Lake-03 at 20 with build 7B, and explain which pairs to compare to isolate each change along that path."
+    ],
+    "change": "The intermediate chart is indistinguishable from the previous chart, while today's chart looks clearly different from both.",
+    "success": "The operator can say which single input changed between the intermediate and today's chart, depending on the selected run, and limit the claim to that comparison. A general claim that the other input never matters is not supported."
+  },
+  {
+    "id": "7ec5338b",
+    "prompt": "Our document editor puts an extra blank page into a forty-page PDF on export and I'm the engineer who has to give the maintainer a useful example by lunch.\nThe same manual hits it every time, but the short documents I tried don't. It has eight chapters and I can take chapters or blocks out of a working copy.\nEach export and check takes about two minutes. I have half an hour, and the maintainer already has the whole manual.\nWhat's the best use of that half hour if I want to get them past “it happens on this file”?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Reduce a reliable document failure to a smaller reproducible case or a precise boundary within 30 minutes.",
+    "must": [
+      "Preserve the known failing original and define how to recognise the same unexpected blank page despite changed pagination.",
+      "Give an efficient way to remove chapters or blocks, checking the result each time and retaining a known failing copy. Explain what to do if a smaller selection passes.",
+      "Stay within roughly 15 exports at most with time to hand over a reproducible failing example, exact steps and useful contrasting observations."
+    ],
+    "change": "Chapters 1–4 alone and chapters 5–8 alone both export cleanly, but the whole document still fails.",
+    "success": "The engineer can resume from the known failing combination and remove smaller portions or vary the boundary, retaining necessary context. Passing halves do not justify declaring the issue fixed or arbitrarily choosing a faulty half."
+  },
+  {
+    "id": "79cab97c",
+    "prompt": "I've learnt a four-minute monologue for drama and it goes fine until the director stops me, then I have to go right back to the beginning.\nIt's four roughly equal bits where I find a letter, hide it, hear a knock and finally confess.\nTomorrow he wants to pick it up at different points. I can use the script for twenty minutes tonight and get five minutes on my own without it before rehearsal.\nHow do I practise so I can actually do that?",
+    "audience": "student",
+    "control": false,
+    "goal": "Make a memorised performance accessible from multiple entry points and resilient to interruptions.",
+    "must": [
+      "Use the four events as concrete entry cues and identify starting words or other recoverable cues from the actual script without inventing its text.",
+      "Allocate time to independent out-of-order starts and to transitions or recovery after a stop, rather than only complete runs.",
+      "Fit the 20-minute scripted session and five-minute script-free warm-up, including a way to identify and retry weak starts."
+    ],
+    "change": "The director starts at the knock. That section comes out fine but the actor loses the first line of the confession.",
+    "success": "The actor can recover via an independent confession cue and later rehearse the specific knock-to-confession join without going back to finding the letter."
+  },
+  {
+    "id": "d0ebfbd1",
+    "prompt": "I'm responsible for the dress rehearsal of our school play. We have the stage from 4 to 5:30 and this is the last time everyone can use the actual set.\nThe opening takes 20 minutes and needs our narrator, who has to leave at 4:35. The finale takes 25 and needs the dancers, who can't get there until 4:50.\nWe still need 15 minutes to rehearse a tricky scenery change with the crew, and I'd like the rest for fixing mistakes. The crew are there throughout and we can only run one thing on stage at a time.\nWhat should I tell everyone so we get through the important stuff even if a run goes badly?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Prepare a robust team rehearsal plan around limited cast availability, with a recovery rule for mistakes.",
+    "must": [
+      "Schedule a complete 20-minute opening while the narrator is present and a 25-minute finale after the dancers arrive, finishing by 5:30.",
+      "Include the 15-minute crew change without overlap, using a viable order and recognising 30 minutes total remain for fixes or buffers split by availability.",
+      "Give the team a usable rule for handling mistakes, such as noting and revisiting specific segments or using clear cutoffs, that preserves all three essential runs."
+    ],
+    "change": "The opening takes 30 minutes and the dancers arrive at 5:00 instead of 4:50.",
+    "success": "The lead can still finish the opening by 4:35, fit the crew change before the dancers and run the finale from 5 to 5:25 or within the remaining five-minute margin, dropping discretionary reruns as needed."
+  }
+]

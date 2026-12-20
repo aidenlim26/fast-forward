@@ -16,6 +16,8 @@ For a score target, work back from the required result. Distinguish a hoped-for 
 
 If time pressure and missing knowledge are both plausible, preserve the timed attempt. Before showing solutions, have the learner retry a missed item without the clock and explain the choice. A sound recovery points toward pacing or execution. If the reasoning still fails, repair just that step. Check on a fresh timed item. Say which part of the study plan each outcome replaces. Start with one diagnostic. An inline question usually suffices. Choose a self-check for repeated or offline practice. Do not give two starting assignments.
 
+When useful for independent practice under time pressure, build a short set that lets the learner try again before seeing a solution. Keep the initial response separate, hide it during the second attempt and ask which step changed. Put unresolved items first for review. Recheck recoveries on an unfamiliar timed example. Do not give model answers in any form if the learner asked to withhold them.
+
 ## When to stop
 
 Preserve required practice, assessment integrity and the user's learning goal. Never declare broad mastery from one result. If there is no baseline, make the uncertainty explicit.

@@ -67,6 +67,10 @@ A half-finished schedule exposes a gap between task resumption and critical path
 
 [Parnin and Rugaber](https://chrisparnin.me/pdf/parnin-sqj11.pdf) describe how developers recover context when they resume programming. [Leroy and Glomb](https://pubsonline.informs.org/doi/10.1287/orsc.2017.1184) examined making a brief plan when interrupted. Neither study tested this worksheet. The test here is narrower. An interrupted user should be able to change the time, keep confirmed progress, see an impossible handoff and take the revised plan into their existing workflow.
 
+## When time and understanding are both in doubt
+
+Apply the [Strategy Frameworks selector](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) to the learner's actual decision. If a mistake is isolated, demonstrate the missing step. If two explanations remain plausible, preserve the chance to try before showing feedback. For an independent learner this can be a second attempt in the practice file. A live tutor should wait for the learner. The first and second attempts share a question, so practice and familiarity can affect the result. Neither the self-rating nor the file proves mastery.
+
 ## What we borrow from Strategy Frameworks
 
 Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) as the reference on each revision. The original preview brought the primary method and core insight into the answer itself.

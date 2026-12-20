@@ -1,10 +1,36 @@
 # Evaluating Fast Forward
 
+## On-demand use · v24
+
+The [on-demand cases](benchmarks/on-demand.json) target the situations described in the public v21 README. An independent author wrote them without seeing the candidate or earlier answers. The build was frozen before the questions were opened. All three assistants met all 45 requirements and returned all three exact answers cleanly. A separate reviewer could use 14 of 15 answers in each group after an input changed, with one partial result each. When a new viewer saw the rings in a diagram but missed their meaning, the replies left the designer to work out the next change.
+
+After the timing check below, the candidate won **6**, tied **8** and lost **1** against ordinary chat. Against v21, the split was **2 / 12 / 1**. v21 won four and tied eleven against ordinary chat. Median reply lengths were 250 words for v24, 246 for v21 and 228 for ordinary chat, excluding headings. The goal was 10 strict preferences over ordinary chat and a positive balance over v21. **The first goal was missed.**
+
+- In a staffing request, the candidate separated a broken machine from the decision to send people. It asked what extra people could actually do and let a branch explicitly report zero.
+- In the support rota, the candidate put all ten uncovered minutes at the end. Cover from 10:00 to 10:40 and a 50-minute uninterrupted block starting at 10:00 could leave one minute of room on a 15-minute response promise. Both alternatives started at 09:55 and left six minutes. A question can arrive just after the last possible start of a two-minute reply. Count that time at both ends of each gap. At most one arrival can be waiting given the stated 20-minute spacing.
+- Both practice files ran offline, each with eight questions. A missed item could be reopened alone without the typed response. The candidate's experiment log preserved two known configurations and marked the bridge run as planned. These file checks count separately from preferences.
+
+### Timing correction for v22–v24
+
+The first rankings used the first full set of answers on disk. Some assistants were still editing. A comparison against the finished files found 26 changed answers on 23 of 54 prompts. We kept the original rankings, anonymised the completed replies again and used one fresh reader for the 23 affected triples. The remaining rankings were carried across unchanged. The separate later-input tests already used the finished replies. New assessments must wait for each writer to finish and verify file hashes for both reviews.
+
+- For v22 the rankings and check totals were unchanged.
+- For v23 the completed equation displayed correctly. The new reader tied it and preferred ordinary chat on an equipment handoff. The overall result against ordinary chat stayed at 3 wins, 11 ties and 1 loss. Against v21 the finished result was 3 wins and 12 ties. v21 got 1 win, 13 ties and 1 loss against ordinary chat.
+- For v24 the first result was 5 wins, 9 ties and 1 loss against ordinary chat and 1 win, 13 ties and 1 loss against v21. The new reader preferred the bug isolation reply on both comparisons. Both the wording and the reviewer changed, so neither effect can be isolated.
+
+These are small model comparisons. The general and on-demand sets represent different requests. Keep them separate. None establishes human preference or a time saving.
+
+## How to test an unaided retry · v24
+
+Open the downloaded `retry.html`. Enter a response and choose **Try again before checking**. The first attempt and the key should both be hidden. Cancel a reset and finish the second attempt. The reveal lets the learner compare their first and second responses with the key and rate the result. A direct reveal offers no option to claim a recovery.
+
+The state changes are **question → optional retry → reveal → self-rating → next question**. Starting over or replacing a list with an attempt in progress requires confirmation. Saving during a retry leaves that question unfinished. It never writes either typed answer to the copy. After three ratings, a copy should contain only unresolved questions and recoveries, with the unresolved questions first. Reopening starts a new round. These are self-reports, with no timed measurement or automatic grading.
+
 ## Where does ordinary chat tie? · v23
 
 The [second independent set](benchmarks/everyday.json) used the same procedure below with 18 fresh requests. A different model session graded the anonymised answers. The three conditions each met all 45 checks and all three direct controls. Each handled 14 of 15 later inputs unaided. All three left a fixed-width grid that overflowed a narrower panel. The median substantive reply took 105 whitespace-separated words for ordinary chat, 127 for v21 and 105 for v23, with the technique line removed.
 
-**The 10-win target was missed.** Against ordinary chat, v23 won three, tied eleven and lost one. Against v21 it had the same counts. v21 beat ordinary chat once and tied fourteen times. The saved v23 maths reply broke an inequality over two lines. That loss stays in the record even though the explanation was correct.
+**The 10-win target was missed.** Against ordinary chat, v23 won three, tied eleven and lost one. Against v21 it had the same counts. v21 beat ordinary chat once and tied fourteen times. The first v23 maths reply broke an inequality over two lines. See the timing correction above for the completed file and the revised comparison.
 
 - The v23 recommendation kept an observation of discovery distinct from an accidental game action. It also supplied a working recipe rescaler. The ordinary answer already had the right quantities.
 - In the file picker, all three solutions prevented old requests overwriting newer results across 24 possible finish orders. Only v23 cleared the previous matches immediately when another nonempty search started.
