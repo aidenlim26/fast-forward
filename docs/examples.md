@@ -14,7 +14,7 @@ Pick the example closest to your work and replace its details. In a chat, attach
 | facilitators.html | Replace the groups with `Alpha: 12`, `Beta: 1` and `Gamma: 18` on separate lines. | Six facilitators needed. One spare out of seven. |
 | release.html | Paste `fix: café view`, `feat: map`, `feat: map` and `fix: list: empty` on separate lines. | One addition and both fixes in order, including the second colon. |
 | deadline.html | Set the build to 22 minutes. | The reviewer would have to finish at 14:36. Their window closes at 14:35, even though packaging could finish by 14:45. |
-| retry.html | Give an answer, choose “Try again before checking”, then reveal and rate it. | The first answer stays hidden during the retry. Save a new set with unresolved items first. Your typed attempts stay out of the file. |
+| retry.html | Give an answer, choose “Try again before checking”, then reveal and rate it. | Rate one question “Needs work” and the others “Correct first try”. Try the new set. It checks the same step with a different question. Save it without typed responses. |
 | coverage.html | Compare the six expected projects with six received IDs, then change the lists. | A02 and A05 are missing, A03 repeats and B02 is unexpected. The check covers ID presence only. |
 | branches.html | Choose the new room and confirm both signs. Change the first answer to pending. | The original directions disappear. An unknown booking gives you a question for the coordinator. Save it and reopen at the same point. |
 | practice.html | Mark the first and third questions for another try. Choose “Save missed questions”. | Open the saved file. Only those two return, without your typed attempts. You judge your reasoning yourself. |

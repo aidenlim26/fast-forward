@@ -1,5 +1,36 @@
 # Evaluating Fast Forward
 
+## Decisions in everyday work · v27
+
+A separate author prepared [18 new requests](benchmarks/brief.json) before seeing the candidate. Give each assistant the prompt and its supplied material only. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.
+
+| Comparison | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| v27 against ordinary chat | 1 | 13 | 1 |
+| v27 against v21 | 2 | 10 | 3 |
+| v21 against ordinary chat | 2 | 12 | 1 |
+
+| Answer | Checks | Controls | Later inputs usable | Median words without heading | All words including headings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary chat | 45/45 | 3/3 | 15/15 | 263 | 3,801 |
+| v21 | 45/45 | 3/3 | 14/15 | 281 | 4,403 |
+| v27 | 45/45 | 3/3 | 15/15 | 184 | 2,902 |
+
+Counts use whitespace-separated words in substantive messages, including code in the body and excluding attachment contents. These observations cannot establish human preferences or minutes saved.
+
+The target was ten strict preferences over ordinary chat and a positive balance over v21, with no serious errors or incorrect controls. Neither preference target was met. Nine requests supplied existing material. The other six substantive tasks and three controls needed none.
+
+- Every substantive response was shorter than its two counterparts. Counting the first line, the total fell by 23.7% against ordinary chat and 34.1% against v21. Our secondary target was at least 25% against both, shorter on ten or more tasks, with all requirements met and no drop on later inputs. The first reduction fell short. Only one reply included a file, a working match log.
+- That log was the one win over ordinary chat. It recalculates playing time using substitutions and attendance. It handled 1,715 different rotation timings across five roster sizes in Chrome and WebKit, a changed roster, eight invalid entries and a saved copy. The ordinary reply also adapted to the later absence. The v21 plan needed further work. The loss against ordinary chat involved a player with limited study time. Bookmarking every rook move left them to choose which ones deserved attention.
+- Each stopwatch implementation handled 16,456 sequences including delayed redraws, pauses and resets. All three duplication methods kept nested edits separate across 156 variations. Ordinary chat made effective repairs on both tasks.
+- In a separate exploratory check, a reader saw just the first 25 whitespace-separated words after masking the technique name. All three versions gave a usable start on 15 of 15. The start also gave the decisive fact on 11 for ordinary chat, ten for v21 and 11 for v27. Charging the technique line to that budget reduced v21 to nine. The other counts held. This check was added after seeing the tasks. It measures access to an action, independently of overall preference.
+
+## Practice on a different example · v27
+
+The [paired example](examples/retry.json) has three steps. Exercise all 27 combinations of first-try success, recovery and missed questions. Each miss gets a new example before the recoveries. A clear first set offers all three new examples. Check that a saved set excludes typed answers, ratings and the first questions. Reopen it and run the new questions to completion. A new set has no further pairs. Try the ordinary practice file too. It has no second set.
+
+An author still needs to check the new questions and solutions. The renderer rejects partial pairings, identical question text ignoring spacing and case, and hints on unaided retries. It cannot judge educational equivalence. Test suggestion only, with no inference about score changes.
+
 ## Work already in progress · v26
 
 A separate author prepared [18 new requests](benchmarks/records.json) before seeing the candidate. Give each assistant the prompt and its supplied material only. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.

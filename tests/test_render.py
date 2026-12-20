@@ -187,6 +187,30 @@ class FileTests(unittest.TestCase):
         self.assertIn(b"hint", r.stderr)
         self.assertFalse(self.page.exists())
 
+    def test_fresh_checks_are_complete_distinct_and_unaided(self) -> None:
+        data = example("retry")
+        a, b, c = data["cards"]
+        fresh = a["fresh"]
+        for value in [
+            {**data, "retryBeforeReveal": False},
+            {**data, "cards": [a, b, {"question": "What?", "answer": "An answer"}]},
+            {**data, "cards": [a, b, {**c, "fresh": fresh}]},
+            {**data, "cards": [{**a, "fresh": {"question": "Try"}}]},
+            {**data, "cards": [{**a, "fresh": {**fresh, "hint": "clue"}}]},
+            {
+                **data,
+                "cards": [{**a, "fresh": {**fresh, "question": a["question"].upper()}}],
+            },
+        ]:
+            result = self.make(value)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertNotIn(b"Traceback", result.stderr)
+            self.assertFalse(self.page.exists())
+        for card in data["cards"]:
+            del card["fresh"]
+        legacy = self.make(data)
+        self.assertEqual(legacy.returncode, 0, legacy.stderr)
+
     def test_public_examples_are_reproducible_offline(self) -> None:
         with ZipFile(ROOT / "dist/examples.zip") as archive:
             self.assertIsNone(archive.testzip())

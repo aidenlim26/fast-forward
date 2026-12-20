@@ -94,7 +94,7 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 - **Collecting submissions** — Open `coverage.html`. Six files arrived for six projects. A02 and A05 still have no match. Replace both lists to check your own batch.
 - **Running a workshop** — Open `branches.html`. Confirm a room change and check the signs. Then change the first answer. The draft switches from visitor directions to the next check for the coordinator.
-- **Exam prep** — Open `retry.html`. Give a first answer, choose “Try again before checking” and explain it without a time limit. Save the questions that still need work. Your typed attempts stay out of the download.
+- **Exam prep** — Open `retry.html`. Give a first answer, choose “Try again before checking” and explain it without a time limit. Mark a question “Correct on retry” or “Needs work”. Choose “Try new questions” for different examples on just those steps. You can save them for another day. Typed answers stay out of the download.
 - **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
 - **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Choose “Copy as text” to keep the missed cutoff and the proposed change with the remaining plan.
 
@@ -102,7 +102,7 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 ### How does it compare with regular chat?
 
-Ordinary chat can often get the same answer. In a [blind model comparison](tests/README.md), each assistant met all 45 requirements on 15 on-demand tasks. With the technique lines removed, the reader preferred v25 to ordinary chat on three tasks and tied twelve. In another set a reviewer preferred v24 on six tasks, tied eight and preferred ordinary chat on one. Both missed our target of ten wins. These small trials cannot predict your time savings.
+Ordinary chat can often get the same answer. In a [blind comparison](tests/README.md), a model reader preferred v27 once on 15 tasks, tied it 13 times and preferred ordinary chat once. The win came from a working log that recalculated playing time across matches. V27 used 24% fewer words in total. Neither that difference nor the small trial establishes time saved. Results for other versions and tasks vary.
 
 Try it when the **next step is hard to carry out**. Can you actually rehearse the weak part, recover from a late handoff or reuse the work when the numbers change? Try the examples above with a new input.
 

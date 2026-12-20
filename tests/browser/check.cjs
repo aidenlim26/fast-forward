@@ -226,6 +226,37 @@ async function check(browser, folder) {
   for (const text of ["First answer", "A second response", "Another attempt", "Already known"]) {
     assert.ok(!targeted.text.includes(text));
   }
+  const fresh = await save("Save new questions");
+  assert.deepEqual(fresh.data.cards, targeted.data.cards.map(card => card.fresh));
+  for (const text of ["First answer", "Another attempt", "A second response",
+    "Already known", "concert ended", "editor read", "match continued"]) {
+    assert.ok(!fresh.text.includes(text));
+  }
+  await byName("Try new questions").press("Enter");
+  assert.match(await page.locator(".prompt").innerText(), /researcher/);
+  assert.equal(await page.locator(".prompt:focus").count(), 1);
+  assert.equal(await page.locator(".attempt").inputValue(), "");
+  assert.equal(await page.locator(".answer").count(), 0);
+  await enter("second-set answer");
+  await tap("Reveal answer");
+  await tap("Correct first try");
+  assert.match(await page.locator(".prompt").innerText(), /coach/);
+  await tap("Reveal answer");
+  await tap("Correct first try");
+  assert.match(await page.locator("#work").innerText(), /Previous set · 1 of 3 correct first try/);
+  assert.match(await page.locator("#work").innerText(), /2 correct first try · 0 correct on retry/);
+  assert.equal(await byName("Try new questions").count(), 0);
+  await tap("Restart original set");
+  assert.match(await page.locator(".prompt").innerText(), /concert/);
+  await open(fresh.file);
+  assert.match(await page.locator(".prompt").innerText(), /researcher/);
+  assert.equal(await page.locator(".answer").count(), 0);
+  await tap("Reveal answer");
+  await tap("Needs work");
+  await tap("Reveal answer");
+  await tap("Correct first try");
+  assert.equal(await byName("Try new questions").count(), 0);
+  assert.doesNotMatch(await page.locator("#work").innerText(), /Previous set/);
   await open(targeted.file);
   assert.match(await page.locator(".prompt").innerText(), /editor/);
   await revisit();
@@ -234,6 +265,8 @@ async function check(browser, folder) {
   await tap("Reveal answer");
   await tap("Correct first try");
   assert.equal(await byName("Save for later").count(), 0);
+  assert.equal(await byName("Try new questions").count(), 1);
+  assert.match(await page.locator(".fresh").innerText(), /2 new questions/);
   await tap("Practise again");
   assert.equal(await byName("Try again before checking").count(), 1);
   await start("coverage");

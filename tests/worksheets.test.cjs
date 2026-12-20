@@ -428,3 +428,22 @@ test("a new batch can add, remove, duplicate and reorder entries", () => {
   }
   assert.equal(n,1215);
 });
+
+const { freshCheck } = source("practice");
+test("new items address misses before recoveries and omit stable work", () => {
+  const {cards} = fixture("retry");
+  for (let n=0;n<27;n++) {
+    const missed=[], recovered=[];
+    for (let i=0;i<cards.length;i++) {
+      const rating=Math.floor(n/(3**i))%3;
+      if (rating===1) missed.push(cards[i]);
+      if (rating===2) recovered.push(cards[i]);
+    }
+    const copy=freshCheck(cards,missed,recovered);
+    const wanted=[...missed,...recovered];
+    const chosen=wanted.length?wanted:cards;
+    assert.deepEqual([...copy],chosen.map(item=>item.fresh));
+    assert.equal(freshCheck(copy,[],[]).length,0);
+  }
+  assert.equal(freshCheck(fixture("practice").cards,[],[]).length,0);
+});

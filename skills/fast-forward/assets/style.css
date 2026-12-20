@@ -87,6 +87,11 @@ summary { color:var(--blue);padding:.45rem 0 }
 .answer { padding:1rem 1.1rem;background:#e0f4ee;color:#005441;border-left:4px solid var(--teal) }
 .answer p,details p { white-space:pre-wrap;margin:.3rem 0 0 }
 .actions { justify-content:flex-start }
+.fresh { margin:1rem 0; padding:1rem 1.1rem; border-left:4px solid var(--teal); background:#e6f4ee }
+.fresh p { margin:.3rem 0 .75rem }
+.fresh .actions { justify-content:flex-start; margin:.6rem 0 }
+.fresh small { display:block }
+.fresh [role=status]:empty { display:none }
 .save { margin-top:1.5rem; border-top:1px solid var(--line); padding-top:1.2rem; display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem }
 .save small { flex:1 1 16rem }
 .save [role=status]:empty { display:none }

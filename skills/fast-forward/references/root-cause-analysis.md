@@ -14,6 +14,8 @@ The result is surprising and plausible explanations call for different fixes. Us
 
 For multiple dependent observations, leave the next check for each result in the order someone will need it. Include a known-good comparison or a control where an apparent pass can be misleading. Give the exact regression or transfer check that would retire the issue.
 
+When the cause is established, repair it and use one representative run covering all required checks where possible. For stateful work, try consecutive changes without resetting. Verify what should persist and what should clear. Add isolated probes only where the result would change the repair.
+
 ## When to stop
 
 Stop once the next action is justified. Skip speculative lists, demands to collect everything and diagnoses that leave the same action either way. If the user wants one hint or question, withhold the answer and the cue that would give it away.

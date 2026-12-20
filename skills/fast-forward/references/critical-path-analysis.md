@@ -21,6 +21,8 @@ Give a plan that can survive a slip. Identify where one more minute would force 
 
 If the target is a number, expose the gap the proposed route would leave. Separate measured performance from forecasts. Work back from the condition that would make the goal achievable. Show the decisive arithmetic in the reply even if a tool did it. A schedule built on assumed time must be labelled conditional. Prefer a usable first action and a short version for less time over a fully packed speculative plan.
 
+When an input can change, carry the governing number forward. Show the short calculation that converts a new start, duration or count into a decision. Leave enough information to recompute the margin if one term changes. Keep the boundary case clear.
+
 ## When to stop
 
 Give the move that protects the result, its time limit if useful, and just enough arithmetic to check it. Avoid claiming the optimal schedule unless verified. If a duration is missing, give the threshold that decides feasibility.

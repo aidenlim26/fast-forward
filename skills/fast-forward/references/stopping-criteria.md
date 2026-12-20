@@ -13,6 +13,8 @@ A result already exists and the user is unsure whether another pass is worthwhil
 
 Apply the stop rule to the supplied work before recommending another pass. For a quality check, identify one plausible failure that the current evidence would miss. If possible, try it and report whether it actually fails. When it passes and nothing else is required, stop.
 
+Before handing back a shorter draft, check who did what, the sample and denominator, dates, exceptions and degree of certainty. Preserve whether the result was observed, reported or proposed. Do not turn a subset into a claim about everyone.
+
 ## When to stop
 
 An unresolved material risk or missing sign-off stays open. Do not append a checklist to a finished reply or recommend a review solely out of habit.

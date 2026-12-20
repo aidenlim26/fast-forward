@@ -1,6 +1,13 @@
+// Use a different example for each weak step. Self-ratings never become scores.
+function freshCheck(cards, missed, recovered) {
+  if (!cards.every(card => card.fresh)) return [];
+  const review = [...missed, ...recovered];
+  return (review.length ? review : cards).map(card => card.fresh);
+}
+
 function showDeck() {
   const diagnose = model.retryBeforeReveal === true;
-  let queue, missed, recovered, index, round;
+  let queue, missed, recovered, index, round, beforeCheck;
   workspace.className = "deck";
   document.body.className = "deck";
 
@@ -89,10 +96,34 @@ function showDeck() {
   function begin() {
     queue = model.cards;
     round = 1;
+    beforeCheck = null;
     missed = [];
     recovered = [];
     index = 0;
     render();
+  }
+
+  function offerCheck(cards, correct, targeted) {
+    const block = el(workspace, "section", "", "fresh");
+    const number = cards.length + (cards.length === 1 ? " new question" : " new questions");
+    el(block, "h3", number);
+    el(block, "p", targeted
+      ? "Try a different example for each step you missed or recovered. Use your normal pace."
+      : "Check the same skills on different examples. You can save them for another day.");
+    const row = el(block, "div", "", "actions");
+    button(row, "Try new questions", () => {
+      beforeCheck = "Previous set · " + correct + " of " + queue.length + " correct first try";
+      queue = cards;
+      missed = [];
+      recovered = [];
+      round++;
+      index = 0;
+      render(true);
+    });
+    saveButton(row, "Save new questions", "new-questions.html", () => ({
+      kind: "practice", title: model.title, retryBeforeReveal: true, cards
+    }));
+    el(block, "small", "The new file includes solutions. It leaves out original questions, typed answers and ratings.");
   }
 
   function results() {
@@ -102,7 +133,8 @@ function showDeck() {
     const title = el(report, "h2");
     title.tabIndex = -1;
     if (diagnose) {
-      title.textContent = "Your self-check";
+      title.textContent = beforeCheck ? "New questions · your self-check" : "Your self-check";
+      if (beforeCheck) el(report, "p", beforeCheck, "note");
       el(report, "p", correct + " correct first try · " + recovered.length +
         " correct on retry · " + missed.length + " to review");
       if (!review.length) el(report, "p", "Try a fresh example another day before skipping this topic.");
@@ -123,11 +155,14 @@ function showDeck() {
       const list = el(workspace, "ol");
       cards.forEach(card => el(list, "li", card.question));
     }
+    const fresh = freshCheck(queue, missed, recovered);
+    if (fresh.length) offerCheck(fresh, correct, review.length > 0);
     showList(missed, "Review the reasoning");
     showList(recovered, "Recheck at your usual pace");
     const actions = el(workspace, "div", "", "actions");
     if (review.length) {
       button(actions, diagnose ? "Practise these again" : "Retry missed questions", () => {
+        beforeCheck = null;
         queue = review;
         missed = [];
         recovered = [];
@@ -136,7 +171,10 @@ function showDeck() {
         render(true);
       });
     } else {
-      button(actions, "Practise again", () => { begin(); focusPrompt(workspace.querySelector(".prompt")); });
+      button(actions, beforeCheck ? "Restart original set" : "Practise again", () => {
+        begin();
+        focusPrompt(workspace.querySelector(".prompt"));
+      });
     }
     keepQuestions();
     title.focus();
@@ -148,7 +186,7 @@ function showDeck() {
     const current = queue[index];
     const pair = el(workspace, "div", "", "pair");
     el(pair, "strong", "Question " + (index + 1) + " of " + queue.length);
-    el(pair, "small", round === 1 ? "Try it from memory" : "Retry · round " + round);
+    el(pair, "small", beforeCheck ? "New set · check your reasoning" : round === 1 ? "Try it from memory" : "Retry · round " + round);
     const progress = el(workspace, "div", "", "progress");
     progress.setAttribute("aria-hidden","true");
     queue.forEach((_,i) => el(progress,"i","", i < index ? "seen" : i === index ? "here" : ""));

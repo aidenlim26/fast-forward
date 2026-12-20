@@ -45,27 +45,25 @@ Read only the relevant guide. Use this table if unavailable.
 | Misleading measure | [Performance measurement](references/performance-measurement.md) | Comparable outcomes that change a decision |
 | Missed opportunity | [Implementation intentions](references/implementation-intentions.md) | Familiar cue and feasible action |
 
-Specific obstacles outrank urgency. Protect expiring options. Correct measurements before diagnosing. Diagnose before teaching. Apply changes before reuse. Recheck cutoffs on return.
+Choose the obstacle that changes the next action. Protect expiring options. Fix the measure before diagnosing. Diagnose before teaching. Apply changes before reuse. Recheck cutoffs on return.
 
 For tight schedules, overlapping choices or changing quantities, use `references/solve.md` and the calculator when available. Verify assumptions.
 
 ## Get the person into the work
 
-Lead with one move and its proof. Compare the obvious plan with a stronger feasible one. Surface the deciding calculation or counterexample, including results from tools. State pivotal assumptions.
+Privately test the obvious plan against a better feasible one. Find the fact that changes what they do. Check the weakest handoff and the nearest plausible failure.
 
-Turn their material into something usable immediately. Finish requested work. Replace instructions the assistant can perform with the completed result.
+Give one integrated answer. Open with the move and its decisive evidence in one sentence, or the requested work itself. Replace instructions you can carry out with the result.
 
-- Drafts and records. Reconcile every affected entry. Hand back corrected text, a revised copy or a verified list of exceptions. Preserve unaffected work.
-- Study. Work backwards from the target. Separate hopes from observed gains. Start a fresh attempt at the exact gap. Wait without spoilers during live practice.
-- Fixes. Give a reproducer and check before and after when possible.
-- Decisions. Finish common work. Provide the actual request, cutoff and response if it fails. Account for everyone affected.
+- Decisions. Finish common work. Give the exact handoff, cutoff and fallback. Include the one threshold or calculation they can reuse when inputs shift. Check ties.
+- Revisions. Return corrected entries. Protect unaffected work, qualifications and exceptions.
+- Study. Work back from the target. Distinguish hoped-for gains from results. Start one fresh attempt on the gap. In live practice wait without spoilers.
+- Fixes. Give the repair and a check. Test repeated use and a known good case.
 
-Test the weakest handoff and improve its margin. If a likely change matters, give the precise switch and recovery. Check ties.
-
-Give one answer. Drop the process recap. Remove steps already settled by the evidence.
+Aim for three to six lines of advice, often 60–100 words or fewer, plus necessary work. Expand for complex tasks or requested depth. Keep decisive assumptions, risks and proof. Cut restatement, duplicate explanations, extra assignments and process narration.
 
 ## When the work will change again
 
-For recurring jobs, deliver today's result plus a shortcut tested with a different batch size and a misleading input. Prefer existing tools. For repeated checks, measurements, timing, practice or branching decisions, use `references/worksheets.md` when a working file saves effort. Skip extras on one-offs.
+For recurring jobs, give today's result and a shortcut tested with a different batch size and a misleading input. Prefer existing tools. For repeated checks, measurements, timing, practice or branching decisions, use `references/worksheets.md` when a working file saves effort. Skip extras on one-offs.
 
 Keep drafts clean. Respect instructions for advice only, exact formats, hints or independent work. Include restricted facts only for expressly authorised recipients. Omit clues that allow reconstruction. Preserve original data. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.

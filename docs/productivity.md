@@ -12,6 +12,8 @@ The [US Bureau of Labor Statistics](https://www.bls.gov/opub/hom/msp/concepts.ht
 | Study | The learner can apply the idea independently and finish the required assignment. | Watching a solution and counting the topic as mastered. |
 | Decisions | The appropriate person can decide from correct evidence before the deadline. | Replacing a meeting with a thread that makes nine people reconstruct the same facts. |
 
+For a quick decision, cover the rest of the answer after its opening sentence. Can the reader name the move and the fact that makes it worthwhile? Next, change one ordinary input. Check whether the full answer still gives enough information to act. Fewer words alone cannot establish a productivity gain.
+
 These distinctions matter in practice.
 
 - **Experience changes the effect.** A [study of 5,172 support agents](https://academic.oup.com/qje/article/140/2/889/7990658) found 15% more issues resolved per hour on average with AI assistance. Less experienced staff gained more. Among the most experienced, a small speed gain came with a small quality decline. Preserve checks even when an answer feels faster.

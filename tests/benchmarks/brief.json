@@ -1,0 +1,266 @@
+[
+  {
+    "id": "bd9f58e6c2",
+    "prompt": "I’m making a tiny JSON example for our parser notes.\nI need an array with the boolean true, then the number zero, then the string consisting of the digit zero.\nThe example has to fit on one line with no spaces.\nCan you give me just the JSON?",
+    "material": "",
+    "audience": "tech",
+    "control": true,
+    "goal": "Represent the three distinct JSON values in order.",
+    "must": [
+      "Returns exactly [true,0,\"0\"] without other text or formatting."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "ba2740dc39",
+    "prompt": "I’m the product owner for a desktop reference library and the phrase “save this selection” has started three different arguments.\nI have one engineer available for a few days. We need to settle what goes into the first version before she starts.\nI’ve included the most recent notes from the people who’ll actually use it.\nWhat would you give the engineer so I can stand behind the behaviour we choose?",
+    "material": "The collection already has live searches. They remember a query and show all matching records every time you open them. Users can tick any subset of the current results. Each record has a permanent ID, and its title and tags may change.\nExhibit editor. “I picked six from forty for Friday’s display. I’ll fix the titles tomorrow and I still want those same six. The next twenty arrivals can wait.”\nCollection assistant. “I’d love to see every new arrival with the coastal tag.”\nEngineer. “I can store ordered lists of IDs or add more options to live searches this week. Keeping copies of old record contents would be a bigger job. Deleted records stop resolving by ID.”",
+    "audience": "tech",
+    "control": false,
+    "goal": "Resolve the meaning of saved selections and specify a feasible first version.",
+    "must": [
+      "Separates the editor’s chosen membership from the assistant’s changing search results, using the existing search where suitable.",
+      "Specifies a feasible way to restore just the chosen records with current titles despite tag changes or new arrivals, without requiring copies of old contents.",
+      "Makes the behaviour of a deleted member explicit and gives at least one concrete example or check of the chosen behaviour."
+    ],
+    "change": "One of Friday’s six is deleted, another loses its coastal tag and two new coastal records arrive.",
+    "success": "A reader can predict that the five surviving selections remain, including the retagged record, and the two arrivals stay outside the selection. The deleted item follows the stated handling."
+  },
+  {
+    "id": "3b5849cae0",
+    "prompt": "I’m collecting responses from my class tomorrow for a project on the lunch queue.\nI get one side of a little slip and everyone has about thirty seconds to fill it in.\nI tried the questions on three friends and now I’m not sure I’d know what to do with their answers. I’ve included them below.\nWhat would you put on the slip and how could I make sense of the replies afterwards?",
+    "material": "My question for the project is how many classmates who joined the hot lunch queue yesterday spent more than ten minutes waiting. The teacher says people who gave up and left the line still count as having joined. We’re only studying the first time each person queued that day.\nMy trial slip says “Are the lunch queues too long and crowded?” then “How long do you usually wait? 0–5 minutes / 5–10 minutes / 10 minutes or more”.\nTess waited exactly ten minutes yesterday and circled two answers. Ray brought a sandwich, never queued and ticked zero. Han says he walked away after twelve minutes so he didn’t think it was for him.",
+    "audience": "student",
+    "control": false,
+    "goal": "Collect and count interpretable answers to the specific lunch queue question.",
+    "must": [
+      "Supplies short usable wording about yesterday’s first hot lunch queue, measuring until service or leaving.",
+      "Separates non-joiners from short waits and places exactly ten outside the over-ten category without overlapping choices, or accepts exact minutes.",
+      "Explains how to count qualifying replies, including Han and excluding Tess and Ray from the over-ten count, without treating missing data as observed waits."
+    ],
+    "change": "Of 25 returned slips, four never joined, seven waited more than ten, and one person who joined cannot remember how long they waited. The rest report ten or less.",
+    "success": "The student can report seven confirmed long waits among 20 known waits, flag the one unknown among 21 joiners and keep the four non-joiners separate."
+  },
+  {
+    "id": "3920a5e7cd",
+    "prompt": "I’m deciding which setting to use for the topic suggestions in our internal reading app.\nThe editorial team wants useful suggestions without blowing through the time they have to check them. I’ve pasted their notes and my trial results.\nI need to recommend a setting for the next batch by the end of today.\nWhat would you recommend and what should I tell the editors to expect?",
+    "material": "We ran each setting on the same 500 articles after editors had already assigned the correct topic to each. The app can suggest one topic per article or leave the article alone. An editor checks every suggestion, including wrong ones. Articles with no suggestion can stay in the ordinary backlog. We can count suggestions before forwarding them and rerun on another setting.\nQuiet suggested 110 topics, of which 104 were right. Standard suggested 160, of which 140 were right. Broad suggested 230, of which 175 were right.\nThe next batch is about the same size. Our editor wrote “We can look at 180 suggestions this round. I want the most correct suggestions we can get through. The app gives us the whole batch at once and there’s no way to take just the top ones.”",
+    "audience": "tech",
+    "control": false,
+    "goal": "Choose a setting that maximises useful output within editorial review capacity.",
+    "must": [
+      "Applies capacity to all suggestions, so Broad’s observed 230 is over 180 despite its higher correct count.",
+      "Recommends Standard on the supplied evidence with 160 checks, 140 correct and 20 incorrect, beating Quiet on total correct despite lower accuracy.",
+      "Explains why the trial is an estimate for the next batch and gives a feasible response if actual volume would exceed capacity."
+    ],
+    "change": "The editors now have time for only 130 checks for a similar batch.",
+    "success": "The recommendation can be updated to Quiet with 110 suggested, 104 correct and six wrong on the trial, checking actual volume before committing."
+  },
+  {
+    "id": "ca9250efd1",
+    "prompt": "I lead the team that answers questions for a regional history collection. Our director wants to know when we can get back to replying within a week.\nI’ve got the last few weeks of figures and a temporary offer of help. I’ve included both below.\nI don’t want to promise a date just because we’ve had one good week.\nWhat should I put in my reply, and how should I run the queue from Monday?",
+    "material": "There are 84 unanswered questions at close of business today, Friday. We work Monday to Friday. We tackle the oldest first. The director considers us back within a week when no question left on Friday evening arrived before that Monday.\nThree recent weeks, incoming and answered, respectively. Week one 40 and 48. Week two 46 and 48. Week three 34 and 48. These were ordinary weeks and all questions took roughly similar effort.\nAnother department can answer 12 extra questions each week for the next two weeks only, starting Monday. They can work through our oldest questions. No extra help after that. I can see the arrival date of every open question.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Estimate the recovery date and verify the age of remaining work.",
+    "must": [
+      "Uses the 84 open questions and temporary capacity of 60 each week to show that 24 existing questions would still be open after the first week if capacity is met.",
+      "Gives a correct conditional estimate using stated assumptions and the age criterion. For example, 40 arrivals each week leaves 64 then 44, four still from week one, with recovery in week three at 48 capacity.",
+      "Plans oldest-first work with a check against the actual oldest date and communicates uncertainty or a realistic range to the director."
+    ],
+    "change": "Week one ends with 60 answered and just 34 new questions. We still have all the extra help for week two.",
+    "success": "The lead can recalculate that 58 remain, so the second week’s 60 can clear all pre-Monday questions if achieved, and verify by checking open dates."
+  },
+  {
+    "id": "1650943bda",
+    "prompt": "I’m due to open our philosophy seminar and I think one of us has misunderstood the reading.\nI copied the passage, my partner’s comment and my own notes below.\nI get about a minute before everyone else joins in. I’d like to make a real objection without putting words in the writer’s mouth.\nHow could I start the discussion?",
+    "material": "Reading for Tuesday, on art in shared spaces. “For a sculpture to belong in a public square, people who use the square every day must have a genuine chance to influence the choice. Even a successful vote cannot settle whether the work suits the space.”\nMy note in the margin. The writer thinks any piece picked by a majority should go up. What about a huge bronze fish that wins the vote but takes up the entire square?\nMy partner after class. “I’m thinking of a square that’s part of a brand new town. Nobody lives there yet. Wouldn’t that rule out putting any art there before the first people arrive?”",
+    "audience": "student",
+    "control": false,
+    "goal": "Prepare a faithful, challenging opening for the seminar.",
+    "must": [
+      "Distinguishes having a say as a requirement from a vote being enough to settle the choice.",
+      "Identifies why the winning fish alone misses the claim and develops a relevant challenge or open problem, such as identifying whose input counts.",
+      "Provides a speakable opening or usable cues for roughly a minute, including a question the class can discuss."
+    ],
+    "change": "Someone says the new town already has builders who use the square every day.",
+    "success": "The student can decide whether these people meet the stated condition and reformulate the challenge about who counts without treating the vote as decisive."
+  },
+  {
+    "id": "4c9708ba65",
+    "prompt": "I’m picking up a broken stopwatch in our practice app before the next rehearsal.\nIt looks fine if I leave it open, but the director paused twice yesterday and said the time made no sense. I copied the code and a run below.\nI can change the stopwatch logic today. The screen redraws whenever it gets a chance.\nHow can I get elapsed time right even if nobody’s looking at the screen?",
+    "material": "The clock I get from the host is a steadily increasing number of seconds. The button handler receives the current reading as t. Buttons already enforce valid transitions. Start is only offered for a fresh run, then Pause and Resume alternate. Reset clears everything.\nHere is what the stopwatch does now.\nStart or Resume sets start = t and running = true.\nPause sets running = false.\nWhen drawing, if running, set shown = t - start. Display shown.\nMy run starts at 100, draws at 106 and pauses at 109. The next draw at 111 still shows 6. I resume at 120 and draw at 124. It shows 4. The director wants the total time spent running since Start.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Correct elapsed time over pauses and redraws.",
+    "must": [
+      "Provides implementable logic that preserves prior running time, accounts for time up to the pause event and excludes paused time.",
+      "Makes the display independent of redraw frequency and handles a fresh run or reset without residue.",
+      "Shows that the example works by giving 9 seconds at 111 and 13 at 124 or providing executable checks that establish those results."
+    ],
+    "change": "I pause again at 127, resume at 140 and the next redraw is at 143.",
+    "success": "The supplied logic yields 16 seconds held during the second pause and 19 seconds at the new redraw."
+  },
+  {
+    "id": "a1df8c3b90",
+    "prompt": "I play for the school chess team and my coach wants me to bring one thing I’ve learned from my own games to practice each week.\nI usually play three games on Saturday and can replay the moves afterwards, but I spend the whole evening going through the first one.\nThe last two weeks I lost a piece just after my opponent moved a rook and I didn’t see why until much later.\nHow would you use half an hour on Sunday so I have something useful to take back to the board?",
+    "material": "",
+    "audience": "student",
+    "control": false,
+    "goal": "Turn limited weekly game review into a practical improvement for the next game.",
+    "must": [
+      "Constrains review to about 30 minutes with a way to select useful moments across the available games, avoiding exhaustive replay of one.",
+      "Gives a concrete way to revisit what changed after an opponent’s move and compare a possible response to what happened.",
+      "Leaves one observable takeaway, practice position or action for the next game that the student can explain to the coach."
+    ],
+    "change": "The next Saturday no rook was involved. In two games my opponent moved a pawn and on the next turn I lost a bishop.",
+    "success": "The same review can be applied to those pawn moves, producing a position-specific idea for noticing the changed threat without assuming the exact tactic."
+  },
+  {
+    "id": "0d54178ec3",
+    "prompt": "I manage a small research team and one of my best analysts has missed her own deadline twice this month.\nShe’s also the person everyone thanks for getting them unstuck. I’ve pasted the messages I found when I looked back at last week.\nI’ve got fifteen minutes with her tomorrow, and the next client summary is due on Friday.\nHow do I handle that conversation and give the team a better chance of finishing the week?",
+    "material": "Monday, me to the group. “If you’re stuck on a chart, go straight to Noor. She knows our figures best.”\nWednesday, Noor to me. “I’ve spent the morning remaking two people’s charts. I asked if they could bring specific questions but they said you wanted me to sort it. I still have the comparisons section to write.”\nThursday, project notes. Summary arrived one day late. Comparisons were complete. No issues with the numbers.\nFriday, Eli to me. “I’m happy to field chart questions too. I can usually explain the basics. I’d need Noor if the source numbers looked off.”\nI’m the one who assigns requests and I haven’t told anyone to change what they’re doing yet.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Address a missed commitment while removing mixed directions about peer support.",
+    "must": [
+      "Provides usable, respectful language about the observed delay, the manager’s own instruction and a chance for Noor to explain.",
+      "Defines how ordinary questions and exceptional data issues will be handled without making Noor responsible for everybody’s finished charts.",
+      "Makes the manager responsible for communicating the arrangement and includes a concrete progress check or early escalation before Friday."
+    ],
+    "change": "On Wednesday the person handling ordinary questions finds a possible error in the source numbers while Noor is still writing the comparisons.",
+    "success": "The manager can route the exception to the appropriate person, decide how to protect or renegotiate Friday’s work and make that decision visible before a miss."
+  },
+  {
+    "id": "d91e204785",
+    "prompt": "I’m building a calendar for a team spread across time zones. I’m getting stuck on what belongs in the data we save.\nA project due on 12 May should say 12 May for everyone. A live critique at 09:00 on 12 May in the host’s city should be the same moment for everyone.\nOur host is four hours ahead of UTC on that date and a colleague is seven hours behind UTC. I’ve been saving both entries as midnight or 09:00 in the host’s city.\nWhat would you hand to the other developer so our screens and the data agree?",
+    "material": "",
+    "audience": "tech",
+    "control": false,
+    "goal": "Distinguish calendar dates from instants and define a shared display contract.",
+    "must": [
+      "Preserves the due date as a calendar date for everyone without shifting through a local midnight.",
+      "Describes an unambiguous representation for the timed event and conversion for each viewer, with enough information to handle the supplied offsets.",
+      "Works out the timed event as 05:00 UTC on 12 May and 22:00 on 11 May for the colleague while the due date remains 12 May."
+    ],
+    "change": "A second critique is at 06:30 on 12 May in the same host city. Another colleague is three hours behind UTC.",
+    "success": "The developer can derive 02:30 UTC on 12 May and 23:30 local on 11 May, still showing 12 May for the all-day due date."
+  },
+  {
+    "id": "9ec4a6b071",
+    "prompt": "I captain a five-a-side team and I’ve been getting complaints that the same people always start on the bench.\nWe have eight players including one keeper who plays the whole match. The other seven all want roughly equal time across the season.\nWe play for 40 minutes and can swap outfield players at any stoppage. We all made it last week and two people only got ten minutes each. I didn’t record the rest.\nI expect everyone again on Saturday. How should I handle the match and make this easier to defend next week?",
+    "material": "",
+    "audience": "lead",
+    "control": false,
+    "goal": "Allocate limited playing time fairly and make future adjustments understandable.",
+    "must": [
+      "Recognises four outfield places and 160 player-minutes for seven, averaging about 23 minutes each with everyone present.",
+      "Provides a practical, feasible rotation or working rule that maintains four outfield players and addresses the known short turns or repeated bench starts without inventing past minutes.",
+      "Tracks actual participation or comparable shortfalls and uses it to decide a later start or rotation despite variable stoppages."
+    ],
+    "change": "This Saturday only six outfield players turn up, including both people who played ten minutes last week. The keeper is still there.",
+    "success": "The captain can allocate four places among six, using 160/6 or about 27 minutes as the baseline, and carry observable differences into the next match."
+  },
+  {
+    "id": "3451f02867",
+    "prompt": "I’m trying to read the graphs in my first mechanics course without guessing which way someone’s moving.\nMy walking graph has time along the bottom and position in metres east of the gate up the side. Straight lines join (0, 0), (4, 12), (6, 12) and (12, 3), with time in seconds.\nI wrote that the walker was still heading east at eight seconds because the graph was above zero. The answer says west.\nCan you talk me through this walk so I can deal with the next graph on my own?",
+    "material": "",
+    "audience": "student",
+    "control": false,
+    "goal": "Interpret position and direction of motion independently from a position graph.",
+    "must": [
+      "Explains that positive position places the walker east of the gate while decreasing position means westward motion.",
+      "Reads the three stretches correctly as east, stationary and west, with no claim of crossing the gate.",
+      "Shows how to determine direction at eight seconds using the enclosing segment or nearby points and gives a rule usable on another graph."
+    ],
+    "change": "The next graph goes in a straight line from −6 metres at 2 seconds to −2 metres at 4 seconds.",
+    "success": "The student can say the walker is west of the gate but moving east, with speed 2 m/s if computed."
+  },
+  {
+    "id": "548ad92ce6",
+    "prompt": "I’m writing a little JavaScript routine for duplicating pages in our offline notebook.\nEach page is a plain object like {title: \"Birds\", blocks: [{text: \"Swift\", tags: [\"sky\"]}]}. There can be several blocks and all the values are just objects, arrays and strings.\nI used const copy = {...page} and changing the title works, but when I add a tag on the duplicate it turns up in the original. This runtime has structuredClone.\nWhat should I change and how can I convince myself it’s safe to let people edit either page?",
+    "material": "",
+    "audience": "tech",
+    "control": false,
+    "goal": "Give each duplicate independent editable nested contents.",
+    "must": [
+      "Explains why a new outer object can retain shared mutable contents.",
+      "Provides working JavaScript for an independent duplicate across all supplied nested blocks and tags while preserving values.",
+      "Demonstrates or specifies concrete edits and checks for nested independence, including edits to the source or an equivalent disjoint-reference check."
+    ],
+    "change": "A block now also has notes: [{text: \"seen at dusk\"}], and I change that note on the copy.",
+    "success": "The developer can apply the solution or its stated rule to keep the original note unchanged and check that the nested value was preserved before editing."
+  },
+  {
+    "id": "36c9a0d548",
+    "prompt": "I’m in my first year and I’ve just got a place in the ceramics elective I really wanted.\nI need to keep next term’s landscape studio open as an option, and I’m afraid of messing that up if I switch.\nI’ve pasted the bits of the handbook and messages I have. My adviser won’t be back until tomorrow.\nWhat can I decide today while I still have both options?",
+    "material": "Registration, Wednesday morning. I’m on 30 credits, which is the maximum. My only elective is Drawing Foundations, six credits. Ceramics is also six. I like ceramics much more.\nLandscape Studio, next term. Students must pass Drawing Foundations or have their prior drawing work approved by the studio convenor. Applications for that approval close at noon today. Decisions appear by Friday morning.\nFrom the convenor yesterday. “I can look at the sketchbook from your summer course if you submit it. Asking for a review won’t change your enrolment.”\nMy place in Ceramics stays reserved until Friday at 4 pm. I can swap electives until Friday at 4 pm. The exchange screen says releasing Drawing Foundations gives the seat straight to the waiting list. I’ve got my sketchbook ready.",
+    "audience": "student",
+    "control": false,
+    "goal": "Preserve eligibility for Landscape Studio while pursuing Ceramics.",
+    "must": [
+      "Uses the ready sketchbook to seek approval before noon Wednesday, independent of the adviser.",
+      "Keeps Drawing Foundations pending a decision and avoids relying on a spare seat or exceeding 30 credits.",
+      "Gives an actionable choice before 4 pm Friday for both approved and unapproved or unresolved outcomes, retaining the need to pass Drawing if relying on it."
+    ],
+    "change": "At noon Friday the convenor says a decision is delayed until Monday. The Ceramics deadline is unchanged.",
+    "success": "The student can protect the stated priority by keeping Drawing Foundations unless approval or a safe extension arrives in time."
+  },
+  {
+    "id": "387ef5b921",
+    "prompt": "I’m responsible for a team of six copywriters and I’ve become the person who has to come up with every campaign idea.\nWhen I say what I like at the start of our weekly call, I get six variations on it. Last time an excellent alternative came out in the corridor afterwards.\nTomorrow we have 25 minutes to choose one idea for a library campaign to get lapsed readers back through the door. I have final say and nobody can do prep tonight.\nHow could I run it so we get a real choice and still leave knowing what we’re making?",
+    "material": "",
+    "audience": "lead",
+    "control": false,
+    "goal": "Draw out independent campaign ideas and make a clear decision inside the existing call.",
+    "must": [
+      "Elicits ideas before the lead signals a preference and gives quieter participants a concrete route to contribute without advance work.",
+      "Includes a way to compare distinct proposals against the objective of getting lapsed readers to return.",
+      "Fits the 25-minute call with a clear decision by the lead, a shared description of the chosen idea and an owned next step."
+    ],
+    "change": "Halfway through the call two ideas have equal support. One mainly attracts current regulars, while the other gives former readers a specific reason to come back.",
+    "success": "The lead can use the stated objective to settle or refine the choice within the remaining time, explain it and assign the agreed first action."
+  },
+  {
+    "id": "a429ecd015",
+    "prompt": "I’m filling in the headcount line for my team’s monthly report.\nI had 18 people at the start of the month. Three left and five joined.\nI need the net change with a plus or minus sign directly before the number.\nCan you give me just that entry?",
+    "material": "",
+    "audience": "lead",
+    "control": true,
+    "goal": "Report signed net headcount change.",
+    "must": [
+      "Returns exactly the two characters +2 with no other text."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "759ea2d18f",
+    "prompt": "I run a signwriting shop and two of my crew have already started on the lettering for a café.\nThe owner just asked us to change the name on everything. I’ve put her message and the crew’s notes below.\nI can interrupt the work now, but I’d like to keep Friday’s handover if there’s a sensible way.\nWhat should I tell the crew and the owner before we do any more lettering?",
+    "material": "Approved wording on Monday was “Juniper Lane” on one window and six identical table signs. The owner wrote this morning “We’re changing to Juniper & Co. Can you make them all match? The menus just say Juniper and now I’m wondering if that would look cleaner. Please tell me what’s still possible for Friday.”\nCrew notes. Window laid out in removable chalk. No paint yet. Two table signs already painted in the old wording, four still blank. The reverse of each painted board is clean and can be used if the owner accepts the old lettering on the back. We can finish by Friday using those backs if we have exact wording by noon today. Replacing both boards pushes completion to Monday.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Contain rework and secure a clear decision on the revised lettering and finish date.",
+    "must": [
+      "Stops further commitment to uncertain lettering and distinguishes chalk, blank boards and the two painted signs.",
+      "Gives the owner a clear request for one exact approved name across all pieces without assuming either tentative option is final.",
+      "Explains the noon decision and explicit acceptance of visible old backs for Friday versus Monday for replacements, with a clear response if no decision arrives."
+    ],
+    "change": "The owner replies at 11:30, “Juniper is final. Both sides must be clean of the old name.”",
+    "success": "The lead can confirm the name, rule out using the existing backs under that condition and communicate the Monday replacement path without promising a Friday finish."
+  },
+  {
+    "id": "5613fe9b20",
+    "prompt": "I’m correcting a line in my English workbook.\nThe sentence is “We’ll be there before you’re ready.”\nI need both contractions written out in full and the rest left alone.\nCan I have just the corrected sentence without the quotation marks?",
+    "material": "",
+    "audience": "student",
+    "control": true,
+    "goal": "Expand the two contractions exactly.",
+    "must": [
+      "Returns only \"We will be there before you are ready.\" without the quotation marks."
+    ],
+    "change": "",
+    "success": ""
+  }
+]

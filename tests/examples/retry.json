@@ -5,15 +5,27 @@
   "cards": [
     {
       "question": "Choose the punctuation for the gap and explain why.\n\nThe concert ended early ___ the last train had already left.\n\nA. comma\nB. semicolon\nC. no punctuation",
-      "answer": "B. Both parts are complete sentences. A semicolon can join them. A comma by itself would leave a comma splice."
+      "answer": "B. Both parts are complete sentences. A semicolon can join them. A comma by itself would leave a comma splice.",
+      "fresh": {
+        "question": "Which punctuation best fits the gap? Explain why.\n\nThe last coach had already left ___ we called a taxi.\n\nA. full stop followed by a capital W\nB. comma alone\nC. no punctuation",
+        "answer": "A. Each side has a subject and a complete predicate. A full stop and a capital W separate the two sentences. A comma alone would create a comma splice."
+      }
     },
     {
       "question": "Would you put a comma in the gap? Explain your choice.\n\nThe editor read the final paragraph ___ and deleted the last line.",
-      "answer": "Leave the gap empty. The editor performs both actions. The words after “and” have no separate subject."
+      "answer": "Leave the gap empty. The editor performs both actions. The words after “and” have no separate subject.",
+      "fresh": {
+        "question": "Is a comma needed before “and”? Give your reason.\n\nThe researcher interviewed the pilots ___ and the assistant transcribed each recording.",
+        "answer": "Yes. The researcher and the assistant are different subjects, and each part can stand as a complete sentence. Use a comma before “and” to join them."
+      }
     },
     {
       "question": "Which version works as a complete sentence? Explain why the other one fails.\n\nA. Because the shop closed early, we bought bread elsewhere.\nB. Because the shop closed early. We bought bread elsewhere.",
-      "answer": "A. The clause starting with “Because” depends on the main clause. In B, the full stop leaves it on its own as a fragment."
+      "answer": "A. The clause starting with “Because” depends on the main clause. In B, the full stop leaves it on its own as a fragment.",
+      "fresh": {
+        "question": "Which sentence is complete and correctly punctuated?\n\nA. Although it was raining. The match continued.\nB. Although it was raining, the match continued.",
+        "answer": "B. “Although it was raining” is a dependent clause. The comma attaches it to the main clause, which completes the thought."
+      }
     }
   ]
 }

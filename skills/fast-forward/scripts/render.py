@@ -169,12 +169,27 @@ def validate(data: Any) -> None:
         if not isinstance(retry, bool):
             raise ValueError("retryBeforeReveal must be a boolean")
         check_list(data["cards"], "cards", 1, 60)
+        seen: set[str] = set()
+        pairs = 0
         for card in data["cards"]:
-            record(card, "question answer", "hint")
+            record(card, "question answer", "hint fresh")
             if retry and "hint" in card:
                 raise ValueError("Omit hints when using an unaided retry")
-            for key, value in card.items():
-                text(value, key, 2500)
+            if "hint" in card:
+                text(card["hint"], "hint", 2500)
+            group = [card]
+            if "fresh" in card:
+                if not retry:
+                    raise ValueError("A fresh check needs retryBeforeReveal")
+                record(card["fresh"], "question answer")
+                group.append(card["fresh"])
+                pairs += 1
+            for item in group:
+                for key in ("question", "answer"):
+                    text(item[key], key, 2500)
+                seen.add(" ".join(item["question"].split()).casefold())
+        if pairs and (pairs != len(data["cards"]) or len(seen) != 2 * pairs):
+            raise ValueError("Give every card its own distinct fresh question")
     elif data["kind"] == "compare":
         record(data, "kind title uses options")
         integer(data["uses"], "uses", 1, 1000000)

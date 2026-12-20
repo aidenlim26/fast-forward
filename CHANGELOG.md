@@ -1,5 +1,11 @@
 # Changes
 
+## v27 · 20 December 2026
+
+- Put the decision and the fact that changes it first. Keep the cutoff or calculation that lets a reader respond when a number changes. Remove repeated explanations.
+- Keep the scope of claims intact when editing. Check consecutive changes and an unaffected case when verifying a repair.
+- Offer a new example of each missed or recovered step after independent practice. Start it now or save it for later. Keep the results separate.
+
 ## v26 · 20 December 2026
 
 - Start from the last verified work. Show the evidence that changes the decision and give back the corrected work or a usable next step.

@@ -122,6 +122,18 @@ Use the supplied syllabus, notes or examples. Turn each distinct difficulty into
 
 When it matters whether the learner recovers without feedback, add `"retryBeforeReveal": true` at the top level of the practice object. Omit all hints. Use an untimed second attempt before showing the solution. Keep attempts unaided. This file does not run a clock or grade anyone.
 
+For a follow-up check, put a `fresh` object with just `question` and `answer` inside every card in a retry set. Supply new content requiring the same step. Verify both keys and vary the correct positions. Check that the original explanations do not reveal the new answers.
+
+```json
+{"kind":"practice","title":"Change in price","retryBeforeReveal":true,
+ "cards":[{"question":"A price falls from 80 to 60. What percentage was lost?",
+           "answer":"20 divided by the original 80 gives 25%.",
+           "fresh":{"question":"A price falls from 150 to 120. What percentage was lost?",
+                    "answer":"30 divided by the original 150 gives 20%."}}]}
+```
+
+“Try new questions” checks missed steps first, then recoveries. It offers the entire new set if everything was correct first try. “Save new questions” includes the new questions and solutions only, under the same title. Keep the two results separate.
+
 “Try again before checking” hides the first answer until the learner chooses “Reveal answer”. They rate the item correct first try, correct on retry or still needing work. A recovered item needs a fresh check at the original pace before drawing a conclusion about timing. “Save for later” puts unresolved items first, followed by unfinished items and recoveries, leaving typed responses and ratings out of the saved file. A new copy starts a fresh round. If the user wants no solutions even in the file, stay in chat.
 
 For ordinary practice, “Save for later” keeps the missed and unfinished questions. “Save missed questions” keeps the misses at the end of a round. A copy includes the deck title, relevant hints and answers, omitting typed responses. An unmarked question is still unfinished. The person can also choose “Practise a different list” and paste up to 60 pairs from two spreadsheet columns or as `question | answer` lines. Use distinct paragraphs for passages, question and choices. Keep lettered options on separate lines.
