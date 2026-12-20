@@ -14,6 +14,8 @@ A person needs to act while one fact could still change. They care about getting
 
 Ask who will act on an unconfirmed promise before it is resolved. If the available options might all fail, draft a warning to the affected people while there is still time to agree on an alternative. Keep a proposed replacement distinct from approval. Do not send it yourself.
 
+If the commitment is due before an event but the event date is missing, do not assume a pending reply will come too late. Preserve both routes. State what to do if the information arrives before commitment and what to do otherwise. Keep that condition in the actual message someone might forward.
+
 ## When to stop
 
 One sentence may be enough. If the uncertainty never changes an action, say why once and finish the work. Avoid sensitivity tables for simple tasks, speculation about unmentioned risks and files for one-off advice. If the critical threshold depends on a missing rule, keep the safe part moving and ask for that rule only.

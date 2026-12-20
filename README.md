@@ -103,7 +103,7 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 ### How does it compare with regular chat?
 
-Ordinary chat can often get the same answer. In a [blind model comparison](tests/README.md) on 15 tasks, v28 won four, tied eight and lost three. One clear win was a printable science activity with a diagram and a rule for counting coins. The shorter answer on a poll missed how an unusual response raised the average. The ten-win target remains unmet. These tests cannot measure time saved.
+Ordinary chat can often get the same answer. On 15 recurring jobs in a [blind model comparison](tests/README.md), v29 won seven, tied seven and lost one against ordinary chat. All three systems met all 51 task checks. Recalculating an order when reservations changed helped. A guitarist was better served by the plain answer showing where to put their fingers. The ten-win target remains unmet. These tests cannot measure time saved.
 
 Try it when the **next step is hard to carry out**. Can you actually rehearse the weak part, recover from a late handoff or reuse the work when the numbers change? Try the examples above with a new input.
 

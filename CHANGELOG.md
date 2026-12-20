@@ -1,5 +1,11 @@
 # Changes
 
+## v29 · 20 December 2026
+
+- Pick up recurring work from the request itself. Give the result and one way to run a meaningful next batch in the person's existing format.
+- Carry uncertain dates, exact input versions and the cause of misleading numbers into the answer.
+- Keep the time budget and note instructions in the single Markdown download when the worksheet files are unavailable.
+
 ## v28 · 20 December 2026
 
 - Look for what somebody would still have to choose, prepare or verify after reading. Finish that part directly when possible. Give a specific way to proceed when important evidence is missing.

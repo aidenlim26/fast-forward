@@ -130,20 +130,20 @@ def single_file(content: dict[str, bytes]) -> bytes:
         )
         + body[body.index("## Get the person", first) :]
     )
-    section = "## When the work will change again"
-    if body.count(section) != 1 or body.count("`references/worksheets.md`") != 1:
-        raise ValueError("Missing worksheet routing or its portable fallback")
-    start = body.index(section)
-    end = body.index("Keep drafts clean.", start)
-    body = (
-        body[:start]
-        + section
-        + """
+    # Preserve the delivery rules in every format. Only the file route changes.
+    pointer = (
+        "For offline sessions, practice, comparisons, checks and decisions, "
+        "see `references/worksheets.md`."
+    )
+    if body.count(pointer) != 1:
+        raise ValueError("Missing worksheet route. Update the portable fallback.")
+    body = body.replace(
+        pointer,
+        """If your assistant can deliver files and one would save effort, create and check it. Prefer the reader's existing tools. Otherwise use a formula, ready table or copyable text.
 
-For repeated manual work with a stable rule, return the current result first and leave a formula or tool that accepts the next batch without another chat when worthwhile. For observations, provide a ready table or sheet that calculates the result. Separate blanks and real zeros. When each ID should appear once, report missing, unexpected and repeated IDs separately. For variable lists test a different length and an input where matching counts hide an error. Test a changed input. For an uncertain schedule give the latest safe handoff, available delay and fallback or a recalculating plan. For recurring costs give an editable formula with totals and the first strict win. For offline practice give questions and a separate answer key only when permitted. When speed and understanding are both in doubt, preserve the first answer and retry unaided before feedback. Pair each step with a new example for a separate check at the original pace. Review unresolved steps first, then recoveries. Keep both results separate. After a break, check confirmed progress, use time remaining and give a handoff that preserves any missed cutoff. Let the user keep revised estimates or just the questions still to practise. For decisions made away from chat, give the checks in order. Match each observable result to the next action, including what to do if it is unknown. Keep typed responses private. Do not assume persistent storage. If your assistant can deliver files and one would save a repeated effort, create and check it. Prefer the reader's existing tool. Skip extras on one-off requests.
+For observations, separate blanks and real zeros. For changing lists, report missing, unexpected and repeated IDs separately. Test a new length and a misleading case with matching counts. For uncertain timing give the last safe handoff, margin and fallback. On return, use confirmed progress and time remaining. Preserve any missed cutoff. For recurring costs give editable totals and the first strict win.
 
-"""
-        + body[end:]
+For offline practice include solutions separately only when permitted. If speed and understanding are both in doubt, retry without feedback first. Keep a new example for each missed or recovered step. Keep results separate. For decisions away from chat, match checks to the next action, including an unknown result. Let the person keep their changes. Protect typed answers and do not assume persistent storage.""",
     )
     sections.append("# Licence\n\n" + content["LICENSE"].decode("utf-8").strip())
     return ("\n\n".join([body, *sections]) + "\n").encode("utf-8")

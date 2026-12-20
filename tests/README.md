@@ -1,5 +1,29 @@
 # Evaluating Fast Forward
 
+## Recurring work · v29
+
+A separate author prepared [18 new requests](benchmarks/recurring.json) before seeing the candidate. Give each assistant the prompt and its supplied material only. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.
+
+| Comparison | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| v29 against ordinary chat | 7 | 7 | 1 |
+| v29 against v21 | 2 | 13 | 0 |
+| v21 against ordinary chat | 6 | 8 | 1 |
+
+| Answer | Checks | Controls | Later inputs usable | Median words without heading | All words including headings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary chat | 51/51 | 3/3 | 12/15 | 92 | 1,344 |
+| v21 | 51/51 | 3/3 | 13/15 | 100 | 1,596 |
+| v29 | 51/51 | 3/3 | 13/15 | 116 | 1,653 |
+
+Counts use whitespace-separated words in substantive messages, including code in the body and excluding attachment contents. These observations cannot establish human preferences or minutes saved.
+
+These jobs recur, but people asked for this instance. We set the same ten-win target, positive balance over v21, clean controls and no serious regression. The preference target against chat was missed. The extra help also cost 23% more words than ordinary chat, including headings. Across the first 25 words, the independent reader found an actionable result in all 15 answers per condition. With the technique heading counted, 10 v29 and 10 v21 answers also gave a reason in that space, against 14 for chat.
+
+All three gave the right shirt order. The skill replies also recalculated whole packs as sales and reservations changed. In the guitar case the ordinary assistant showed which string and fret to use for each bass note. Both skill replies left that step to the player. Both files explicitly handled fret two only. They could not adapt to fret three. The later-input check asks what the answer itself carries forward. On a geology exercise all three left part of the classification key in the original material. A student with that key could still solve it.
+
+We tried every generated file in Chrome, WebKit and Firefox with revised input, a mock clipboard, empty input and reset. Independently checked 10,179 stock combinations, 5,544 grading thresholds, 11,154 nested profiles and 1,008 chord shapes with a capo on the **second** fret for the v29 examples. These checks cover the examples produced in this run. Future assistants may generate different tools.
+
 ## When the form of help is open · v28
 
 A separate author prepared [18 new requests](benchmarks/confirm.json) before seeing the candidate. Give each assistant the prompt and its supplied material only. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.

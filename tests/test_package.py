@@ -99,6 +99,19 @@ class PackageTests(unittest.TestCase):
         for rule in chunks:
             self.assertEqual(portable.count(rule), 1, PORTABLE.name)
 
+    def test_session_and_reuse_rules_reach_all_downloads(self) -> None:
+        source = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        section = source.split("## When the work will change again", 1)[1]
+        rules = section.split("For offline sessions,", 1)[0].strip()
+        self.assertIn("minute ranges", rules)
+        self.assertIn("without another chat", rules)
+        copies = [PORTABLE.read_text(encoding="utf-8")]
+        for archive in (ZIP, CLAUDE_ZIP):
+            with ZipFile(archive) as bundle:
+                copies.append(bundle.read("fast-forward/SKILL.md").decode())
+        for copy in copies:
+            self.assertEqual(copy.count(rules), 1)
+
     def test_technique_list_matches_readme(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         listed = re.findall(

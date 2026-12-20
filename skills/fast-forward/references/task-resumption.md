@@ -16,6 +16,8 @@ Do one step someone could otherwise only do after reopening the work. Restore th
 
 When there are several records, join them using the same item, version and acceptance condition. Reconcile the working list with what has actually passed, including pending sign-off, reopened work and changes outside the last summary. An unverified item may need a check rather than a full redo. Give the smallest check and prepare the text or input that follows it. Keep private context out of handoffs. A new reader should be able to act without reconstructing your analysis.
 
+When work resumes from a saved reference, make sure it still points to the intended version. A filename or live link may now lead to different content. Keep an immutable input or version identifier when needed. Recheck identity before replaying an uncertain write. A successful retry should restore each intended result once, including deliberate repeats.
+
 ## When to stop
 
 If an editable plan or exercise already lets the user save precisely what remains, use that instead of writing a second handoff. Leave out the project recap, a second tracker or a new reminder. If the next action has already been completed, continue from there. A request to record a checkpoint does not give permission to write to a connected vault.

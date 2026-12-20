@@ -14,6 +14,8 @@ The user needs to know whether something worked, which approach is better or wha
 
 To predict a date, write down what enters and leaves the queue between observation and action. Include work arriving outside the observed interval if it counts. State the boundary condition and make the next measurement usable where it happens. Never assume the opening balance survived the gap.
 
+Say how a misleading figure was produced. When one genuine value dominates the total, quantify its contribution and explain why it changes the interpretation. Keep it in the data. Preserve the denominator, sampling period and any uncertainty when writing the version others will see.
+
 ## When to stop
 
 A single calculation or exact wording needs no tracker. Never infer that a blank is a failure or that zero attempts mean zero success. Avoid a percentage without a meaningful denominator. If a spreadsheet adds work, give the result or the single question to ask.
