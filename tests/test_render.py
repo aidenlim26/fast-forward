@@ -47,7 +47,15 @@ class FileTests(unittest.TestCase):
         )
 
     def test_each_example_opens_with_its_own_data_and_code(self) -> None:
-        for kind in ("compare", "deadline", "practice", "measure", "retry", "branches"):
+        for kind in (
+            "compare",
+            "deadline",
+            "practice",
+            "measure",
+            "retry",
+            "branches",
+            "coverage",
+        ):
             with self.subTest(kind=kind):
                 data = example(kind)
                 result = self.make(data)
@@ -72,6 +80,29 @@ class FileTests(unittest.TestCase):
                     html, r"(?i)<(iframe|script|link|img) [^>]*(src|href)="
                 )
                 self.page.unlink()
+
+    def test_coverage_keeps_identity_and_rejects_ambiguous_inputs(self) -> None:
+        data = example("coverage")
+        invalid: list[dict[str, object]] = [
+            {"expected": []},
+            {"expected": ["A", "A"]},
+            {"expected": ["X", " X"]},
+            {"observed": ["line\nbreak"]},
+            {"observed": ["one\ttwo"]},
+            {"observed": [" "]},
+            {"observed": [0]},
+            {"observed": None},
+            {"observed": ["value"] * 1001},
+        ]
+        for bad in invalid:
+            with self.subTest(field=list(bad)):
+                fail = self.make({**data, **bad})
+                self.assertNotEqual(fail.returncode, 0)
+                self.assertNotIn(b"Traceback", fail.stderr)
+                self.assertFalse(self.page.exists())
+        valid = {**data, "expected": ["00", "0", "a", "A"], "observed": []}
+        built = self.make(valid)
+        self.assertEqual(built.returncode, 0, built.stderr)
 
     def test_decisions_reject_dead_ends_and_ambiguous_routes(self) -> None:
         data = example("branches")
@@ -160,7 +191,7 @@ class FileTests(unittest.TestCase):
         with ZipFile(ROOT / "dist/examples.zip") as archive:
             self.assertIsNone(archive.testzip())
             snapshots = {"turnout", "facilitators", "handoff", "release", "spanish"}
-            self.assertEqual(len(archive.namelist()), 6 + len(snapshots))
+            self.assertEqual(len(archive.namelist()), 7 + len(snapshots))
             for name in snapshots:
                 snapshot = HERE / "examples" / "v16" / (name + ".html")
                 self.assertEqual(
@@ -187,6 +218,7 @@ class FileTests(unittest.TestCase):
                 "measure",
                 "retry",
                 "branches",
+                "coverage",
             ):
                 self.assertEqual(self.make(example(kind)).returncode, 0)
                 self.assertEqual(

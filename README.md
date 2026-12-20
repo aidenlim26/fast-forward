@@ -92,12 +92,13 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 **More examples you can try offline**
 
+- **Collecting submissions** — Open `coverage.html`. Six files arrived for six projects. A02 and A05 still have no match. Replace both lists to check your own batch.
 - **Running a workshop** — Open `branches.html`. Confirm a room change and check the signs. Then change the first answer. The draft switches from visitor directions to the next check for the coordinator.
 - **Exam prep** — Open `retry.html`. Give a first answer, choose “Try again before checking” and explain it without a time limit. Save the questions that still need work. Your typed attempts stay out of the download.
 - **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
 - **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Choose “Copy as text” to keep the missed cutoff and the proposed change with the remaining plan.
 
-[See all eleven examples](docs/examples.md)
+[See all twelve examples](docs/examples.md)
 
 ### How does it compare with regular chat?
 

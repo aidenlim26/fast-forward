@@ -16,6 +16,10 @@ Keep the source intact. Filter by batch or use a fresh copy when scopes change. 
 
 Test the handoff where it actually happens. If someone can pass an item to a colleague away from the central log, give them a way to register the transfer at that moment and distinguish pending from confirmed receipt. One shared record should be enough.
 
+Separate constants from the size of today's example. If a batch has three files, four team members or twelve responses now, can the next person add one without editing the implementation? Accept a variable list unless the number is a rule. Try fewer entries, one more and a misleading input where every copy agrees but is wrong. Test against the governing rule as well as checking consistency. If a changed input needs another full prompt, work out which decision could already be built into the result.
+
+For a list with one expected entry per unique ID, compare membership and multiplicity. Test the case where two equal counts hide a missing record, an extra or a repeat. Keep the original spelling and leading zeros unless the actual matching rule says otherwise. Preserve the distinction between an unmatched item and proof that its underlying work was never done.
+
 ## When to stop
 
 No schedule, silent memory, dashboard, new integration, change to a live document or message to another person is implied. If the repeat is too infrequent, a tool would create more work, or the user only wants a decision or an exercise in chat, stop with that answer. Leave sensitive or subjective judgement with the user.

@@ -19,6 +19,8 @@ Before recommending the first schedule that fits, try one that leaves more room 
 
 Give a plan that can survive a slip. Identify where one more minute would force a different choice. If the user will receive a new estimate or has already been interrupted, let them recalculate at that point. Preserve the decision rule in the answer even when you can also deliver an editable plan. For settled times one short schedule is enough.
 
+If the target is a number, expose the gap the proposed route would leave. Separate measured performance from forecasts. Work back from the condition that would make the goal achievable. Show the decisive arithmetic in the reply even if a tool did it. A schedule built on assumed time must be labelled conditional. Prefer a usable first action and a short version for less time over a fully packed speculative plan.
+
 ## When to stop
 
 Give the move that protects the result, its time limit if useful, and just enough arithmetic to check it. Avoid claiming the optimal schedule unless verified. If a duration is missing, give the threshold that decides feasibility.

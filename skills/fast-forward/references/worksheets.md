@@ -12,6 +12,16 @@ Verify the initial result with independent arithmetic or source evidence. Test a
 
 When the user needs to stop and resume later, provide a single sentence with the relevant button. In deadline and comparison files, “Save a copy” keeps the revised inputs as the defaults for the next session. Never imply that answers, changes or progress are automatically remembered.
 
+## Match lists · coverage
+
+Use for a recurring check where one entry is expected per unique ID. If six files are expected and six arrive, the counts alone cannot tell you which files need chasing. First check any version, acceptance and authority requirements. Only count qualifying records. If the person already works in a spreadsheet, offer an in-place solution when simpler.
+
+```json
+{"kind":"coverage","title":"Reports received","expected":["01","02","03"],"observed":["01","01","03","07"]}
+```
+
+ID 02 is missing. ID 01 repeats. ID 07 is unexpected. Supply 1–1,000 distinct required strings and 0–1,000 observed strings. Trim outer spaces. IDs are case-sensitive and up to 120 characters, one per line without tabs. Preserve leading zeros. A repeated unexpected ID appears in both exception lists. The new copy keeps both current lists. Use fictional IDs or a private local check where appropriate. This worksheet cannot verify contents, multiple approvals, aliases or fuzzy matches. For a one-off task, return the actual missing items and blockers directly.
+
 ## Decisions away from chat · branches
 
 If the person will need to check two or more facts in sequence, with different next moves depending on the results, give them a guide they can open at the point of use. For example, a team lead needs to confirm a change, then act on what a volunteer can do. Supply the first action in the answer. Use plain language for a single choice. Skip a guide for a settled answer, a static list, a simple rule or an interaction the person wants to have here.

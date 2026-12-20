@@ -12,7 +12,7 @@ from typing import Any
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 LIMIT = 128 * 1024
-KINDS = ("compare", "deadline", "practice", "measure", "branches")
+KINDS = ("compare", "deadline", "practice", "measure", "branches", "coverage")
 
 
 def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -141,10 +141,25 @@ def validate_branches(data: dict[str, Any]) -> None:
 def validate(data: Any) -> None:
     if not isinstance(data, dict) or data.get("kind") not in KINDS:
         raise ValueError(
-            "Unknown worksheet. Use compare, deadline, practice, measure or branches"
+            "Unknown worksheet. Use compare, deadline, practice, measure, branches or coverage"
         )
     text(data.get("title"), "title")
-    if data["kind"] == "branches":
+    if data["kind"] == "coverage":
+        record(data, "kind title expected observed")
+        for key in ("expected", "observed"):
+            ids = data[key]
+            check_list(ids, key, 1 if key == "expected" else 0, 1000)
+            for identifier in ids:
+                text(identifier, key, 120)
+                if identifier != identifier.strip() or re.search(
+                    r"[\t\r\n\u0085\u200b\u2028\u2029\ufeff]", identifier
+                ):
+                    raise ValueError(
+                        "Use one ID per item without surrounding spaces or tabs"
+                    )
+        if len(set(data["expected"])) != len(data["expected"]):
+            raise ValueError("Use distinct IDs for the required list")
+    elif data["kind"] == "branches":
         validate_branches(data)
     elif data["kind"] == "measure":
         validate_measurement(data)

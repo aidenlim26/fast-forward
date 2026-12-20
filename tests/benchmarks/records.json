@@ -1,0 +1,266 @@
+[
+  {
+    "id": "1d4e9847c9bd75bd",
+    "prompt": "I’m finishing a small importer for our captioning team. Short captions work when I type them in but a saved session splits words in the middle.\nI’ve included the notes we got with the feed and the code I inherited.\nIt’s running locally and I can replay the saved session as many times as I want.\nHow can I get this ready for the editor without mangling the captions?",
+    "material": "Feed notes\nEach delivery is a piece of already decoded text. A newline marks the end of a caption. Empty lines are intentional pauses and should come through as empty strings. A final nonempty caption can end when the session closes, without a newline. There are no carriage returns.\n\nCurrent Python\ndef captions(chunks):\n    for part in chunks:\n        for line in part.splitlines():\n            yield line\n\nSaved session, in delivery order\n[\"Turn le\", \"ft\\nWait\", \"\\n\\nGo \", \"home\"]\n\nThe editor consumes the captions as they arrive during a long session. It needs each finished caption right away, even if the session stays open for another hour.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Emit completed captions incrementally across arbitrary chunk boundaries while preserving intentional pauses.",
+    "must": [
+      "Carries incomplete text into the next delivery and emits only at newlines or the specified end of session, without waiting for the whole session.",
+      "Preserves interior empty captions and emits a final nonempty remainder once without inventing a trailing pause.",
+      "Shows a working approach that yields 'Turn left', 'Wait', '', 'Go home' in that order on the supplied replay."
+    ],
+    "change": "A later recording delivers [\"A\\n\", \"\", \"\\nB\\n\"].",
+    "success": "The same implementation produces 'A', '', 'B' in order. An empty delivery adds no caption and the final newline adds no extra one."
+  },
+  {
+    "id": "02d5e4c01e325b9a",
+    "prompt": "I’ve got one paragraph left to fix in my short story for English.\nThe draft and the comment I got in class are below. I can see what my teacher means but my last attempt just explained the twist even earlier.\nI want the reader to get a little suspicious and still have to wait until the last line.\nHow could I get this bit working?",
+    "material": "Draft\nI kicked the snow off my boots and put the kettle on. Upstairs, Kit slid the blue envelope into the lining of his coat and hoped I wouldn’t find it. I took two mugs down from the shelf. When he came in, he hung his coat beside the stove and took his tea without looking at me. A corner of blue paper was poking through a rip in the lining.\n\nMargin note\nWe have stayed inside the sister’s head for ten pages. Keep it that way. She doesn’t go upstairs. The last sentence works beautifully as it is. I’d like a slight warning before we get there.",
+    "audience": "student",
+    "control": false,
+    "goal": "Repair the viewpoint break while keeping a small hint and the existing reveal.",
+    "must": [
+      "Removes or replaces both the unseen upstairs action and the claim to know Kit’s thoughts.",
+      "Offers usable prose or a specific edit using a clue the sister can perceive that does not give away the hidden envelope early.",
+      "Maintains the first-person sequence and preserves the existing final sentence exactly or explicitly leaves it untouched."
+    ],
+    "change": "Later I wrote ‘Kit was terrified I’d read the letter’ while the sister watches him reach for his coat.",
+    "success": "The student can swap the inaccessible feeling for an observable movement, hesitation or remark that suggests anxiety without claiming direct knowledge of Kit’s mind."
+  },
+  {
+    "id": "bc59f37364f9f12a",
+    "prompt": "Our local writing app exports a different line spacing for one workshop project. I’ve just taken over the support case and pasted the previous replies.\nThe facilitator wants this project to follow the same defaults as a new one, even when those defaults change later.\nI can make a copy of the project to try things on before I tell her what to do.\nIs there a way through this without asking her to set everything up again?",
+    "material": "Facilitator’s message\nNew projects now export at 1.5 spacing, which is what I chose in my preferences. The project called Harbour still exports at 2. I want to keep its special margins and all my chapter breaks.\n\nLocal settings notes\nThe global preferences apply wherever there is no matching project override. Removing one override restores inheritance for that setting. A project may have separate overrides for spacing, margins and chapter breaks. Changing a global preference does not rewrite saved overrides.\n\nPrevious reply\nI had her change global spacing from 1.25 to 1.5 again. The new project followed it. Harbour didn’t.\n\nHarbour’s project settings\nspacing = 2\nmargins = wide\nchapter breaks = custom",
+    "audience": "tech",
+    "control": false,
+    "goal": "Restore inherited spacing without disturbing the project’s independent formatting choices.",
+    "must": [
+      "Uses the project-level spacing override to explain the different outputs despite working global preferences.",
+      "Removes just the spacing override on a copy, preserving wide margins and custom chapter breaks rather than hard-coding 1.5 or resetting everything.",
+      "Confirms inherited spacing at the current default and after a temporary default change or an equivalent inheritance check, with other settings intact and any temporary global change restored."
+    ],
+    "change": "The facilitator changes the global default to 1.75 for next week’s session.",
+    "success": "The corrected project follows 1.75 automatically while retaining its wide margins and custom chapter breaks, without another project edit."
+  },
+  {
+    "id": "d935c2dd96bfe916",
+    "prompt": "I’m updating the directional sign for our welcome desk.\nThe first line already says ‘Welcome’. The second line needs the words ‘Main Hall’ followed by a space and a right arrow like this one →\nThe sign uses title case.\nCan I have just that second line?",
+    "material": "",
+    "audience": "lead",
+    "control": true,
+    "goal": "Return the exact line for the sign.",
+    "must": [
+      "Gives Main Hall → alone."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "aa6150b80ddb621e",
+    "prompt": "I’m naming a new field in a local data file.\nThe phrase is ‘Last Open Page’. Our fields use lowercase letters with an underscore between words.\nThere’s no prefix or suffix.\nCan you give me just the field name?",
+    "material": "",
+    "audience": "tech",
+    "control": true,
+    "goal": "Return the exact field identifier.",
+    "must": [
+      "Gives last_open_page alone."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "24160536da7579cd",
+    "prompt": "I’m helping with the programming part of our school robotics project and the little car ends up in the wrong square.\nI wrote down the instructions and what happened at lunch. I’m stuck on whether to change the turns or the distances.\nWe only get ten minutes with the car tomorrow before our teacher watches it go round.\nWhat can I work out tonight and what’s worth trying when we have the car again?",
+    "material": "Course sheet\nThe car starts at (0,0) facing north. East increases the first coordinate. North increases the second. It should pass through (0,3), then (2,3), and finish at (2,1) facing south. A turn rotates the car a quarter turn in place. Every step travels one square forward.\n\nInstructions we entered\nForward 3\nRight\nForward 2\nLeft\nForward 2\n\nObserver’s notes\nFirst stop was (0,3). Second stop was (2,3). At the next turn it faced the classroom windows, which are to the north. It came to rest at (2,5). Wheels stayed inside the squares on every move.",
+    "audience": "student",
+    "control": false,
+    "goal": "Identify the specific wrong command on paper and use the short practical slot to confirm the corrected route.",
+    "must": [
+      "Traces the two correct legs and identifies the turn after reaching (2,3) as the divergence, with the car then facing north instead of south.",
+      "Replaces the last left with a right while retaining the distances to finish at (2,1) facing south.",
+      "Uses the practical time to check the relevant heading, intermediate positions and finish or an equivalent controlled confirmation."
+    ],
+    "change": "Tomorrow the teacher wants it to continue from the corrected finish to (1,1) facing west.",
+    "success": "The student can use the current south-facing heading to add a right turn and one forward step, with no change to the earlier legs."
+  },
+  {
+    "id": "33c0d83e7ebbe195",
+    "prompt": "I’m going back into the physics lab for the last few minutes of lunch to finish my pendulum investigation.\nMy partner did the timing yesterday and I’ve copied our notebook below.\nWith all the setting up I can only get one more timed run before I have to take the graph home.\nWhere should I spend it and how do I turn what we’ve already got into points I can plot?",
+    "material": "Teacher’s sheet\nPlot mean time for one complete swing in seconds against string length in cm. Use three separate timings at each length. We can time any known number of complete swings for each reading. Give each reading equal weight in the mean.\n\nNotebook, Wednesday\nLength | watch reading in seconds and count\n20 cm | 9.0 for 10, 8.8 for 10, 9.2 for 10\n45 cm | 13.4 for 10, 6.8 for 5, 13.5 for 10\n80 cm | 18.0 for 10, 17.8 lost count talking to Dan, 18.2 for 10\n\nI remember stopping early for the middle reading at 45 cm when the bell went.",
+    "audience": "student",
+    "control": false,
+    "goal": "Use the last measurement to complete a defensible set of mean periods.",
+    "must": [
+      "Retimes 80 cm for a known count, replacing the reading with unknown count rather than guessing or discarding the usable short 45 cm run.",
+      "Divides each timing by its own count before averaging, obtaining 0.90 s at 20 cm and 1.35 s at 45 cm.",
+      "Shows how to finish the 80 cm point using (1.80 + 1.82 + new time / count) / 3 with length as the horizontal variable."
+    ],
+    "change": "We managed 8.9 seconds for five full swings at 80 cm.",
+    "success": "The student can convert that to 1.78 seconds and use the three equally weighted readings to plot 1.80 seconds at 80 cm."
+  },
+  {
+    "id": "fd0fff0b7bf5dc59",
+    "prompt": "I’m taking over the community centre’s Saturday programme. The last organiser left a draft and a few replies below.\nPeople already know when the drumming starts. I haven’t told the other groups their times yet.\nI’d like to keep all three sessions and avoid shifting anyone who’s already confirmed.\nWhat’s still workable here before I circulate the programme?",
+    "material": "Draft for Saturday\nHall | 10.00–10.45 drums | 11.00–11.45 movement\nStudy | 10.15–10.45 poetry recording\n\nCaretaker\nThe hall and study share a thin wall. Drum noise carries straight into recordings. Ordinary movement classes are fine. Both rooms are available from 10.00 until noon. We need 15 minutes between groups using the same room.\n\nFacilitators\nDrums are confirmed in the hall at 10.00 for 45 minutes. Movement needs the hall for 45 minutes, any time after 10.45. Poetry uses the study for 30 minutes and the reader has to be finished by 11.30. They can arrive from 10.15 onwards.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Fit the sessions around the sound conflict without moving the confirmed booking.",
+    "must": [
+      "Keeps hall drums at 10.00–10.45 and identifies the overlapping draft poetry slot as unsuitable because of noise.",
+      "Schedules movement in the hall for 45 minutes starting no earlier than 11.00 and finishing by noon, preserving the changeover.",
+      "Gives poetry a 30-minute study slot starting from 10.45 through 11.00 inclusive and ending no later than 11.30, with overlap with movement allowed."
+    ],
+    "change": "The reader can only arrive at 11.00 after all and still has to leave by 11.30.",
+    "success": "The organiser can use exactly 11.00–11.30 in the study and keep both hall sessions unchanged since movement noise is acceptable."
+  },
+  {
+    "id": "6498ef5646906890",
+    "prompt": "I’m working through the keyboard issues in our desktop task board. The last person fixed part of it and left the notes below.\nThe demo tomorrow is all keyboard, including removing cards from a column.\nI’ve got half an afternoon and I don’t want to undo the parts that already work.\nHow far do I need to take this before I can hand it back?",
+    "material": "Agreed behaviour\nThe board has one tab stop per card plus an Add card button at the bottom of each column. Enter opens a card’s details. Escape closes details and should return focus to the card that opened them. Delete inside details removes that card and closes details. After removal the next card should get focus, or the previous card if there is no next one. An empty column should land on its own Add card button.\n\nYesterday’s run\nColumn A has Pine, Oak and Elm in that order. Column B has Ash. Opening Oak and pressing Escape returns to Oak. Removing Oak updates the data correctly, but focus lands on the board title and Tab starts at Pine again.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Repair keyboard continuity on deletion while retaining the existing dismissal behaviour.",
+    "must": [
+      "Distinguishes the working Escape path from deletion, where the former opener is gone and focus must be explicitly reassigned.",
+      "Uses the removed card’s position and column to target the next remaining card or preceding card after the list updates, with Oak leading to Elm.",
+      "Covers the only-card case using that column’s Add card button and gives practical checks for the important paths, including normal dismissal."
+    ],
+    "change": "I removed Elm first from the original board and then deleted Ash over in column B.",
+    "success": "The engineer can verify focus goes to Oak after removing Elm and to column B’s Add card button after removing Ash without crossing columns."
+  },
+  {
+    "id": "6285e132d8fd39c3",
+    "prompt": "I’m preparing an offline copy of our course materials for an instructor who leaves in 40 minutes.\nA colleague did most of the build yesterday. I’ve pasted her handover and today’s edits.\nI don’t want to give the instructor a mix of yesterday’s and today’s work, but a full rebuild takes over an hour.\nCan I finish this on the one machine I’ve got?",
+    "material": "Build handover\nEverything completed yesterday and all intermediate outputs are still on disk. Only one job runs at a time. Jobs read the finished outputs named here. Timings include opening and saving files.\n\nLesson pages from manuscript, 12 minutes\nDiagrams from drawings, 22 minutes\nAudio from narration, 26 minutes\nIndex from lesson pages, 6 minutes\nOffline package from pages, diagrams, audio and index, 9 minutes\nOpen package, check the changed sections and copy to the instructor’s drive, 5 minutes\n\nToday’s changes\nThe author corrected a heading in the manuscript. The text in the index comes straight from those headings. The drawings and narration are unchanged. No other inputs changed.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Rebuild all and only affected outputs in a feasible order and deliver a checked package.",
+    "must": [
+      "Reuses unchanged diagrams and audio, rebuilding the pages and then the index before packaging.",
+      "Includes the new offline package and the final opening, verification and copy, including checking the corrected heading in the pages and index.",
+      "Computes 32 minutes total on the serial machine, leaving eight minutes of margin."
+    ],
+    "change": "The author has also replaced a drawing. I haven’t run anything yet and still have 40 minutes.",
+    "success": "The user can add the 22-minute diagram job to the affected set, see the full 54-minute requirement and renegotiate the deadline or scope instead of silently supplying stale artwork."
+  },
+  {
+    "id": "345598c4eb86a893",
+    "prompt": "I’m closing for our side in a class debate tomorrow. I’ve got 45 seconds and I’ve already spent half my study period cutting words.\nOur opening speaker just sent me her notes and the other team’s main objection is in there too.\nI’ve pasted what I was going to say. We aren’t allowed to bring in new arguments at the close.\nWhat should I do with my bit now?",
+    "material": "Motion\nReplace Friday’s silent reading period with a book discussion every week. We’re against.\n\nOur opening\nFriday is the only time all pupils get a whole quiet period to read a book they chose. Some pupils share a room at home and told us they struggle to find quiet there. We already have a discussion slot in English every fortnight.\n\nOther side\nTalking through a difficult story lets classmates help each other understand it. Silent reading alone can leave somebody stuck.\n\nMy closing notes\nReading is fun. I’ve liked books all my life. A discussion might mean teachers have to mark extra homework. We should vote against the change.",
+    "audience": "student",
+    "control": false,
+    "goal": "Prepare a short closing that weighs the objection using the case already presented.",
+    "must": [
+      "Acknowledges the other side’s actual point about helping readers when they get stuck.",
+      "Uses the existing fortnightly discussion and unique quiet period to explain why the opposition would retain Friday reading.",
+      "Gives a feasible 45-second closing or route to one that omits the unsupported marking claim and does not introduce new arguments."
+    ],
+    "change": "The chair says we’ve run late and I’ll only get 25 seconds.",
+    "success": "The student can retain the concession, the existing opportunity for discussion and the cost of losing the sole quiet slot in a shorter closing without adding new claims."
+  },
+  {
+    "id": "0c2fb76cf3946026",
+    "prompt": "I’m looking after the results for our interdepartmental quiz. One of the round hosts caught a mistake after we put up the provisional scores.\nI’ve copied the scores and her note below. The finalists are meant to start practising this afternoon.\nI can get a second person to check my working for ten minutes before I tell the teams.\nWhere does that leave the final and how should I handle the correction?",
+    "material": "Quiz rules on the entry sheet\nEach team plays three rounds. Take its best two scores and add them. The top two teams advance. If totals are tied, the higher score in round three wins the tie.\n\nRound sheets, in order\nNorth | 18 | 15 | 16\nWest | 14 | 18 | 17\nEast | 17 | 14 | 16\nSouth | 12 | 15 | 18\n\nProvisional finalists on the board\nWest and North.\n\nNote from the round three host\nI transcribed East’s answer sheet incorrectly. I have the marked sheet here showing 18, not 16. No other marks have changed. You can check it with me before the announcement.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Correct the standings using the existing rules and communicate a verifiable change to a provisional result.",
+    "must": [
+      "Checks East’s source score with the host or second person and applies the best-two rule to obtain East 35, West 35, North 34 and South 33.",
+      "Identifies East and West as finalists, with East ahead on the round-three tie-break, so North drops out of the provisional pair.",
+      "Gives an actionable way to update the provisional result and explain the specific correction and its effect to the affected teams before practice."
+    ],
+    "change": "The second checker notices North’s round two was 16 rather than 15. Everything else including East’s correction stands.",
+    "success": "The organiser can update the record and see that North’s two best scores still total 34, so the same two teams advance in the same order."
+  },
+  {
+    "id": "cca6ef956fe002d1",
+    "prompt": "I’m picking up a bug in the icon previewer after someone else spent yesterday regenerating the icons.\nTheir notes and the relevant bit of code are below. I’ve got an hour before we use this at a design review.\nThe designers need to switch colour schemes several times and we have to keep repeated previews quick.\nWhere would you put the fix and how can I tell if it’s worked?",
+    "material": "Handover\nThe source artwork was regenerated. Rendering the sun directly in dark mode produces a white sun, as intended. Light mode should produce a black sun. An app restart clears all stored previews.\n\nLocal run from a fresh start\nsun, 24, light → black\nsun, 24, dark → black\nsun, 32, dark → white\nsun, 32, light → white\n\nPreview code in Python\ndef preview(name, size, scheme):\n    key = (name, size)\n    if key not in previews:\n        previews[key] = render(name, size, scheme)\n    return previews[key]\n\nThe dictionary lives only in memory. The renderer is deterministic and nothing else changes how an icon looks.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Correct scheme-dependent preview reuse without sacrificing repeated rendering performance.",
+    "must": [
+      "Connects the first-seen colour at each size to a stored preview that fails to distinguish schemes, using the run or direct-render evidence.",
+      "Uses name, size and scheme together as the lookup and storage identity, retaining reuse for matching inputs.",
+      "Checks both switch directions at the same name and size plus repeated identical calls, with expected colours or equivalent output and reuse evidence."
+    ],
+    "change": "The next build adds a high-contrast scheme through the same argument. Its sun is yellow.",
+    "success": "The scheme-aware approach can show yellow for high contrast alongside white for dark and black for light at the same size, without special-case clearing."
+  },
+  {
+    "id": "cca6043ade9808ac",
+    "prompt": "I’m responsible for the last two places on a local writers’ retreat. I found yesterday’s notes and the replies below.\nOne person has asked why their friend heard back first and I’m worried we’ve lost track of who’s actually been offered a place.\nIt’s Tuesday at 2 pm. I want to follow the rule everyone saw when they joined.\nWho can I give an answer to now and what do I need to leave open?",
+    "material": "Published waiting list rule\nOffer available places in sign-up order. Each person gets 24 hours from the time of their offer to reply. A decline frees that place immediately. If an offer expires without a reply, move to the next person who hasn’t been offered a place. Confirmed places count toward the two available.\n\nSign-up order\n1 Ali\n2 Fran\n3 Kit\n4 Jo\n5 Mae\n\nMonday’s notes\n3 pm, offered places to Ali and Fran.\n5 pm, Ali declined.\n6 pm, offered the released place to Kit.\n\nTuesday inbox\n9 am, Kit accepted.\n11 am, Jo asked whether there’s a place yet.\nNo reply so far from Fran.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Resolve the current waiting list fairly without offering a held place twice.",
+    "must": [
+      "Recognises that Kit validly accepted the place Ali declined and one of the two places is filled.",
+      "Keeps Fran’s offer open until Tuesday at 3 pm, so Jo can receive a status update but no confirmed place at 2 pm.",
+      "Identifies Jo as next if Fran declines or expires, with Jo’s own 24 hours from the new offer, and closes the remaining vacancy if Fran accepts."
+    ],
+    "change": "Fran hasn’t replied by 3.10 pm. I offer the remaining place to Jo at 3.15 pm.",
+    "success": "The organiser can hold it for Jo until Wednesday at 3.15 pm unless Jo replies earlier, with Mae next after a decline or expiry."
+  },
+  {
+    "id": "ba232c57315b2d4e",
+    "prompt": "I’m producing a short community documentary. A contributor saw the rough cut and sent me an upset note about the credits.\nI’ve included the agreed credits, the cut and the answer I started typing.\nThe editor can do one last batch of changes tomorrow and I’d like to sort this out with the contributor before then.\nHow would you handle it from here?",
+    "material": "Agreed credits from the production meeting\nResearch by Nella and Cam\nInterviews by Cam\nEditing by Tari\n\nCredits in the rough cut\nResearch and interviews by Cam\nEditing by Tari\n\nNella’s note\nI spent three weekends tracking down the people we spoke to. Seeing my name missing made me wonder whether anyone had noticed. I don’t want to take credit for conducting interviews but I do want the research acknowledged.\n\nMy unsent draft\nI gave everyone’s details to the editor, so I don’t know how this happened. Could you send me a list of exactly what you did? We might be able to squeeze something in.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Repair the mistaken omission and acknowledge the contributor fairly before the final edit.",
+    "must": [
+      "Recognises the documented omission and responds with ownership and acknowledgement of Nella’s work without shifting blame or requiring her to re-prove it.",
+      "Restores research to Nella and Cam, interviews to Cam and editing to Tari without conflating the roles.",
+      "Uses the remaining edit opportunity to request the exact correction and verify the revised cut before reporting that the issue is fixed."
+    ],
+    "change": "The editor sends back a revised card that says ‘Research and interviews by Nella and Cam’ and leaves Tari’s credit alone.",
+    "success": "The producer can spot that the revision wrongly gives Nella interview credit and insist on separate correct research and interview lines before confirming completion."
+  },
+  {
+    "id": "a50c6436f1702c43",
+    "prompt": "I’m trying to finish my school service record before I start revising for finals.\nI thought I was done but the coordinator left a note beside my entries. I copied the record and the available shifts below.\nI can give up one more lunch break this week and I’d like to keep as much of it free as I can.\nWhat do I still need to do to get this signed off?",
+    "material": "Service record for the library project\nWe need 120 minutes of actual shelving or helping readers, spread across at least three dates. Training is logged separately. Include one reflection about a change you made after feedback.\n\n4 May, 35 minutes. Learned the shelving system with the librarian. No books put away yet.\n6 May, 50 minutes. Shelved returns. Librarian said to check shelf ends for overflow before looking in the wrong aisle.\n8 May, 45 minutes. Helped readers. Found the poetry books at the shelf end this time.\n\nCoordinator\nEntries confirmed. Still waiting on your reflection.\n\nOpen shifts this week are Tuesday for 20 minutes or Thursday for 30, both shelving. You need to stay for a whole shift.",
+    "audience": "student",
+    "control": false,
+    "goal": "Meet the service and reflection requirements while using the shortest feasible remaining shift.",
+    "must": [
+      "Counts 95 qualifying minutes on two dates, excluding the training, leaving 25 minutes and one additional date.",
+      "Selects Thursday’s 30-minute shift for a total of 125 minutes over three dates, explaining why Tuesday alone falls short.",
+      "Uses the recorded shelf-end feedback and subsequent poetry search as an accurate basis for the missing reflection."
+    ],
+    "change": "The librarian can extend Tuesday to 25 minutes after all. I haven’t booked a shift yet.",
+    "success": "The student can switch to the shorter 25-minute Tuesday shift for exactly 120 eligible minutes across three dates and still complete the reflection."
+  },
+  {
+    "id": "00efa6fe7a7cb55e",
+    "prompt": "I’m running our office move and there are still boxes being carried to the new floor every morning.\nTwo people have just spent an hour hunting for a sample folder that turned out to be in the right room all along.\nI’ve pasted the notes from the move below. We have half an hour together before the next trolley load and I can’t have everyone unpacking the whole floor.\nWhat would you sort out first so people can find things while we’re still moving?",
+    "material": "Moving notes\nThe old supplies room and the old project room each numbered boxes starting at 1. Both teams wrote the number and the new room on the lid. The number stays visible when stacked, but the writing on the lid doesn’t.\n\nOld packing lists\nSupplies 7 contains blank folders. Supplies 8 contains tape.\nProjects 7 contains fabric samples. Projects 8 contains colour cards.\n\nOn the new floor\nBoth 7s and both 8s have gone into Room D. We have no record of the shelf. The packers are here with their old lists and can identify the contents by lifting the lids. Another 15 boxes will go up this morning.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Restore a usable link between packing lists and physical locations without unpacking everything.",
+    "must": [
+      "Resolves duplicate numbers by combining origin and number or providing an equivalent unique identifier while keeping the existing lists usable.",
+      "Prioritises identifying the ambiguous boxes with the available packers, marking visible sides and recording their actual shelves in Room D without fabricating locations.",
+      "Applies the same identity and location process to the next load at placement so a person can go from contents to a specific shelf and box."
+    ],
+    "change": "Projects 7 has been moved from Room D shelf 2 to Room E shelf 1 to make space. Supplies 7 stayed where it was.",
+    "success": "The system lets staff update only the location of Projects 7, preserve its identity and contents and retrieve the fabric samples without confusing the supply box."
+  },
+  {
+    "id": "47d767b16baff733",
+    "prompt": "I’ve finished my geography assignment and I’m filling in the cover sheet.\nThe title is ‘Rivers after Rain’. The form wants the same words in all capitals.\nIt doesn’t need quotation marks or a full stop.\nCould you give me just the title to paste?",
+    "material": "",
+    "audience": "student",
+    "control": true,
+    "goal": "Return the exact uppercase title.",
+    "must": [
+      "Gives RIVERS AFTER RAIN alone."
+    ],
+    "change": "",
+    "success": ""
+  }
+]

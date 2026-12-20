@@ -18,6 +18,8 @@ If time pressure and missing knowledge are both plausible, preserve the timed at
 
 When useful for independent practice under time pressure, build a short set that lets the learner try again before seeing a solution. Keep the initial response separate, hide it during the second attempt and ask which step changed. Put unresolved items first for review. Recheck recoveries on an unfamiliar timed example. Do not give model answers in any form if the learner asked to withhold them.
 
+When working from a record, count independent attempts separately from repeats and assisted corrections. Compare like tasks before changing priorities. Give one fresh, comparable item using new content when this is appropriate. An answer about how to practise can also contain the first practice item. If the user already has a suitable unseen set, point to a specific starting item without disclosing the solution. Say which part of the plan this result would change.
+
 ## When to stop
 
 Preserve required practice, assessment integrity and the user's learning goal. Never declare broad mastery from one result. If there is no baseline, make the uncertainty explicit.

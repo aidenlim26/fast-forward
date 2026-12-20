@@ -4,7 +4,7 @@ Pick the example closest to your work and replace its details. In a chat, attach
 
 ## Try a change offline
 
-[Download the eleven examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Open each HTML file locally. The examples use fictional inputs.
+[Download the twelve examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Open each HTML file locally. The examples use fictional inputs.
 
 | File | Try this | What to check |
 | --- | --- | --- |
@@ -15,12 +15,13 @@ Pick the example closest to your work and replace its details. In a chat, attach
 | release.html | Paste `fix: café view`, `feat: map`, `feat: map` and `fix: list: empty` on separate lines. | One addition and both fixes in order, including the second colon. |
 | deadline.html | Set the build to 22 minutes. | The reviewer would have to finish at 14:36. Their window closes at 14:35, even though packaging could finish by 14:45. |
 | retry.html | Give an answer, choose “Try again before checking”, then reveal and rate it. | The first answer stays hidden during the retry. Save a new set with unresolved items first. Your typed attempts stay out of the file. |
+| coverage.html | Compare the six expected projects with six received IDs, then change the lists. | A02 and A05 are missing, A03 repeats and B02 is unexpected. The check covers ID presence only. |
 | branches.html | Choose the new room and confirm both signs. Change the first answer to pending. | The original directions disappear. An unknown booking gives you a question for the coordinator. Save it and reopen at the same point. |
 | practice.html | Mark the first and third questions for another try. Choose “Save missed questions”. | Open the saved file. Only those two return, without your typed attempts. You judge your reasoning yourself. |
 | compare.html | Change the number of uses from eight to nine. | Manual work takes 180 minutes. The template takes 179 including setup and review. |
 | measure.html | In Friday’s two “Correct next day” fields, enter 10 and 0. | Rereading changes from 9/15 to 19/25. Self-testing changes from 13/18 to 13/28. A single filled field leaves both previous totals intact. |
 
-The first five are actual [outputs from the v16 trial](../tests/examples/v16/). Each uses the rules of its own example. They are separate from the installed skill. The last five come from built-in templates.
+The first five are actual [outputs from the v16 trial](../tests/examples/v16/). Each uses the rules of its own example. They are separate from the installed skill. The last seven come from built-in templates.
 
 **Use your own questions.** Open `practice.html` and choose “Practise a different list”. Paste two spreadsheet columns or one pair per line, such as `to lend | prestar`. Choose “Start new list”. You can save the remaining questions midway through, or save just the misses after one round.
 

@@ -15,6 +15,8 @@ For several responses to reconcile, make the return path as usable as the outgoi
 
 When feedback tests the change, distinguish noticing the change from achieving its purpose. Specify one concrete correction for the likely partial result and a fresh check for the intended reader. Avoid claiming success from a single observation.
 
+For a supplied draft or table, deliver a revised copy in the same useful shape unless the user wants advice only. Trace an edit to the final person who relies on it. Test an unaffected near match. Check both that the old version has gone where required and that the replacement is valid, including every repeated copy. A blanket replacement can damage historical or unrelated records.
+
 ## When to stop
 
 Stop at the last affected result. Do not expand a narrow edit into a general review or imply that an unseen artifact was updated. If the user limits what may change, honour that scope and flag material knock-on effects separately when their requested format allows.

@@ -1,5 +1,11 @@
 # Changes
 
+## v26 · 20 December 2026
+
+- Start from the last verified work. Show the evidence that changes the decision and give back the corrected work or a usable next step.
+- Check variable batch sizes and misleading cases. A shortcut should still work when the next job gains another item.
+- Add an offline list comparison. Keep leading zeros, catch repeats, separate missing IDs from unexpected ones and save revised lists.
+
 ## v25 · 20 December 2026
 
 - Check a stronger plan against the first one that fits. Balance the tightest handoff and rehearse a likely failure before recommending a schedule.

@@ -389,3 +389,42 @@ test("invalid or overlong saved trails never guess a path", () => {
     assert.equal(traceChoices(nodes, bad), null);
   }
 });
+
+const { checkCoverage } = source("coverage");
+
+test("equal file and project counts can hide several kinds of mismatch", () => {
+  const data = fixture("coverage");
+  const r = checkCoverage(data.expected.join("\n"), data.observed.join("\r\n"));
+  assert.deepEqual([...r.missing], ["A02", "A05"]);
+  assert.deepEqual([...r.extra], ["B02"]);
+  assert.deepEqual([...r.repeated], ["A03"]);
+  assert.equal(r.matched, 4);
+  assert.ok(checkCoverage("A\n A ", "A").error);
+  assert.ok(checkCoverage("", "A").error);
+  assert.ok(checkCoverage("A", "B\tC").error);
+  assert.ok(checkCoverage("A", "B\0C").error);
+  assert.ok(checkCoverage("A", "C\n".repeat(1001)).error);
+  assert.equal(checkCoverage("A\n B\n\n", " B ").matched, 1);
+  assert.equal(checkCoverage("0\n00\na\nA\n__proto__", "a\n00\n__proto__").matched, 3);
+  assert.equal(checkCoverage("A", "").missing.length, 1);
+});
+
+test("a new batch can add, remove, duplicate and reorder entries", () => {
+  const ids = ["A","B","C","D"];
+  let n=0;
+  for (let mask=1; mask<16; mask++) {
+    const required=ids.filter((_,i)=>mask&(1<<i));
+    for (let digits=0; digits<81; digits++) {
+      const counts=ids.map((_,i)=> Math.floor(digits / (3 ** i)) % 3);
+      const rows=ids.flatMap((id,i)=>Array(counts[i]).fill(id)).reverse();
+      const o=checkCoverage(required.join("\n"),rows.join("\n"));
+      const set=[...new Set(rows)];
+      assert.equal(o.matched, required.filter(x=>rows.includes(x)).length);
+      assert.deepEqual([...o.missing],required.filter(x=>!rows.includes(x)));
+      assert.deepEqual([...o.repeated],set.filter(x=>rows.lastIndexOf(x)!==rows.indexOf(x)));
+      assert.deepEqual([...o.extra],set.filter(x=>!required.includes(x)));
+      n++;
+    }
+  }
+  assert.equal(n,1215);
+});

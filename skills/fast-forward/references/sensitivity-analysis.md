@@ -12,6 +12,8 @@ A person needs to act while one fact could still change. They care about getting
 4. Distinguish what they can **do now** from what they can choose later. If a commitment must come first, check which options work in all required cases. If none do, identify the conflict and the least disruptive question or fallback. Use their objective to compare feasible options. Do not assume they can change an irreversible choice for free.
 5. Give the recommendation and a short instruction that still works when the fact arrives. Include the actual replacement, handoff or message when useful. Show the decisive evidence beside it. If the person needs to defend the decision, make the comparison work on the next input too.
 
+Ask who will act on an unconfirmed promise before it is resolved. If the available options might all fail, draft a warning to the affected people while there is still time to agree on an alternative. Keep a proposed replacement distinct from approval. Do not send it yourself.
+
 ## When to stop
 
 One sentence may be enough. If the uncertainty never changes an action, say why once and finish the work. Avoid sensitivity tables for simple tasks, speculation about unmentioned risks and files for one-off advice. If the critical threshold depends on a missing rule, keep the safe part moving and ask for that rule only.

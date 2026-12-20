@@ -1,5 +1,36 @@
 # Evaluating Fast Forward
 
+## Work already in progress · v26
+
+A separate author prepared [18 new requests](benchmarks/records.json) before seeing the candidate. Give each assistant the prompt and its supplied material only. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.
+
+| Comparison | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| v26 against ordinary chat | 3 | 9 | 3 |
+| v26 against v21 | 3 | 9 | 3 |
+| v21 against ordinary chat | 1 | 13 | 1 |
+
+| Answer | Checks | Controls | Later inputs usable | Median words without heading | All words including headings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary chat | 45/45 | 3/3 | 13/15 | 167 | 2,566 |
+| v21 | 45/45 | 3/3 | 13/15 | 157 | 2,652 |
+| v26 | 45/45 | 3/3 | 13/15 | 217 | 3,320 |
+
+Counts use whitespace-separated words in substantive messages, including code in the body and excluding attachment contents. These observations cannot establish human preferences or minutes saved.
+
+This set tested existing work. All 15 substantive requests included a record. The target of ten strict preferences against ordinary chat and a positive balance over v21 was missed. The v26 body text total was 3,234 words against 2,566 for ordinary chat, about 26% more.
+
+- The candidate helped the student count a pendulum swing correctly and gave the producer a checkpoint before an editing window closed. It also tested whether a caption arrived before the next delivery.
+- It weakened a debate argument by losing a qualifier, introduced an unnecessary partial run before the robot demo and omitted a series of deletions from a focus check. All minimum checks passing still left room for these losses.
+- Replaying each answer's code gave the same outcomes on 4,687 stream cases and 216 preview requests, including high contrast and repeated lookups. The one-line cache fix was applied to the supplied function. Each approach preserved timely delivery and empty captions.
+- For the later change the reader checked whether the answer alone carried the necessary information forward. All three answers needed the original record for two inputs, the service threshold and the duration of a previously unaffected diagram job. Someone with the original notes can still do those calculations. Do not count the partial results as first-turn errors.
+
+## Variable lists · v26
+
+Open `coverage.html` from the examples. Six required and six received entries must produce four matches, two missing IDs, one duplicate ID and one unexpected ID. Add another required ID. Add a received row with a different case. Repeating a required ID should remove the stale result and disable saving. Check that a revised copy preserves the new lists. The code compares exact identifiers, strips surrounding spaces and ignores empty lines. It cannot validate file contents or decide whether work counts.
+
+The state changes are **edit → validate → compare or explain the error → explicitly save → reopen**. Invalid input must clear all previous exceptions. The browser checks also try literal markup, empty input, saved data and both reset choices. `node --test tests/worksheets.test.cjs` compares 1,215 input combinations against an independent count.
+
 ## Second on-demand set · v25
 
 All three sessions had the same [18 new requests](benchmarks/on-demand-2.json). An independent writer made the cases before seeing the skill. The package and questions were frozen before opening the set. We waited for the writers to finish, hashed their outputs and checked that the shuffled answers and attachments still matched after removing headings and renaming links. One reader ranked the answers. A different reader tried the later inputs. These are model assessments.

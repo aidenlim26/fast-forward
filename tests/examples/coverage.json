@@ -1,0 +1,20 @@
+{
+  "kind": "coverage",
+  "title": "Which projects still need a file?",
+  "expected": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+  ],
+  "observed": [
+    "A01",
+    "A03",
+    "A03",
+    "A04",
+    "A06",
+    "B02"
+  ]
+}
