@@ -12,6 +12,8 @@ The user needs to know whether something worked, which approach is better or wha
 4. If data is missing, make the next observation easy. Use a real opportunity already on the calendar. Keep the comparison fair and state one plausible alternative explanation. Change one factor where possible. Keep an important side effect visible. Never set a numerical pass mark without a basis.
 5. Give one decision the outcome could change, including when the evidence remains too weak. For repeated counts, prepare the rows and formulas in the user's tool or provide a working offline sheet. Fill in confirmed inputs, leave unknowns blank and test an observation that reverses the apparent conclusion. Avoid collecting names or personal details.
 
+If all named groups must pass, compare the actual names with the expected groups before aggregating. List a missing group even when two entries look like the same name. An extra healthy group cannot stand in for one with no evidence. Preserve any valid measurements. A group with no observations has an unknown result. Never infer the required list from the incoming observations on each run.
+
 To predict a date, write down what enters and leaves the queue between observation and action. Include work arriving outside the observed interval if it counts. State the boundary condition and make the next measurement usable where it happens. Never assume the opening balance survived the gap.
 
 Say how a misleading figure was produced. When one genuine value dominates the total, quantify its contribution and explain why it changes the interpretation. Keep it in the data. Preserve the denominator, sampling period and any uncertainty when writing the version others will see.

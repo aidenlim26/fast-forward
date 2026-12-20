@@ -113,6 +113,20 @@ class PackageTests(unittest.TestCase):
         for copy in copies:
             self.assertEqual(copy.count(rules), 1)
 
+    def test_readiness_checks_survive_packaging(self) -> None:
+        """A missing group and an unsupported input must block false approval."""
+        copies = {PORTABLE.name: PORTABLE.read_text(encoding="utf-8")}
+        for package in (ZIP, CLAUDE_ZIP):
+            with ZipFile(package) as bundle:
+                copies[package.name] = bundle.read("fast-forward/SKILL.md").decode()
+        for name, text in copies.items():
+            with self.subTest(name=name):
+                self.assertIn("match required identities", text)
+                self.assertIn("impossible input", text)
+        standard = (SKILL / "references/standard-work.md").read_text(encoding="utf-8")
+        self.assertIn("open roster", standard)
+        self.assertIn("first value outside", standard)
+
     def test_technique_list_matches_readme(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         listed = re.findall(

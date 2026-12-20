@@ -13,6 +13,8 @@ A result already exists and the user is unsure whether another pass is worthwhil
 
 Apply the stop rule to the supplied work before recommending another pass. For a quality check, identify one plausible failure that the current evidence would miss. If possible, try it and report whether it actually fails. When it passes and nothing else is required, stop.
 
+For a fixed list of sign-offs, check which items are represented. Two approvals from the same team cannot satisfy a requirement for two different teams. Where membership can vary, follow the actual acceptance rule. If it is unclear, preserve the valid evidence and ask the single question that determines readiness.
+
 Before handing back a shorter draft, check who did what, the sample and denominator, dates, exceptions and degree of certainty. Preserve whether the result was observed, reported or proposed. Do not turn a subset into a claim about everyone.
 
 ## When to stop

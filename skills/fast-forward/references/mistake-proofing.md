@@ -13,6 +13,8 @@ An unexplained failure calls for Root cause analysis. Someone who forgets a feas
 3. Try one valid example, one plausible wrong example and one correction. Recheck the whole result after the correction. A blank, invalid or stale input must never leave the old answer ready to copy.
 4. Deliver the improved work. A requested draft should stand alone. Respect any requirement to leave existing work untouched.
 
+A correctly formatted input may still make the requested result impossible. Test a single item too large to fit even on its own, a missing required name replaced by a similar one and a correction, where relevant. Ask only for the specific unresolved rule. If a ranking or approval depends on the unresolved part, block that decision until it is settled. Avoid displaying or copying the previous approval.
+
 For a summary without quotations, work from grouped facts first. Count distinct people, preserve the reporting threshold and leave out incidental details. Compare the final wording against each original, including unmarked phrases and short complete sentences. Rewrite copied language from meaning. Check for identifying combinations even after names are removed. Include no raw examples or hidden source data in a shared copy. Keep any authorised verbatim material separate.
 
 ## When to stop

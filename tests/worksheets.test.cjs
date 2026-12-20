@@ -409,6 +409,19 @@ test("equal file and project counts can hide several kinds of mismatch", () => {
   assert.equal(checkCoverage("A", "").missing.length, 1);
 });
 
+test("a near match cannot replace the missing group and a correction restores coverage", () => {
+  const expected = "Map\nList";
+  const substitute = checkCoverage(expected, "Map\nmap");
+  assert.equal(substitute.matched, 1);
+  assert.deepEqual([...substitute.missing], ["List"]);
+  assert.deepEqual([...substitute.extra], ["map"]);
+  const corrected = checkCoverage(expected, "List\nMap");
+  assert.equal(corrected.matched, 2);
+  assert.equal(corrected.missing.length + corrected.extra.length, 0);
+  const different = checkCoverage("Map\nmap", "Map\nmap");
+  assert.equal(different.matched, 2);
+});
+
 test("a new batch can add, remove, duplicate and reorder entries", () => {
   const ids = ["A","B","C","D"];
   let n=0;

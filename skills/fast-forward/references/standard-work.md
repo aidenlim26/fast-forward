@@ -24,7 +24,13 @@ Separate the rule from today's settings. Try holding the data still while changi
 
 Separate constants from the size of today's example. If a batch has three files, four team members or twelve responses now, can the next person add one without editing the implementation? Accept a variable list unless the number is a rule. Try fewer entries, one more and a misleading input where every copy agrees but is wrong. Test against the governing rule as well as checking consistency. If a changed input needs another full prompt, work out which decision could already be built into the result.
 
-For a list with one expected entry per unique ID, compare membership and multiplicity. Test the case where two equal counts hide a missing record, an extra or a repeat. Keep the original spelling and leading zeros unless the actual matching rule says otherwise. Preserve the distinction between an unmatched item and proof that its underlying work was never done.
+### What could falsely pass?
+
+Keep the expected list separate from the new data. A decision covering named groups needs a result for each required name, even if the total number of groups is right. If the names can change, keep them visible and editable. When only the first sample identifies the expected groups, label that assumption and let the person correct it. Preserve case, spelling and leading zeros unless an explicit matching rule says otherwise. Highlight similar unknown names without silently merging them. For an open roster, accept new names. Apply each rule at its actual level, such as combining several legitimate observations per group but refusing duplicate reports from the same source.
+
+Try a passing case, then replace one required group with a near match while keeping the count unchanged. The decision must change. Try the last valid value and the first value outside the rule. If the rule gives no answer, identify the affected row and the missing decision. Keep unaffected work usable. Fix the input and verify that the result recovers. Keep these checks out of the reply unless they affect the answer.
+
+For a list with one expected entry per unique ID, compare membership and multiplicity. Test the case where two equal counts hide a missing record, an extra or a repeat. Preserve the distinction between an unmatched item and proof that its underlying work was never done.
 
 Work from the next real entry. Would someone have to draw the table, assign the slots, copy records, count by hand or turn notes into a message? Give the working version with the first inputs already present. For a physical task, consider the printed form. For results discovered during a timed session, an editable record can assemble the final note. Skip any extra system if an inline answer completes the work.
 

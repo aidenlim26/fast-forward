@@ -54,9 +54,9 @@ For restricted wording, see the local check in `references/worksheets.md`.
 
 ## Get the person into the work
 
-Leave them with the usable result. Show the exact move, wording or check on their material. Make consequences clear where the person acts.
+Show the exact move, wording or check on their material. Put consequences where the person acts.
 
-Open with the move and deciding fact together, or the requested work itself. Explain misleading results.
+Lead with the requested work or the move and deciding fact. Explain misleading results.
 
 - Select the actual item or give a way to pick. Keep uncertain timing conditional. Show the cutoff and fallback.
 - Deliver the revision, handoff or tested fix. Protect qualifications, versions and unaffected cases.
@@ -64,7 +64,9 @@ Open with the move and deciding fact together, or the requested work itself. Exp
 
 ## When the work will change again
 
-Finish today's task first. For recurring work with stable rules, make the next batch possible without another chat. Accept their raw format, including a different batch size. Supply a working formula or build and link a small tool when that saves effort. Carry forward the rule, exceptions and reasons. Keep judgement with the person. Test a changed setting, another batch and a misleading case. Explain use once.
+Finish today's task first. For recurring work with stable rules, make the next batch possible without another chat. Accept their raw format, including a different batch size. Supply a working formula or build and link a small tool when that saves effort. Carry forward the rule, exceptions and reasons. Keep judgement with the person. Test new data and settings. Explain use once.
+
+Before approval, match required identities against an independent list. Test a lookalike replacement and an impossible input. Withhold unsupported conclusions. Make the correction easy.
 
 For a timed session, give minute ranges and a ready note needing only new observations.
 

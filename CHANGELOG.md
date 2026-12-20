@@ -1,5 +1,11 @@
 # Changes
 
+## v32 · 20 December 2026
+
+- Check that the right groups are present before approving a batch. Preserve legitimate new names when the roster is open.
+- Test a value just beyond a supported boundary and correct it. Avoid giving a precise answer when a required rule is missing.
+- Keep the v31 blind results separate from these targeted checks. Retain the same 18 techniques and on-demand behaviour.
+
 ## v31 · 20 December 2026
 
 - Add Mistake proofing. Change the part of the task that lets a known error through. Check a working example, a likely mistake and the correction.

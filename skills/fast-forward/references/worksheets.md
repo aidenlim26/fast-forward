@@ -46,7 +46,7 @@ Use for a recurring check where one entry is expected per unique ID. If six file
 {"kind":"coverage","title":"Reports received","expected":["01","02","03"],"observed":["01","01","03","07"]}
 ```
 
-ID 02 is missing. ID 01 repeats. ID 07 is unexpected. Supply 1–1,000 distinct required strings and 0–1,000 observed strings. Trim outer spaces. IDs are case-sensitive and up to 120 characters, one per line without tabs. Preserve leading zeros. A repeated unexpected ID appears in both exception lists. The new copy keeps both current lists. Use fictional IDs or a private local check where appropriate. This worksheet cannot verify contents, multiple approvals, aliases or fuzzy matches. For a one-off task, return the actual missing items and blockers directly.
+ID 02 is missing. ID 01 repeats. ID 07 is unexpected. Supply 1–1,000 distinct required strings and 0–1,000 observed strings. Trim outer spaces. IDs are case-sensitive and up to 120 characters, one per line without tabs. Preserve leading zeros. A repeated unexpected ID appears in both exception lists. The new copy keeps both current lists. Use fictional IDs or a private local check where appropriate. This worksheet cannot verify contents, multiple approvals, aliases or fuzzy matches. Use the approved list for the required column, never a copy of the received column. For grouped measurements, compare the distinct group names first and separately apply the rules for multiple observations per group. For a one-off task, return the actual missing items and blockers directly.
 
 ## Decisions away from chat · branches
 

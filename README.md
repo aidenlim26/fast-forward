@@ -109,6 +109,8 @@ Two [blind comparisons](tests/README.md) used different sets of 15 such jobs. Bo
 
 The v31 replies won seven, tied seven and lost one against the short prompt in each set. They were longer than ordinary chat. The eight earlier comparisons missed our target. These were model judgements on fictional work with file tools. They cannot establish human preferences, time saved or results in a text-only chat.
 
+The [v32 follow-up](tests/README.md) checks two v31 failures. A named report could be missing despite the right count, and an impossible input could still give a plausible answer. The scores above belong to v31.
+
 For a recurring job, try the 36-word prompt from the test in any chat.
 
 > Do the task now. If this keeps coming up, give me the simplest way to handle the next batch without AI, in the format I already use. Test it on changed inputs. Skip extras for one-offs.

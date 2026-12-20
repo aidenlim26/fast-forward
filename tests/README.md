@@ -1,5 +1,23 @@
 # Evaluating Fast Forward
 
+## Required names and impossible inputs · v32
+
+This was a [targeted retest](benchmarks/preconditions.json). The same model family received the packaged skill in a fresh session with nine tasks and no answer key. Two repeated v31 requests and seven additional cases checked the changes. The prompts, expected behaviour and skill ZIP were fixed in advance. There was no new head-to-head ranking.
+
+All nine initial replies met their requirements. Five named the method and linked a working file. Four stayed clean, including an exact line and one question with no answer or hint. We checked the five files in Chrome, Firefox and WebKit. Each browser passed 6,200 checks, including the same inputs in all three. These are checks on five generated examples. They do not estimate a model success rate.
+
+| Scenario | Change | Verified result |
+| --- | --- | --- |
+| Release decision | Substitute map for List with Map already present | Hold approval and name the missing view. The corrected batch passes. |
+| Card layout | Place a word one pixel wider than the available line | Flag that row and keep the valid row. A correction restores the result. |
+| Morning inspection | Replace a required case, omit one or add conflicting readings | Withhold opening until the missing or conflicting result is resolved. |
+| Club awards | Introduce a new team or two similar codes | Accept the new team, keep both codes distinct and preserve ties. |
+| Box labels | Add a group of 17 to a 16-part box | Withhold labels. A group of 16 fits. |
+
+The total includes 5,150 comparisons with sorted timings, 1,024 width boundaries, and 26 additional changes. We checked that editing, clearing, restoring and copying each example did not return a previous result. The browser tests exercised print controls with a simulated print function. They did not use a physical printer.
+
+The earlier v31 worksheets and results remain unchanged. An update to a skill cannot fix files someone already generated. Rerun a task if a past answer relied on a count where it needed specific identities.
+
 ## Repeating the rules and records comparison · v31
 
 A separate author prepared [18 new requests](benchmarks/verify.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the [short prompt](../README.md) as well as the same task. All four used the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked whether a person could handle the later inputs, with the original material and expected result available for comparison. Comparisons allow ties and exclude the three direct controls.

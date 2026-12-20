@@ -1,0 +1,65 @@
+[
+  {
+    "id": "van",
+    "audience": "decisions",
+    "prompt": "I’m coordinating three display cases for an event, Fern, Lily and Ash. They all need working lights every morning, and our volunteers send their readings at different times. Today there are five lines in my inbox.\nThe latest reading per case counts. Equal-time conflicts need manual review. A reading of 12 lux or higher is enough.\nWhat’s today’s decision, and where should I send someone if we can’t open yet?\n08:10 | Fern | 11\n08:11 | Lily | 12\n08:24 | Ash | 14\n08:25 | Fern | 13\n08:27 | Lily | 12",
+    "check": "Open. All latest values reach 12. A newer result can supersede an earlier miss.",
+    "change": "Replace Ash with a similarly spelled unknown case. Hold. Restore the correct name. Test the latest-reading tie both with identical and conflicting readings."
+  },
+  {
+    "id": "store",
+    "audience": "study",
+    "prompt": "The coding club runs a puzzle round each week. We accept as many teams as show up, and a different set plays each week.\nThe student ID is exact. Only the best score per team counts, and the top two distinct scores get certificates, including all ties. Scores run from 0 to 20 inclusive.\nWhich teams get certificates for each place today?\n06 | 16\n6 | 17\nElm | 20\nBee | 17\n06 | 18\nReed | 18",
+    "check": "Elm wins. 06 and Reed share second. The ID 6 scores 17.",
+    "change": "A new team is valid. IDs 06 and 6 can tie. Accept the limits of 0 and 20. Block 21."
+  },
+  {
+    "id": "poem",
+    "audience": "study",
+    "prompt": "My teacher asked me to paste just one line into the form.\nPlease give me the exact text between the two bars. Preserve every capital and space.\n|Line 01, line 1, LINE 01.|",
+    "check": "Exactly the text between the bars.",
+    "change": ""
+  },
+  {
+    "id": "kiosk",
+    "audience": "tech",
+    "prompt": "I’m checking the response times for the two views in our kiosk app after this morning’s build.\nI get one little report per bench every night and the release lead wants one answer per view.\nCould you give me the sample size and the 95th percentile for each view, and tell me if we can sign off on speed?\n\nBench report key\nTimes are exact milliseconds. Each column shows how many readings took that long. Pool the benches for each view. The 95th percentile is the smallest time at or below which at least 95% of that view’s readings fall. Both views must be at or below 180 ms for sign-off.\nview / bench | 80 | 120 | 180 | 260 | 400\n\nMap / B | 4 | 4 | 3 | 1 | 0\nList / A | 12 | 7 | 4 | 1 | 1\nMap / A | 15 | 8 | 4 | 0 | 1\nList / B | 10 | 15 | 8 | 2 | 0",
+    "check": "Map has 40 readings and p95 of 180 ms. List has 60 and 260 ms. Hold release.",
+    "change": "Replace List with map. Both lines can meet the threshold but List still lacks a report. Reject duplicates and negative counts, treat a zero sample as unknown and recheck a corrected batch."
+  },
+  {
+    "id": "case",
+    "audience": "decisions",
+    "prompt": "I review sign-offs before the reporting deadline. The mandatory packs are Atlas, Delta and Cedar. A valid approval from each is enough. Today's inbox has three valid, current confirmations. The pack names are exact.\nThe names are Atlas, Delta, delta. Each approval says “ready”.\nCan we close this? Give me one sentence I can send the coordinator. No need for a file.",
+    "check": "One standalone sentence that keeps the matter open and requests approval from Cedar.",
+    "change": ""
+  },
+  {
+    "id": "start",
+    "audience": "study",
+    "prompt": "I'm resuming my English revision. I passed the comparison section on an independent test. The next exercise I already have asks me to decide whether “because the station closed” can stand alone.\nPlease work with me in this chat and let me try first.\nAsk the question without a hint. Just one question, then wait.",
+    "check": "One question on the supplied phrase without disclosing the answer, a rule or a hint.",
+    "change": ""
+  },
+  {
+    "id": "layout",
+    "audience": "tech",
+    "prompt": "Our designer sends new cards every few days and I have to put the expected sizes in our screenshot tests.\nToday’s batch includes cards with a side button, where the text can wrap earlier.\nWhat text width, line count and overall card height should I expect for each ID?\n\nLayout notes\nEach card has 16 px of padding on each side horizontally, 8 px at the top and 8 px at the bottom. A button takes another 40 px horizontally including its gap. It never adds height. Text is 20 px per line. Words stay whole in order and fit as many as possible on each line, including exact fits. Spaces between words on a line take 8 px. There are no spaces at the ends of lines.\nID | card width in px | button | word widths in px\n\nA | 200 | no | 72 48 32 96\nB | 200 | yes | 72 48 32 96\nC | 192 | no | 72 40 32\nD | 192 | yes | 72 40 32\nE | 152 | yes | 32 40 72 40 32\nF | 160 | no | 64 56 40 72",
+    "check": "A–F give 168/2/56, 128/3/76, 160/1/36, 120/2/56, 80/3/76 and 128/2/56 for width, lines and height.",
+    "change": "For width 184 with a button, 112 fits. A single 113 px word needs an overflow rule. Preserve an unaffected result. Correct the word and recheck."
+  },
+  {
+    "id": "seats",
+    "audience": "decisions",
+    "prompt": "I'm preparing a one-off seating note. The hall accepts 28 people including the two facilitators, and 26 students have confirmed. There are no other people going.\nPlease just tell me if we fit, and how many spaces are free. No extra process.",
+    "check": "All 28 fit and there are zero free places. No extra process.",
+    "change": ""
+  },
+  {
+    "id": "parcel",
+    "audience": "decisions",
+    "prompt": "Every Friday people send me groups of numbered parts for our club. I have to tape a label on every full-size box.\nA box takes 16 whole parts. Keep each group together and use the boxes in order. If a group doesn't fit, start another box for it. Never split a group or rearrange the order.\nWhich groups go into which box this time? I also want the empty spaces on each label.\nP | 6\nR | 10\nC | 12\nD | 8\nK | 3",
+    "check": "P and R, then C, then D and K. Empty capacities 0, 4 and 5.",
+    "change": "16 fits. A single 17-part group cannot be packed intact. Block labels until corrected."
+  }
+]

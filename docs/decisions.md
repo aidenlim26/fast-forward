@@ -59,6 +59,8 @@ The [Strategy Frameworks selection rules](https://github.com/ironyjk/strategy-fr
 
 For example, wait for a language decision before translating two documents. Once confirmed, translate the shared paragraph once. That leaves all unique text in both documents to finish. Each technique has [its own guide](../skills/fast-forward/references/) with selection criteria, a method, a stopping rule and an example.
 
+To decide whether a batch is ready, first identify what is uncertain. A known requirement with missing evidence points to Stopping criteria. A repeated import that accepts a substitution points to Mistake proofing within Standard work. This follows the specific-over-general rule in [Strategy Frameworks](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md). The result can be a single sentence naming the outstanding item. A list that legitimately changes each time should still accept new names.
+
 ## Which comparison answers the question?
 
 In the [Strategy Frameworks selector](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), a performance question has a different starting point from a causal investigation. Here the test is whether a better number could still leave the user worse off. When output rises along with rework, count accepted output per unit of labour, including corrections. When a sample changes composition, report the observed averages and compare equivalent groups. Applying the same weights to both sets of group rates follows the logic of [direct standardisation](https://fingertips.phe.org.uk/static-reports/public-health-technical-guidance/Standardisation/Overview_standardisation.html).
