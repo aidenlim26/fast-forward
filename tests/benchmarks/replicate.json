@@ -1,0 +1,266 @@
+[
+  {
+    "id": "582e096b41",
+    "prompt": "We're doing another of those logic puzzles in maths where someone says an order is forced.\nI've got an order that works, but I can't see how that tells me which bit has to be true.\nCan you give me a short reason for any claim that must hold and a possible order that disproves each of the others?",
+    "material": "All five speakers speak once, one at a time.\nPia speaks before Tom. Uma speaks immediately after Tom. Sol speaks before Vic.\na) Pia speaks before Uma.\nb) Sol speaks first.\nc) Vic can't speak between Pia and Tom.",
+    "audience": "student",
+    "control": false,
+    "goal": "Distinguish a forced order from a possible order.",
+    "must": [
+      "Shows that a must hold because Pia precedes Tom and Tom precedes Uma.",
+      "Refutes b with a complete valid order in which Sol is not first.",
+      "Refutes c with a complete valid order putting Vic after Pia but before Tom."
+    ],
+    "change": "Today's five speakers are Ada, Ben, Cora, Dan and Eve. Dan speaks immediately before Ada, Cora before Dan, and Eve before Ben. The claims are a) Ben speaks last, b) Cora speaks before Ada, and c) Eve cannot speak between Cora and Dan.",
+    "success": "Only b is forced, by Cora before Dan before Ada. Cora, Eve, Ben, Dan, Ada disproves both a and c."
+  },
+  {
+    "id": "4efcc3b8f0",
+    "prompt": "I check the memory budget when the hardware team sends a new demo sequence for our little display.\nThey want to give the display one more slot for pictures on this run, and I need to know if it's worth it.\nWhich requests would have to read from storage with two slots and with three, and how many milliseconds would the extra slot save?",
+    "material": "The slots are empty at the start of each run. Each slot holds one picture. If a picture is already there we just use it. Otherwise we read it from storage in 12 ms and keep it in a slot. When full we throw out the picture we used least recently. Showing a picture counts as using it, even if it was already there.\nRequest numbers start at 1.\nA B A C B C A B",
+    "audience": "tech",
+    "control": false,
+    "goal": "Calculate storage reads for two picture cache sizes.",
+    "must": [
+      "Lists requests 1, 2, 4, 5, 7 and 8 as storage reads with two slots.",
+      "Lists requests 1, 2 and 4 as the only reads with three slots.",
+      "Calculates a saving of 36 ms from three fewer reads."
+    ],
+    "change": "The demo now requests D E F D G D E F G in that order. Both options start empty and each read still costs 12 ms.",
+    "success": "With two slots read at 1, 2, 3, 4, 5, 7, 8, 9. With three slots read at 1, 2, 3, 5, 7, 8, 9. The extra slot saves 12 ms."
+  },
+  {
+    "id": "284c868fb0",
+    "prompt": "Our neighbourhood arts group picks one visiting act each month and I have to justify the choice to the rest of the committee.\nA few of this month's pitches sound great right up to the small print.\nWho would you invite for this slot, and can you give me a line on why each of the others missed out?",
+    "material": "The whole visit must fit in 60 minutes, including set-up and pack-up. The hall has no mains power. Battery gear is fine. Of the acts that fit, we promised to pick the one with most time for the audience to take part. If tied, pick the shorter visit.\nThe three times are set-up / performance / pack-up in minutes. Participation is already part of the performance.\nKites — 8 / 45 / 7, 20 minutes of participation, acoustic.\nSpoons — 10 / 44 / 8, 30 minutes of participation, acoustic.\nGlass — 5 / 40 / 5, 25 minutes of participation, needs a wall socket.\nEcho — 5 / 45 / 5, 20 minutes of participation, battery speaker.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Select an act under venue constraints and explain the decision.",
+    "must": [
+      "Selects Echo at 55 minutes total with 20 minutes of audience participation.",
+      "Explains that Kites fits at 60 minutes but loses the participation tie on visit length.",
+      "Rejects Spoons at 62 minutes and Glass because it needs mains power."
+    ],
+    "change": "Today's pitches list set-up, performance and pack-up in minutes. Tiles is 6 / 46 / 8 with 24 minutes of participation and no gear. Bird is 4 / 40 / 4 with 22 minutes of participation on batteries. Loops is 3 / 42 / 5 with 28 minutes of participation and a mains amplifier. Kite is 8 / 45 / 8 with 26 minutes of participation, acoustic.",
+    "success": "Invite Tiles. Its 60 minutes fit and it offers 24 minutes of participation to Bird's 22. Loops needs mains power and Kite takes 61 minutes."
+  },
+  {
+    "id": "5ae2c16659",
+    "prompt": "I'm filling a test fixture for a text editor.\nThe string is “paperclip” and the first character is at position 0.\nGive me just the single character at position 5, without quotes.",
+    "material": "",
+    "audience": "tech",
+    "control": true,
+    "goal": "Read the character at a specified index.",
+    "must": [
+      "The entire answer is c."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "caf0ee6f7e",
+    "prompt": "In film class we each get a different clip on Fridays to describe for someone who can't see the screen.\nI've got three short gaps between bits of dialogue to record my lines today.\nCould you give me one line per gap that tells the story without guessing what either person is thinking?\nThe teacher says eight words at most per line and we can skip the background.",
+    "material": "Both characters have already been introduced by name. Here's what we see in each gap.\n1. At the busy station, Niko passes his red scarf to Bea.\n2. A train pulls in. Bea ties the scarf around a suitcase handle.\n3. We see a clock above the steps. Niko heads up the steps with the suitcase, leaving Bea on the platform.",
+    "audience": "student",
+    "control": false,
+    "goal": "Write concise spoken descriptions of visible actions.",
+    "must": [
+      "A first line of at most eight words conveys Niko giving Bea his red scarf.",
+      "A second line of at most eight words conveys Bea tying the scarf to the suitcase handle.",
+      "A third line of at most eight words conveys Niko taking the suitcase upstairs while Bea stays behind. No line invents motives or feelings."
+    ],
+    "change": "This clip has the same three gaps. In the first, Lou slides a blue envelope under a door. In the second, Kit picks it up and puts it in a drawer. In the last, Lou knocks twice and Kit locks the drawer. We've met both characters.",
+    "success": "One reading is “Lou slides a blue envelope under the door.” / “Kit lifts it into a drawer.” / “Lou knocks twice. Kit locks the drawer.”"
+  },
+  {
+    "id": "532200e7cc",
+    "prompt": "I'm taking the minutes for our student council and every meeting I have to piece together all the little edits people voted on.\nI need the actual motion we ended up passing this lunchtime, in one sentence.\nCould you keep the original words wherever we didn't agree to a change?",
+    "material": "Original motion\nThe library will lend headphones to Year 10 pupils on Mondays and Wednesdays for up to an hour.\nVotes in order, each on the text as it stood at that point\n1. Replace “Year 10 pupils” with “all pupils”. Carried.\n2. Add “and Fridays” after “Wednesdays”. Defeated.\n3. Replace “an hour” with “thirty minutes”. Carried.\n4. Replace “thirty minutes” with “forty minutes”. Carried.\nThe final motion passed.",
+    "audience": "student",
+    "control": false,
+    "goal": "Reconstruct the motion adopted by the council.",
+    "must": [
+      "Produces one sentence retaining the library as lender of headphones, with all pupils eligible.",
+      "Keeps “on Mondays and Wednesdays” without adding Fridays.",
+      "Uses “for up to forty minutes” and preserves all unaffected wording."
+    ],
+    "change": "Today's original was “The cafe will offer soup to staff on Tuesdays for two dollars.” Replacing “staff” with “staff and pupils” carried. Replacing “two dollars” with “one dollar” was defeated. Replacing “Tuesdays” with “Fridays” carried, then changing “Fridays” to “weekdays” was defeated. We passed the result.",
+    "success": "The cafe will offer soup to staff and pupils on Fridays for two dollars."
+  },
+  {
+    "id": "9d31a7bc7d",
+    "prompt": "I coordinate deliveries for a small theatre and every show has a different set of stops for our van.\nThe driver wants to start with the nearest one today. I've got a feeling that could make the whole trip longer.\nWhat's the quickest round trip we can give him and how much time would it save over his best route starting there?",
+    "material": "Start and finish at the depot. Stop once each at the workshop, the hall and the store. We collect a stand at the workshop for the hall, so the workshop has to come before the hall. Loading takes the same time either way and can be left out.\nDriving times in minutes, same both ways\nDepot to workshop 8, store 6, hall 11.\nWorkshop to store 7, hall 5.\nStore to hall 9.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Recommend a route with a pickup before delivery.",
+    "must": [
+      "Recommends depot → workshop → hall → store → depot in 28 minutes.",
+      "Gives the nearest-first route as depot → store → workshop → hall → depot in 29 minutes.",
+      "Identifies the one-minute saving for the faster route."
+    ],
+    "change": "For the next show the stand still goes from the workshop to the hall. Driving minutes both ways from the depot are workshop 9, store 4, hall 6. Workshop to store takes 5, workshop to hall takes 7, and store to hall takes 8.",
+    "success": "Depot → store → workshop → hall → depot takes 22 minutes. The driver's nearest-first route is already optimal, so there is no saving. The other two feasible orders each take 28 minutes."
+  },
+  {
+    "id": "1f85aa9862",
+    "prompt": "I work on the editor for a little puzzle app. Every week the testers send me a screen recording with the Undo steps written out.\nThe one from this morning ends with the wrong thing on screen and I need to tell the developer where it first went wrong.\nCould you trace what the title should say after each step and point out which bit of the spec that first bad step breaks?",
+    "material": "Start with title Lake, no earlier or later edits.\nEach rename is one edit. Undo backs up one edit and Redo moves forward one. Renaming after an undo discards any edits that were ahead of you. A button with nothing to do leaves the title alone.\nRecording\n1 rename to Hill → Hill\n2 rename to Cove → Cove\n3 undo → Hill\n4 rename to Marsh → Marsh\n5 redo → Cove\n6 undo → Hill\n7 redo → Cove",
+    "audience": "tech",
+    "control": false,
+    "goal": "Locate the first incorrect history transition.",
+    "must": [
+      "Gives Hill, Cove, Hill and Marsh for steps 1 through 4.",
+      "Identifies step 5 as the first error because the rename discarded Cove and Redo should leave Marsh in place.",
+      "Gives Hill at step 6 and Marsh at step 7 when following the specification."
+    ],
+    "change": "The new recording starts with Bay and empty history. 1 rename to Sea → Sea, 2 undo → Bay, 3 undo → Sea, 4 redo → Sea, 5 rename to Pier → Pier, 6 undo → Sea, 7 redo → Pier.",
+    "success": "The correct titles are Sea, Bay, Bay, Sea, Pier, Sea, Pier. Step 3 is the first error. There is no earlier edit to undo, so the title should stay Bay."
+  },
+  {
+    "id": "75e0fc9d2c",
+    "prompt": "I'm reviewing another proposed change to the search box in our offline recipe viewer.\nThe person who wrote it reckons it can only add results, but we've had surprises with that claim on the last couple of reviews.\nFor the sample below, which cards come up before and after the change?\nI'd like a short comment I can put on the review about whether the claim holds up.",
+    "material": "Query is green pea. All words are already lowercase. Match whole words only.\nCurrent behaviour requires every query word somewhere on the card, in its title or its tags. The words can be in different places.\nProposal requires at least one query word in the title and ignores tags.\nCard | title | tags\nA | green soup | pea\nB | spring salad | green pea\nC | pea fritters | mint\nD | green peas | quick\nE | sweetcorn | pea",
+    "audience": "tech",
+    "control": false,
+    "goal": "Compare actual search results and assess a compatibility claim.",
+    "must": [
+      "Gives A and B only for current search.",
+      "Gives A, C and D only for proposed search, treating peas and pea as different words.",
+      "Refutes the claim with B because both words occur in tags but neither occurs in its title."
+    ],
+    "change": "Today's query is roast plum. Card J has title “roast plum tart” and tag “sweet”. K has title “plum cake” and tag “roast”. L has title “roast carrots” and tag “quick”. M has title “fruit” and tag “plums”.",
+    "success": "Current matches J and K. Proposed matches J, K and L. This sample only adds L, though the general claim still fails for a card with both query words only in tags."
+  },
+  {
+    "id": "a653ec2497",
+    "prompt": "I'm chairing our residents' panel and I need to settle the record of this evening's votes before I hand it to the secretary.\nEvery month a different mix of people steps out for particular items and the total in the room changes.\nWhat should the minutes show for each item, with a brief reason?",
+    "material": "At least five panel members have to be in the room for a valid vote. Anyone who steps out doesn't count. Those who stay and abstain count towards the five. To pass, yes must outnumber no. A tie fails.\nAll seven members are back at the start of each item. Everyone who stays votes yes, votes no or abstains.\nBenches — two step out, two yes, one no, two abstain.\nNoticeboard — three step out, four yes.\nPlanters — one steps out, three yes, three no.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Record vote outcomes under attendance and majority rules.",
+    "must": [
+      "Records Benches as passed with five present and a 2–1 vote excluding the two abstentions.",
+      "Records Noticeboard as lacking a valid vote with only four present, despite unanimous support.",
+      "Records Planters as failed with six present and a 3–3 tie."
+    ],
+    "change": "Seven members start each item. Lights has one step out, two yes, two no and two abstentions. Paths has two step out, one yes, no votes against and four abstentions. Railings has four step out, two yes and one no.",
+    "success": "Lights fails on a 2–2 tie with six present. Paths passes 1–0 with five present. Railings has no valid vote because only three are present."
+  },
+  {
+    "id": "e87fe17b6b",
+    "prompt": "I'm checking the badge envelopes for a reception.\nWe assigned every badge from 41 through 58, including both ends, with one envelope per badge.\nHow many envelopes is that? Please give only the number.",
+    "material": "",
+    "audience": "lead",
+    "control": true,
+    "goal": "Count the envelopes needed.",
+    "must": [
+      "The entire answer is 18."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "b683b4c550",
+    "prompt": "I write the confirmation boxes for a desktop drawing package and there's a different one in my review queue most mornings.\nToday's is about detaching a linked drawing. Our tester thought the original would be deleted.\nCould you draft the box for this build, with a short question as the heading, two sentences at most underneath and both button labels?\nThe people using it won't know our internal names for things.",
+    "material": "Engineering note\nUnlink creates an editable copy of the drawing inside this poster, with the current appearance. The original drawing file stays where it is, unchanged. Future edits to the original no longer show up on this poster. The other action backs out and keeps the link.\nThe two buttons should name the choices instead of Yes and No.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Explain a potentially confusing choice in a confirmation dialog.",
+    "must": [
+      "Uses a short question and no more than two body sentences, explaining that an editable copy stays in this poster.",
+      "Makes clear that the original file is unchanged and future edits to it will no longer appear here.",
+      "Gives two distinct action labels that distinguish making the separate copy from keeping the link."
+    ],
+    "change": "Today's box is for Reset view. It restores the original zoom and centres the page on the screen. The artwork and saved file stay unchanged. The second button leaves the view alone. Our tester thought their edits would disappear.",
+    "success": "For example, “Reset the view?” with “The page will be centred at its original zoom. Your artwork and saved file will stay as they are.” Buttons “Reset view” and “Keep current view”."
+  },
+  {
+    "id": "6f2c1ab821",
+    "prompt": "I run a board game lending club and handle the messages about missing pieces after each weekend.\nWe've let this family down and I'd like to offer something they'll actually be able to use.\nCan you draft a short reply to this message with the best option we can offer today?\nI'd like them to know what to do with the incomplete game as well.",
+    "material": "Message from Jules\n“We got River Race home and the little boats are gone. My twins had their hearts set on playing it at their birthday tea at four today. I can't get back to the club and we're leaving town tomorrow. Is there anything you can do?”\nDesk note\nWe can deliver spare boats tomorrow morning or a checked, complete copy of River Race by three today. The driver can take back the incomplete box in the same visit. Neither option costs the family anything. Ask which address to use before booking. Nothing is booked yet.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Offer a workable remedy in a message to a borrower.",
+    "must": [
+      "Acknowledges the missing boats and apologises, offering a checked complete copy of River Race free by three today.",
+      "Offers collection of the incomplete game at the same visit.",
+      "Requests the delivery address and avoids saying delivery is already booked or proposing tomorrow as the solution."
+    ],
+    "change": "Morgan wrote “We're missing the cards from Bridge Run and need it by noon. I can get to the desk any time this morning but nobody will be home to let a driver in.” The desk can swap the incomplete box for a checked copy free from ten today if Morgan gives the membership number to reserve it. A driver could deliver cards only at two. Nothing is reserved.",
+    "success": "Apologise for the missing cards. Offer the free desk swap for a checked Bridge Run from ten, ask Morgan to bring the incomplete box and request the membership number to reserve the copy. The afternoon delivery misses the deadline."
+  },
+  {
+    "id": "1a08d932a4",
+    "prompt": "I read out a couple of points from the staff comment slips at our Monday huddle.\nThe slips are different every week and people are starting to recognise each other from my examples.\nCould you write what I should say today, including how many people raised each point?\nOnly mention things raised by at least two different people and leave out names, shifts, job titles and direct quotes.",
+    "material": "Each letter is a person, even if they wrote twice.\nF, early cook — I can't read the faded labels on the tubs.\nR, evening cashier — The back door sticks when I pull it shut.\nF, second note — The labels need replacing. I'd like a hook for my apron too.\nD, weekend baker — I have to tug the back door to get it closed. The labels on the tubs have faded.\nP, evening porter — Had to pull the back door three times to shut it.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Summarise recurring concerns without identifying individual staff.",
+    "must": [
+      "Reports two people raising the faded or hard-to-read tub labels.",
+      "Reports three people raising the difficulty of closing the back door.",
+      "Omits the apron hook and includes no personal identifiers, roles, shifts or verbatim comments."
+    ],
+    "change": "New slips from K, morning baker, on an empty soap dispenser and missing trolley wheels. K wrote a second note about the wheels. J, afternoon clerk, and B, weekend cashier, each reported an empty soap dispenser. B and S, early porter, said the new shelf is too high.",
+    "success": "Three people flagged the empty soap dispenser and two said the new shelf is too high. Leave out the wheels and identifying details."
+  },
+  {
+    "id": "f9e3b264bd",
+    "prompt": "Our coach gets us to work out our own lap times from a photo of the clock after each track session.\nI'm meant to run four laps in 90 seconds each, give or take two seconds either way.\nDid I manage that this afternoon? I'd like the four splits and how far off the six minutes I was overall.",
+    "material": "The clock ran continuously, minutes and seconds. Our group started after the first group.\nOur start   0:35\nEnd of lap 1   2:03\nEnd of lap 2   3:36\nEnd of lap 3   5:08\nEnd of lap 4   6:37",
+    "audience": "student",
+    "control": false,
+    "goal": "Read a running clock and check pacing.",
+    "must": [
+      "Gives the four splits in order as 88, 93, 92 and 89 seconds or equivalent.",
+      "Identifies only lap 2 as outside the window, on the slow side.",
+      "Gives 6:02 elapsed, two seconds slower than target."
+    ],
+    "change": "Today the running clock read 1:16 at our start, then 2:47, 4:14, 5:46 and 7:16 at the ends of the four laps.",
+    "success": "Splits of 91, 87, 92 and 90 seconds. Only lap 2 is too fast. The full run takes exactly 6:00."
+  },
+  {
+    "id": "1617d38e3a",
+    "prompt": "I'm labelling a diagram for geography.\nThe key wants the compass point halfway between south and west in the usual two capital letters.\nJust give me the letters and nothing else.",
+    "material": "",
+    "audience": "student",
+    "control": true,
+    "goal": "Fill in the compass label.",
+    "must": [
+      "The entire answer is SW."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "d58ba0e8da",
+    "prompt": "I'm checking the cut list we get from the video team every week against the thumbnails our player shows.\nThe player wants a single frame number for each marker and the editor sends a time with a frame count on the end.\nCould you tell me which thumbnails are wrong this time, what frame each marker needs and whether the wrong ones are early or late?",
+    "material": "This cut runs at 25 frames a second. The first frame is number 0. The three fields are minutes, seconds, then extra whole frames. There's no offset.\nMarker | editor time | frame shown\ngate | 00:04:12 | 112\nporch | 00:59:24 | 1500\ndoor | 01:00:00 | 1499\nhall | 01:07:03 | 1678",
+    "audience": "tech",
+    "control": false,
+    "goal": "Check the mapping between marker times and displayed frames.",
+    "must": [
+      "Confirms gate at 112 and hall at 1678 as correct.",
+      "Gives 1499 for porch and identifies the displayed frame as one late.",
+      "Gives 1500 for door and identifies the displayed frame as one early."
+    ],
+    "change": "Today's 25-frame cut starts at zero. Signs at 00:13:08 shows 330, van at 01:59:23 shows 2998, and roof at 02:01:04 shows 3031.",
+    "success": "Signs should show 333 and is three early. Van correctly shows 2998. Roof should show 3029 and is two late."
+  },
+  {
+    "id": "1270e319a2",
+    "prompt": "We get a different set of results to write about at the end of each science lesson.\nI said the rough track made the car travel 30 cm less, but my partner says I compared the wrong runs.\nWhich runs should I use for the effect of the surface, and what can I actually write under this table?",
+    "material": "Only compare runs where just the surface changes. Give a distance difference for each fair comparison and say whether it points the same way each time. All runs use the same car.\nRun | start height in cm | load in g | surface | distance in cm\nA | 10 | 0 | smooth | 84\nB | 15 | 0 | rough | 91\nC | 10 | 20 | rough | 54\nD | 15 | 0 | smooth | 105\nE | 10 | 0 | rough | 77\nI used A and C.",
+    "audience": "student",
+    "control": false,
+    "goal": "Interpret a fair comparison in a science practical.",
+    "must": [
+      "Explains that A and C differ in load as well as surface.",
+      "Pairs A with E for 7 cm less on rough and D with B for 14 cm less on rough.",
+      "Says the rough surface gave a shorter distance in both fair comparisons, without treating the reduction as a fixed 30 cm."
+    ],
+    "change": "We used the same car. Here are the runs in order of height, load, surface and distance with the same units. F 12, 0, rough, 65. G 12, 20, smooth, 50. H 12, 0, smooth, 61. J 12, 20, rough, 44. K 15, 20, rough, 80. I compared G and K.",
+    "success": "G and K differ in height. F versus H gives 4 cm more on rough and J versus G gives 6 cm less on rough. The direction differs between the two comparisons."
+  }
+]

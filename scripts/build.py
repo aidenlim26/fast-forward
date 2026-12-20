@@ -118,19 +118,20 @@ def single_file(content: dict[str, bytes]) -> bytes:
     body = body.replace(
         "Read only the relevant guide.", "Use the relevant guide below."
     )
-    if body.count("`references/solve.md`") != 1:
-        raise ValueError("Missing route calculator guide")
-    first = body.index("For tight schedules, overlapping choices")
-    body = (
-        body[:first]
-        + (
-            "For competing plans, compare complete combinations including shared setup, "
-            "required repetitions, scarce resources, changing quantities and availability. Use calculation tools "
-            "if available. Check the plan against the brief before claiming a minimum.\n\n"
-        )
-        + body[body.index("## Get the person", first) :]
+    # Replace file instructions individually so nearby decision rules survive.
+    calculator = (
+        "For tight schedules, overlapping choices or changing quantities, "
+        "use `references/solve.md` and the calculator when available. Check assumptions."
     )
-    # Preserve the delivery rules in every format. Only the file route changes.
+    if body.count(calculator) != 1:
+        raise ValueError("Missing calculator route. Update the portable fallback.")
+    body = body.replace(
+        calculator,
+        "For competing plans, compare complete combinations including shared setup, "
+        "required repetitions, scarce resources, changing quantities and availability. "
+        "Use calculation tools if available. Check the plan against the brief before "
+        "claiming a minimum.",
+    )
     pointer = (
         "For offline sessions, practice, comparisons, checks and decisions, "
         "see `references/worksheets.md`."

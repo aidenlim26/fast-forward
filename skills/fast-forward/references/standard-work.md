@@ -6,9 +6,9 @@ The same job keeps coming back with new inputs, a stable rule and real friction.
 
 ## Method
 
-Find the repeat even in a request for this round. A weekly meeting, new batch, familiar chore or pile of attempts can be enough. Distinguish the request “Who is missing today?” from a format restriction like “Only return these names”. Keep a strict output clean. If this is a one-off or the next answer would be obvious, stop after the current result.
+Start at the point of use. What went wrong last time? If the person could follow a correct answer and still fail, demonstrate the missing action on one of today's items. A musician who keeps hitting the wrong bass string needs the first note and where to play it. A correct chord chart alone leaves that step open.
 
-Try using the proposed handoff as the person would. Can they paste next week's raw text once, enter a new observation, change an estimate or open the next exercise and get the finished result without rebuilding anything? The answer should include any decision, ordered exceptions or wording they need to reuse. Avoid a second data-entry system or a script for someone without a way to run it. Use the person's existing tool first. For chat-only delivery give the shortest directly usable rule, template or expression.
+A mention of repetition can justify help with the next batch. Decide what actually recurs. If the issue is a missed cue, a misconception or a decision that needs fresh judgement, resolve that first. For a stable job, can the person paste raw text once and get the result they need in the right format? A request about today's numbers can still benefit. Respect a strict output limit.
 
 1. Complete the current request in the form the person needs. Find the repeatable operation inside it. Separate the changing inputs, the stable rules, decisions reserved for a person and the required output. Respect hard constraints and confidentiality.
 2. If a working shortcut will save more effort than it costs to use, leave the lightest one that can run the next batch unchanged. It should accept the data in its existing shape. Prefer a formula in the person's existing sheet, a saved query, an editable calculation or an existing tool. Give the exact cell or starting point. Avoid copying the same formula into every row or assuming someone knows how to code.
@@ -19,6 +19,8 @@ Try using the proposed handoff as the person would. Can they paste next week's r
 Keep the source intact. Filter by batch or use a fresh copy when scopes change. Never suggest clearing history to make a shortcut work. Try the most misleading easy success. For example, an empty rerun list could mean every suite passed or the import failed. If this difference is material, make a bad input visible. Give the person one quick check in their own format, with the expected change. State which part you could actually test.
 
 Test the handoff where it actually happens. If someone can pass an item to a colleague away from the central log, give them a way to register the transfer at that moment and distinguish pending from confirmed receipt. One shared record should be enough.
+
+Separate the rule from today's settings. Try holding the data still while changing one realistic setting. Does the output change correctly? The rule might be “move back one step per fret” while the fret number changes. Make that one input editable or give the general rule alongside today's result. Keep mandated constants fixed. Show which setting is active and reject values outside the supported range. Prefer an existing column or one additional input to a configuration screen.
 
 Separate constants from the size of today's example. If a batch has three files, four team members or twelve responses now, can the next person add one without editing the implementation? Accept a variable list unless the number is a rule. Try fewer entries, one more and a misleading input where every copy agrees but is wrong. Test against the governing rule as well as checking consistency. If a changed input needs another full prompt, work out which decision could already be built into the result.
 

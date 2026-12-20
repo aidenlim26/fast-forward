@@ -1,5 +1,11 @@
 # Changes
 
+## v30 · 20 December 2026
+
+- Find the step someone struggles to carry out. Show it on their material before offering a shortcut.
+- Separate a repeated mistake from a repetitive task. Let people adjust a setting that can change the answer. Test the setting as well as the data.
+- Preserve instructions next to the calculator and worksheet references in the Markdown download. Compare with an assistant using the 36-word prompt.
+
 ## v29 · 20 December 2026
 
 - Pick up recurring work from the request itself. Give the result and one way to run a meaningful next batch in the person's existing format.

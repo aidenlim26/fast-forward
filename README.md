@@ -103,7 +103,7 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 ### How does it compare with regular chat?
 
-Ordinary chat can often get the same answer. On 15 recurring jobs in a [blind model comparison](tests/README.md), v29 won seven, tied seven and lost one against ordinary chat. All three systems met all 51 task checks. Recalculating an order when reservations changed helped. A guitarist was better served by the plain answer showing where to put their fingers. The ten-win target remains unmet. These tests cannot measure time saved.
+On 15 recurring tasks in a [blind model comparison](tests/README.md), v30 won nine, tied four and lost two against ordinary chat. Against the short prompt below, it won two, tied twelve and lost one. The prompt was enough for all 15 later changes. The skill replies supported 12. Only the ordinary assistant met all the initial checks. None of these results measures human time saved.
 
 Try it when the **next step is hard to carry out**. Can you actually rehearse the weak part, recover from a late handoff or reuse the work when the numbers change? Try the examples above with a new input.
 

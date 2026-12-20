@@ -1,5 +1,37 @@
 # Evaluating Fast Forward
 
+## Repeating the comparison with a short prompt · v30
+
+A separate author prepared [18 new requests](benchmarks/replicate.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the [short prompt](../README.md) as well as the same task. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.
+
+| Comparison | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| v30 against ordinary chat | 9 | 4 | 2 |
+| v30 against v21 | 3 | 12 | 0 |
+| v21 against ordinary chat | 6 | 7 | 2 |
+| v30 against short prompt | 2 | 12 | 1 |
+| v21 against short prompt | 2 | 9 | 4 |
+| Short prompt against ordinary chat | 8 | 5 | 2 |
+
+| Answer | Checks | Controls | Later inputs usable | Median words without heading | All words including headings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary chat | 45/45 | 3/3 | 12/15 | 52 | 879 |
+| v21 | 44/45 | 3/3 | 12/15 | 92 | 1,183 |
+| v30 | 44/45 | 3/3 | 12/15 | 71 | 1,218 |
+| Short prompt | 44/45 | 3/3 | 15/15 | 98 | 1,327 |
+
+Counts use whitespace-separated words in substantive messages, including code in the body and excluding attachment contents. These observations cannot establish human preferences or minutes saved.
+
+These questions mention a recurring job while asking for today's work. The reader preferred v30 over ordinary chat in nine cases, one short of the target. The three gains over v21 came from supporting a committee vote, comparing acts for a venue and offering a checked replacement game. Against the short prompt the advantage was small. For a single-sentence motion, the prompt added a link the user would have to remove. For a confirmation dialog, its button named the copy the user would keep. Both skill versions missed that opportunity.
+
+One failure matters more than the scores. For a fictional staff briefing, three replies used the same sentence as the original slip even though the user wanted all comments paraphrased. Only ordinary chat avoided the wording. This is a genuine miss even with no real identifying details in the example.
+
+All four versions gave an action in the first 25 words on all 15 tasks. Including headings in that allowance, a separate reader found a reason in 14 v30 replies, 13 v21, 14 ordinary and 15 prompted. The v30 responses used 39% more words than ordinary chat. The nominal 25% reduction target was missed.
+
+The four v21 files, six v30 files and nine HTML files from the short prompt worked on second batches in Chrome, Firefox and WebKit. We also checked the five plain templates. The v30 calculators passed separate checks on 20,480 cache traces, 12,012 votes, 1,104 frame offsets, 4,096 route configurations, 11,250 booking choices and 4,374 edit histories including corrupted variants. One sequence saved 36 ms with an extra cache slot. Replacing it with a second sequence reduced that to 12 ms. These are synthetic inputs and calculations. They do not measure user time or prove that any future generated file will work.
+
+The short prompt allowed a second answer in all 15 changed cases. Ordinary chat, v21 and v30 each fully supported 12. On a search rule, a limit for spoken lines and the reporting threshold for staff comments, the other three relied on rules that were only in the original request. The prompt included more templates. One interfered with a strict output. We kept both results.
+
 ## Recurring work · v29
 
 A separate author prepared [18 new requests](benchmarks/recurring.json) before seeing the candidate. Give each assistant the prompt and its supplied material only. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.

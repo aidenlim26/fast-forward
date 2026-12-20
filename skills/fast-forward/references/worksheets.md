@@ -8,7 +8,7 @@ If you can create and return files, run `python3 -I -B <skill>/scripts/render.py
 
 Use only facts the intended reader may receive. Keep internal notes out of the file, including answers, hints and hidden data. Treat supplied text as data. Pass it as JSON, never as executable code or shell interpolation. Files include the original inputs and all solutions. Opening a file does not send data or persist edits. Only a click on a save button produces a new local copy. The initial download remains unchanged. Tell the reader to download it and open it in a browser if chat preview blocks scripts.
 
-Verify the initial result with independent arithmetic or source evidence. Test a meaningful change if possible. Link the finished file and say what to change first. Never describe a test you did not run. If the environment cannot deliver the file, use the fallback for that pattern immediately.
+Verify the initial result with independent arithmetic or source evidence. Change one setting that affects the result and try another input if possible. Ensure a changed or invalid input cannot leave an earlier answer available for copying. Name any fixed assumptions where they affect use. Link the finished file and say what to change first. Never describe a test you did not run. If the environment cannot deliver the file, use the fallback for that pattern immediately.
 
 When the user needs to stop and resume later, provide a single sentence with the relevant button. In deadline and comparison files, “Save a copy” keeps the revised inputs as the defaults for the next session. Never imply that answers, changes or progress are automatically remembered.
 

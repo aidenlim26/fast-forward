@@ -339,6 +339,24 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(self.build().returncode, 0)
         self.assertEqual(self.output.read_bytes(), ZIP.read_bytes())
 
+    def test_preserve_new_rules_next_to_both_tool_routes(self) -> None:
+        """Changing a tool pointer must not discard its neighbouring advice."""
+        path = self.skill / "SKILL.md"
+        source = path.read_text(encoding="utf-8")
+        rules = {
+            "## Get the person": "Check the new capacity before assigning a slot.",
+            "For offline sessions,": "Keep the original next to the replacement.",
+        }
+        for marker, rule in rules.items():
+            self.assertEqual(source.count(marker), 1)
+            source = source.replace(marker, f"{rule}\n\n{marker}")
+        path.write_text(source, encoding="utf-8")
+        result = self.build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        portable = (self.root / "dist" / PORTABLE.name).read_text(encoding="utf-8")
+        for rule in rules.values():
+            self.assertEqual(portable.count(rule), 1, rule)
+
     def test_rejects_unexpected_file_and_preserves_last_build(self) -> None:
         self.assertEqual(self.build().returncode, 0)
         old = self.output.read_bytes()
