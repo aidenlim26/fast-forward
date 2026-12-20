@@ -110,7 +110,7 @@ On 19 December 2026 we checked the [all-time Skills leaderboard](https://skills.
 
 | Rank | Public skill | Installs shown | Useful pattern adopted here |
 | --- | --- | ---: | --- |
-| 1 | [find-skills](https://github.com/vercel-labs/skills/blob/97dc068369c333513f644050f39315cb745d73d4/skills/find-skills/SKILL.md) | 4.9M | Make the first action obvious and give a fallback. The README has a copyable preview, a full text file and a single install command. |
+| 1 | [find-skills](https://github.com/vercel-labs/skills/blob/97dc068369c333513f644050f39315cb745d73d4/skills/find-skills/SKILL.md) | 4.9M | Make the first action obvious and give a fallback. The README links the full library and gives a single install command. |
 | 2 | [agent-browser](https://github.com/vercel-labs/agent-browser/blob/bc164e7293773c52daa7444d79984543099a5c2f/skills/agent-browser/SKILL.md) | 2.1M | Keep discovery light. One entry point loads the relevant reference, and the packaged references match that version. |
 | 3 | [design-mobile-apps](https://github.com/designed-by-ai/skills/blob/f47b51b1bccec1eb6394709edd0230db0c32863f/skills/design-mobile-apps/SKILL.md) | 2.1M | Route by the work in front of you. An existing draft that needs a correction gets a different process from a new decision. |
 | 4 | [hyperframes-cli](https://github.com/heygen-com/hyperframes/blob/a0e2ff4e28e66dee98f0d8b67223310d55a8398f/skills/hyperframes-cli/SKILL.md) | 2.0M | Match jobs to concrete operations. Check the result and make failures actionable. We exercise the actual build command, including a forced failure. |

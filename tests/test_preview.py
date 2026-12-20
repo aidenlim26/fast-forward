@@ -104,14 +104,9 @@ class PreviewTests(unittest.TestCase):
             sum(row.get("alternative_decision_first", False) for row in cases), 10
         )
 
-    def test_try_it_is_the_measured_short_prompt(self) -> None:
-        readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
-        trial = (
-            readme.split("## Try it", 1)[1].split("```text", 1)[1].split("```", 1)[0]
-        )
-        self.assertEqual(
-            " ".join(trial.split()), experiment("followup")["alternative_prompt"]
-        )
+    def test_evaluation_records_the_measured_short_prompt(self) -> None:
+        notes = (HERE / "README.md").read_text(encoding="utf-8")
+        self.assertIn("> " + experiment("followup")["alternative_prompt"], notes.splitlines())
 
     def test_private_figures_and_derived_values(self) -> None:
         old = {r["id"]: r for r in experiment("decision")["cases"]}

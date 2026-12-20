@@ -18,9 +18,13 @@ The total includes 5,150 comparisons with sorted timings, 1,024 width boundaries
 
 The earlier v31 worksheets and results remain unchanged. An update to a skill cannot fix files someone already generated. Rerun a task if a past answer relied on a count where it needed specific identities.
 
+## Targeted prompt for recurring work
+
+> Do the task now. If this keeps coming up, give me the simplest way to handle the next batch without AI, in the format I already use. Test it on changed inputs. Skip extras for one-offs.
+
 ## Repeating the rules and records comparison · v31
 
-A separate author prepared [18 new requests](benchmarks/verify.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the [short prompt](../README.md) as well as the same task. All four used the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked whether a person could handle the later inputs, with the original material and expected result available for comparison. Comparisons allow ties and exclude the three direct controls.
+A separate author prepared [18 new requests](benchmarks/verify.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the targeted prompt above as well as the same task. All four used the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked whether a person could handle the later inputs, with the original material and expected result available for comparison. Comparisons allow ties and exclude the three direct controls.
 
 | Comparison | Wins | Ties | Losses |
 | --- | ---: | ---: | ---: |
@@ -63,7 +67,7 @@ An additional failure outside the comparison matters for sign-off. Replacing Lis
 
 ## Recurring work with reliable rules · v31
 
-A separate author prepared [18 new requests](benchmarks/handoff.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the [short prompt](../README.md) as well as the same task. All four used the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked whether a person could handle the later inputs, with the original material and expected result available for comparison. Comparisons allow ties and exclude the three direct controls.
+A separate author prepared [18 new requests](benchmarks/handoff.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the targeted prompt above as well as the same task. All four used the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked whether a person could handle the later inputs, with the original material and expected result available for comparison. Comparisons allow ties and exclude the three direct controls.
 
 | Comparison | Wins | Ties | Losses |
 | --- | ---: | ---: | ---: |
@@ -107,7 +111,7 @@ The frozen ZIP had SHA-256 `eeb5de002cc86ca6bb7b5665ea48d3c0409f0d324a6ddf71c719
 
 ## Repeating the comparison with a short prompt · v30
 
-A separate author prepared [18 new requests](benchmarks/replicate.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the [short prompt](../README.md) as well as the same task. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.
+A separate author prepared [18 new requests](benchmarks/replicate.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the targeted prompt above as well as the same task. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.
 
 | Comparison | Wins | Ties | Losses |
 | --- | ---: | ---: | ---: |
@@ -430,7 +434,7 @@ All four conditions met the current requirements across twenty fictional tasks. 
 | Sheets ranking checked by inspection | 1/1 | 1/1 | 1/1 | 1/1 |
 | Direct requests without an extra file | 8/8 | 8/8 | 8/8 | 8/8 |
 
-¹ **We wrote the targeted prompt after seeing the initial results.** It matched Fast Forward on both sets. The [README](../README.md) includes both short prompts. A person who already asks for a reusable solution may have little to gain on these tasks.
+¹ **We wrote the targeted prompt after seeing the initial results.** It matched Fast Forward on both sets. The targeted prompt is above. The general prompt appears in the v8 comparison below. A person who already asks for a reusable solution may have little to gain on these tasks.
 
 The difference appears when the user mentions a repeated headache and asks only for today's work. Every assistant made a reusable Spanish test. The general prompt also produced a staffing calculator. Fast Forward and the targeted prompt supplied working tools for the build handoff, workshop summary and release notes too. Try the [five files from the skill run](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) with the [changed examples](../docs/examples.md).
 

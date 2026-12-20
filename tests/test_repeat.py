@@ -55,10 +55,7 @@ class RepeatTests(unittest.TestCase):
                     if name == "C8N":
                         self.assertNotEqual(label, "complete")
         docs = (HERE / "README.md").read_text(encoding="utf-8")
-        self.assertIn(
-            first["conditions"]["targeted"],
-            (HERE.parent / "README.md").read_text(encoding="utf-8"),
-        )
+        self.assertIn("> " + first["conditions"]["targeted"], docs.splitlines())
         parts = [
             ("Current task met the brief", rows, "current"),
             (

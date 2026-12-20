@@ -75,7 +75,7 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(body.count(rule), 1)
                 self.assertNotIn("Skip labels and extras.", body)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        methods = re.findall(r"^> \*\*Fast Forward · (.+?)\*\*", readme, re.MULTILINE)
+        methods = re.findall(r"\*\*Fast Forward · (.+?)\*\*", readme)
         self.assertTrue(methods)
         for method in methods:
             self.assertIn(method, TECHNIQUES)
@@ -221,14 +221,29 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(entry["skills"], ["./skills/fast-forward"])
         self.assertTrue((ROOT / entry["skills"][0] / "SKILL.md").is_file())
 
-    def test_no_install_preview_fits_a_phone(self) -> None:
+    def test_readme_points_to_the_skill_without_a_trial(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        # The launch link goes to this heading. GitHub reserves space for Copy.
-        section = readme.split("\n## Try it\n", 1)[1].split("\n## ", 1)[0]
-        prompt = section.split("```text\n", 1)[1].split("\n```", 1)[0]
-        self.assertTrue(prompt.strip())
-        for line in prompt.splitlines():
-            self.assertLessEqual(len(line), 19, f"Wrap the mobile preview line: {line}")
+        introduction = readme.split("\n## ", 1)[0].lower()
+        self.assertIn("skill library", introduction)
+        self.assertIn(f"{len(TECHNIQUES)} productivity techniques", introduction)
+        for item in (
+            "dist/fast-forward.md",
+            "dist/fast-forward.zip",
+            "docs/install.md",
+            "`$fast-forward`",
+            "`/fast-forward`",
+            "Use Fast Forward",
+        ):
+            self.assertIn(item, readme)
+        for demo in (
+            "## Try it",
+            "## More examples",
+            "## How does it compare",
+            "dist/examples.zip",
+            "Example response",
+            "Short preview",
+        ):
+            self.assertNotIn(demo, readme)
 
     def test_documentation_links(self) -> None:
         pages = [
