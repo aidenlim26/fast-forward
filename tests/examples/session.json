@@ -1,0 +1,28 @@
+{
+  "kind": "session",
+  "title": "Bring one position to practice",
+  "minutes": 30,
+  "result": "Note for my coach",
+  "steps": [
+    {
+      "label": "Position",
+      "minutes": 6,
+      "do": "Spend up to two minutes per game. Find the first move where a piece was lost or you were surprised. Choose one position just before your reply. If none stands out, reuse a recent loss. Record the game and move number."
+    },
+    {
+      "label": "Threat",
+      "minutes": 7,
+      "do": "Hide the next move. Which lines did the opponent open or close? Name one threatened piece and its defenders. If the move was harmless, trace the first real threat instead."
+    },
+    {
+      "label": "Alternative",
+      "minutes": 9,
+      "do": "Try one different reply on the board. Find the strongest response you can for your opponent. Replay your original choice. Write the two lines and where they differ."
+    },
+    {
+      "label": "Next game",
+      "minutes": 8,
+      "do": "Try the same check on a second position before revealing your move. Write when you will use the check, what you will look for and one question that remains."
+    }
+  ]
+}

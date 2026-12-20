@@ -269,6 +269,64 @@ async function check(browser, folder) {
   assert.match(await page.locator(".fresh").innerText(), /2 new questions/);
   await tap("Practise again");
   assert.equal(await byName("Try again before checking").count(), 1);
+  {
+    await start("session");
+    const note = () => page.getByLabel("Note for my coach", {exact:true});
+    const write = (name, value) => page.getByLabel(name, {exact:true}).fill(value);
+    const canCopy = () => byName("Copy note").isEnabled();
+    assert.ok(!(await canCopy()));
+    assert.ok(await note().isHidden());
+    await write("Position", literal);
+    await write("Next game", "Ask at practice");
+    await write("Threat", "h2");
+    assert.match(await page.locator(".session-status").innerText(), /3 of 4 .*Alternative/);
+    const partial = await save("Save a copy");
+    assert.deepEqual(partial.data.answers, [literal, "h2", "", "Ask at practice"]);
+    assert.ok(!partial.text.includes("<b>字"));
+    await open(partial.file);
+    assert.ok(!(await canCopy()));
+    assert.equal(await page.getByLabel("Position", {exact:true}).inputValue(), literal);
+    await write("Alternative", "   ");
+    assert.ok(!(await canCopy()));
+    await write("Alternative", "First option");
+    assert.ok(await canCopy());
+    assert.equal(await note().inputValue(), "Position\n" + literal +
+      "\n\nThreat\nh2\n\nAlternative\nFirst option\n\nNext game\nAsk at practice");
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+      configurable:true, value:{writeText: async text => { window.lastNote = text; }}
+    }));
+    await tap("Copy note");
+    assert.equal(await page.evaluate(() => window.lastNote), await note().inputValue());
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {value:undefined}));
+    await tap("Copy note");
+    assert.match(await page.locator(".output [role=status]").innerText(), /selected/);
+    await page.locator(".output [role=status]:not(:empty)").waitFor();
+    await write("Alternative", "");
+    assert.ok(!(await canCopy()));
+    assert.ok(await note().isHidden());
+    assert.equal(await page.locator(".output textarea").inputValue(), "");
+    assert.equal(await page.locator(".output [role=status]").innerText(), "");
+    await write("Alternative", "Second option");
+    const finished = await save("Save a copy");
+    assert.ok(!finished.text.includes("First option"));
+    await open(finished.file);
+    assert.match(await note().inputValue(), /Second option/);
+    page.once("dialog", dialog => dialog.dismiss());
+    await tap("Clear entries");
+    assert.ok(await canCopy());
+    page.once("dialog", dialog => dialog.accept());
+    await tap("Clear entries");
+    assert.ok(!(await canCopy()));
+    const cleared = await save("Save a copy");
+    assert.deepEqual(cleared.data.answers, ["", "", "", ""]);
+    for (const value of ["字", "Ask at practice", "Second option"]) {
+      assert.ok(!cleared.text.includes(value));
+    }
+    await open(cleared.file);
+    assert.ok(await note().isHidden());
+    assert.match(await page.locator(".session-status").innerText(), /0 of 4 .*Position/);
+  }
+
   await start("coverage");
   const expectedIDs = () => page.getByLabel("Required IDs", {exact: true});
   const observedIDs = () => page.getByLabel("Received IDs", {exact: true});

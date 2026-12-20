@@ -12,7 +12,15 @@ from typing import Any
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 LIMIT = 128 * 1024
-KINDS = ("compare", "deadline", "practice", "measure", "branches", "coverage")
+KINDS = (
+    "compare",
+    "deadline",
+    "practice",
+    "measure",
+    "branches",
+    "coverage",
+    "session",
+)
 
 
 def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -141,10 +149,28 @@ def validate_branches(data: dict[str, Any]) -> None:
 def validate(data: Any) -> None:
     if not isinstance(data, dict) or data.get("kind") not in KINDS:
         raise ValueError(
-            "Unknown worksheet. Use compare, deadline, practice, measure, branches or coverage"
+            "Unknown worksheet. Use compare, deadline, practice, measure, branches, coverage or session"
         )
     text(data.get("title"), "title")
-    if data["kind"] == "coverage":
+    if data["kind"] == "session":
+        record(data, "kind title result minutes steps")
+        integer(data["minutes"], "minutes", 1, 1440)
+        text(data["result"], "result")
+        check_list(data["steps"], "steps", 2, 12)
+        labels: set[str] = set()
+        total = 0
+        for step in data["steps"]:
+            record(step, "label do minutes")
+            text(step["label"], "label", 70)
+            text(step["do"], "do", 650)
+            integer(step["minutes"], "minutes", 1, 1440)
+            labels.add(" ".join(step["label"].split()).casefold())
+            total += step["minutes"]
+        if len(labels) != len(data["steps"]):
+            raise ValueError("Use a distinct label for each entry")
+        if total != data["minutes"]:
+            raise ValueError(f"Steps use {total} minutes. Match the session budget.")
+    elif data["kind"] == "coverage":
         record(data, "kind title expected observed")
         for key in ("expected", "observed"):
             ids = data[key]
@@ -231,7 +257,7 @@ def render(data: Any) -> str:
     # Keep an inert, data-free shell inside the signed script. A browser export
     # always starts from this shell rather than a copy of a live document.
     styles = asset("style.css")
-    if kind in ("measure", "branches"):
+    if kind in ("measure", "branches", "session"):
         styles += asset(kind + ".css")
     frame = asset("sheet.html").replace("{{STYLE}}", styles)
     literal = (

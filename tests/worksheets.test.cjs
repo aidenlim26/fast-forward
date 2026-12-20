@@ -447,3 +447,22 @@ test("new items address misses before recoveries and omit stable work", () => {
   }
   assert.equal(freshCheck(fixture("practice").cards,[],[]).length,0);
 });
+
+test("a session preserves partial notes but only assembles a complete handoff", () => {
+  const { sessionOutput, sessionRange } = source("session");
+  const { steps } = fixture("session");
+  const notes = ["Game 1", "0", "</textarea> & 🙂", "Ask about b4"];
+  for (let mask = 0; mask < 16; mask++) {
+    const values = notes.map((item, i) => mask & (1 << i) ? item : "   ");
+    const out = sessionOutput(steps, values);
+    assert.equal(out.next, values.findIndex(s => !s.trim()));
+    assert.equal(out.count, values.filter(s => s.trim()).length);
+    if (mask !== 15) assert.equal(out.text, "");
+    else {
+      assert.equal(out.text, steps.map((s, i) => s.label + "\n" + notes[i]).join("\n\n"));
+      for (const step of steps) assert.ok(!out.text.includes(step.do));
+    }
+  }
+  assert.equal(sessionRange(steps, 0), "0–6 min");
+  assert.equal(sessionRange(steps, 3), "22–30 min");
+});

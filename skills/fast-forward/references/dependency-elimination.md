@@ -15,6 +15,8 @@ A request for information should make the response cheap. Offer the two concrete
 
 For a time-limited decision, put the consequence beside each real option. Write the exact question and the sentence that records the answer. If silence would constrain the remaining work, settle the fallback with someone authorised while available. Avoid treating silence as consent.
 
+Walk through what happens if the expected information never arrives, everyone gives the same answer, or the answer conflicts with the original brief. Where that is the familiar failure, put its recovery inside the available time and prepare the exact question now.
+
 ## When to stop
 
 Keep required dependencies and approvals. If a decision is late, name the reversible fallback and what still needs confirmation. Once the constraint changes, reconsider the remaining work.

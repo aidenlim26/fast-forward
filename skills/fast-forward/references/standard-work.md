@@ -20,6 +20,8 @@ Separate constants from the size of today's example. If a batch has three files,
 
 For a list with one expected entry per unique ID, compare membership and multiplicity. Test the case where two equal counts hide a missing record, an extra or a repeat. Keep the original spelling and leading zeros unless the actual matching rule says otherwise. Preserve the distinction between an unmatched item and proof that its underlying work was never done.
 
+Work from the next real entry. Would someone have to draw the table, assign the slots, copy records, count by hand or turn notes into a message? Give the working version with the first inputs already present. For a physical task, consider the printed form. For results discovered during a timed session, an editable record can assemble the final note. Skip any extra system if an inline answer completes the work.
+
 ## When to stop
 
 No schedule, silent memory, dashboard, new integration, change to a live document or message to another person is implied. If the repeat is too infrequent, a tool would create more work, or the user only wants a decision or an exercise in chat, stop with that answer. Leave sensitive or subjective judgement with the user.

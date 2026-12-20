@@ -1,6 +1,6 @@
 # Make a file the person can keep using
 
-A file earns its place when the person actually needs to change assumptions, compare several runs, or practise away from chat. Do the current task in the answer as well. Use an existing workbook, a formula in the person's format or a short rule if that already solves the repeated need. One file per task is usually enough.
+Ask what the person would still need to set up after reading. If they will run a session, record events as they happen, print twenty copies, rehearse privately, reconcile a list or test a changed assumption, prepare the actual material for them. Give the decision and essential checks in the reply without duplicating the file. Use an existing workbook, a formula in the person's format or a short rule if that already solves the repeated need. One file per task is usually enough.
 
 ## Delivery
 
@@ -11,6 +11,20 @@ Use only facts the intended reader may receive. Keep internal notes out of the f
 Verify the initial result with independent arithmetic or source evidence. Test a meaningful change if possible. Link the finished file and say what to change first. Never describe a test you did not run. If the environment cannot deliver the file, use the fallback for that pattern immediately.
 
 When the user needs to stop and resume later, provide a single sentence with the relevant button. In deadline and comparison files, “Save a copy” keeps the revised inputs as the defaults for the next session. Never imply that answers, changes or progress are automatically remembered.
+
+## Record the result of a short session · session
+
+Use when someone with a fixed block of time must make observations or decisions and leave with a note for themselves or another person. A short user test might end with a reproducible bug. A meeting might end with a decision and owner. Ask only for information they will discover during the session. Complete known work in advance. For a simple message or answer, write it directly. Do not add a worksheet to a request for advice alone.
+
+```json
+{"kind":"session","title":"Try a new sign","minutes":10,"result":"Handoff to the designer",
+ "steps":[{"label":"Observed route","minutes":6,"do":"Ask a first-time visitor to find reception. Stay quiet. Record the first place they hesitate, or write ‘No hesitation’."},
+          {"label":"Next test","minutes":4,"do":"Ask what they expected at that turn. Name one change to try with a new visitor. If the route worked, name a harder starting point."}]}
+```
+
+Supply 2–12 entries with distinct labels of up to 70 characters, instructions up to 650 and positive whole minutes adding to the budget, at most 1,440. This gives relative minute ranges. There is no running timer. Keep private preparation out of the labels. Only the labels and the person's entries form the note. The person must review it before copying. A partial copy contains every typed entry and every prompt. It stays local until the person chooses to share it.
+
+For plain chat, give the first move, progress cutoffs and a copy-ready note with only the still-unknown parts blank. Include a fallback if the hoped-for observation never arrives.
 
 ## Match lists · coverage
 

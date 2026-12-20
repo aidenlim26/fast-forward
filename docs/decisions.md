@@ -80,6 +80,10 @@ Apply the [Strategy Frameworks selector](https://github.com/ironyjk/strategy-fra
 
 A learner may remember the exact answer just seen. For a separate check, use a new example of the same step. The learner rates the attempt. Check the reasoning before making a decision about future study. The skill can verify that the question texts differ, while the author must check that each new question tests the intended distinction.
 
+## A session that produces a note
+
+A plan for a half-hour review can still leave a student with a long list of moments to sort. Set a limit and a criterion for picking one. When the results are unknown until the session, turn the observations directly into the handoff. The person checks the wording and decides whether to share it. Use the original task to choose the medium. For an ordinary message, send back a draft in the reply.
+
 ## What we borrow from Strategy Frameworks
 
 Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) as the reference on each revision. The original preview brought the primary method and core insight into the answer itself.

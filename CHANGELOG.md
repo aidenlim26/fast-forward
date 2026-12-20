@@ -1,5 +1,11 @@
 # Changes
 
+## v28 · 20 December 2026
+
+- Look for what somebody would still have to choose, prepare or verify after reading. Finish that part directly when possible. Give a specific way to proceed when important evidence is missing.
+- Turn short sessions into a usable note. Set relative time ranges, save partial entries and copy a note made from the person's own observations. Keep the note unavailable if an entry is cleared.
+- Update the development browser tests to Playwright 1.66.1. The skill does not depend on Playwright.
+
 ## v27 · 20 December 2026
 
 - Put the decision and the fact that changes it first. Keep the cutoff or calculation that lets a reader respond when a number changes. Remove repeated explanations.

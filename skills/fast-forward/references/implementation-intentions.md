@@ -13,6 +13,8 @@ First check whether the person can actually act then. A missing permission, unre
 3. Test the rule on their last miss. Would the event have happened, would they have noticed and could they have completed the action then? Move the cue earlier if needed. Include a recovery only for a likely interruption or blocked step.
 4. If useful, prepare the existing tool's text, a small example or a short rehearsal. Never create a reminder, send a message, change an external system or claim to have installed anything on the strength of this method.
 
+Where a signal happens many times, select one occurrence by the consequence the person cares about. Guide a quick search to that moment. Put a limit on how long to look and give a substitute if nothing qualifies. A cue that leaves the same selection problem in place adds work.
+
 ## When to stop
 
 One usable cue and action usually suffice. A backup should preserve any required check. Do not turn the request into a daily routine, habit tracker or explanation of behavioural science. For a single explicit deliverable, respect its format. For a genuinely branching decision, leave the checks in the order they arise.

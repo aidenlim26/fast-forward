@@ -55,6 +55,7 @@ class FileTests(unittest.TestCase):
             "retry",
             "branches",
             "coverage",
+            "session",
         ):
             with self.subTest(kind=kind):
                 data = example(kind)
@@ -80,6 +81,30 @@ class FileTests(unittest.TestCase):
                     html, r"(?i)<(iframe|script|link|img) [^>]*(src|href)="
                 )
                 self.page.unlink()
+
+    def test_session_needs_a_feasible_budget_and_unambiguous_fields(self) -> None:
+        data = example("session")
+        first, *others = data["steps"]
+        invalid: list[dict[str, Any]] = [
+            {"minutes": 29},
+            {"minutes": 31},
+            {"minutes": True},
+            {"minutes": 1441},
+            {"result": " "},
+            {"answers": ["old"]},
+            {"steps": []},
+            {"steps": [first]},
+            {"steps": [{**first, "minutes": 0}, *others]},
+            {"steps": [{**first, "do": " "}, *others]},
+            {"steps": [{**first, "label": " THREAT "}, *others]},
+            {"steps": [{**first, "private": "omit"}, *others]},
+        ]
+        for change in invalid:
+            with self.subTest(change=change):
+                self.assertNotEqual(self.make({**data, **change}).returncode, 0)
+                self.assertFalse(self.page.exists())
+        result = self.make(data)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_coverage_keeps_identity_and_rejects_ambiguous_inputs(self) -> None:
         data = example("coverage")
@@ -215,7 +240,7 @@ class FileTests(unittest.TestCase):
         with ZipFile(ROOT / "dist/examples.zip") as archive:
             self.assertIsNone(archive.testzip())
             snapshots = {"turnout", "facilitators", "handoff", "release", "spanish"}
-            self.assertEqual(len(archive.namelist()), 7 + len(snapshots))
+            self.assertEqual(len(archive.namelist()), 8 + len(snapshots))
             for name in snapshots:
                 snapshot = HERE / "examples" / "v16" / (name + ".html")
                 self.assertEqual(
@@ -243,6 +268,7 @@ class FileTests(unittest.TestCase):
                 "retry",
                 "branches",
                 "coverage",
+                "session",
             ):
                 self.assertEqual(self.make(example(kind)).returncode, 0)
                 self.assertEqual(

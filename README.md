@@ -92,17 +92,18 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 **More examples you can try offline**
 
+- **Running a session** — Open `session.html`. Try a 30-minute chess review. Enter the position and the threat, then save a copy. Reopen it and finish the other two fields to get a note for your coach.
 - **Collecting submissions** — Open `coverage.html`. Six files arrived for six projects. A02 and A05 still have no match. Replace both lists to check your own batch.
 - **Running a workshop** — Open `branches.html`. Confirm a room change and check the signs. Then change the first answer. The draft switches from visitor directions to the next check for the coordinator.
 - **Exam prep** — Open `retry.html`. Give a first answer, choose “Try again before checking” and explain it without a time limit. Mark a question “Correct on retry” or “Needs work”. Choose “Try new questions” for different examples on just those steps. You can save them for another day. Typed answers stay out of the download.
 - **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
 - **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Choose “Copy as text” to keep the missed cutoff and the proposed change with the remaining plan.
 
-[See all twelve examples](docs/examples.md)
+[See all thirteen examples](docs/examples.md)
 
 ### How does it compare with regular chat?
 
-Ordinary chat can often get the same answer. In a [blind comparison](tests/README.md), a model reader preferred v27 once on 15 tasks, tied it 13 times and preferred ordinary chat once. The win came from a working log that recalculated playing time across matches. V27 used 24% fewer words in total. Neither that difference nor the small trial establishes time saved. Results for other versions and tasks vary.
+Ordinary chat can often get the same answer. In a [blind model comparison](tests/README.md) on 15 tasks, v28 won four, tied eight and lost three. One clear win was a printable science activity with a diagram and a rule for counting coins. The shorter answer on a poll missed how an unusual response raised the average. The ten-win target remains unmet. These tests cannot measure time saved.
 
 Try it when the **next step is hard to carry out**. Can you actually rehearse the weak part, recover from a late handoff or reuse the work when the numbers change? Try the examples above with a new input.
 

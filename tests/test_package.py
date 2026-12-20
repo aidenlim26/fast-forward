@@ -149,14 +149,14 @@ class PackageTests(unittest.TestCase):
             for entry in archive.infolist():
                 self.assertRegex(
                     entry.filename,
-                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:(?:style|measure|branches)\.css|sheet\.html|(?:common|copy|practice|deadline|compare|measure|branches|coverage)\.js)|scripts/(?:render|solve)\.py)$",
+                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:(?:style|measure|branches|session)\.css|sheet\.html|(?:common|copy|practice|deadline|compare|measure|branches|coverage|session)\.js)|scripts/(?:render|solve)\.py)$",
                 )
                 self.assertEqual(entry.external_attr >> 16, 0o100644)
                 self.assertEqual(
                     archive.read(entry), expected[entry.filename].read_bytes()
                 )
             archive.extractall(install)
-            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 16)
+            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 18)
             for name, path in expected.items():
                 self.assertEqual((Path(install) / name).read_bytes(), path.read_bytes())
 

@@ -12,6 +12,8 @@ The user needs to know whether something worked, which approach is better or wha
 4. If data is missing, make the next observation easy. Use a real opportunity already on the calendar. Keep the comparison fair and state one plausible alternative explanation. Change one factor where possible. Keep an important side effect visible. Never set a numerical pass mark without a basis.
 5. Give one decision the outcome could change, including when the evidence remains too weak. For repeated counts, prepare the rows and formulas in the user's tool or provide a working offline sheet. Fill in confirmed inputs, leave unknowns blank and test an observation that reverses the apparent conclusion. Avoid collecting names or personal details.
 
+To predict a date, write down what enters and leaves the queue between observation and action. Include work arriving outside the observed interval if it counts. State the boundary condition and make the next measurement usable where it happens. Never assume the opening balance survived the gap.
+
 ## When to stop
 
 A single calculation or exact wording needs no tracker. Never infer that a blank is a failure or that zero attempts mean zero success. Avoid a percentage without a meaningful denominator. If a spreadsheet adds work, give the result or the single question to ask.

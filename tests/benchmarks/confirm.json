@@ -1,0 +1,266 @@
+[
+  {
+    "id": "b841c24907",
+    "prompt": "I’m overseeing a team making short audio lessons for the drop-in art room. The presenter thinks we need a whole day back in the studio after yesterday’s trial.\nI’ve put the relevant bit of the track and the volunteers’ observations below. I’d like to know what’s going wrong before we book more time.\nWe can have another group try it tomorrow. How would you use that session?",
+    "material": "Mixing a pale green, track 2\n“Now put some blue into your spoonful of yellow. Can you see the colour start to change? Blue goes a long way, so begin with just the tip of a clean toothpick dipped in blue. Stir and check against the sample before adding more.”\nTrial notes\nFirst table — most people picked up the spoon as soon as they heard “blue”. By the time we got to the toothpick they’d already added a spoonful. All very dark.\nSecond table — guide paused the track and showed them the toothpick before they started. Much closer to the sample.\nWe have fresh paint, spoons, toothpicks, the sample card and a phone we can record on.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Find out whether the audio can guide an unassisted group to add blue gradually before committing to another recording day.",
+    "must": [
+      "Uses the trial observations to connect the early instruction to the excessive quantity added before listeners hear the dosing cue.",
+      "Proposes a feasible change that signals the small amount before anyone adds blue and allows comparison with the sample before adding more.",
+      "Checks observable behaviour or results with new listeners without relying on a guide to provide the missing cue."
+    ],
+    "change": "The room has switched to blue paint in dropper bottles. The art teacher tried it this morning and says one drop in a spoonful of yellow gives the sample colour.",
+    "success": "Updates the trial to cue a single drop before dispensing and checks the mixed result against the sample without relying on the obsolete toothpick setup."
+  },
+  {
+    "id": "759e0f77a2",
+    "prompt": "I’m putting the HTTP method and route into a row of our request log example.\nIt’s a GET for /albums with the query parameter page set to 3. The field takes the method in capitals, one space, then the path and query.\nJust the field value please, no host or protocol version.",
+    "material": "",
+    "audience": "tech",
+    "control": true,
+    "goal": "Give the exact request log field.",
+    "must": [
+      "GET /albums?page=3"
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "51b8b12652",
+    "prompt": "I coordinate a community games night. Everyone likes hosting a table, then the last couple of us spend half an hour putting games back together because pieces from different boxes have got mixed up.\nWe have to give the room back tidy at nine. The last round usually ends about five to nine, and the next group needs those tables straight away.\nI can change how we run the evening. I don’t have extra helpers and I’d like people to get a decent last game.\nHow do I stop relying on the same two people staying late?",
+    "material": "",
+    "audience": "lead",
+    "control": false,
+    "goal": "Finish games night on time while spreading the cleanup work and avoiding mixed sets.",
+    "must": [
+      "Makes someone at each table or another credible share of existing participants responsible for pack-up before they leave.",
+      "Provides a concrete way to keep pieces with the right game or reconcile them as games finish.",
+      "Changes timing or game choice to leave a credible cleanup window before nine while retaining a last game."
+    ],
+    "change": "The hall says all the tables have to be folded and stacked as well now. That takes about ten minutes once they’re clear.",
+    "success": "Works back from nine to have tables clear by about 8.50 or earlier, and accounts for who handles stacking as well as packing games in the shortened window."
+  },
+  {
+    "id": "e2f9c379d4",
+    "prompt": "For science day I’ve made a table where younger kids can try two paper bridges while I’m showing people round the other exhibits.\nI left my little brother to try it and the two scores he got don’t seem comparable. His notes are under my instructions.\nI can rewrite the card and set the table up differently tonight. What would let the next kids do a fair test on their own?",
+    "material": "Question on the table — Does folding a sheet into a concertina help it hold more coins?\nKit — two identical books, a ruler, a box of identical coins, fresh sheets of the same paper\nCard — Make a bridge between the books using one sheet. Add coins till it falls. Try again with a sheet folded like a fan. Which one won?\nTest at home — flat, books 15 cm apart, piled coins in the middle, wrote 4 including the coin that brought it down. Folded, books 8 cm apart, spread coins all over, wrote 12 before the next one tipped off.",
+    "audience": "student",
+    "control": false,
+    "goal": "Make an unattended paper bridge comparison fair and repeatable.",
+    "must": [
+      "Gives a feasible way to keep the gap and paper comparable and clearly position the folds to bridge that gap.",
+      "Makes the loading position and method consistent for the two trials.",
+      "Defines a common observable stopping and counting rule that a child can apply to both results."
+    ],
+    "change": "During setup the folded bridge held every coin in the box. We can’t get more coins before the doors open.",
+    "success": "Treats exhaustion of the coins as a lower bound, or revises both trials comparably and reruns them. Does not claim an exact failure load that was never seen."
+  },
+  {
+    "id": "45ec24dab3",
+    "prompt": "My English paragraph on a poem keeps turning into a retelling of what happens.\nI like my idea about the speaker pretending to be fine, but my teacher’s pencilled “how does the writing do that?” next to it.\nI’ve copied the whole poem and what I have so far. Can you help me get past that comment while keeping my idea?",
+    "material": "The spare chair\nI have got used to eating alone.\nOne bowl, one spoon, one glass.\nI set the table every night for one\nmore minute than I need.\n\nMy paragraph so far\nThe speaker is pretending to be fine with eating alone. They put out the things they need and then take a bit longer to lay the table. This shows they are pretending to be fine.",
+    "audience": "student",
+    "control": false,
+    "goal": "Develop the student's interpretation through close attention to how the poem is written.",
+    "must": [
+      "Preserves the idea of apparent composure with possible feeling underneath.",
+      "Identifies a specific choice of wording or form using accurate evidence from the poem.",
+      "Explains how that choice creates or complicates the impression rather than merely repeating the plot or inventing a backstory."
+    ],
+    "change": "I’ve checked the handout and the last two lines actually break after “for”. The last line is “one more minute than I need.”",
+    "success": "Revises any reading dependent on a line ending in “one” and supports the interpretation with the corrected wording or a feature that still holds."
+  },
+  {
+    "id": "f18f1c6689",
+    "prompt": "I run the orders desk for a small fabric shop. Two of us pick up the shared inbox and we’ve both given the same customer an answer this morning.\nI’ve copied the thread and the note from the cutting table. The customer is expecting to collect after lunch.\nWe can tag conversations with a name in the inbox and leave private notes, but that’s about it. What would you do now and going into tomorrow?",
+    "material": "Subject — green linen for Saturday\nCustomer, 9.02 — Could you put aside a continuous three metres of moss green? I need the full width for curtains.\nKit, 9.08 — Yes, I can see four metres on our list. Come by after lunch.\nFran, 9.10 — I’ll ask the cutting table to check the roll before you set off.\nCutting table, 9.20 — Green is two separate two-metre pieces. I’ve got a single three-metre length in olive which I can hold until noon. Nothing cut or reserved yet.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Resolve a conflicting collection promise and prevent duplicate customer commitments.",
+    "must": [
+      "Recognises that two separate pieces do not fulfil the continuous three-metre order and corrects the earlier promise before the trip.",
+      "Addresses the olive option and its noon limit without treating a substitution as accepted or already reserved.",
+      "Uses a workable ownership and stock-confirmation step that stops two staff independently promising the same enquiry."
+    ],
+    "change": "She’s replied that olive is fine, but it’s 12.15 and nobody has heard from the cutting table since this morning.",
+    "success": "Rechecks actual availability and secures the agreed olive length before reconfirming collection, promptly telling the customer what is still uncertain."
+  },
+  {
+    "id": "eb6f323568",
+    "prompt": "I lead a remote editorial team. We make decisions on a call on Friday afternoons and our two part-time editors don’t work Fridays.\nThey read the minutes on Monday, which is usually when we discover that a decision breaks something in their sections. Everyone’s tired of reopening the same discussion.\nNext Friday we need to settle whether the weekend edition should lose its separate events page. The two editors both work on Thursday and I make the final call.\nHow can I give them a real say this time without asking them to log on outside their hours?",
+    "material": "",
+    "audience": "lead",
+    "control": false,
+    "goal": "Bring affected editors' input into the events-page decision before it becomes final.",
+    "must": [
+      "Creates a concrete opportunity during paid time before Friday for both editors to contribute.",
+      "Elicits consequences of removing the events page for their sections in enough detail to inform the call.",
+      "Shows how the lead will take the input into the decision and let absent editors know the outcome or rationale without requiring Friday attendance."
+    ],
+    "change": "One of the editors has just swapped her Thursday for Tuesday this week. It’s Monday morning and she’s the only one who deals with late event changes.",
+    "success": "Brings that editor in by Tuesday, including the late-change issue, and carries her input forward without depending on her availability later in the week."
+  },
+  {
+    "id": "5e2212f50b",
+    "prompt": "I’m updating the attendance box in our staff training report.\nOut of the 32 people booked, 28 came. The box takes a percentage with one decimal place and a percent sign.\nCan you give me just the value to paste?",
+    "material": "",
+    "audience": "lead",
+    "control": true,
+    "goal": "Supply the formatted attendance rate.",
+    "must": [
+      "87.5%"
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "3273104635",
+    "prompt": "I’m finishing a little stats piece for the school paper about how long we spend reading for fun on a school night.\nOne of the editors says the number in my headline sounds way too high. I’ve put my workings and what we asked below.\nI checked the longest response with the person who gave it and it’s real.\nWhat would be fair to put in the paper, and how do I explain it to the editor?",
+    "material": "Lunchtime poll of nine people in our form\nHow many minutes did you read for fun last night?\n0, 0, 5, 10, 10, 10, 15, 20, 110\nTotal 180 ÷ 9 = 20\nDraft headline — Most students read for 20 minutes a night",
+    "audience": "student",
+    "control": false,
+    "goal": "Report the poll accurately while explaining why the existing headline misleads.",
+    "must": [
+      "Recognises 20 minutes as the correct mean and explains how 110 affects it without discarding a genuine answer.",
+      "Replaces the claim about most students with a supported description, such as median 10 or seven of nine below 20.",
+      "Limits the conclusion to the nine respondents and the night covered."
+    ],
+    "change": "Two more people from the same form handed in slips about that same night, one for 15 minutes and one for 40. I can still update the piece.",
+    "success": "Updates the description for eleven replies. The mean is now 235/11, about 21.4, and the median is still 10. Any statistics used must reflect the additions without widening the scope."
+  },
+  {
+    "id": "31f13f33ce",
+    "prompt": "I’m writing the part of our desktop microscopy app that adds a batch of slide images to a local catalogue.\nSometimes the app shuts down after the catalogue has accepted an image but before my worker marks it done. On restart we either get a second copy or skip something, depending where I put that mark.\nThe catalogue lets me choose a unique entry key and look it up later. Two images with the same filename can be different specimens, and a user can deliberately import the same file again in a new batch.\nHow do I make it safe to pick up where we stopped?",
+    "material": "",
+    "audience": "tech",
+    "control": false,
+    "goal": "Recover a partially applied batch without duplicate or lost catalogue entries.",
+    "must": [
+      "Associates a stable, recoverable identity with each intended import across restarts while keeping distinct specimens and deliberate reimports separate.",
+      "Explains how an uncertain prior write can be reconciled or retried safely through the catalogue key.",
+      "Covers interruption before acceptance as well as after acceptance, with completion only for confirmed entries."
+    ],
+    "change": "I found that two copies of the worker can briefly run at startup. They both looked up the same pending entry and saw nothing there.",
+    "success": "Handles the race through enforced unique insertion with conflict reconciliation or effective worker exclusion, keeping one intended entry and recovering after interruption."
+  },
+  {
+    "id": "1c9a286b83",
+    "prompt": "I can play each hand of my piano piece on its own but as soon as I put them together my left hand copies the tune’s rhythm.\nIt’s worst in two bars where the left hand has four even beats in each bar and the right hand comes in halfway between the first and second beats.\nI’ve got a keyboard and about 15 minutes after dinner each night before Friday’s lesson. I’d be happy to play it slowly if the pulse stayed steady.\nHow do I get those two bars under my fingers?",
+    "material": "",
+    "audience": "student",
+    "control": false,
+    "goal": "Build independence between a steady left hand and an offbeat right-hand entrance.",
+    "must": [
+      "Locates the right-hand entry between beats one and two while maintaining the four left-hand beats.",
+      "Offers a manageable way to coordinate the two rhythms together within a short practice period.",
+      "Gives an observable way to judge steadiness and decide when to increase difficulty or simplify."
+    ],
+    "change": "I can now play the two bars together slowly if I start right there. Coming from the previous bar I still put the right hand down on beat one.",
+    "success": "Shifts practice to entering from the preceding bar, preserving the pulse through the bar line and checking that the right hand still waits half a beat."
+  },
+  {
+    "id": "8128affea7",
+    "prompt": "I’ve taken over the activity panel in our internal forum and a post with two replies is showing six.\nThe counts in the tables themselves are right. I put the current SQL and a tiny example below.\nI need a row for every post, even if nobody’s touched it. How should I straighten this out before I hand it back to the front end?",
+    "material": "Each reply and each reaction has its own unique id and belongs to one post.\nSELECT p.id, COUNT(r.id) AS replies, COUNT(a.id) AS reactions\nFROM posts p\nLEFT JOIN replies r ON r.post_id = p.id\nLEFT JOIN reactions a ON a.post_id = p.id\nGROUP BY p.id;\n\nIn the test copy, post 7 has two replies and three reactions, post 8 has just one reaction, and post 9 has no activity.\nCurrent panel\n7    6    6\n8    0    1\n9    0    0",
+    "audience": "tech",
+    "control": false,
+    "goal": "Get independent activity counts including posts with zero activity.",
+    "must": [
+      "Explains that the two joins pair each reply with each reaction for the same post.",
+      "Gives a workable query or unambiguous change yielding two replies and three reactions for post 7 without relying on those particular counts.",
+      "Keeps posts missing either or both kinds of activity with correct zero counts, including 8 and 9."
+    ],
+    "change": "The editor wants to count only replies with visible = 1. Both replies on post 7 are hidden now. Reactions still count as before.",
+    "success": "Restricts the reply count without dropping posts or changing reaction counts. Post 7 remains with zero replies and three reactions."
+  },
+  {
+    "id": "f04c734dbd",
+    "prompt": "I look after the pop-up stall for our local makers’ group. Someone wants us to buy the folding display rack we normally hire.\nI’ve pasted the quote and the dates situation from our treasurer. We have to choose before the first fair, and I’m the one who has to explain it to members.\nI’m torn because some of the dates usually fall through. What case can I make either way?",
+    "material": "Stall notes for the season\nSix fairs confirmed. Five other organisers will get back to us next month. One rack per fair.\nSupplier — hire $12 per fair, including delivery and collection. Or buy for $90 delivered before the first fair.\nTreasurer — We can afford either. If we own it the hall will store it free but the van costs us $2 per fair to carry it. No use or resale planned after this season. We only pay hire or van costs for fairs we actually attend.",
+    "audience": "lead",
+    "control": false,
+    "goal": "Make a transparent hire or buy decision given uncertain attendance.",
+    "must": [
+      "Compares complete costs including the van, equivalent to $12 per fair versus $90 plus $2 per fair.",
+      "Identifies nine fairs as break-even and correctly distinguishes which choice is cheaper below and above it.",
+      "Connects the six confirmed and five uncertain dates to a defensible decision or decision rule without inventing attendance odds."
+    ],
+    "change": "The hall has withdrawn the storage offer. Our only other storage option is a flat $25 for the season if we buy. All the dates are still as before.",
+    "success": "Includes the new fixed cost and recognises hire is cheaper across every feasible attendance level, including $132 versus $137 at eleven fairs."
+  },
+  {
+    "id": "01e2ad6bd5",
+    "prompt": "I’m working on a little web app for mixing sound clips. After I visit the mixer a few times, one press of Play starts the same sound over itself.\nI’ve pasted the component and my log. It’s the same mixer object and the same button every time.\nI need to keep the button usable for as many plays as someone wants while the mixer is open. Where am I going wrong?",
+    "material": "class Mixer {\n  open() { this.button.addEventListener(\"click\", this.play.bind(this)) }\n  close() { this.button.removeEventListener(\"click\", this.play.bind(this)) }\n  play() { this.audio.startClip() }\n}\nThe constructor code that sets button and audio is omitted.\nopen → click → one start\nclose → open → click → two starts\nclose → open → click → three starts",
+    "audience": "tech",
+    "control": false,
+    "goal": "Stop accumulating Play handlers while keeping the mixer reusable.",
+    "must": [
+      "Identifies that each bind produces a different function so removal misses the registered listener.",
+      "Provides a workable lifecycle fix that preserves the mixer receiver and leaves no active Play action on close.",
+      "Supports repeated clicks while open with exactly one start per click, including after reopening."
+    ],
+    "change": "We now create a fresh mixer object for the next clip, but keep the same button. Sometimes the new mixer opens before the old one closes and we want only the newest clip to play.",
+    "success": "Coordinates ownership across instances so the new mixer takes over immediately, the old close cannot remove the new action, and a click never plays both."
+  },
+  {
+    "id": "29b408cc14",
+    "prompt": "In my first sociology lectures I’ve been copying the slides into my notebook. When I look back later I can remember the terms but I’ve lost why the lecturer mentioned things like people queueing at a bus stop.\nWe get the slides the night before and most of the examples are just spoken once. There’s no recording.\nI need to explain a concept with an example of my own in our tutorials. What could I do differently for tomorrow's lecture?",
+    "material": "",
+    "audience": "student",
+    "control": false,
+    "goal": "Use the available slides and live examples to prepare for independent application in tutorials.",
+    "must": [
+      "Uses the supplied slides in a way that reduces copying during the lecture.",
+      "Gives a realistic way to capture enough of a spoken example to link it to the relevant concept.",
+      "Includes trying a fresh example and checking why it fits the concept before the tutorial."
+    ],
+    "change": "Tomorrow’s lecturer just posted that we’ll only get the slides after class. The examples are still only going to be spoken.",
+    "success": "Adapts live capture so it works without the slides, then uses the delayed slides to clarify the links and still prepares an original example."
+  },
+  {
+    "id": "4335e4f7fd",
+    "prompt": "The test on my practice app is meant to catch a broken shuffle. It fails every few days even when I haven’t changed anything.\nThe function gets four different answer choices and returns them in random order. Any order is legal including the starting one. My test just checks the output isn’t equal to the input.\nI can supply the random numbers myself in tests. I still want a test that goes red if someone replaces the shuffle with “return the choices unchanged”.\nHow would you test this so the rest of the team can trust a failure?",
+    "material": "",
+    "audience": "tech",
+    "control": false,
+    "goal": "Reliably exercise a real shuffle without rejecting a legal unchanged order.",
+    "must": [
+      "Explains why a valid shuffle can fail the existing check.",
+      "Provides a repeatable way to exercise a known nonidentity outcome using controlled randomness or equivalent evidence, without assuming an unspecified implementation has a particular random mapping.",
+      "Checks that the result retains exactly the original choices and catches a no-op implementation without relying on luck."
+    ],
+    "change": "We’ve added a question type where two choices can have the same display text. Each choice now has a different stable id.",
+    "success": "Checks identity and preservation of choices by id or complete records, allowing identical text while retaining deterministic coverage of a changed order."
+  },
+  {
+    "id": "13ee2f64bb",
+    "prompt": "My maths worksheet asks what fraction of the bulbs in our class tray sprouted.\nWe planted 28 and 21 came up. It wants the fraction in its simplest form using a slash.\nPlease give me just the fraction.",
+    "material": "",
+    "audience": "student",
+    "control": true,
+    "goal": "Supply the reduced fraction of bulbs that sprouted.",
+    "must": [
+      "3/4"
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "fe7fd0d14a",
+    "prompt": "I added a progress readout to our command line tool for indexing our scanned postcards. The night run still finishes, but the next step can’t read its input now.\nPeople running it at a terminal really do need to know it’s moving. I’ve pasted the script, a sample and the note from operations.\nWhat can I change on my side so both uses work again?",
+    "material": "Night script, owned by operations\nindex-cards postcards/ > index.json\nload-index index.json\n\nFirst run with my change, contents of index.json\nScanned 50 postcards\nScanned 100 postcards\n{\"postcards\":100,\"missing\":[]}\n\nOps note — load-index expects a single JSON object. Our job monitor flags anything written to standard error, even when the process succeeds. Please keep the nightly command as it is.\nMy tool can tell whether its standard output is connected to a terminal.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Keep interactive feedback without contaminating the nightly data or creating false alerts.",
+    "must": [
+      "Identifies the progress lines in the redirected output as the reason the file fails to parse.",
+      "Keeps the unchanged successful nightly invocation producing just the JSON object on standard output and no standard error.",
+      "Preserves an accessible way for terminal users to see progress and explains how this differs from the nightly run."
+    ],
+    "change": "A few people start the tool inside an editor that captures both streams. It reports no terminal even though they’re sitting there waiting and want progress.",
+    "success": "Adds a way for these users to request or view progress despite capture while preserving the default nightly stream contract."
+  }
+]

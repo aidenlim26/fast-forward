@@ -1,0 +1,21 @@
+.session .intro { padding:1.1rem 1.25rem; background:var(--wash); border-left:5px solid var(--blue); color:#172e80 }
+.session h2 { font-size:1.25rem; letter-spacing:-.02em }
+.session p { margin:.55rem 0; max-width:68ch }
+.session .session-status { font-weight:650; margin-bottom:0 }
+.session .part { border-bottom:1px solid var(--line); padding:1.3rem 0 }
+.session .part .pair { margin:0; gap:.5rem }
+.session .part span { color:var(--teal); font-weight:700; font-size:.94rem }
+.session .part textarea { min-height:4.4rem; margin-top:.85rem }
+.session .output { padding:1.1rem 1.25rem; margin-top:1.3rem; background:#e6f4ee; border-left:5px solid var(--teal) }
+.session .output label { font-size:1.1rem; color:var(--ink); gap:.65rem }
+.session .output [hidden] { display:none }
+.session .output .note { margin:0 0 .7rem }
+.session .output label:not([hidden]) + .note { margin-top:.7rem }
+.session .output small:not(:empty) { display:block; margin-top:.7rem }
+.session button:disabled { color:var(--muted); background:white; border-color:var(--line); cursor:default }
+.session .save { margin-top:.5rem; border:0 }
+@media(min-width:850px) {
+  .session .part { display:grid; grid-template-columns:1.15fr 1fr; column-gap:1.8rem }
+  .session .part textarea { grid-column:2; grid-row:1/3; margin-top:0; min-height:7rem }
+  .session .part p { margin-bottom:0 }
+}

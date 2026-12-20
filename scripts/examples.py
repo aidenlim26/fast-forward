@@ -17,6 +17,7 @@ EXAMPLES = (
     "retry",
     "branches",
     "coverage",
+    "session",
 )
 # Audited, replies to synthetic prompts. Keep them out of the installed skill.
 SNAPSHOTS = ("turnout", "facilitators", "handoff", "release", "spanish")

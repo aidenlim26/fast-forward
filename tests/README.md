@@ -1,5 +1,47 @@
 # Evaluating Fast Forward
 
+## When the form of help is open · v28
+
+A separate author prepared [18 new requests](benchmarks/confirm.json) before seeing the candidate. Give each assistant the prompt and its supplied material only. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.
+
+| Comparison | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| v28 against ordinary chat | 4 | 8 | 3 |
+| v28 against v21 | 1 | 11 | 3 |
+| v21 against ordinary chat | 3 | 12 | 0 |
+
+| Answer | Checks | Controls | Later inputs usable | Median words without heading | All words including headings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary chat | 45/45 | 3/3 | 12/15 | 240 | 3,381 |
+| v21 | 45/45 | 3/3 | 10/15 | 240 | 3,617 |
+| v28 | 44/45 | 3/3 | 10/15 | 152 | 2,335 |
+
+Counts use whitespace-separated words in substantive messages, including code in the body and excluding attachment contents. These observations cannot establish human preferences or minutes saved.
+
+The plan required ten strict preferences over ordinary chat, a positive balance over public v21 and correct work. The candidate missed those goals. New tasks had open ways of helping. Nine included records. Do not infer an effect of the version from a difference between sets.
+
+- On the school poll, v28 gave a sound headline and correct median but omitted how the exceptional response raised the mean. The assurance should have been explicit. One of nine answers contributed 110 of 180 minutes. Another reply assumed the commitment date preceded the remaining confirmations. A third asked for a stable source reference without explaining how to preserve the right version of a file when retrying.
+- The handouts included a diagram for a science activity, a sheet of four identical cards for game hosts and an observation sheet. The bridge activity was preferred over both alternatives. The art-room trial tied despite a printable observation sheet.
+- The candidate was shorter on every substantive request. It used 30.9% fewer words than ordinary chat and 35.4% fewer than v21. Its three one-page PDFs added 770 words when counted as printed, including repeated cards. Ordinary chat included no files. V21 included a printable page and a Python demonstration. The secondary target included getting all the current requirements right, so a reduction in the chat alone cannot qualify.
+- A separate reader saw the first 25 words without the method line. All three produced 15 usable starts. The start also contained the decisive fact on 14 ordinary replies, 15 for v21 and 13 for v28. If the method line uses part of the budget, the counts are 14, 11 and 10.
+- All three SQL examples worked on 441 posts. The mixer examples handled 729 sequences of opening, pressing and closing. With a backwards Fisher–Yates implementation, the shuffle checks accepted the two intended orders and rejected both a function that returned its input and one that lost a choice. The CLI snippets passed six combinations of simulated terminal output and redirection with the host variables supplied. These checks do not test integration with an actual application.
+- The installed browser checks now cover 22 downloads per engine. We exercised the rebuilt examples in Firefox, Chrome and WebKit. The development dependency changed because the previous Firefox build failed to launch on the test Mac. [Mozilla documented the profile startup problem](https://bugzilla.mozilla.org/show_bug.cgi?id=2069536).
+- The later inputs are a stress test. Three raised new requirements for every solution, including overlapping mixer instances, stable choice IDs and progress inside a non-terminal editor. Keep the failures in the count. They do not imply those requirements existed in the initial prompt. The ordinary reply had enough information to update the reading median and assign a new table-stacking job. Both skill conditions needed another step.
+
+The comparison used ZIP `c17095a32f6d617f758823af5ef81974b43b22d70fcc19c82ca54b9efd20a208`. The v28 commit removes one trailing blank line from the session stylesheet and one from its JavaScript. All other files in the skill ZIP were byte-identical, including the instructions. The browser checks ran again on the normalised download.
+
+## Saving an unfinished session · v28
+
+Open the [four-step example](examples/session.json). Simulate each combination of missing entries. The note is available only when all entries contain text. Whitespace alone leaves a gap, zero counts, and any edit immediately invalidates the old text. The worksheet checks presence. The reader must still check accuracy.
+
+```text
+Empty → Partial ⇄ All entries present → Copy note
+          ↓             ↓
+        Save a copy and reopen with the same entries
+```
+
+Test cancelling and confirming Clear entries, a second edit after copying, clipboard refusal, text resembling markup, and a saved copy made after clearing all fields. Inspect the downloaded file for old text. Never use a real clipboard or private inputs in these tests.
+
 ## Decisions in everyday work · v27
 
 A separate author prepared [18 new requests](benchmarks/brief.json) before seeing the candidate. Give each assistant the prompt and its supplied material only. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.

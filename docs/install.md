@@ -54,11 +54,13 @@ The ZIP also contains a Python 3.10+ checker for the order of up to nine require
 
 ## When the assistant can make files
 
-Both installable ZIPs include a small Python 3 generator and local HTML, CSS and JavaScript. Only the assistant making a custom worksheet needs a compatible file tool. Nothing runs during installation. A browser can open the finished file without a connection or an account. Download it first if your chat preview blocks scripts. The [twelve working examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) need no AI assistant.
+Both installable ZIPs include a small Python 3 generator and local HTML, CSS and JavaScript. Only the assistant making a custom worksheet needs a compatible file tool. Nothing runs during installation. A browser can open the finished file without a connection or an account. Download it first if your chat preview blocks scripts. The [thirteen working examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip) need no AI assistant.
 
 A file-capable assistant can also produce a small, task-specific tool from an example you supply. A spreadsheet formula is usually easier if you already work in a spreadsheet. Pure text chats can give that formula or a rule but cannot deliver a running file. Check the first result and one different input before relying on a generated tool.
 
 Use a worksheet for two changing lists, a repeated decision, a comparison across observations, a timing estimate that will change, independent practice or a sequence of decisions. For a saved decision guide, verify that earlier choices still apply. A copy contains all branches, including drafts. The list comparison saves both current lists. A file can contain original inputs and answer keys. Keep restricted information out of files people will share. Reloading discards unsaved edits. The built-in worksheets let you save a copy and open it later.
+
+For a meeting or study session with a fixed length, a session worksheet can turn your decisions into a note. Its minute ranges guide the work. Use your own clock. Saved copies include everything you enter. “Copy note” includes only the entry labels and your responses. Check what is safe to share before pasting.
 
 A paired practice set offers different examples after you rate the first set. “Save new questions” includes the title, new questions and their solutions. “Save for later” keeps the current items still to practise, including any paired examples. Both exclude your written answers and ratings. Use live chat if you need a tutor to check your reasoning or withhold the solutions entirely.
 

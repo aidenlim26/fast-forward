@@ -45,6 +45,8 @@ WORKSHEETS = {
     "assets/measure.css",
     "assets/branches.js",
     "assets/coverage.js",
+    "assets/session.js",
+    "assets/session.css",
     "assets/branches.css",
 }
 FILES = (
