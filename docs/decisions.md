@@ -4,7 +4,7 @@ The goal is to reach a required result with less total work. Count the cost of r
 
 For an engineer, that might mean reusing Friday's required data export as today's test. For a student, it might mean checking understanding with a compulsory question. For a team lead, it might mean sending the budget figures the chair needs to make a decision.
 
-## Why these sixteen techniques?
+## Why these seventeen techniques?
 
 Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The preview added a way to choose among overlapping activities. Version 13 addresses starting unfamiliar work and resuming interrupted work. Version 16 looks at what happens the next time a job comes up. Version 17 separates what to commit to now from what to do once an unknown is settled. Version 22 addresses failures with competing explanations. Version 23 checks whether a measure can improve while the actual goal stalls. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
 
@@ -26,8 +26,9 @@ Seven names come from the original Fast Forward library. Two additions in v7 add
 | Sensitivity analysis | [HM Treasury’s Green Book, sections 6.102–6.104](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026) describes the values at which the preferred option changes. | Check which options work across the stated range, including exact ties. Distinguish a decision that must hold throughout from a choice that can wait. |
 | Root cause analysis | [ASQ](https://asq.org/quality-resources/root-cause-analysis) describes finding causes. [Google SRE](https://sre.google/sre-book/effective-troubleshooting/) tests hypotheses against observations. | Find one safe check whose outcomes send the person to different fixes. Avoid claiming the check establishes a sole cause. |
 | Performance measurement | [GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service) starts with the service purpose. [IHI](https://www.ihi.org/library/model-for-improvement/establishing-measures) distinguishes outcomes, processes and adverse effects. | Measure success for the intended recipient and check a side effect if it could reverse the choice. Compare like populations. |
+| Implementation intentions | [Sheeran and colleagues](https://doi.org/10.1080/10463283.2024.2334563) studied plans linking a recognisable situation to an action. | A person already knows the step but misses the chance to act. Check the cue against the last miss and place the step before the opportunity closes. |
 
-[Research on implementation intentions](https://www.tandfonline.com/doi/abs/10.1080/10463283.2024.2334563) suggests tying a response to a concrete cue. In this skill that means giving a useful next step for an actual event, such as “If the query returns no matches, check for missing keys”. This is a design hypothesis. The research did not test Fast Forward.
+**Why a separate route for missing a known action?** Standard work helps repeat a process with different inputs. Task resumption restores interrupted work. A learner who keeps looking at the answer too soon has neither problem. The new method moves a specific action to a point they reliably encounter. The research did not test Fast Forward. Like the primary and secondary choices in Strategy Frameworks, a second method must change another action. A simple cue needs no additional guide or mode.
 
 **Why separate elimination from substitution?** A recording required only for visual changes can be dropped from a background fix. A release decision still has to happen, even if an email can replace a meeting. These tests lead to different actions.
 

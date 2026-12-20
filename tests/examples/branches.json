@@ -1,0 +1,50 @@
+{
+  "kind": "branches",
+  "title": "Where should the workshop meet?",
+  "nodes": [
+    {
+      "ask": "Has the coordinator confirmed Room 12 for tonight?",
+      "check": "Check the latest message from the coordinator. The original invite says Room 8. A suggestion to move is still pending.",
+      "choices": [
+        {"when": "Yes, Room 12 is booked", "next": 2},
+        {"when": "No confirmation yet", "next": 3}
+      ]
+    },
+    {
+      "ask": "Can you change the signs at both doors?",
+      "check": "Visitors may still have the original invitation. Check that someone can direct them from Room 8.",
+      "choices": [
+        {"when": "Both signs can be changed", "next": 4},
+        {"when": "No, or I’m unsure", "next": 5}
+      ]
+    },
+    {
+      "ask": "Is the original room still available?",
+      "check": "Ask the coordinator about Room 8 specifically. A missing reply gives you no room booking to announce.",
+      "choices": [
+        {"when": "Room 8 is confirmed", "next": 6},
+        {"when": "It’s unavailable or unknown", "next": 7}
+      ]
+    },
+    {
+      "action": "Direct people to Room 12.",
+      "detail": "Change the invitation and both signs. Check the route from Room 8 before visitors arrive.",
+      "draft": "Tonight’s workshop is in Room 12. The earlier invitation listed Room 8."
+    },
+    {
+      "action": "Keep a volunteer at Room 8.",
+      "detail": "Ask a volunteer to redirect arrivals in person. Send the confirmed room change even if the signs have to stay.",
+      "draft": "Tonight’s workshop has moved to Room 12. Please go there even if the sign still says Room 8."
+    },
+    {
+      "action": "Keep the original invitation.",
+      "detail": "Leave the signs in place. Recheck only if the coordinator confirms a move.",
+      "draft": "The workshop is still in Room 8. Please use the location on the original invitation."
+    },
+    {
+      "action": "Ask the coordinator before directing visitors.",
+      "detail": "Hold room directions until a booking is confirmed. Then revisit the first check.",
+      "draft": "Which room is confirmed for tonight’s workshop? I’m holding directions until we have a booking."
+    }
+  ]
+}

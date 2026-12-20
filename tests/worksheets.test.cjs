@@ -363,3 +363,29 @@ test("paired sums agree with a direct count over all four-state row sequences", 
     assert.deepEqual(Array.from(result.totals,v=>[...v]), [[7*m,5*n+8*m],[2*n+3*m,7*n+3*m]]);
   }
 });
+
+const { traceChoices } = source("branches");
+test("a revised answer cannot leave a stale instruction or draft", () => {
+  const { nodes } = fixture("branches");
+  assert.equal(traceChoices(nodes, []).current, nodes[0]);
+  for (let first = 1; first <= 2; first++) {
+    const parent = [first];
+    assert.equal(traceChoices(nodes, parent).current, nodes[first]);
+    for (let second = 1; second <= 2; second++) {
+      const path = [first, second];
+      const trace = traceChoices(nodes, path);
+      assert.equal(trace.current, nodes[first * 2 + second]);
+      assert.equal(trace.past.length, 2);
+      assert.equal(trace.past[0].answer, nodes[0].choices[first - 1].when);
+      assert.equal(trace.past[1].answer, nodes[first].choices[second - 1].when);
+      assert.deepEqual(path, [first, second]);
+      assert.equal(traceChoices(nodes, path.slice(0, 1)).current.draft, undefined);
+    }
+  }
+});
+test("invalid or overlong saved trails never guess a path", () => {
+  const { nodes } = fixture("branches");
+  for (const bad of [null, "1", [0], [true], [1, 3], [1.5], [1, 2, 1]]) {
+    assert.equal(traceChoices(nodes, bad), null);
+  }
+});

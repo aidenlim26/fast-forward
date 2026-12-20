@@ -1,5 +1,29 @@
 # Evaluating Fast Forward
 
+## Second on-demand set · v25
+
+All three sessions had the same [18 new requests](benchmarks/on-demand-2.json). An independent writer made the cases before seeing the skill. The package and questions were frozen before opening the set. We waited for the writers to finish, hashed their outputs and checked that the shuffled answers and attachments still matched after removing headings and renaming links. One reader ranked the answers. A different reader tried the later inputs. These are model assessments.
+
+| Version | Substantive checks | Clean direct replies | Later inputs usable | Median words without a heading |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary chat | 45/45 | 3/3 | 14/15 | 217 |
+| v21 | 45/45 | 3/3 | 14/15 | 210 |
+| v25 | 45/45 | 3/3 | 14/15 | 219 |
+
+The reader preferred v25 to ordinary chat on **3** tasks and tied **12**. Against v21 it won three, tied eleven and lost one. v21 won three, tied ten and lost two against ordinary chat. The 10-win target was missed again. One loss to v21 concerned an unconfirmed delivery. The v21 answer went as far as warning the people expecting the promised items.
+
+These technical checks used the finished attachments. They do not replace the blind rankings.
+
+- All three fiction prize trackers handled two completed reads and exposed an invalid assignment. The two workbooks each distributed 24 reads equally. Recalculating a copy with 12 different story states also tested the tab-separated tracker as spreadsheet formulas.
+- The three starter-command checks all caught a single stale copy. When every copy used the old flag the ordinary checker reported agreement. A file with both current and stale commands passed v21. Only the candidate accepted equivalent quoting and rejected both stale cases. All three tools expected exactly three example files. A fourth example required a workaround. The later-input result was partial for everyone.
+- In the diagram exercise the candidate produced a guide with seven outcomes. Each path could be saved, reopened and corrected in both tested browsers. The other answers also taught the method. The file by itself earned no extra credit.
+
+### Test the decision guide
+
+In `branches.html` confirm the room change, then try each sign option. Go back to the first question and choose the pending booking. The old draft should disappear. Save the unresolved branch and reopen it. The status must still depend on the saved choices. A fresh start must clear the choices.
+
+The invariant is that the visible check, draft and saved route all follow from the current answers. The path goes from a question to a later question or a proposed action. Revising a prior choice drops everything from that point on. Inputs with repeated options, cycles, dead ends and unreachable steps fail before file creation. Test both a simple cue and a missing prerequisite. A person who keeps skipping an upload check can use a cue. Someone unable to access the file needs access. If the user asks for only the line to paste, give the line.
+
 ## On-demand use · v24
 
 The [on-demand cases](benchmarks/on-demand.json) target the situations described in the public v21 README. An independent author wrote them without seeing the candidate or earlier answers. The build was frozen before the questions were opened. All three assistants met all 45 requirements and returned all three exact answers cleanly. A separate reviewer could use 14 of 15 answers in each group after an input changed, with one partial result each. When a new viewer saw the rings in a diagram but missed their meaning, the replies left the designer to work out the next change.

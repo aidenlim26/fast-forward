@@ -2,7 +2,7 @@
 
 **Know what you need to finish, but unsure what to do next?**
 
-Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 16 techniques and gets the next piece of work started.
+Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 17 techniques and gets the next piece of work started.
 
 > **You**<br>
 > I’m back at 14:24. The build and slides are done.<br>
@@ -31,6 +31,7 @@ Fast Forward is one on-demand AI skill for students, engineers and project leads
 | “Our numbers are up. Is it actually working?” | Two samples and the decision they affect | A fair comparison and a way to check the outcome next time |
 | “I don’t know why my result got worse.” | Expected and actual results, plus one sample | A check that tells you which fix to try first |
 | “I keep making the same mistake.” | Your attempt and where it went wrong | One fresh question at that step, with time to try it yourself |
+| “I know the check but keep missing it.” | The last time it happened and your usual workflow | A cue and an action that fit the opportunity you actually get |
 | “I got pulled away in the middle of debugging.” | Last passing check and first failure | A check to run now and what each result means |
 | “The brief changed after we started.” | Approved change, existing draft and recipients | The exact edits and a message for each affected person |
 | “We have a deadline and a shorter review window.” | Remaining durations, dependencies and cutoffs | A checked order, the critical handoff and what to ask for if it slips |
@@ -89,17 +90,18 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 </details>
 
-**Three more examples you can try offline**
+**More examples you can try offline**
 
+- **Running a workshop** — Open `branches.html`. Confirm a room change and check the signs. Then change the first answer. The draft switches from visitor directions to the next check for the coordinator.
 - **Exam prep** — Open `retry.html`. Give a first answer, choose “Try again before checking” and explain it without a time limit. Save the questions that still need work. Your typed attempts stay out of the download.
 - **Studying** — Open `practice.html`. Try the first question, reveal the answer and choose “Retry this one”. Mark the others correct. Save the missed question and open the new file. You can also paste your own two-column list.
 - **Building** — Open `deadline.html`. Set “Resume at” to 14:22 and tick the first three steps. The review must start by 14:23. Try 14:24. Choose “Copy as text” to keep the missed cutoff and the proposed change with the remaining plan.
 
-[See all ten examples](docs/examples.md)
+[See all eleven examples](docs/examples.md)
 
 ### How does it compare with regular chat?
 
-Ordinary chat can often get the same answer. In a [blind model comparison](tests/README.md), three assistants each met all 45 requirements on 15 on-demand tasks. Without method names, a reviewer preferred the finished v24 work to ordinary chat on six tasks, tied eight and preferred ordinary chat on one. Two broader trials also missed our target of ten wins. These trials cannot predict your time savings.
+Ordinary chat can often get the same answer. In a [blind model comparison](tests/README.md), each assistant met all 45 requirements on 15 on-demand tasks. With the technique lines removed, the reader preferred v25 to ordinary chat on three tasks and tied twelve. In another set a reviewer preferred v24 on six tasks, tied eight and preferred ordinary chat on one. Both missed our target of ten wins. These small trials cannot predict your time savings.
 
 Try it when the **next step is hard to carry out**. Can you actually rehearse the weak part, recover from a late handoff or reuse the work when the numbers change? Try the examples above with a new input.
 
@@ -154,6 +156,7 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | What can I decide before the numbers are final? | [Sensitivity analysis](skills/fast-forward/references/sensitivity-analysis.md) |
 | Which explanation should I test before I start fixing things? | [Root cause analysis](skills/fast-forward/references/root-cause-analysis.md) |
 | Did we actually improve the outcome? | [Performance measurement](skills/fast-forward/references/performance-measurement.md) |
+| I know the step. Why do I keep missing it? | [Implementation intentions](skills/fast-forward/references/implementation-intentions.md) |
 
 Where local calculations are available, the [plan checker](skills/fast-forward/references/solve.md) compares up to nine required tasks or sixteen overlapping activities. It also checks which choice wins at each possible group size, even when costs jump in batches. [See the actual comparisons](tests/README.md).
 

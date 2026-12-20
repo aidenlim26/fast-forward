@@ -12,7 +12,7 @@ from typing import Any
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 LIMIT = 128 * 1024
-KINDS = ("compare", "deadline", "practice", "measure")
+KINDS = ("compare", "deadline", "practice", "measure", "branches")
 
 
 def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -101,13 +101,52 @@ def validate_measurement(data: dict[str, Any]) -> None:
                     raise ValueError("A part cannot exceed the whole")
 
 
+def validate_branches(data: dict[str, Any]) -> None:
+    """Start with a question. Every choice must lead to an eventual action."""
+    record(data, "kind title nodes")
+    nodes = data["nodes"]
+    check_list(nodes, "nodes", 3, 32)
+    reachable = {1}
+    for number, item in enumerate(nodes, 1):
+        if number not in reachable:
+            raise ValueError(f"Step {number} cannot be reached from the first question")
+        if isinstance(item, dict) and "action" in item:
+            record(item, "action detail", "draft")
+            text(item["action"], "action", 180)
+            text(item["detail"], "detail", 1000)
+            if "draft" in item:
+                text(item["draft"], "draft", 1800)
+            continue
+        record(item, "ask check choices")
+        text(item["ask"], "ask", 180)
+        text(item["check"], "check", 1000)
+        choices = item["choices"]
+        check_list(choices, "choices", 2, 6)
+        seen: set[str] = set()
+        destinations: set[int] = set()
+        for choice in choices:
+            record(choice, "when next")
+            text(choice["when"], "when", 150)
+            integer(choice["next"], "later step number", number + 1, len(nodes))
+            label = " ".join(choice["when"].casefold().split())
+            if label in seen or choice["next"] in destinations:
+                raise ValueError(
+                    f"Give step {number} distinct answers and destinations"
+                )
+            seen.add(label)
+            destinations.add(choice["next"])
+        reachable.update(destinations)
+
+
 def validate(data: Any) -> None:
     if not isinstance(data, dict) or data.get("kind") not in KINDS:
         raise ValueError(
-            "Unknown worksheet. Use compare, deadline, practice or measure"
+            "Unknown worksheet. Use compare, deadline, practice, measure or branches"
         )
     text(data.get("title"), "title")
-    if data["kind"] == "measure":
+    if data["kind"] == "branches":
+        validate_branches(data)
+    elif data["kind"] == "measure":
         validate_measurement(data)
     elif data["kind"] == "practice":
         record(data, "kind title cards", "retryBeforeReveal")
@@ -162,8 +201,8 @@ def render(data: Any) -> str:
     # Keep an inert, data-free shell inside the signed script. A browser export
     # always starts from this shell rather than a copy of a live document.
     styles = asset("style.css")
-    if kind == "measure":
-        styles += asset("measure.css")
+    if kind in ("measure", "branches"):
+        styles += asset(kind + ".css")
     frame = asset("sheet.html").replace("{{STYLE}}", styles)
     literal = (
         json.dumps(frame, ensure_ascii=True)

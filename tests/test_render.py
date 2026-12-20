@@ -47,7 +47,7 @@ class FileTests(unittest.TestCase):
         )
 
     def test_each_example_opens_with_its_own_data_and_code(self) -> None:
-        for kind in ("compare", "deadline", "practice", "measure", "retry"):
+        for kind in ("compare", "deadline", "practice", "measure", "retry", "branches"):
             with self.subTest(kind=kind):
                 data = example(kind)
                 result = self.make(data)
@@ -72,6 +72,45 @@ class FileTests(unittest.TestCase):
                     html, r"(?i)<(iframe|script|link|img) [^>]*(src|href)="
                 )
                 self.page.unlink()
+
+    def test_decisions_reject_dead_ends_and_ambiguous_routes(self) -> None:
+        data = example("branches")
+        question, *tail = data["nodes"]
+        first, second = question["choices"]
+        invalid = [
+            {**data, "path": [1]},
+            {**data, "nodes": []},
+            {**data, "nodes": [*data["nodes"], tail[-1]]},
+            {**data, "nodes": [{**question, "action": "act"}, *tail]},
+            {**data, "nodes": [question, *tail[:-1], {"action": "end"}]},
+        ]
+        for choices in (
+            [],
+            [first],
+            [first, first],
+            [first, {**second, "when": " " + first["when"].upper()}],
+            [first, {**second, "next": 2}],
+            *[[first, {**second, "next": n}] for n in (1, True, -1, 8, 2.5, "3")],
+        ):
+            invalid.append({**data, "nodes": [{**question, "choices": choices}, *tail]})
+        for case in invalid:
+            with self.subTest(nodes=len(case["nodes"])):
+                result = self.make(case)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn(b"Traceback", result.stderr)
+                self.assertFalse(self.page.exists())
+
+    def test_decisions_accept_rejoining_paths_and_literal_text(self) -> None:
+        data = example("branches")
+        # The second and third questions can share a next action.
+        nodes = data["nodes"][:-1]
+        nodes[2]["choices"][1]["next"] = 5
+        nodes[2]["check"] = "</script> {{HASH}} & <svg>"
+        result = self.make({**data, "nodes": nodes})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        html = self.page.read_text(encoding="utf-8")
+        self.assertNotIn(nodes[2]["check"], html)
+        self.assertEqual(html.count("</script>"), 2)
 
     def test_measurement_rejects_ambiguous_or_invalid_observations(self) -> None:
         sample = example("measure")
@@ -121,7 +160,7 @@ class FileTests(unittest.TestCase):
         with ZipFile(ROOT / "dist/examples.zip") as archive:
             self.assertIsNone(archive.testzip())
             snapshots = {"turnout", "facilitators", "handoff", "release", "spanish"}
-            self.assertEqual(len(archive.namelist()), 5 + len(snapshots))
+            self.assertEqual(len(archive.namelist()), 6 + len(snapshots))
             for name in snapshots:
                 snapshot = HERE / "examples" / "v16" / (name + ".html")
                 self.assertEqual(
@@ -141,7 +180,14 @@ class FileTests(unittest.TestCase):
                 self.assertNotRegex(
                     page, r"(?i)<(iframe|script|link|img) [^>]*(src|href)="
                 )
-            for kind in ("compare", "deadline", "practice", "measure", "retry"):
+            for kind in (
+                "compare",
+                "deadline",
+                "practice",
+                "measure",
+                "retry",
+                "branches",
+            ):
                 self.assertEqual(self.make(example(kind)).returncode, 0)
                 self.assertEqual(
                     archive.read("Fast Forward/" + kind + ".html"),

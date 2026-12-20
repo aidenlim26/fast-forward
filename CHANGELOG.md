@@ -1,5 +1,11 @@
 # Changes
 
+## v25 · 20 December 2026
+
+- Check a stronger plan against the first one that fits. Balance the tightest handoff and rehearse a likely failure before recommending a schedule.
+- Use implementation intentions for an action people know how to perform but keep missing. Put a feasible step at the moment it matters.
+- Give someone facing several later decisions a local guide with exact checks and drafts. Revising an earlier answer clears later choices. Save and resume when needed.
+
 ## v24 · 20 December 2026
 
 - Let learners try again before seeing a solution. A saved set puts questions still needing work ahead of recoveries and leaves out both typed attempts. Ordinary one-pass practice stays available.

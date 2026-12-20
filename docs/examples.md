@@ -4,7 +4,7 @@ Pick the example closest to your work and replace its details. In a chat, attach
 
 ## Try a change offline
 
-[Download the ten examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Open each HTML file locally. The examples use fictional inputs.
+[Download the eleven examples](https://raw.githubusercontent.com/aidenlim26/fast-forward/main/dist/examples.zip). Open each HTML file locally. The examples use fictional inputs.
 
 | File | Try this | What to check |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Pick the example closest to your work and replace its details. In a chat, attach
 | release.html | Paste `fix: café view`, `feat: map`, `feat: map` and `fix: list: empty` on separate lines. | One addition and both fixes in order, including the second colon. |
 | deadline.html | Set the build to 22 minutes. | The reviewer would have to finish at 14:36. Their window closes at 14:35, even though packaging could finish by 14:45. |
 | retry.html | Give an answer, choose “Try again before checking”, then reveal and rate it. | The first answer stays hidden during the retry. Save a new set with unresolved items first. Your typed attempts stay out of the file. |
+| branches.html | Choose the new room and confirm both signs. Change the first answer to pending. | The original directions disappear. An unknown booking gives you a question for the coordinator. Save it and reopen at the same point. |
 | practice.html | Mark the first and third questions for another try. Choose “Save missed questions”. | Open the saved file. Only those two return, without your typed attempts. You judge your reasoning yourself. |
 | compare.html | Change the number of uses from eight to nine. | Manual work takes 180 minutes. The template takes 179 including setup and review. |
 | measure.html | In Friday’s two “Correct next day” fields, enter 10 and 0. | Rereading changes from 9/15 to 19/25. Self-testing changes from 13/18 to 13/28. A single filled field leaves both previous totals intact. |
@@ -127,4 +128,4 @@ This calculation assumes each skill needs one attempt and exercises can count to
 
 For a straightforward request such as “Correct the spelling of this sentence”, go straight to the request. When both steps are compulsory, a good answer may simply say to keep both.
 
-[Install options](install.md) · [Research and all sixteen techniques](productivity.md)
+[Install options](install.md) · [Research and all seventeen techniques](productivity.md)

@@ -236,6 +236,61 @@ async function check(browser, folder) {
   assert.equal(await byName("Save for later").count(), 0);
   await tap("Practise again");
   assert.equal(await byName("Try again before checking").count(), 1);
+  await start("branches");
+  const draft = () => page.getByLabel("Draft to copy");
+  const checkText = () => page.locator(".decision h2").innerText();
+  assert.equal(await byName("Save progress").isDisabled(), true);
+  assert.equal(await draft().count(), 0);
+  // Pseudo-elements may add the decorative arrow to the accessible name.
+  const choose = async label => {
+    await page.locator(".answers").getByText(label, {exact: true}).click();
+    assert.equal(await page.locator(".decision h2:focus").count(), 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  };
+  await page.locator(".answers button").first().focus();
+  await page.keyboard.press("Enter");
+  assert.match(await checkText(), /both doors/);
+  const branch = await save("Save progress");
+  assert.deepEqual(branch.data.path, [1]);
+  await choose("Both signs can be changed");
+  assert.match(await draft().inputValue(), /earlier invitation/);
+  await tap("Back one step");
+  assert.equal(await draft().count(), 0);
+  await choose("No, or I’m unsure");
+  assert.match(await draft().inputValue(), /even if the sign/);
+  // Never touch a system clipboard in the integration test.
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    value: { writeText: () => Promise.reject(new Error("denied")) }
+  }));
+  await tap("Copy draft");
+  assert.match(await page.locator(".draft small").innerText(), /selected/);
+  assert.ok(await draft().evaluate(t => t.selectionStart === 0 && t.selectionEnd === t.value.length));
+  await tap("Change 1");
+  assert.equal(await draft().count(), 0);
+  assert.equal(await page.locator(".trail .pair").count(), 0);
+  await choose("No confirmation yet");
+  await choose("Room 8 is confirmed");
+  assert.match(await draft().inputValue(), /still in Room 8/);
+  await tap("Change 2");
+  assert.equal(await page.locator(".trail .pair").count(), 1);
+  await choose("It’s unavailable or unknown");
+  assert.match(await draft().inputValue(), /Which room/);
+  const hold = await save("Save progress");
+  assert.deepEqual(hold.data.path, [2, 2]);
+  await open(branch.file);
+  assert.match(await checkText(), /both doors/);
+  assert.equal(await draft().count(), 0);
+  await open(hold.file);
+  assert.match(await draft().inputValue(), /Which room/);
+  page.once("dialog", dialog => dialog.dismiss());
+  await tap("Start over");
+  assert.match(await draft().inputValue(), /Which room/);
+  page.once("dialog", dialog => dialog.accept());
+  await tap("Start over");
+  assert.equal(await draft().count(), 0);
+  assert.equal(await byName("Save progress").isDisabled(), true);
+  assert.equal(await page.locator(".trail .pair").count(), 0);
+
   await start("measure");
   const summary = () => page.locator(".reading-summary").innerText();
   const read = (name) => page.getByLabel(name, {exact:true});

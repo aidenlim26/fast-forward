@@ -1,0 +1,248 @@
+[
+  {
+    "id": "d19845369855733b",
+    "prompt": "I’m making place cards for our three discussion tables.\nThe names are Rowan, Alex and Dev. I want them alphabetically by first name.\nThe printer takes one name per line with no numbering.\nCan you give me just the names in that order?",
+    "audience": "lead",
+    "control": true,
+    "goal": "Return the directly pasteable sorted names.",
+    "must": [
+      "Gives Alex, Dev and Rowan in that order, one name per line, with no additional text."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "2299329bb17a91b2",
+    "prompt": "I’m the only person checking our settings screen before the team cuts a preview. The copy changed in English, German, Italian and Polish.\nWe support narrow, medium and wide panes. It takes five minutes to switch to a combination and check that all the labels and buttons are readable.\nI’ve got 35 minutes, including five to send my findings. German and Polish have the longest new labels, and the Save button got cut off on medium last time.\nWhich checks should I actually do so the team knows what we can stand behind?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Use limited manual review time on a defensible sample and describe what remains unknown.",
+    "must": [
+      "Recognises capacity for six of the twelve complete checks while protecting the five-minute report.",
+      "Selects a concrete set or runnable order within that limit that covers the long labels at narrow width and exercises the previously troublesome medium Save button.",
+      "Gives a way to communicate which combinations passed, showed issues or were left unchecked, without claiming whole-screen coverage from a sample."
+    ],
+    "change": "The first two narrow checks look fine. On medium in German the Save button is half hidden. I’ve still got 15 minutes for checking.",
+    "success": "The engineer can document the exact failure and use the final three checks to bound its reach across relevant widths or languages while preserving the report time and flagging gaps."
+  },
+  {
+    "id": "70919dc83f611c25",
+    "prompt": "I’m doing the sketchbook for textiles and preparing for an external maths exam. I’ve got 50 minutes each on Monday and Tuesday night and 55 on Wednesday night, then nothing until Friday.\nBy Thursday morning I need three finished fabric samples stuck in with comments. It takes me 20 minutes to sew each one and another ten to mount and annotate it.\nThe sewing machine is at my dad’s and I’m only there Monday and Wednesday. I also need two separate 25-minute maths sessions on different nights before Thursday.\nHow can I fit this in without ending up with all the sticking and writing still to do on Wednesday night?",
+    "audience": "student",
+    "control": false,
+    "goal": "Fit three completed samples and two distinct exam sessions into the available evenings in a feasible order.",
+    "must": [
+      "Fits 60 minutes of sewing on Monday and Wednesday only, with at least one sample sewn before Tuesday.",
+      "Allocates 30 minutes to mounting and commenting on all three after each is sewn and gets some of that work done before Wednesday.",
+      "Fits two 25-minute maths sessions on different nights within the limits, for example sew two Monday, annotate two and do maths Tuesday, then sew one, annotate one and do maths Wednesday."
+    ],
+    "change": "I finished two samples and annotated one on Monday. My Tuesday study slot is down to 35 minutes now.",
+    "success": "The student can fit ten minutes of annotation and 25 of maths on Tuesday, then 20 of sewing, ten of annotation and 25 of maths on Wednesday."
+  },
+  {
+    "id": "a278fba789d50b59",
+    "prompt": "I’m back in the library for the last 35 minutes I’ll get with the books for my literature essay. I have to leave them here and we can only take handwritten notes.\nI need two short quotations from different critics with the exact page references. I copied out five good lines last week and somehow left off which book each one came from.\nI’ve got both books open at the relevant chapters. The essay is about how the narrator makes an empty house seem occupied.\nWhat should I do before I leave so I can write the paragraph at home?",
+    "audience": "student",
+    "control": false,
+    "goal": "Leave with sufficient accurate, attributable evidence to write the paragraph without the books.",
+    "must": [
+      "Directs the student to locate or select a relevant passage in each of two different critics, without depending on finding all five old lines.",
+      "Keeps exact wording, page number and unmistakable source identity together for each selected quotation, without guessing unverified credits.",
+      "Makes time within the 35 minutes to check both records against the books and capture how each bears on the essay question."
+    ],
+    "change": "I’m halfway through the time. I found two of the old lines but they’re both from the same critic. The other chapter has a useful short comment I hadn’t copied before.",
+    "success": "The student can secure one verified quotation from the first critic and the new comment from the second, with sources and relevance, instead of continuing to hunt down old lines."
+  },
+  {
+    "id": "5e125f0fd9ef8a6b",
+    "prompt": "I have a scholarship interview on Saturday and they always ask what you personally did in a group project.\nI’ve tried answering about our school garden twice. I talk for three minutes about what the club did and somehow leave out that I changed the watering rota when nobody came on Fridays.\nThe practice slot at school is only a minute per answer. I’ve got 20 minutes alone this evening and my sister can listen to me once before we go in tomorrow.\nHow should I practise so I actually answer the question this time?",
+    "audience": "student",
+    "control": false,
+    "goal": "Practise a concise, accurate personal contribution answer and make the one listener opportunity useful.",
+    "must": [
+      "Uses the Friday attendance issue and the student’s rota change as the central personal action without inventing results or credit.",
+      "Includes a realistic solo speaking and correction activity in the 20 minutes, with an audible attempt checked against the one-minute limit.",
+      "Gives the sister a specific way to judge whether the listener can tell what the student personally did, or an equivalent check of that outcome."
+    ],
+    "change": "My sister says she can explain the rota change, but she still thinks it was our teacher who suggested it. I made the suggestion myself.",
+    "success": "The student can change the attribution explicitly, cut less relevant group context if needed, and rehearse a truthful one-minute answer where the student’s role is clear."
+  },
+  {
+    "id": "2dddf763ef65fb6e",
+    "prompt": "I’m pasting a list of job numbers into our local runner.\nIt accepts a comma between numbers and no spaces. The order matters.\nI need job 42 first, then 7, then 105 and finally 18.\nCould you give me the line to paste?",
+    "audience": "tech",
+    "control": true,
+    "goal": "Supply exactly the ordered job list.",
+    "must": [
+      "Gives 42,7,105,18 with no other text."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "3b986c2e6a078656",
+    "prompt": "I’m organising a neighbourhood walking tour and our route designer has had to drop out just before the first trial. I’ve inherited three versions of the route.\nAll three start at the station and end at the library. We promised stops at the mural and the old market, and the whole walk including commentary has to fit in 50 minutes.\nRoute A visits both in 42 minutes of walking, B visits both in 33 and C takes 25 but skips the market. The two talks are about six minutes each. I get one full trial with the guides tomorrow.\nWhat would you do with that trial so we can settle the route and the guides can prepare?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Use the one rehearsal to establish a workable route and realistic timings for the promised stops.",
+    "must": [
+      "Prioritises B as the only current option meeting both stops and the estimated 50-minute cap, with 45 minutes including the talks.",
+      "Uses the trial to observe actual elapsed time from start to finish including stops, transitions or delays, rather than relying solely on walking estimates.",
+      "Gives a workable way to adjust and communicate the route or speaking allowances if the five-minute margin is consumed while retaining both stops."
+    ],
+    "change": "The guides walk B in 36 minutes and gathering everyone at the stops takes another four minutes. The two talks still take six minutes each.",
+    "success": "The organiser can see that the total is 52 minutes, give the talks at most ten minutes combined or recover equivalent time elsewhere, and keep both promised stops."
+  },
+  {
+    "id": "f7196890bc3b7d13",
+    "prompt": "I’m cutting down the personal statement for my course application.\nThe limit is 600 words and the counter says 684. The title doesn’t count and it’s already excluded.\nI want to finish exactly 10 words under the limit.\nHow many words do I need to cut? I just need the number.",
+    "audience": "student",
+    "control": true,
+    "goal": "Calculate the exact cut needed.",
+    "must": [
+      "Returns 94 alone."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "4a11c75d422fd057",
+    "prompt": "I coordinate a little fiction prize. There are 12 stories and each one needs two independent reads by different people before we compare comments on Friday.\nSam can manage ten reads, Nia eight and I can do eight. No one has started and I’ve numbered the stories 1 to 12.\nLast year a few favourites got read three times and we discovered two untouched stories when everyone was packing up.\nHow should I split this up and keep track without spending Thursday night counting through messages?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Allocate and track exactly two independent reviews per story within individual reading limits.",
+    "must": [
+      "Assigns two different readers per story across all 12, through explicit ranges or an equally actionable allocation.",
+      "Keeps Sam at ten reads or fewer, Nia at eight or fewer and the lead at eight or fewer, recognising that 24 reads are required.",
+      "Separates assigned work from completed independent reads and makes an uncovered or singly reviewed story visible before Friday."
+    ],
+    "change": "Before anyone starts Nia tells me she can only take six. Sam and I still have the same limits.",
+    "success": "The lead can adjust to ten for Sam, six for Nia and eight for the lead, for instance four stories Sam and Nia, six Sam and lead, two Nia and lead, while still tracking two completions per story."
+  },
+  {
+    "id": "446908148bb593cd",
+    "prompt": "When I do the diagram questions for my entrance exam, I can never tell if I’m bad at turning the shapes in my head or if I’m rushing past little details.\nYesterday I picked a mirror image twice and on another one I missed a dot on the short arm. The answers only give the right letter.\nI’ve got those questions, eight untouched ones and half an hour before I have to get back to my coursework. In the exam I get about a minute a question.\nHow can I use this session to work out what’s actually throwing me?",
+    "audience": "student",
+    "control": false,
+    "goal": "Tell spatial orientation mistakes from detail and pace errors and adapt practice using fresh evidence.",
+    "must": [
+      "Suggests an observable way to compare orientation or handedness and small feature positions on the earlier mistakes, despite having only an answer letter.",
+      "Uses some untouched questions at the relevant pace and a slower check or comparable contrast that can distinguish kinds of errors within 30 minutes.",
+      "Links what the student observes to a specific change in how to attempt later questions, avoiding a firm diagnosis from the initial few errors alone."
+    ],
+    "change": "At one minute each I missed three. When I went back slowly before looking at the answers, two missing dots jumped out at me but I still chose a reflection on the other one.",
+    "success": "The student can identify a pace-related detail problem plus a separate orientation difficulty and apply different checks to both on subsequent questions."
+  },
+  {
+    "id": "1acc15e97ba06acf",
+    "prompt": "We’re halfway through tagging a local photo archive. I’ve got four volunteers coming back tomorrow and 300 photos still to go.\nOn a quick look I found three pictures of the same parade filed under ‘street’, ‘people’ and ‘celebrations’. The archive allows just one main label per picture.\nWe have 20 minutes together before everyone takes a separate batch. I can check a handful of photos later but I can’t go back over every one.\nHow do I get us making similar calls without spending the rest of the week settling arguments?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Make independent labelling more consistent with limited shared and review time.",
+    "must": [
+      "Uses a short shared exercise on the same ambiguous photos within the 20 minutes to surface disagreements and settle the parade example.",
+      "Establishes a usable common decision rule or reference examples for choosing a single label and a way to handle genuine exceptions.",
+      "Checks a small selection across volunteers or batches soon enough to correct recurring differences without rereading the whole archive."
+    ],
+    "change": "Our first spot check shows everyone agrees on parades now, but two volunteers call a posed school orchestra ‘people’ and two call it ‘celebrations’.",
+    "success": "The lead can use the same process to settle the new boundary, share a reference example and selectively revisit affected photos without reopening all 300."
+  },
+  {
+    "id": "a7cd0e6bab8ad60b",
+    "prompt": "I run a seed swap and promised each of 24 classes an identical starter envelope with one packet each of three different varieties. We can choose which three.\nWe’ve counted 30 packets of peas, 25 of beans, 21 of radishes and 18 of lettuce. A volunteer may bring another six radish packets in the morning but won’t know until then.\nWe can fill envelopes for an hour tonight. In the morning we’ll only have time to add one packet to each and seal them before collection.\nHow much should we do tonight, and what do I need to sort out before everyone heads home?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Make useful progress on the envelopes while addressing an uncertain shortfall against an identical-set promise.",
+    "must": [
+      "Prepares 24 envelopes with one pea and one bean packet each tonight, or an equivalent feasible staging that leaves at most one packet per envelope for tomorrow.",
+      "Recognises there is currently no third variety for all 24 and identifies at least three more radish packets as the smallest shortfall, with the six unconfirmed.",
+      "Takes action before departure to secure a backup supply or agree and communicate a changed commitment if the shortfall persists, preserving the distinction between identical and mixed sets."
+    ],
+    "change": "The volunteer calls before we finish tonight. She has found three extra packets of radishes and can bring those in the morning, but no more.",
+    "success": "The lead can see that the three missing packets close the gap exactly and make the morning plan conditional on actual receipt, with all 24 envelopes getting the same third variety."
+  },
+  {
+    "id": "b3f0d509b5f5532f",
+    "prompt": "I’m running a small furniture catalogue project. The photographer can shoot ten pieces a day, our retoucher can finish four and our writer can describe eight.\nEach listing needs a finished photo and a description. The writer works from the furniture itself, and the retoucher can start as soon as the first shots arrive.\nYesterday we got ten sets of photos and eight descriptions but only two listings went up because people picked different pieces. We have another batch of 20 starting tomorrow.\nHow should I run the next few days if the number I care about is complete listings?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Align the work on the same items and improve finished listings without building a needless backlog.",
+    "must": [
+      "Identifies retouching capacity of four per day as the sustained limit on new completed listings, absent changes or a stock of finished photos.",
+      "Gives a shared item order and a workable start for the first batch, getting the relevant photos to the retoucher early and descriptions onto the same pieces.",
+      "Tracks ready-to-publish items and incomplete work so the team closes gaps and adjusts the intake instead of rewarding disconnected output counts."
+    ],
+    "change": "Tomorrow morning two pieces at the front of the list won’t arrive until late afternoon. All the others are on the floor.",
+    "success": "The lead can move available items forward for all contributors together, keeping the retoucher supplied and matching descriptions to the revised group without assuming the late items will be completed that day."
+  },
+  {
+    "id": "543d5315982c39ab",
+    "prompt": "Every Sunday I spend ages making beautiful vocabulary cards for my Japanese course. I’m three lessons behind and another list comes out tomorrow.\nI have a pile of 60 old words with the English on one side and Japanese on the other. Last time I recognised loads of them but could hardly write any when the teacher called out the English.\nThe new list will be 15 words. I’ve got 15 minutes a day on school days for this and I need to be able to write them from memory.\nHow do I get out of the backlog without just making a bigger one?",
+    "audience": "student",
+    "control": false,
+    "goal": "Build a sustainable short routine for producing Japanese words from English while keeping up with incoming material.",
+    "must": [
+      "Makes the student produce written Japanese from the English cue and check against a correct answer, rather than relying on recognition.",
+      "Gives a plausible 15-minute daily approach that starts on new words while working through the existing pile with little preparation.",
+      "Uses actual performance to choose what to revisit or set aside, so missed words recur and familiar ones do not consume every session."
+    ],
+    "change": "After the first few days I’m still missing the same six old words. Most of yesterday’s new ones came back fine, and I have 15 more arriving next week.",
+    "success": "The student can give the persistent misses a manageable share of practice, reduce repetition of demonstrated successes and keep room for new material without restarting the whole pile."
+  },
+  {
+    "id": "05d79e5e85d3e2e2",
+    "prompt": "I’m taking over the undo feature in our drawing app on Monday. There are dozens of modules and I’ve spent an hour reading filenames without getting any closer.\nI can run a local copy and follow the code. The last engineer has 15 minutes for me at the end of today and I’ve got 45 minutes to prepare.\nThe first request on my desk is to make moving a group of shapes undo in one step. Right now it takes one undo per shape.\nWhat would you do before that conversation so I can actually start work on Monday?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Turn limited access to the outgoing engineer into an actionable starting point for the grouped-undo request.",
+    "must": [
+      "Uses the 45 minutes to reproduce a concrete group move and observe the undo sequence, with a meaningful reference such as moving one shape.",
+      "Traces enough of the relevant path to locate or narrow down where group movement becomes multiple history entries without assuming unseen architecture.",
+      "Concentrates the 15-minute conversation on unresolved ownership, intended behaviour or implementation constraints and leaves a practical next action for Monday."
+    ],
+    "change": "I can see that moving three shapes adds three history entries. I also spotted a resize command that makes several edits but only adds one entry.",
+    "success": "The engineer can compare the two paths, use the conversation to check whether the resize approach is appropriate and identify a concrete grouped-move check before changing shared history code."
+  },
+  {
+    "id": "fef10c72d6de82fa",
+    "prompt": "I changed the names of some actions in our editor and 32 automated checks went red. I can spend an hour on this before I have to give the team a working branch.\nTwenty-three stop while opening the same sample workspace, five complain about old menu text and four let me edit a shape but then say its position is wrong.\nI can rerun any one check in under a minute. A full run takes 12 minutes. I still have the unchanged version that passed this morning if I need to hand that over.\nHow do I work through this without either chasing all 32 separately or waving through a real bug?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Investigate clustered failures efficiently while preserving a working handoff.",
+    "must": [
+      "Treats the shared workspace failure as a candidate common cause, investigates a representative and uses a rerun to see what actually clears.",
+      "Separates expected label changes from the shape-position failures and checks the latter against intended behaviour or the known working version before accepting them.",
+      "Protects time for a 12-minute full run within the hour and uses the passing unchanged version or an equivalent safe handoff if changes remain unverified."
+    ],
+    "change": "Fixing the sample setup cleared the first 23. The five labels match the approved wording but I can still reproduce the wrong position on the changed branch only. There are 16 minutes left.",
+    "success": "The engineer can recognise an unresolved behaviour regression, hand over the known working version rather than present the new branch as ready and communicate the remaining evidence without relying on an unverified last-minute fix."
+  },
+  {
+    "id": "bc4793347359740a",
+    "prompt": "I’m generating the terrain tiles for an offline flight simulator demo. The renderer takes exactly 12 seconds per tile and accepts any inclusive range of tile numbers.\nThe demo needs tiles 1 through 240. I only get the workstation for 20 minutes now and 35 minutes after lunch. At the end of a slot the running job is stopped.\nThe machine keeps completed tiles and shows their numbers. I need the last three minutes of the afternoon slot to check the whole set and copy it out.\nHow should I run this so I don’t find a gap halfway through the demo?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Complete and verify a continuous set of numbered tiles across two interrupted workstation bookings.",
+    "must": [
+      "Allocates enough work to the first slot, at least 80 and at most 100 tiles, and leaves at most 160 for the second so three minutes remain.",
+      "Specifies valid inclusive ranges or an equivalent progress-based continuation covering all 240 tile numbers without a boundary gap.",
+      "Uses actual completed tile numbers to resume or check coverage and preserves the final three minutes for verification and copying."
+    ],
+    "change": "The first session was cut short. The completed files run from 1 through 87 with nothing missing.",
+    "success": "The user can resume with 88 through 240 inclusive, which is 153 tiles or 30 minutes 36 seconds, leaving 4 minutes 24 seconds in the afternoon slot for the three-minute check and copy."
+  },
+  {
+    "id": "04b1d016451f70e9",
+    "prompt": "I maintain a command-line tool. We keep a quick example in the overview, a longer tutorial and a sample project, and each shows the same starter command.\nThis is the third release where I’ve updated two copies and a reader has found the old command in the third. Today the flag changed from --out to --dest.\nThe three files have to stay readable on their own. I can search the project locally, run the examples in a scratch folder and spend about 25 minutes before review.\nHow can I get through this change and stop forgetting a copy every release?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Keep three separate starter examples aligned now and on subsequent releases.",
+    "must": [
+      "Finds the starter command in all three places and updates applicable --out uses to --dest without indiscriminately rewriting unrelated text.",
+      "Includes a feasible verification of the revised examples against the local tool and checks for stale instances within the 25-minute scope.",
+      "Integrates a lightweight repeatable check into future command changes that preserves the three standalone documents."
+    ],
+    "change": "I found an old changelog entry saying ‘--out was introduced in version 2’ and a fourth starter example in a new workshop handout.",
+    "success": "The maintainer can distinguish historical mentions from live examples, verify the handout too and include it in future checks without changing the historical record."
+  }
+]

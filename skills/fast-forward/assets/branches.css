@@ -1,0 +1,16 @@
+.decision { padding:clamp(1rem,4vw,1.65rem); background:var(--wash); border-left:5px solid var(--blue); margin:.6rem 0 1rem }
+.decision.result { background:#e4f5f0; border-color:#056355 }
+.step { font-size:.82rem; font-weight:750; text-transform:uppercase; letter-spacing:.1em; color:var(--blue); margin-bottom:.54rem }
+.result .step { color:#05564d }
+.decision p,.draft textarea { margin-top:.57rem; white-space:pre-wrap }
+.answers { display:grid; gap:.68rem; margin-bottom:1.45rem }
+.answers button { display:flex; text-align:left; align-items:center; justify-content:space-between; gap:.65rem; padding-block:.9rem }
+.answers button::after { content:"→"; font-size:1.24rem; line-height:1 }
+.draft textarea { color:var(--ink); margin-top:0 }
+.draft button { margin:.64rem .8rem .98rem 0 }
+.trail:not(:empty) { margin-top:1.3rem }
+.trail .pair { border-bottom:1px solid var(--line); padding:.65rem 0 }
+.trail .pair>div { flex:1 1 14rem }
+.trail .pair button { border-color:transparent; padding-inline:.3rem }
+header button:disabled { opacity:.6; cursor:default }
+@media print { .trail button,.draft button,#work>div>button { display:none } }

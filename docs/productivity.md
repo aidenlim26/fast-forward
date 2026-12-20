@@ -25,7 +25,7 @@ These sources inform the design. None tested Fast Forward.
 
 **When should I practise again?** Keep the first attempt hidden and work through a second one before seeing the key. A correction before feedback tells you what you can do with another look. It cannot establish why the first attempt failed. Return to the first broken step if it persists. Test a recovery with a fresh question at the original pace. [Try the offline example](examples.md).
 
-## Sixteen ways to apply it today
+## Seventeen ways to apply it today
 
 | Technique | An example of the work the answer should do |
 | --- | --- |
@@ -45,6 +45,7 @@ These sources inform the design. None tested Fast Forward.
 | Sensitivity analysis | Hold the refundable ride before bookings close. Once the delay is known, take the shuttle if it will still arrive in time and cancel the ride before the refund deadline. |
 | Root cause analysis | A report lost 18 entries. Trace one missing record before and after the filter. If it never reached the filter, check the source export. If it did, test the filter against a record that survived. |
 | Performance measurement | Sign-ups grew, but how many people could finish setup alone? Compare completions per invitation and check a second time on a fresh task. |
+| Implementation intentions | I keep marking practice work before writing down why I picked my answer. When I reach for the answer key, I write my reason first. The reason is still available after I see the solution. |
 
 **Check the second use.** How much effort does it take to prepare and check the shortcut? Will a fresh input still yield a complete answer? A new calculation is useful when the operation repeats. A single negotiation or a new judgement each week may need only today's finished draft.
 

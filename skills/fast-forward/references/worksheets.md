@@ -12,6 +12,27 @@ Verify the initial result with independent arithmetic or source evidence. Test a
 
 When the user needs to stop and resume later, provide a single sentence with the relevant button. In deadline and comparison files, “Save a copy” keeps the revised inputs as the defaults for the next session. Never imply that answers, changes or progress are automatically remembered.
 
+## Decisions away from chat · branches
+
+If the person will need to check two or more facts in sequence, with different next moves depending on the results, give them a guide they can open at the point of use. For example, a team lead needs to confirm a change, then act on what a volunteer can do. Supply the first action in the answer. Use plain language for a single choice. Skip a guide for a settled answer, a static list, a simple rule or an interaction the person wants to have here.
+
+```json
+{
+  "kind":"branches","title":"Is the recording ready to send?",
+  "nodes":[
+    {"ask":"Has the owner approved this cut?","check":"Compare the version named in the approval with the current file.","choices":[{"when":"Same version, approved","next":2},{"when":"Different version or unclear","next":3}]},
+    {"ask":"Can a reviewer hear the final line?","check":"Play the final ten seconds of the approved export.","choices":[{"when":"Yes","next":4},{"when":"No or untested","next":5}]},
+    {"action":"Hold the file.","detail":"Get the owner's decision for this exact version.","draft":"Can you confirm which cut is approved?"},
+    {"action":"Use the approved export.","detail":"Keep the checked file and send only to the approved audience."},
+    {"action":"Hold the export.","detail":"Test the ending before sending. If it needs a new cut, obtain fresh approval."}
+  ]
+}
+```
+
+Start at node 1. Give 3–32 nodes, numbered implicitly. A question needs `ask`, `check` and 2–6 choices, each with a distinct `when` label and a distinct `next` number pointing forward. Every node must be reachable. An ending needs `action` and `detail`, with an optional ready-to-copy `draft`. Maximum lengths are 180 characters for `ask` or `action`, 1,000 for `check` or `detail`, 150 for `when` and 1,800 for `draft`.
+
+Use the person's actual words, evidence and deadlines. Include an unknown route where a missing observation would make action risky. Never put a secret, a second audience's material or an answer that must stay hidden anywhere in the file. Test both sides of the important choice and a change of mind. Revising an answer discards later choices. **Save progress** includes the path and every branch. Open the saved file to resume, or share only a suitable draft. The guide cannot check real-world conditions itself.
+
 ## Repeated observations · measure
 
 Use for repeated counts with one group or two groups observed under the same conditions. Use whole numbers from zero through 1,000,000. Set `mode` to `percent` for a part of a whole, or `rate` for output per unit such as approved reports per hour. Give a short label for each quantity. Keep group names and row names distinct.

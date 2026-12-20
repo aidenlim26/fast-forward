@@ -14,6 +14,8 @@ The same job keeps coming back with new inputs, a stable rule and real friction.
 
 Keep the source intact. Filter by batch or use a fresh copy when scopes change. Never suggest clearing history to make a shortcut work. Try the most misleading easy success. For example, an empty rerun list could mean every suite passed or the import failed. If this difference is material, make a bad input visible. Give the person one quick check in their own format, with the expected change. State which part you could actually test.
 
+Test the handoff where it actually happens. If someone can pass an item to a colleague away from the central log, give them a way to register the transfer at that moment and distinguish pending from confirmed receipt. One shared record should be enough.
+
 ## When to stop
 
 No schedule, silent memory, dashboard, new integration, change to a live document or message to another person is implied. If the repeat is too infrequent, a tool would create more work, or the user only wants a decision or an exercise in chat, stop with that answer. Leave sensitive or subjective judgement with the user.

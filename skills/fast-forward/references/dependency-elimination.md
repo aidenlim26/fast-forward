@@ -13,6 +13,8 @@ Multiple tasks are blocked or might become unnecessary after one answer. Borrow 
 
 A request for information should make the response cheap. Offer the two concrete answers the owner can choose between when those really cover the options. If the clock matters, include the reply deadline and explain what can still proceed without a response. An unanswered question never creates new authority.
 
+For a time-limited decision, put the consequence beside each real option. Write the exact question and the sentence that records the answer. If silence would constrain the remaining work, settle the fallback with someone authorised while available. Avoid treating silence as consent.
+
 ## When to stop
 
 Keep required dependencies and approvals. If a decision is late, name the reversible fallback and what still needs confirmation. Once the constraint changes, reconsider the remaining work.

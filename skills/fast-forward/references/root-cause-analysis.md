@@ -12,6 +12,8 @@ The result is surprising and plausible explanations call for different fixes. Us
 4. Tell the person what to do with the result. In data work, supply the final assertion as well as the initial probe when a plausible total could conceal bad records. Check missing, unexpected and repeated keys in the intended batch. If both causes could coexist or the check is inconclusive, preserve that uncertainty and narrow the next check. A small test can justify where to spend the next ten minutes without establishing a general cause.
 5. Fix the demonstrated failure where authorised. Recheck the original requirement and one neighbouring case that must still work. For an unfamiliar skill, use a fresh example so recognition cannot masquerade as understanding.
 
+For multiple dependent observations, leave the next check for each result in the order someone will need it. Include a known-good comparison or a control where an apparent pass can be misleading. Give the exact regression or transfer check that would retire the issue.
+
 ## When to stop
 
 Stop once the next action is justified. Skip speculative lists, demands to collect everything and diagnoses that leave the same action either way. If the user wants one hint or question, withhold the answer and the cue that would give it away.
