@@ -1,5 +1,10 @@
 # Changes
 
+## v21 · 20 December 2026
+
+- Show the technique used at the top of a substantive reply. A second technique appears only when it changes a separate action. Keep exact outputs, standalone drafts and unaided exercises free of unwanted labels.
+- Give the deciding fact in the opening sentence and include assumptions behind a calculation that changes the plan.
+
 ## [v20](https://github.com/aidenlim26/fast-forward/tree/v20) · 20 December 2026
 
 - When one review window fails, check whether shifting it alone would protect delivery. The deadline worksheet and copied plan show the smallest request and the last workable handoff. They keep the original warning.

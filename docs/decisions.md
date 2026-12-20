@@ -60,7 +60,7 @@ Use the [think skill](https://github.com/ironyjk/strategy-frameworks/blob/main/t
 | Reference behaviour | Fast Forward adaptation |
 | --- | --- |
 | Classify by domain and problem | Identify whether success means functioning software, independent learning or a decision someone can act on. The user need not choose a role. |
-| Choose a specific primary method | For open advice, name it once after the main decision. Give the ordinary answer for a direct task. |
+| Choose a specific primary method | Identify the method on the first line. Keep the decision and deciding fact together immediately below. |
 | Break ties using urgency and scope | Protect hard deadlines with reversible work. Keep an available hour distinct from a release cutoff. |
 | Sequence complementary methods | Test an uncertain assumption before scaling. Stop if it removes the need for the next action. |
 | Identify the core insight | Put a usable choice and the number, rule or fact that determines it in the first sentence. |
@@ -86,7 +86,7 @@ Two top-five entries belong to the same repository. For a fifth distinct impleme
 
 The [reference implementation](https://github.com/ironyjk/strategy-frameworks/blob/146aa1c4dfe0eccc51a77c25a32f3e1958773f6c/think/SKILL.md) uses a detection matrix, primary and secondary frameworks, conflict resolution and one combined answer. We use the same selection process internally. Time and scope break ties. For example, first resolve a pending change that could cancel work, then schedule the remaining steps. A changed input takes precedence over reusing a stale calculation.
 
-Fast Forward puts a technique name beside a substantive decision. It leaves the label out of a requested deliverable, a short answer or a hint. All guides still fit in one installable folder. The work often takes less time than a formal strategy analysis would. There is no requirement to select a method for every prompt.
+Fast Forward names the primary technique above the answer. A second name needs a separate consequence. Keep the label out of copy-ready work, exact output and exercises where it would give away the next step. All guides still fit in one installable folder. The work often takes less time than a formal strategy analysis would. There is no requirement to select a method for every prompt.
 
 ## Earlier comparison by GitHub stars
 

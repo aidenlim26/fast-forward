@@ -10,7 +10,7 @@ Fast Forward is one on-demand AI skill for students, engineers and project leads
 > Packaging takes another seven minutes. Delivery is at 14:45.<br>
 > Can I still make it? What should I ask for?
 
-> **Fast Forward**<br>
+> **Fast Forward · Critical path analysis**<br>
 > **Ask QA now if they can stay until 14:36.** With the current slot you’ll miss review by one minute.<br>
 > “Can we start now and finish at 14:36? That would let me deliver at 14:43.”<br>
 > The last workable handoff is **14:38**. At 14:39, packaging ends a minute late. Keep delivery unconfirmed until QA agrees.
@@ -54,7 +54,8 @@ Use `$fast-forward` in Codex or `/fast-forward` in Claude Code followed by your 
 
 > **You** — After every workshop I add up attendance by hand. I need one sentence for the team with turnout and any session below 80%. Design 18/20, Policy 8/10, Robotics 15/24.
 >
-> **Fast Forward** — Overall turnout was **76%** (41 of 54 booked), and only **Robotics** fell below 80% (15 of 24, or 62.5%).
+> **Fast Forward · Standard work**<br>
+> Overall turnout was **76%** (41 of 54 booked), and only **Robotics** fell below 80% (15 of 24, or 62.5%).
 
 Both ordinary chat and Fast Forward got the answer in [this trial](tests/README.md). Fast Forward also made a small file. Unzip the examples and open `turnout.html`. Replace its rows with these two.
 
@@ -113,6 +114,8 @@ give me only that.
 </details>
 
 ## How it works
+
+Look at the first line. **Fast Forward · Critical path analysis** means the timing of a required step shaped the answer. A second name appears only when it changes another action. You still get a clean draft, a precise output or an unaided exercise when you request one. If no technique helps, you get a direct reply.
 
 Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md), Fast Forward matches the problem to a method, combines methods only when useful and returns one answer. The method changes what you get. A rehearsal starts with a real question. A deadline problem produces a feasible order or identifies the conflict. Ask for a spelling correction and you just get the correction.
 

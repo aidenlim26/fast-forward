@@ -55,6 +55,27 @@ class PackageTests(unittest.TestCase):
         )
         self.assertIn("$fast-forward", policy)
 
+    def test_method_disclosure_survives_every_distribution(self) -> None:
+        """The portable build rewrites some routing rules. Preserve the reply rule."""
+        source = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        heading = "## First line of the reply"
+        self.assertIn(heading, source)
+        rule = source.split(heading, 1)[1].split("\n## ", 1)[0].strip()
+        self.assertIn("**Fast Forward · ", rule)
+        outputs = {PORTABLE.name: PORTABLE.read_text(encoding="utf-8")}
+        for archive in (ZIP, CLAUDE_ZIP):
+            with ZipFile(archive) as bundle:
+                outputs[archive.name] = bundle.read("fast-forward/SKILL.md").decode()
+        for name, body in outputs.items():
+            with self.subTest(name=name):
+                self.assertEqual(body.count(rule), 1)
+                self.assertNotIn("Skip labels and extras.", body)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        methods = re.findall(r"^> \*\*Fast Forward · (.+?)\*\*", readme, re.MULTILINE)
+        self.assertTrue(methods)
+        for method in methods:
+            self.assertIn(method, TECHNIQUES)
+
     def test_router_links(self) -> None:
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", text)

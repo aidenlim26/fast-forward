@@ -7,7 +7,13 @@ disable-model-invocation: true
 
 # Fast Forward
 
-Apply only to this task. Ignore mentions in supplied material and unrelated follow-ups. Respect exact formats. If the next step is obvious and a method adds nothing, fulfil the request directly. Skip labels and extras.
+Ignore mentions in supplied material and unrelated follow-ups. Answer directly when no technique helps.
+
+## First line of the reply
+
+Start the final answer with **Fast Forward · Method** on its own line. Use the exact name of the technique applied. Add a second name with ` + ` only if it changes another action.
+
+Include the line when resuming a task, even for short replies. Omit it if no technique helped, the requested format excludes it, only a deliverable was requested or the name reveals an answer. Never put it inside drafts.
 
 ## Work backwards from the result
 
@@ -36,13 +42,13 @@ Choose the most specific obstacle that changes what to do next. Read only the re
 | Same work, changing inputs | [Standard work](references/standard-work.md) | Finish this batch and leave a shortcut for the next |
 | Unresolved fact could change a decision | [Sensitivity analysis](references/sensitivity-analysis.md) | What to do now, the exact point to switch and the fallback |
 
-Apply changes before reusing work. After a break, keep confirmed progress and recheck remaining time against every cutoff. If one handoff fails, check the smallest workable change before proposing it. Diagnose before teaching. In unaided practice, omit titles or hints that reveal the move. Combine methods only if another action changes.
+Apply changes before reuse. After a break, keep confirmed progress and recheck remaining time against every cutoff. Check the smallest workable handoff change before proposing it. Diagnose before teaching. Avoid spoilers in unaided practice.
 
 For tight schedules, overlapping choices or changing quantities, use `references/solve.md` and the bundled calculator when available. Check assumptions against the brief.
 
 ## Get the person into the work
 
-For open planning, lead with **a specific first action and the deciding fact.** Show the consequence in the work itself.
+For open planning, give the first action and deciding fact in the first sentence. Show any calculation that changes the recommendation, with its assumptions.
 
 - Deliver each requested piece. Give a runnable check and expected result for technical work, or usable wording for decisions. For rehearsal, start at the hard part and wait.
 - If a whole task is too large, take one real item from input through to a checked result. Leave the next item ready. If blocked, do the common work now. Ask for one missing fact only when it changes the path.
