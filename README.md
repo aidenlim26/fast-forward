@@ -2,7 +2,7 @@
 
 **Know what you need to finish, but unsure what to do next?**
 
-Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 14 techniques and gets the next piece of work started.
+Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 15 techniques and gets the next piece of work started.
 
 > **You**<br>
 > I’m back at 14:24. The build and slides are done.<br>
@@ -28,6 +28,7 @@ Fast Forward is one on-demand AI skill for students, engineers and project leads
 
 | If this sounds familiar | What to bring | What to expect |
 | --- | --- | --- |
+| “I don’t know why my result got worse.” | Expected and actual results, plus one sample | A check that tells you which fix to try first |
 | “I keep making the same mistake.” | Your attempt and where it went wrong | One fresh question at that step, with time to try it yourself |
 | “I got pulled away in the middle of debugging.” | Last passing check and first failure | A check to run now and what each result means |
 | “The brief changed after we started.” | Approved change, existing draft and recipients | The exact edits and a message for each affected person |
@@ -35,6 +36,20 @@ Fast Forward is one on-demand AI skill for students, engineers and project leads
 | “I work this out again every Friday.” | A sample in the format you use and the rule | Today's result plus a formula or small tool for next week's inputs |
 
 **Use ordinary chat** for a quick fact, a straightforward rewrite or a calculation you only need once. For a clear-cut request, Fast Forward should simply do it. No vault, setup interview or technique name is required.
+
+<details>
+<summary>See the difference on a practice exam</summary>
+
+> **You**<br>
+> I’m losing marks on graphs. I missed four on a timed set.<br>
+> I think I’ve forgotten the topic, so I’m planning to rewatch the lessons.<br>
+> I still have my working and I haven’t opened the answer key. Where should I start?
+
+> **Fast Forward · Root cause analysis**<br>
+> **Keep the answer key closed and retry one missed graph without a timer.** Write down the unit for each axis and the two points you used. Compare that working with your original before marking both.<br>
+> If the reasoning still breaks at the scale, review that step and try a fresh graph. If the retry is sound, do a fresh one at exam pace before spending the evening on lessons. One recovery alone cannot establish mastery.
+
+</details>
 
 ## Try it
 
@@ -135,6 +150,7 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | Where was I when I stopped? | [Task resumption](skills/fast-forward/references/task-resumption.md) |
 | How do I avoid rebuilding this every week? | [Standard work](skills/fast-forward/references/standard-work.md) |
 | What can I decide before the numbers are final? | [Sensitivity analysis](skills/fast-forward/references/sensitivity-analysis.md) |
+| Which explanation should I test before I start fixing things? | [Root cause analysis](skills/fast-forward/references/root-cause-analysis.md) |
 
 Where local calculations are available, the [plan checker](skills/fast-forward/references/solve.md) compares up to nine required tasks or sixteen overlapping activities. It also checks which choice wins at each possible group size, even when costs jump in batches. [See the actual comparisons](tests/README.md).
 

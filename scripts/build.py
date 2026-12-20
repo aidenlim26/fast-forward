@@ -25,6 +25,7 @@ GUIDES = (
     "task-resumption",
     "standard-work",
     "sensitivity-analysis",
+    "root-cause-analysis",
 )
 WORKSHEETS = {
     "references/worksheets.md",

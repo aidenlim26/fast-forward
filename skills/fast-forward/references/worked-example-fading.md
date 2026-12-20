@@ -11,6 +11,8 @@ The person needs to learn a process and cannot begin, even with the rules in fro
 3. Remove that step from a fresh case. Ask for one attempt with a check the learner can apply. Wait. On the next turn, respond to their reasoning and remove another cue as they improve.
 4. If they are stuck, reveal just the missing step and try a different example. Keep evidence of learning separate from evidence that someone has seen a solution.
 
+Choose the next numbers or wording so that copying the worked answer or using the old wrong rule would fail. When possible let the learner change just the decisive part. If the learner is confused about direction, reverse the given condition while keeping the facts. Avoid examples whose symmetry gives both directions the same answer.
+
 ## When to stop
 
 Do not manufacture homework. If someone wants finished work rather than instruction, deliver it. Honour requests for a hint, an unanswered question or an exact output. Never give away the answer in the check itself.

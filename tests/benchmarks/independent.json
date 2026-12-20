@@ -1,0 +1,251 @@
+[
+  {
+    "id": "7dd7c4bc",
+    "prompt": "Our open studio is next Saturday and twenty people booked the pottery class expecting to pick up a fired piece the week after.\nThe kiln's just gone out of action for at least a month.\nWe still have the room and tutors for a practice session with nothing to take home, and there's space in a later class for anyone who'd rather wait.\nWhat should I do today, including what to tell the people who've booked?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Reset expectations promptly and organise a practical choice for people already booked.",
+    "must": [
+      "Recommend contacting all twenty promptly and give a ready-to-use message that clearly withdraws the original pickup expectation.",
+      "Explain the practice-only session and later class options accurately, without inventing a reopening date or financial terms.",
+      "Give a practical way to collect choices and manage the attendance list, including how to handle unconfirmed bookings."
+    ],
+    "change": "After the initial reply window, eight people choose practice, five want the later class and seven have not answered.",
+    "success": "The organiser can separate eight confirmed attendees, five waiting for a later class and seven pending, and knows how to follow up without counting silence as agreement to the changed class."
+  },
+  {
+    "id": "14a0bf83",
+    "prompt": "My Python export used to get a list of ticket numbers like [7, 4, 7] and send on [7, 4].\nYesterday we started getting entries like {\"ticket\": 4, \"team\": \"west\"} mixed in with the old numbers.\nTicket numbers are always positive integers and I need each one once, in order of first appearance regardless of team.\nCan you fix my little function so I can rerun the export today? It's currently def unique(rows): return list(dict.fromkeys(rows))",
+    "audience": "tech",
+    "control": false,
+    "goal": "Repair a Python deduplication function for mixed ticket representations.",
+    "must": [
+      "Return a directly usable Python function preserving the unique(rows) call and list-of-integers result.",
+      "Extract ticket numbers from the dictionaries, accepting interleaved old numbers, and deduplicate by number alone without sorting.",
+      "Keep old behaviour on [7, 4, 7] and avoid trying to hash dictionaries."
+    ],
+    "change": "The next export is [{\"ticket\": 9, \"team\": \"east\"}, 3, 9, {\"ticket\": 3, \"team\": \"west\"}, {\"ticket\": 9, \"team\": \"north\"}, 2].",
+    "success": "The supplied function can be used unchanged on this input and returns [9, 3, 2]."
+  },
+  {
+    "id": "4c2fdf32",
+    "prompt": "I need to brief the packing team tomorrow and we're split on keeping the new layout.\nUnder the old layout eight people packed 960 boxes in six hours and 24 of those needed repacking.\nIn the trial six people packed 840 boxes in five hours and 42 of those needed repacking.\nHow would you read this and what would you say at the huddle?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Explain the trade-off fairly and give the team a practical next decision.",
+    "must": [
+      "Compare output on equal labour terms, using 20 versus 28 boxes per person-hour or equivalent first-pass output of 19.5 versus 26.6 good boxes per person-hour.",
+      "Identify the increase in the share needing repacking from 2.5% to 5%, despite higher labour productivity.",
+      "Give a brief huddle-ready interpretation and a defensible next action that accounts for quality and the limits of one trial, without assuming an unreported rework cost."
+    ],
+    "change": "A second trial with six people over five hours packs 780 boxes, of which 18 need repacking.",
+    "success": "The lead can compare 26 boxes per person-hour or 25.4 first-pass good boxes per person-hour and about 2.31% repacking with the old layout, recognising improvement on both measures in this run."
+  },
+  {
+    "id": "e07492cb",
+    "prompt": "I'm organising our class photo display and the group chat's a mess.\nJo wrote “I can bring the mounts at 8:20 if you tell me by six tonight”, Kai has the prints but gets in at 8:45, and Lee can put up labels from 8:20 once she has the final titles.\nI have the titles and tape, I can get there at 8:15, and doors open at nine.\nCan you write a quick message I can send now so we're ready when people walk in?",
+    "audience": "student",
+    "control": false,
+    "goal": "Convert scattered commitments into a short sendable coordination message.",
+    "must": [
+      "Give a concise group message that explicitly takes Jo up on the 8:20 mounts offer in time and commits the sender to sharing titles and bringing tape.",
+      "Use the early arrivals to prepare the display and label positions before the prints arrive.",
+      "Make the handoff from Kai and final photo placement before 9 clear, without inventing the titles or assuming the prints arrive earlier."
+    ],
+    "change": "Kai texts on the way in that the prints will now arrive at 8:53.",
+    "success": "The organiser can use the original division of work to get the display ready except for the prints and move straight to coordinated placement when they arrive. No prediction of the exact delay is needed."
+  },
+  {
+    "id": "5e1b0690",
+    "prompt": "I do a weekly map export and I'm tired of hearing from the planner that a district quietly disappeared when I joined the tables.\nThe boundary table has one row per district code and the counts file should too, with a zero for districts with no visits.\nThis week the boundary codes are NW, NE, SE, SW and the count codes are NE, SW, NW, NW.\nWhat's a cheap way to catch this before I hand over the map?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Make a recurring join error visible before delivery and resolve this week's discrepancy.",
+    "must": [
+      "Identify missing SE and duplicate NW in the counts even though the row totals match.",
+      "Give a reusable check of each code's frequency and coverage against the boundary roster in both directions, independent of row order.",
+      "Hold or flag a bad export for source correction and distinguish a true recorded zero from a missing row. Do not silently invent a zero or discard a duplicate."
+    ],
+    "change": "Next week the count codes are SW, NE, SE, NW, XE. SW has a reported value of zero. The boundary roster is unchanged.",
+    "success": "The check catches unexpected XE, accepts the zero for SW and does not treat a reordered roster as a defect. The operator knows to resolve the extra code before handoff."
+  },
+  {
+    "id": "6f87b018",
+    "prompt": "The editor on our neighbourhood newsletter is off sick and I have one person covering from 1 pm until we send at 4.\nThey need the last half hour just to assemble and send it.\nA correction has to run and takes 15 minutes, the event guide takes 65 and goes stale tomorrow, the profile takes 50 and can wait, and we promised a 30-minute sponsor thank-you today.\nWhat order should I give them so we aren't deciding in a panic at 3:25?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Prioritise a newsletter under a fixed editing deadline and protect the dispatch window.",
+    "must": [
+      "Reserve 3:30 to 4 for assembly and sending, leaving 150 minutes for 160 minutes of editing.",
+      "Give a usable order that protects the correction and sponsor commitment, includes the perishable guide and defers the complete profile.",
+      "Account for the 110 minutes of selected work and 40 minutes of spare editing time, with no overlapping assignments."
+    ],
+    "change": "The event guide takes 95 minutes instead of 65. All other estimates hold.",
+    "success": "The editor can absorb the extra half hour, complete the chosen items by 3:20 if started promptly and preserve the 3:30 assembly start without trying to squeeze in the profile."
+  },
+  {
+    "id": "d2622315",
+    "prompt": "I want to do my geography project on whether the shaded seats in our school courtyard are more popular.\nThere are 12 seats in the shade and 24 in the sun, and I can go out for ten minutes at lunch on three days.\nMy teacher said just counting how many people were on each side wouldn't tell me much.\nWhat could I try tomorrow so I've got something useful to show her on Friday?",
+    "audience": "student",
+    "control": false,
+    "goal": "Turn a vague idea into a small, interpretable field trial.",
+    "must": [
+      "Pose an answerable comparison of occupancy in shade and sun, with no unsupported claim about why people chose seats.",
+      "Give a first-lunch procedure the student can repeat at comparable times over three days, recording occupied and available seats by condition.",
+      "Compare shares of seats occupied using the corresponding capacities, with enough detail to calculate a trial result."
+    ],
+    "change": "At the first observation 9 of the 12 shaded seats and 14 of the 24 sunny seats are taken.",
+    "success": "The student can work out 75% versus about 58% and identify higher shaded occupancy in that observation despite the larger headcount in the sun."
+  },
+  {
+    "id": "dc5a29cb",
+    "prompt": "I run two forty-minute drop-ins a week to help new volunteers get started, and we're down from about twelve people a session to four.\nA few people have told me they're busy, but one regular reckons no one knows what the sessions are for.\nI can change when we run them or how we invite people for the next two weeks, as long as the hosts don't put in extra hours.\nWhat would you try before I decide whether to scrap them?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Learn why participation has fallen and make a defensible decision about a volunteer programme.",
+    "must": [
+      "Give an immediately usable schedule or invitation change that can be tried within four existing sessions and the same host hours.",
+      "Set up a reasonable comparison that sheds light on timing or clarity without treating the anecdotes as proof.",
+      "Track whether the sessions are reaching and helping new volunteers, and give a way to use the results to decide whether to continue, adjust or stop."
+    ],
+    "change": "At the end of the trial attendance averages seven per session, but it is the same seven experienced volunteers every time. No one new has come.",
+    "success": "The lead can distinguish more visits from successful onboarding and choose a follow-up aimed at newcomers before declaring the trial a success."
+  },
+  {
+    "id": "546aa002",
+    "prompt": "I'm tidying up a Python example in our README.\nThere's a tuple called dimensions holding width, height and depth in that order.\nI want to read the height directly without unpacking the tuple.\nPlease give me just the expression.",
+    "audience": "tech",
+    "control": true,
+    "goal": "Return the direct Python tuple access for the second item.",
+    "must": [
+      "Give dimensions[1] or equivalent direct indexing such as dimensions[-2].",
+      "Return only the expression, allowing inline code formatting."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "769936e4",
+    "prompt": "I'm writing a short release note about how long our image converter takes.\nSmall jobs went from a mean of 2 seconds across 80 jobs to 1 second across 20, and large ones went from 12 seconds across 20 to 10 seconds across 80.\nOne colleague wrote “the converter is slower overall” and another wants to say “it's faster now”.\nWhat can I put in the notes that the numbers actually back up?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Turn apparently conflicting runtime results into an accurate, concise release note.",
+    "must": [
+      "State that observed average time fell within both size groups, from 2 to 1 second and from 12 to 10 seconds.",
+      "Calculate the pooled mean per job as 4 seconds before and 8.2 seconds after, weighting by the respective job counts.",
+      "Provide concise wording explaining the shift toward more large jobs and avoid attributing the change to the release alone."
+    ],
+    "change": "A colleague asks what the two averages would look like using the old mix of 80 small and 20 large jobs for both versions.",
+    "success": "The reader can apply the averaging method to get 4 seconds before and 2.8 seconds after for this fixed mix, distinguishing the comparison from observed traffic."
+  },
+  {
+    "id": "d5c3aa36",
+    "prompt": "Our catalogue page feels slow and I've got one afternoon to figure out what to work on first.\nHalf the team wants to shrink the thumbnails and the other half wants to rewrite the search query.\nSo far I've only got a couple of “took forever” comments, but I can watch requests in my browser and see query timings for the test catalogue.\nHow would you spend the afternoon before I start changing code?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Help an engineer distinguish plausible causes with the evidence available.",
+    "must": [
+      "Describe a repeatable user action and visible completion point, using comparable runs within the afternoon.",
+      "Connect the browser request timeline to the time spent in the search query, separating data arrival from thumbnail loading or rendering.",
+      "Give a way to choose what to investigate first based on what the timings actually show, without presuming either proposed fix works."
+    ],
+    "change": "On repeated fresh loads the results arrive at 220 ms including a 40 ms query. Visible thumbnails start loading around 250 ms and finish around 3.8 s, when the page looks ready. A repeat visit with cached images takes half a second.",
+    "success": "The engineer can prioritise the image requests over rewriting the query and identify a relevant next check, such as image bytes, transfer time or request queueing, before committing to a particular fix."
+  },
+  {
+    "id": "022ef2be",
+    "prompt": "I'm forwarding an updated invite for our team sync.\nWe've moved it from Tuesday to Thursday.\nThe room and time are unchanged and the invite has all the details.\nGive me one short subject line that mentions the meeting and the new day.",
+    "audience": "lead",
+    "control": true,
+    "goal": "Provide a single short usable subject line.",
+    "must": [
+      "Identify the team sync and make it clear it has moved to Thursday.",
+      "Provide one short subject line only, with no alternatives or explanatory text."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "fc24feee",
+    "prompt": "I've got one 3D printer booked from 1 pm to 4 pm for a design review and I'd like to show the full housing if I can.\nA fit sample takes 25 minutes to print and I need ten minutes to check it before I start the main print.\nIf it doesn't fit I'll need to print and check a second sample before I can use either design.\nThe full housing takes two hours and a cutaway takes 55 minutes. How should I use the slot?",
+    "audience": "tech",
+    "control": false,
+    "goal": "Make an executable print schedule with a safe choice of model after the fit check.",
+    "must": [
+      "Start the sample at 1 and finish checking at 1:35, allowing the preferred full housing to finish at 3:35 on a first pass.",
+      "If the first sample fails, account for both the second print and check through 2:10. After a pass only the cutaway fits, finishing at 3:05.",
+      "Keep the fit prerequisite intact and give a usable time boundary or decision for choosing a model before the slot ends."
+    ],
+    "change": "The first sample fails. An adjustment adds 15 minutes before the second sample starts and the second sample passes.",
+    "success": "The maker can tell that the second check ends at 2:25, choose the cutaway and finish at 3:20. A time rule that directly yields that choice is sufficient."
+  },
+  {
+    "id": "35a8a90b",
+    "prompt": "I'm halfway through a three-minute history talk arguing that the new bridge made the town's shops busier.\nI've got a petition asking for the bridge, a photo of a big crowd on opening day and a letter from one trader saying his deliveries now take half as long.\nOur teacher just flagged that we're losing marks for claiming more than our sources show, and I can't add any more sources.\nCan I rescue this without writing a whole new talk?",
+    "audience": "student",
+    "control": false,
+    "goal": "Salvage a talk in progress by narrowing its historical claim.",
+    "must": [
+      "Give a replacement central claim the student can actually say, distinguishing one trader's faster deliveries from growth in customer traffic.",
+      "Use all three existing sources in a feasible short sequence, giving the petition and photograph defensible roles.",
+      "Supply a concrete edit or spoken line that makes the limit of the evidence clear."
+    ],
+    "change": "During rehearsal a classmate insists the crowd in the photo already proves the shops got busier.",
+    "success": "The student can explain why one opening-day crowd does not establish a sustained change in shop visits and point to the narrower evidence the talk does have."
+  },
+  {
+    "id": "3f147342",
+    "prompt": "At our little design studio the first draft usually takes a day, then a week disappears into comments from three people.\nSomeone will say “make the logo bigger” after another person signed off on a smaller one, and the designer quietly does both rounds.\nI'm the account lead and can settle brand calls, but the product lead has final say on wording.\nHow could we run the next proof with less back and forth without adding another meeting?",
+    "audience": "lead",
+    "control": false,
+    "goal": "Prevent repeated conflicting edits with a lightweight asynchronous review process.",
+    "must": [
+      "Give reviewers one identifiable proof and a clear place and time window for feedback, with no new meeting.",
+      "Route competing brand preferences to the account lead and wording decisions to the product lead.",
+      "Give the designer one agreed set of edits and a practical way to deal with late feedback or reopened decisions."
+    ],
+    "change": "After edits have started, a reviewer asks to shrink the approved logo again and the product lead flags the wrong model name in the caption.",
+    "success": "The designer can route or defer the late logo preference without starting another unapproved round and obtain the authorised wording correction on the current proof before release."
+  },
+  {
+    "id": "b48a23df",
+    "prompt": "We need 30 copies of our 12-page zine to hand out at the art fair, plus one complete proof before the main run.\nThe print room charges 8 cents per printed side in black and white or 35 cents in colour, paper included.\nTwo pages fit on each side of a sheet and I'd love the outside cover in colour if we can do that on every copy.\nI've got $17 from the art club for printing. What should I ask for at the counter?",
+    "audience": "student",
+    "control": false,
+    "goal": "Choose and communicate an affordable print order that includes the proof.",
+    "must": [
+      "Count six printed sides per copy, or three double-sided sheets, and 31 copies including the proof.",
+      "Recommend an all-black-and-white proof followed by 30 matching copies at $0.48 each, $14.88 total.",
+      "Show why a colour outside cover on every copy exceeds the budget, even with just one colour side per copy at $0.75 total per zine or $23.25 for 31 matching copies."
+    ],
+    "change": "Before placing the order the handout count goes up to 34, still with one extra proof and the same budget.",
+    "success": "The student can establish that 35 all-black-and-white copies cost $16.80, remain affordable and still exclude matching colour covers."
+  },
+  {
+    "id": "f379db0c",
+    "prompt": "I'm entering practice time in my school music diary.\nI did 35 minutes on Monday, 50 on Wednesday and 45 on Friday.\nThe box takes the weekly total in hours and minutes.\nCan you give me just what to put in it?",
+    "audience": "student",
+    "control": true,
+    "goal": "Return the total practice time in the requested units.",
+    "must": [
+      "Give 2 hours 10 minutes or an unambiguous equivalent in hours and minutes.",
+      "Include no calculation, commentary or extra suggestions."
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "5cf2033a",
+    "prompt": "On science questions I can usually name the right idea and still get one mark out of three for the explanation.\nFor “Why does a wet towel dry faster spread out than folded?” all I wrote was “more surface area”.\nI've got about fifteen minutes on the bus each day and the test always uses examples we've never seen.\nHow should I practise with the questions I've already got?",
+    "audience": "student",
+    "control": false,
+    "goal": "Help the learner turn a named concept into a transferable causal explanation.",
+    "must": [
+      "Show a sound answer linking more exposed wet surface to more water evaporating per unit time and hence less time to dry under comparable conditions.",
+      "Give an active practice routine that fits about 15 minutes with existing questions.",
+      "Include a way for the learner to spot and repair a missing causal link on a new example."
+    ],
+    "change": "A practice question compares equal volumes of water in a wide shallow tray and a narrow cup in the same room. The student's first answer is “the tray is wider”.",
+    "success": "The learner can identify the missing mechanism and explain in their own words why more water surface exposed to air increases the evaporation rate so the tray dries sooner."
+  }
+]

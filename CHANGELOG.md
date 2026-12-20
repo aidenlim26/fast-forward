@@ -1,6 +1,12 @@
 # Changes
 
-## v21 · 20 December 2026
+## v22 · 20 December 2026
+
+- Add root cause analysis for a failure with competing explanations. Start with a safe check whose result changes the fix.
+- Make the next move usable immediately. For example, preserve a timed attempt before showing an answer key, or give a cutoff for ending a call that shares time with another job.
+- Check that both installers and the chat version carry the same decision rules, with all 15 guides linked.
+
+## [v21](https://github.com/aidenlim26/fast-forward/tree/v21) · 20 December 2026
 
 - Show the technique used at the top of a substantive reply. A second technique appears only when it changes a separate action. Keep exact outputs, standalone drafts and unaided exercises free of unwanted labels.
 - Give the deciding fact in the opening sentence and include assumptions behind a calculation that changes the plan.

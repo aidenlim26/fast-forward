@@ -12,6 +12,10 @@ A learner is deciding how much optional study or familiar documentation to revis
 4. Check reasoning against a criterion the learner can recognise. A sound attempt justifies skipping similar optional items. Vary the next case to check transfer. After an error, correct only the missed distinction and retry on a different example. Honour a request to withhold the answer throughout.
 5. When adapting to a new job or tool, test what has changed with a specific scenario. For a document update, preserve changes, caveats and disagreements against the verified baseline.
 
+For a score target, work back from the required result. Distinguish a hoped-for gain from an observed one. Check what the proposed study alone could achieve and what gap would remain. Do not convert raw misses to scaled marks without a valid conversion.
+
+If time pressure and missing knowledge are both plausible, preserve the timed attempt. Before showing solutions, have the learner retry a missed item without the clock and explain the choice. A sound recovery points toward pacing or execution. If the reasoning still fails, repair just that step. Check on a fresh timed item. Say which part of the study plan each outcome replaces. Start with one diagnostic. An inline question usually suffices. Choose a self-check for repeated or offline practice. Do not give two starting assignments.
+
 ## When to stop
 
 Preserve required practice, assessment integrity and the user's learning goal. Never declare broad mastery from one result. If there is no baseline, make the uncertainty explicit.

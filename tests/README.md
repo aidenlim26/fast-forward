@@ -1,5 +1,29 @@
 # Evaluating Fast Forward
 
+## Does the work stand out without its heading? · v22
+
+The [development cases](benchmarks/diagnosis.json) check when to investigate a symptom, skip diagnosis or preserve an explicit requirement. Also compare a timed retry with a revealed solution, and test a technical probe against a batch containing both missing and extra records. A plausible total can hide both.
+
+For the [18 independent prompts](benchmarks/independent.json), give each assistant **only** the `prompt` text. Leave the grading fields and later change out of the conversation. Keep the same local file tools available. Use fresh sessions for ordinary chat and each skill, rotate prompt order and invoke only the skill being tested. Preserve the first complete answers. Remove the technique line, anonymise any file names without breaking links and shuffle the replies on each question.
+
+First have a separate reader check the `must` conditions and rank the replies, allowing ties. Extra formatting has no value by itself. Credit a difference only when it affects correctness, work or risk. Then show another reader the later input. Can the person reach `success` with the earlier answer and any supplied file, without another turn?
+
+One run used three separate assistant sessions from the same model family, each answering a batch. One model reviewer ranked replies without the names and a different one checked the later changes. The prespecified goal was at least 10 strict preferences over ordinary chat on 15 tasks, a positive balance against v21 and clean controls. **v22 missed the first goal.**
+
+| Version | Substantive checks | Clean direct replies | Later inputs usable | Median words without a heading |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary chat | 44/45 | 3/3 | 15/15 | 181 |
+| v21 | 45/45 | 3/3 | 14/15 | 176 |
+| v22 | 44/45 | 3/3 | 15/15 | 192 |
+
+The first reader preferred v22 to ordinary chat 7 times, tied 7 and preferred ordinary chat once. Against v21 the split was 4 wins, 10 ties and 1 loss. v21 against ordinary chat got 4 wins, 10 ties and 1 loss. Controls are separate.
+
+- **A real difference.** Both skill replies caught missing and repeated district codes. The v22 reply also produced a check for a value changed after joining. A browser run caught a recorded zero that became five.
+- **A tie.** All three proposed identical Python functions. The function passed the next input and 10,000 generated mixtures of valid old and new rows.
+- **A loss.** Ordinary chat supplied a sheet that calculated occupancy from the student's observations. v22 left the calculations to the student. In a separate case it tracked new volunteers without checking whether they got started. v21 checked both.
+
+These are observations from small model trials, with possible order and reviewer effects. They do not measure human preferences, study gains or time saved. Future edits using these cases need a fresh confirmation set.
+
 ## Would moving one handoff save the plan? · v20
 
 In the [release rehearsal](../docs/examples.md), three steps are complete. QA takes 12 minutes, their slot ends at 14:35, packaging takes seven more minutes and delivery is due at 14:45.

@@ -12,6 +12,8 @@ Someone is investing in scale, variants, polish or automation before knowing whe
 4. State what would justify continuing, narrowing or stopping. Label any proposed threshold. Where a cost is missing, give the condition that would change the decision instead of making up an estimate.
 5. If the user asked for a working implementation, deliver the required scope and isolate any speculative extensions.
 
+If the plan saves time by preventing a failure, compare against the cheapest improvement they can make now. Test one instance of the suspected failure before projecting savings. Count remaining uses, checks and maintenance. Compare the volume that disappears with the volume entering the workflow. Charge setup once. When the calculator includes it, a positive saving already clears that cost. Leave an updateable rule if a forecast is fragile.
+
 ## When to stop
 
 Skip another pilot when demand and feasibility are established. Keep mandatory reliability, safety, accessibility, privacy and contractual work. Never invent time savings.

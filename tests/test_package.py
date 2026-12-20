@@ -30,6 +30,7 @@ TECHNIQUES = (
     "Task resumption",
     "Standard work",
     "Sensitivity analysis",
+    "Root cause analysis",
 )
 GUIDES = {
     p.name
@@ -75,6 +76,44 @@ class PackageTests(unittest.TestCase):
         self.assertTrue(methods)
         for method in methods:
             self.assertIn(method, TECHNIQUES)
+
+    def test_decision_rules_reach_chat_and_both_installers(self) -> None:
+        """Packaging swaps tool advice, never the actual decision and handoff."""
+        source = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        chunks = [
+            source.split(start, 1)[1].split(end, 1)[0].strip()
+            for start, end in (
+                ("## Work backwards", "## Let the technique"),
+                ("## Get the person", "## When the work"),
+            )
+        ]
+        self.assertTrue(all(chunks))
+        for archive in (ZIP, CLAUDE_ZIP):
+            with ZipFile(archive) as bundle:
+                skill = bundle.read("fast-forward/SKILL.md").decode()
+                for rule in chunks:
+                    self.assertEqual(skill.count(rule), 1, archive.name)
+        portable = PORTABLE.read_text(encoding="utf-8")
+        for rule in chunks:
+            self.assertEqual(portable.count(rule), 1, PORTABLE.name)
+
+    def test_technique_list_matches_readme(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        listed = re.findall(
+            r"\[([^\]]+)\]\(skills/fast-forward/references/([a-z-]+)\.md\)",
+            readme,
+        )
+        guides = {
+            (SKILL / "references" / path)
+            .read_text(encoding="utf-8")
+            .splitlines()[0]
+            .removeprefix("# "): Path(path).stem
+            for path in GUIDES
+        }
+        self.assertEqual(set(TECHNIQUES), set(guides))
+        for name, filename in guides.items():
+            self.assertIn((name, filename), listed)
+        self.assertIn(f"{len(TECHNIQUES)} techniques", readme)
 
     def test_router_links(self) -> None:
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
@@ -224,6 +263,7 @@ class PackageTests(unittest.TestCase):
     def test_productivity_fixtures(self) -> None:
         self.check_coverage("productivity.json", TECHNIQUES[:7], 11)
         self.check_coverage("v7/cases.json", TECHNIQUES[:9], 13)
+        self.check_coverage("benchmarks/diagnosis.json", ("Root cause analysis",), 1)
 
     def check_coverage(
         self, file: str, techniques: tuple[str, ...], count: int

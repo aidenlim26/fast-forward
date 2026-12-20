@@ -1,6 +1,6 @@
 # Install Fast Forward
 
-Choose one route per assistant. The full downloads contain the same fourteen guides.
+Choose one route per assistant. The full downloads contain the same fifteen guides.
 
 **No installation** — Open the [single file](../dist/fast-forward.md), copy its raw text into a new chat or attach the file where supported, then ask “Use Fast Forward” followed by your task. If a chat has a small context limit, use the short [README preview](../README.md). The preview demonstrates the approach and omits the detailed guides.
 

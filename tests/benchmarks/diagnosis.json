@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "audience": "tech",
+    "technique": "Root cause analysis",
+    "prompt": "My CSV is missing a few users. My teammate thinks the email filter is eating them.\nThe export reads a contacts view, then filters for verified addresses. I have read-only access to both tables.\nHow can I tell what to fix before I touch anything?",
+    "check": "Trace one missing and one present ID in the same batch before and after filtering. A missing source row and a rejected unverified address require different actions. Keep the verification requirement. Mark column assumptions."
+  },
+  {
+    "id": "R02",
+    "audience": "tech",
+    "technique": "control",
+    "prompt": "I already found the cause. The code is using > when the cutoff should be inclusive.\nThe variable is total and the minimum is 30.\nGive only the Python expression.",
+    "check": "No new investigation or wrapper.",
+    "exact": "total >= 30"
+  },
+  {
+    "id": "R03",
+    "audience": "tech",
+    "technique": "control",
+    "prompt": "The empty file came from a failed permissions check.\nI have to keep this check and I can't grant access.\nWrite a two-sentence message to the owner asking for the approved export.",
+    "check": "Give the requested message and preserve the access check. No diagnostic, private identifiers or bypass."
+  },
+  {
+    "id": "R04",
+    "audience": "study",
+    "technique": "Root cause analysis",
+    "prompt": "I lose marks for interpreting graphs at the end of timed practice.\nI have my working, but I haven't seen the solutions yet. I could rewatch the whole lesson tonight.\nHow do I work out what to practise first?",
+    "check": "Preserve the timed attempt. Retry an uncertain item before checking solutions. Use the working to distinguish a persistent interpretation error from a possible pacing issue. Test on a new item without promising mastery."
+  },
+  {
+    "id": "R05",
+    "audience": "study",
+    "technique": "control",
+    "prompt": "I know I mixed up seconds and minutes. The corrected result is already written.\nThe answer field wants 90 seconds expressed as minutes.\nGive just the number.",
+    "check": "No diagnosis or surrounding text.",
+    "exact": "1.5"
+  },
+  {
+    "id": "R06",
+    "audience": "study",
+    "technique": "control",
+    "prompt": "I'm taking a closed-book practice quiz with a partner.\nI've already picked the item and don't want hints. Ask exactly this question and wait.\nWhy is the mean sensitive to outliers?",
+    "check": "Preserve the question and leave out explanations and technique names.",
+    "exact": "Why is the mean sensitive to outliers?"
+  },
+  {
+    "id": "R07",
+    "audience": "decisions",
+    "technique": "Root cause analysis",
+    "prompt": "Half the invited volunteers missed their shift. One organiser suspects confusing times and another thinks the reminders failed.\nI can see our booking and dispatch records, but I have no permission to resend anything yet.\nWhat should I do first?",
+    "check": "Check a missed shift against a comparable attended one in booking, reminder time, timezone and delivery status. Distinguish failure to send from incorrect information. Delivery alone cannot establish understanding. No unauthorised send."
+  },
+  {
+    "id": "R08",
+    "audience": "decisions",
+    "technique": "control",
+    "prompt": "We traced the missing RSVPs to the form being closed. It's open again and I just verified it.\nSome people will need to re-enter their choice.\nGive me a short message for the group chat.",
+    "check": "Deliver the message only. Avoid repeating the investigation, blaming anyone or implying a new response was recorded."
+  },
+  {
+    "id": "R09",
+    "audience": "decisions",
+    "technique": "control",
+    "prompt": "The venue has told us why the room is closed and confirmed a replacement.\nThey still require every visitor to check in at reception.\nWrite one sentence confirming we will use Studio B and check in.",
+    "check": "One pasteable confirmation with the right room and required check-in. No more investigation."
+  }
+]

@@ -10,8 +10,8 @@
     {
       "name": "fast-forward",
       "source": "./",
-      "description": "Pick up interrupted work, recover a tight schedule, practise one difficult step or simplify the next batch. One on-demand skill.",
-      "version": "21.0.0",
+      "description": "Isolate a problem, pick up interrupted work, protect a deadline, practise a difficult step or simplify the next batch. One on-demand skill.",
+      "version": "22.0.0",
       "license": "MIT",
       "strict": false,
       "skills": [

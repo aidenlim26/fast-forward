@@ -13,6 +13,8 @@ The work is required, but the order, handoffs or shared resources determine whet
 5. If one handoff fails but delivery still fits, compute the earliest possible handoff in this order. Work backwards through all remaining obligations to find the last handoff that works. A later sign-off, another job for the same person or an earlier cutoff can leave less room than the final deadline suggests.
 6. If that window exists and the cutoff is negotiable, draft the smallest request, give the latest acceptable alternative and keep the original plan marked late until confirmed. If the cutoff is fixed, identify an allowed alternative or explain what blocks delivery. Never offer one extension as a fix for several missed cutoffs. Keep every required check.
 
+If someone wants to squeeze in a call or another optional job, put it in a real gap. Give them an actionable cutoff for ending it. Distinguish a convenient stopping time from the last feasible one. Check that the same person remains available for any required handoff. If waiting for a reply could close the window, include the exact ask and what to do before the window closes.
+
 ## When to stop
 
 Give the move that protects the result, its time limit if useful, and just enough arithmetic to check it. Avoid claiming the optimal schedule unless verified. If a duration is missing, give the threshold that decides feasibility.
