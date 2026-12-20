@@ -1,0 +1,266 @@
+[
+  {
+    "id": "888b8efa6a",
+    "prompt": "I lead the box office crew for a small cinema. The last batch of group requests comes in just before each screening.\nWhat seats can I confirm for each party tonight, and who stays on standby?\nI need the spare seat numbers by row as well so the counter knows what’s left.",
+    "material": "Box office notes\nRows are A, B, C. Each row has seats 1 through 8 in a straight line. Only the listed seats are free. Handle requests from the top down, keeping each party together in consecutive seats in one row. Give the first row in alphabetical order with room, then the lowest possible starting seat in that row. If a party doesn’t fit, leave them on standby and go on.\n\nFree seats\nA 1 2 4 5 6 8\nB 2 3 4 5 7 8\nC 1 3 4 6 8\nRequests\nReed 3\nLake 2\nMoss 4\nPine 3\nOak 2\nBay 1",
+    "audience": "lead",
+    "control": false,
+    "goal": "Seat parties together in booking order.",
+    "must": [
+      "Seat Reed at A4–A6, Lake at A1–A2 and Moss at B2–B5.",
+      "Stand by Pine only, seat Oak at B7–B8 and Bay at A8.",
+      "The only spare seats are C1, C3, C4, C6 and C8."
+    ],
+    "change": "Box office notes\nRows are A, B, C. Each row has seats 1 through 8 in a straight line. Only the listed seats are free. Handle requests from the top down, keeping each party together in consecutive seats in one row. Give the first row in alphabetical order with room, then the lowest possible starting seat in that row. If a party doesn’t fit, leave them on standby and go on.\n\nFree seats\nA 1 3 4 5 7 8\nB 1 2 3 4 6 7 8\nC 1 2 4 5 6 7\nRequests\nWren 4\nAsh 3\nDune 4\nVale 2\nIsle 3\nGlen 2\nFern 2\nCove 1",
+    "success": "Wren B1–B4, Ash A3–A5, Dune C4–C7, Vale A7–A8, Isle B6–B8, Glen C1–C2, Fern standby, Cove A1. No spare seats in any row."
+  },
+  {
+    "id": "8652e092bf",
+    "prompt": "I’m checking our editor’s batch replace feature against the cases QA sends after each build.\nThe operations are listed in the order the tester clicked, and I keep losing my place when the lengths change.\nWhat should each line actually say afterwards, and which lines should show a conflict instead?",
+    "material": "Editor rules\nEach row is independent. Positions count characters starting at zero in the original text. An edit a..b replaces from a up to but excluding b. An empty string deletes. A range with equal ends inserts at that boundary. All edits on one row take effect together or none do. Ranges may touch. An insertion at a range’s end comes after its replacement. If they cover any of the same original characters, or an insertion falls strictly inside a replaced range, report conflict and keep the original.\nID | original | edits\n\nA | \"red cup\" | 4..7 \"mug\", 0..3 \"blue\"\nB | \"north east\" | 6..10 \"bound\", 5..6 \"\"\nC | \"paper boat\" | 3..7 \"\", 6..10 \"kite\"\nD | \"apple tart\" | 0..5 \"lime\", 6..10 \"pie\"\nE | \"high tide\" | 9..9 \"!\", 0..4 \"low\"\nF | \"redwood\" | 0..3 \"oak\", 2..2 \"-\"",
+    "audience": "tech",
+    "control": false,
+    "goal": "Determine final text or conflict for each batch edit.",
+    "must": [
+      "Line A becomes blue mug and B becomes northbound.",
+      "Line C is a conflict and remains paper boat. D becomes lime pie.",
+      "Line E becomes low tide! and F is a conflict with redwood unchanged."
+    ],
+    "change": "Editor rules\nEach row is independent. Positions count characters starting at zero in the original text. An edit a..b replaces from a up to but excluding b. An empty string deletes. A range with equal ends inserts at that boundary. All edits on one row take effect together or none do. Ranges may touch. An insertion at a range’s end comes after its replacement. If they cover any of the same original characters, or an insertion falls strictly inside a replaced range, report conflict and keep the original.\nID | original | edits\n\nG | \"in the fog\" | 7..10 \"sun\", 0..3 \"under \"\nH | \"leaf pile\" | 0..5 \"\", 2..2 \"x\"\nI | \"not so bad\" | 7..10 \"good\", 0..4 \"\", 4..7 \"very \"\nJ | \"goldfish\" | 4..8 \"finch\", 1..5 \"rey\"\nK | \"one day\" | 0..0 \"just \", 4..7 \"night\", 7..7 \".\"\nL | \"small pond\" | 6..10 \"lake\", 0..5 \"deep\"",
+    "success": "G \"under the sun\". H conflict, \"leaf pile\". I \"very good\". J conflict, \"goldfish\". K \"just one night.\". L \"deep lake\"."
+  },
+  {
+    "id": "ff1cded9a3",
+    "prompt": "We get a fresh poem to mark up before our English seminar. Today our tutor has given us the line endings and how she reads them.\nI’m unsure when a rhyme carries across the break.\nWhat letters should I put next to the lines in each stanza, and which endings never get a partner anywhere in the poem?",
+    "material": "Class notes\nEach ending is followed by its sound from the last stressed vowel. Only identical sounds rhyme. Label new sounds A, B, C and so on in order of first appearance. A sound keeps its letter throughout the poem. Each stanza is listed in line order.\nStanza | endings and sounds\n\nI | rain /eɪn/ · bare /ɛə/ · through /uː/ · stair /ɛə/ · lane /eɪn/ · light /aɪt/\nII | stone /əʊn/ · night /aɪt/ · blue /uː/ · sea /iː/ · again /eɪn/ · tree /iː/",
+    "audience": "student",
+    "control": false,
+    "goal": "Mark the two stanzas and identify isolated rhymes.",
+    "must": [
+      "Give the first six lines the letters A B C B A D in order.",
+      "Give the second stanza E D C F A F, continuing the same alphabet.",
+      "Identify only stone as unpaired across the full poem."
+    ],
+    "change": "Class notes\nEach ending is followed by its sound from the last stressed vowel. Only identical sounds rhyme. Label new sounds A, B, C and so on in order of first appearance. A sound keeps its letter throughout the poem. Each stanza is listed in line order.\nStanza | endings and sounds\n\nI | sand /ænd/ · sky /aɪ/ · hand /ænd/ · past /ɑːst/ · door /ɔː/ · town /aʊn/\nII | four /ɔː/ · mast /ɑːst/ · sigh /aɪ/ · brown /aʊn/ · hill /ɪl/ · cloud /aʊd/",
+    "success": "I A B A C D E. II D C B E F G. Only hill and cloud are unpaired."
+  },
+  {
+    "id": "6af32bb0c3",
+    "prompt": "I’m on the docs rotation for our typesetting tool. Each new help topic comes back from the writer as plain text with a few bits of code.\nCould you return today’s topic as it should appear in the Markdown source?\nThe glossary links are the last bit missing before I paste it into the manual.",
+    "material": "House style\nLink the first occurrence of each term in the whole topic using [original wording](#anchor). Match whole words, ignoring case. Keep punctuation outside. A longer phrase takes precedence wherever it occurs, even if already linked elsewhere. Words inside it do not count separately. Ignore everything between backticks. Preserve everything else.\nterm → anchor\nframe → frame\nframe grid → frame-grid\npage → page\npage break → page-break\nbaseline → baseline\n\nTry `page` first. Page break moves a frame, even an empty frame.\n\nFor blank pages, see the page on `baseline` and baseline settings.\n\nFrame grid follows the baseline. A page break leaves the frame in place.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Insert first-use glossary links into the help topic.",
+    "must": [
+      "In the first paragraph leave the code span intact, link [Page break](#page-break) and [frame](#frame), and leave the second frame plain.",
+      "In paragraph two leave blank pages and the code span plain and link [page](#page) and [baseline](#baseline).",
+      "In paragraph three keep all repeated terms plain, link [Frame grid](#frame-grid) and preserve the remaining text and paragraph breaks."
+    ],
+    "change": "House style\nLink the first occurrence of each term in the whole topic using [original wording](#anchor). Match whole words, ignoring case. Keep punctuation outside. A longer phrase takes precedence wherever it occurs, even if already linked elsewhere. Words inside it do not count separately. Ignore everything between backticks. Preserve everything else.\nterm → anchor\nframe → frame\nframe grid → frame-grid\npage → page\npage break → page-break\nbaseline → baseline\n\nShow the `frame grid` control on the Page. Frame grid lines can sit above a page break.\n\nThe baseline of the frame is fixed. Frames can cross a page boundary.\n\nUse `page break` to finish. A FRAME GRID can show the baseline.",
+    "success": "Show the `frame grid` control on the [Page](#page). [Frame grid](#frame-grid) lines can sit above a [page break](#page-break).\n\nThe [baseline](#baseline) of the [frame](#frame) is fixed. Frames can cross a page boundary.\n\nUse `page break` to finish. A FRAME GRID can show the baseline."
+  },
+  {
+    "id": "dd7e19638d",
+    "prompt": "Each Friday in economics we use another shop’s price list for a cost of living exercise.\nI need the two basket totals and the index for today’s shop.\nWhich product contributed the most to the rise in the basket cost, and by how much?",
+    "material": "Class handout\nBuy the same quantities on both dates. 1 kg is 1000 g and 1 L is 1000 mL. All packs divide evenly into the quantities we need. Prices are dollars per pack of the stated size. The original basket has index 100. Today’s index is 100 times today’s basket cost divided by the original cost, rounded to one decimal place. Include all ties for the largest dollar increase.\nitem | basket quantity | original pack and price | current pack and price\n\nrice | 3 kg | 1 kg $2.00 | 500 g $1.30\nmilk | 4 L | 2 L $2.50 | 1 L $1.50\ntea | 200 g | 100 g $2.00 | 50 g $0.90\napples | 2 kg | 500 g $1.25 | 1 kg $2.60",
+    "audience": "student",
+    "control": false,
+    "goal": "Price the fixed basket and identify the largest increase.",
+    "must": [
+      "Give the original cost as $20.00 and today’s cost as $22.60.",
+      "Give today’s index as 113.0 with the original at 100.",
+      "Identify rice as the largest contributor with a $1.80 increase across the basket."
+    ],
+    "change": "Class handout\nBuy the same quantities on both dates. 1 kg is 1000 g and 1 L is 1000 mL. All packs divide evenly into the quantities we need. Prices are dollars per pack of the stated size. The original basket has index 100. Today’s index is 100 times today’s basket cost divided by the original cost, rounded to one decimal place. Include all ties for the largest dollar increase.\nitem | basket quantity | original pack and price | current pack and price\n\nrice | 2 kg | 500 g $1.25 | 1 kg $2.30\nmilk | 3 L | 1 L $1.10 | 500 mL $0.75\ntea | 300 g | 100 g $1.50 | 150 g $2.85\napples | 3 kg | 1 kg $2.40 | 500 g $1.35",
+    "success": "Original $20.00. Current $22.90. Index 114.5. Milk and tea are tied at a $1.20 increase each."
+  },
+  {
+    "id": "74cb34ada5",
+    "prompt": "I’m labelling the horizontal axis on my maths homework.\nThe teacher wants the lowercase variable t followed by a space and the unit in parentheses. We use s for seconds.\nWhat exactly should I write? Just the label please.",
+    "material": "",
+    "audience": "student",
+    "control": true,
+    "goal": "Write the time axis label.",
+    "must": [
+      "t (s)"
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "4fb570611b",
+    "prompt": "Our designer sends new cards every few days and I have to put the expected sizes in our screenshot tests.\nToday’s batch includes cards with a side button, where the text can wrap earlier.\nWhat text width, line count and overall card height should I expect for each ID?",
+    "material": "Layout notes\nEach card has 16 px of padding on each side horizontally, 8 px at the top and 8 px at the bottom. A button takes another 40 px horizontally including its gap. It never adds height. Text is 20 px per line. Words stay whole in order and fit as many as possible on each line, including exact fits. Spaces between words on a line take 8 px. There are no spaces at the ends of lines.\nID | card width in px | button | word widths in px\n\nA | 200 | no | 72 48 32 96\nB | 200 | yes | 72 48 32 96\nC | 192 | no | 72 40 32\nD | 192 | yes | 72 40 32\nE | 152 | yes | 32 40 72 40 32\nF | 160 | no | 64 56 40 72",
+    "audience": "tech",
+    "control": false,
+    "goal": "Fill in the expected layout measurements for each card.",
+    "must": [
+      "Report cards A and B as 168 px, 2 lines, 56 px and 128 px, 3 lines, 76 px respectively.",
+      "Report cards C and D as 160 px, 1 line, 36 px and 120 px, 2 lines, 56 px respectively.",
+      "Report cards E and F as 80 px, 3 lines, 76 px and 128 px, 2 lines, 56 px respectively."
+    ],
+    "change": "Layout notes\nEach card has 16 px of padding on each side horizontally, 8 px at the top and 8 px at the bottom. A button takes another 40 px horizontally including its gap. It never adds height. Text is 20 px per line. Words stay whole in order and fit as many as possible on each line, including exact fits. Spaces between words on a line take 8 px. There are no spaces at the ends of lines.\nID | card width in px | button | word widths in px\n\nG | 216 | yes | 80 56 72 64\nH | 216 | no | 80 56 72 64\nI | 168 | yes | 32 56 40 48 80\nJ | 144 | no | 48 64 40 72\nK | 248 | yes | 72 40 48\nL | 176 | no | 48 48 40 96 48",
+    "success": "G 144 px, 2 lines, 56 px. H 184 px, 2 lines, 56 px. I 96 px, 3 lines, 76 px. J 112 px, 3 lines, 76 px. K 176 px, 1 line, 36 px. L 144 px, 3 lines, 76 px."
+  },
+  {
+    "id": "284b5cb036",
+    "prompt": "I run a repair café and give the volunteers a turnaround report after every session.\nThe board shows how long each repair was open, including time spent waiting for a visitor to come back with a part.\nCould you give me the active minutes for each finished job today, which ones ran over our target and how many met it out of all the jobs that count?",
+    "material": "Shift report\nAll times are from the same day. Active time runs from check-in to finish minus all listed waits. Waits are separate periods with no overlap. We aim for 45 active minutes or less. Leave open jobs out of the report. A dash means no waits.\nticket | check-in | finish | waits\n\nR1 | 09:20 | 10:15 | 09:35–09:45\nR2 | 10:05 | 11:20 | 10:20–10:30, 10:50–11:05\nR3 | 11:40 | 12:25 | -\nR4 | 11:45 | open | 12:10–12:20\nR5 | 12:15 | 13:30 | 12:35–13:15\nR6 | 12:50 | 14:05 | 13:00–13:15",
+    "audience": "lead",
+    "control": false,
+    "goal": "Report active elapsed time and target compliance for closed repairs.",
+    "must": [
+      "Report R1 at 45 minutes, R2 at 50 and R3 at 45.",
+      "Report R5 at 35 minutes and R6 at 60. Leave incomplete R4 out of the figures.",
+      "Only R2 and R6 exceed the target. Three out of five finished jobs met it."
+    ],
+    "change": "Shift report\nAll times are from the same day. Active time runs from check-in to finish minus all listed waits. Waits are separate periods with no overlap. We aim for 45 active minutes or less. Leave open jobs out of the report. A dash means no waits.\nticket | check-in | finish | waits\n\nR7 | 08:30 | 09:45 | 08:45–09:05, 09:15–09:25\nR8 | 08:55 | 09:41 | -\nR9 | 09:00 | open | -\nR10 | 09:25 | 10:35 | 09:40–10:15\nR11 | 09:55 | 11:05 | 10:10–10:22, 10:42–10:56\nR12 | 10:10 | 10:40 | -\nR13 | 10:30 | open | 11:00–11:12",
+    "success": "R7 45, R8 46, R10 35, R11 44, R12 30 active minutes. R8 alone is over target. Four of five met the target. Omit R9 and R13."
+  },
+  {
+    "id": "58c909e318",
+    "prompt": "I lead the photo desk for a craft fair. After each fair we get a contact sheet and everyone’s choices about where the pictures can go.\nCould you give me the shot numbers for today’s public gallery and members’ newsletter separately, including any shots that qualify for both in both lists?\nI also need to know which shots we can’t use in either place and why.",
+    "material": "Desk notes\nEach person in view must allow the channel for a shot to go there. A missing form means neither channel. Empty scenes may go everywhere. Do not crop. Names on each line are all the people visible.\nForms\n\nAna both\nBo public only\nCy members only\nDee both\nEli public only\nContact sheet\n01 Ana Bo\n02 Cy Dee\n03 Ana Dee\n04 Bo Cy\n05 Ana Cy Dee\n06 Eli Bo\n07 Ana Jo\n08 empty",
+    "audience": "lead",
+    "control": false,
+    "goal": "Clear group photographs for two channels.",
+    "must": [
+      "The public gallery gets 01, 03, 06 and 08 only.",
+      "The members’ newsletter gets 02, 03, 05 and 08 only.",
+      "Hold 04 because Bo and Cy have no common channel and 07 because Jo has no form."
+    ],
+    "change": "Desk notes\nEach person in view must allow the channel for a shot to go there. A missing form means neither channel. Empty scenes may go everywhere. Do not crop. Names on each line are all the people visible.\nForms\n\nIra members only\nLou both\nKit public only\nMax neither\nNell both\nContact sheet\n11 Kit Lou Nell\n12 Ira Lou\n13 Lou Nell\n14 Max Lou\n15 Ira Kit\n16 Kit Tess\n17 empty\n18 Nell Ira\n19 Kit",
+    "success": "Public 11, 13, 17, 19. Members 12, 13, 17, 18. Hold 14 because Max allows neither, 15 because Ira and Kit have no common channel, and 16 because Tess has no form."
+  },
+  {
+    "id": "ee0b74c346",
+    "prompt": "I have to rewrite a new page of dialogue as reported speech for English every Wednesday.\nToday it’s two classmates leaving each other messages about a trip. I’m reading it back a week later from home.\nCould you give me the four sentences for my workbook using our teacher’s conventions, in the same order?",
+    "material": "Teacher’s conventions\nStart each sentence with the speaker’s name, told, the listener’s name and that. Use personal pronouns for the two people in the rest of the sentence. Maya uses she/her and Leo uses he/him. Change the present tense to the simple past or the corresponding past continuous. Will becomes would and can becomes could. Use there for here, that day for today and the next day for tomorrow. Keep all other wording. No quotation marks.\nSpeaker → listener | message\n\nMaya → Leo | I am waiting for you here.\nLeo → Maya | I have your ticket in my bag.\nMaya → Leo | I will call you tomorrow.\nLeo → Maya | I can bring your bag today.",
+    "audience": "student",
+    "control": false,
+    "goal": "Rewrite the four messages as indirect speech.",
+    "must": [
+      "First sentence reads Maya told Leo that she was waiting for him there.",
+      "Next two sentences read Leo told Maya that he had her ticket in his bag. Maya told Leo that she would call him the next day.",
+      "Final sentence reads Leo told Maya that he could bring her bag that day. All four are in source order."
+    ],
+    "change": "Teacher’s conventions\nStart each sentence with the speaker’s name, told, the listener’s name and that. Use personal pronouns for the two people in the rest of the sentence. Maya uses she/her and Leo uses he/him. Change the present tense to the simple past or the corresponding past continuous. Will becomes would and can becomes could. Use there for here, that day for today and the next day for tomorrow. Keep all other wording. No quotation marks.\nSpeaker → listener | message\n\nLeo → Maya | I am saving you a seat here.\nMaya → Leo | I can see your coach.\nLeo → Maya | I will bring my map tomorrow.\nMaya → Leo | I have your key today.",
+    "success": "Leo told Maya that he was saving her a seat there. Maya told Leo that she could see his coach. Leo told Maya that he would bring his map the next day. Maya told Leo that she had his key that day."
+  },
+  {
+    "id": "7391e93db9",
+    "prompt": "I’m checking the response times for the two views in our kiosk app after this morning’s build.\nI get one little report per bench every night and the release lead wants one answer per view.\nCould you give me the sample size and the 95th percentile for each view, and tell me if we can sign off on speed?",
+    "material": "Bench report key\nTimes are exact milliseconds. Each column shows how many readings took that long. Pool the benches for each view. The 95th percentile is the smallest time at or below which at least 95% of that view’s readings fall. Both views must be at or below 180 ms for sign-off.\nview / bench | 80 | 120 | 180 | 260 | 400\n\nMap / B | 4 | 4 | 3 | 1 | 0\nList / A | 12 | 7 | 4 | 1 | 1\nMap / A | 15 | 8 | 4 | 0 | 1\nList / B | 10 | 15 | 8 | 2 | 0",
+    "audience": "tech",
+    "control": false,
+    "goal": "Decide whether both views pass the speed check.",
+    "must": [
+      "Report Map as 40 readings with a 95th percentile of 180 ms.",
+      "Report List as 60 readings with a 95th percentile of 260 ms.",
+      "Withhold sign-off because only List exceeds 180 ms."
+    ],
+    "change": "Bench report key\nTimes are exact milliseconds. Each column shows how many readings took that long. Pool the benches for each view. The 95th percentile is the smallest time at or below which at least 95% of that view’s readings fall. Both views must be at or below 180 ms for sign-off.\nview / bench | 80 | 120 | 180 | 260 | 400\n\nList / C | 8 | 10 | 1 | 0 | 1\nMap / A | 9 | 6 | 3 | 1 | 0\nList / A | 12 | 7 | 1 | 0 | 0\nMap / C | 7 | 5 | 8 | 1 | 0\nList / B | 18 | 6 | 0 | 0 | 0\nMap / B | 9 | 8 | 3 | 0 | 0",
+    "success": "Sign off. Map has 60 readings with its 57th reading at 180 ms. List has 64 readings with its 61st reading at 120 ms. Both meet the limit."
+  },
+  {
+    "id": "306fa8b079",
+    "prompt": "I’m filling the priority box on the shift handover.\nWe use H for high, M for medium and L for low. The team agreed this one is medium.\nGive me just the capital letter for the box.",
+    "material": "",
+    "audience": "lead",
+    "control": true,
+    "goal": "Fill the priority field.",
+    "must": [
+      "M"
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "8fe1acb461",
+    "prompt": "I supervise the lost property volunteers at our pool. Each shift ends with another box of things and a handful of claim slips.\nCould you tell me which tag to pull for each claim today?\nIf we can’t pull one yet, I need all the possible tags for that slip or a note that nothing fits.",
+    "material": "Desk rule\nEvery stated detail on a slip must match a tag. An asterisk on a slip means the claimant didn’t say. Only pull a tag if it is the slip’s sole match and no other slip could match that tag. Check all slips against the full box as received.\ncode | item | colour | mark\n\nT1 | case | blue | moon\nT2 | case | blue | star\nT3 | case | red | star\nT4 | towel | red | wave\nT5 | cap | green | sun\nT6 | cap | blue | moon\nC1 | towel | * | wave\nC2 | case | blue | *\nC3 | cap | red | *\nC4 | cap | blue | *\nC5 | case | * | moon\nC6 | * | green | sun",
+    "audience": "lead",
+    "control": false,
+    "goal": "Match the shift’s claims to unique property tags.",
+    "must": [
+      "Match C1 to T4 and C4 to T6.",
+      "Hold C2 with T1 and T2 as possibilities. Hold C5 with T1 even though that slip has just one candidate, because C2 could also be T1.",
+      "C3 has no match and C6 is clear for T5."
+    ],
+    "change": "Desk rule\nEvery stated detail on a slip must match a tag. An asterisk on a slip means the claimant didn’t say. Only pull a tag if it is the slip’s sole match and no other slip could match that tag. Check all slips against the full box as received.\ncode | item | colour | mark\n\nT7 | bag | pink | owl\nT8 | bag | black | owl\nT9 | bag | black | fox\nT10 | bottle | red | fox\nT11 | watch | red | dot\nT12 | bag | pink | dot\nT13 | bottle | red | owl\nC7 | bag | * | owl\nC8 | bag | black | fox\nC9 | * | red | dot\nC10 | bottle | red | *\nC11 | bottle | * | fox\nC12 | bag | pink | dot\nC13 | watch | * | owl",
+    "success": "Pull T9 for C8, T11 for C9 and T12 for C12. Hold C7 for T7 or T8, C10 for T10 or T13 and C11 for T10 shared with C10. C13 has no match."
+  },
+  {
+    "id": "debbb1a5f7",
+    "prompt": "My fieldwork group gets a different stretch of beach at low tide each week. I’m doing the results page for this morning’s squares.\nWe have to say how widespread each kind of shell was and how many we found per square on average.\nCould you fill in those figures and tell me which kind goes at the top of each column?",
+    "material": "Worksheet\nLeave out washed-out squares entirely. Keep surveyed squares even if empty. Widespread means the percentage of surveyed squares containing at least one of that kind. Take the mean count over all surveyed squares. Give both figures to one decimal place and include any ties in first place.\nsquare | fans | spirals | cones | condition\n\nQ1 | 2 | 1 | 0 | surveyed\nQ2 | 4 | 1 | 7 | surveyed\nQ3 | 0 | 2 | 5 | surveyed\nQ4 | 9 | 0 | 1 | washed out\nQ5 | 0 | 0 | 0 | surveyed\nQ6 | 5 | 1 | 0 | surveyed\nQ7 | 1 | 1 | 3 | surveyed",
+    "audience": "student",
+    "control": false,
+    "goal": "Compare shell frequency and abundance across surveyed squares.",
+    "must": [
+      "Exclude Q4 alone. Report fans at 66.7% with mean 2.0.",
+      "Report spirals at 83.3% with mean 1.0 and cones at 50.0% with mean 2.5.",
+      "Name spirals as the most widespread and cones as having the highest mean count."
+    ],
+    "change": "Worksheet\nLeave out washed-out squares entirely. Keep surveyed squares even if empty. Widespread means the percentage of surveyed squares containing at least one of that kind. Take the mean count over all surveyed squares. Give both figures to one decimal place and include any ties in first place.\nsquare | fans | spirals | cones | condition\n\nQ1 | 0 | 3 | 2 | surveyed\nQ2 | 8 | 2 | 1 | washed out\nQ3 | 1 | 0 | 1 | surveyed\nQ4 | 0 | 0 | 0 | surveyed\nQ5 | 6 | 3 | 1 | surveyed\nQ6 | 1 | 2 | 0 | surveyed\nQ7 | 5 | 1 | 1 | washed out",
+    "success": "Five surveyed squares. Fans 60.0% and 1.6. Spirals 60.0% and 1.6. Cones 60.0% and 0.8. All three tie for widest spread, and fans and spirals tie for highest mean."
+  },
+  {
+    "id": "11f029b564",
+    "prompt": "I’m setting up a demo of our text tool.\nThe line ending menu uses LF for a line feed and CRLF for carriage return followed by line feed.\nThe sample has only a line feed at each break. Give me just the menu label I need.",
+    "material": "",
+    "audience": "tech",
+    "control": true,
+    "goal": "Choose the matching line ending label.",
+    "must": [
+      "LF"
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "c121b9864f",
+    "prompt": "I’m on the volleyball score sheet in PE again. Every lesson we get a new starting order and the rally winners on a slip.\nI’ve got to put our server’s name next to every rally we served and a dash for the others.\nCan you fill that row in and tell me our order in positions 1 to 6 and who serves next when we resume?",
+    "material": "Our sheet\nThe team that wins a rally serves the next one. Our player at position 1 serves when it’s our serve. Only when we win a rally that the other side served, our players rotate immediately. Position 2 moves to 1, 3 to 2, and so on, with 1 going to 6. Mark our server at the start of each rally. U is us and V is the visitors.\n\nStarting positions 1–6 | Ana Bo Cy Di Eli Fay\nFirst serve | U\nWinners | U V V U U V U U V V U U",
+    "audience": "student",
+    "control": false,
+    "goal": "Complete the service row and rotation at the break.",
+    "must": [
+      "For rallies 1 through 6 give Ana, Ana, dash, dash, Bo, Bo.",
+      "For rallies 7 through 12 give dash, Cy, Cy, dash, dash, Di.",
+      "At the break positions 1 to 6 are Di, Eli, Fay, Ana, Bo, Cy. Di serves next."
+    ],
+    "change": "Our sheet\nThe team that wins a rally serves the next one. Our player at position 1 serves when it’s our serve. Only when we win a rally that the other side served, our players rotate immediately. Position 2 moves to 1, 3 to 2, and so on, with 1 going to 6. Mark our server at the start of each rally. U is us and V is the visitors.\n\nStarting positions 1–6 | Una Sol Pip Hal Jay Kit\nFirst serve | V\nWinners | V U V U V U U V U V U V U V V",
+    "success": "Servers in order are – – Sol – Pip – Hal Hal – Jay – Kit – Una –. Positions 1–6 are Una Sol Pip Hal Jay Kit. Visitors serve next."
+  },
+  {
+    "id": "cb21ba1aac",
+    "prompt": "I’m about to post another change for review. We get a different mix of paths in each patch and I keep forgetting someone on the moves.\nWho needs an invite this morning?\nCould you give me one line per team with the paths they need to see, and a separate line for anything without an owner?",
+    "material": "Review handbook\nUse the team with the longest matching folder prefix. Review both paths of a move, even across teams. Skip any path with a folder called generated, including on a move. List each path once. An unmatched path goes on the ownerless list.\nui/ → Shell\nui/forms/ → Inputs\ncore/ → Engine\ncore/io/ → Storage\ndocs/ → Guides\n\nedit ui/forms/name.ts\nmove core/date.ts → ui/forms/date.ts\nedit ui/head.ts\nadd tools/pack.sh\nedit core/format.ts\nedit docs/form.md\nedit ui/forms/name.ts\nadd core/io/generated/map.ts\nedit generated/cache.txt",
+    "audience": "tech",
+    "control": false,
+    "goal": "Prepare the review invitations for a patch.",
+    "must": [
+      "Assign ui/forms/name.ts and ui/forms/date.ts only to Inputs and ui/head.ts only to Shell.",
+      "Assign core/format.ts and core/date.ts to Engine and docs/form.md to Guides. Include both sides of the move across teams.",
+      "Report tools/pack.sh as the only unowned path and omit generated files and duplicate entries."
+    ],
+    "change": "Review handbook\nUse the team with the longest matching folder prefix. Review both paths of a move, even across teams. Skip any path with a folder called generated, including on a move. List each path once. An unmatched path goes on the ownerless list.\nui/ → Shell\nui/forms/ → Inputs\ncore/ → Engine\ncore/io/ → Storage\ndocs/ → Guides\n\nmove ui/forms/token.ts → core/io/token.ts\nedit core/io/index.ts\nedit ui/forms2/date.ts\nmove docs/old.md → docs/generated/old.md\nadd scripts/list.py\nedit core/io/index.ts\nedit core/ioc.ts\nadd ui/generated/icon.ts\nadd ui/form.ts",
+    "success": "Inputs gets ui/forms/token.ts. Storage gets core/io/token.ts and core/io/index.ts. Shell gets ui/forms2/date.ts and ui/form.ts. Guides gets docs/old.md. Engine gets core/ioc.ts. Only scripts/list.py has no owner. Omit both generated paths and duplicates."
+  },
+  {
+    "id": "9d66da0c08",
+    "prompt": "I run the print room for a walking club. The editor sends a new route booklet every month and I have to call out the page pairs at the copier.\nCould you give me the left and right pages for both sides of each sheet, from the outside in?\nPlease use the actual cover names and say blank wherever the copier needs a blank page.",
+    "material": "Copier notes\nReading order is Front, numbered pages from 1 to the last page, then Back. Pad to the next multiple of four if needed by inserting blank pages just before Back. Each sheet takes four pages. On the first side, put the last remaining page on the left and the first on the right. On the reverse put the next first on the left and the next last on the right. Continue inwards.\n\nEditor’s slip\nFront and Back\nNumbered section lengths in pages\nWelcome 1\nWalk notes 5\nMap 2\nLocal history 3\nContacts 1",
+    "audience": "lead",
+    "control": false,
+    "goal": "Prepare the copier sequence for a folded booklet.",
+    "must": [
+      "There are four sheets with blanks in positions 14 and 15 immediately before Back.",
+      "Outer sheet front Back | Front and reverse 1 | blank. Second sheet front blank | 2 and reverse 3 | 12.",
+      "Third sheet front 11 | 4 and reverse 5 | 10. Inner sheet front 9 | 6 and reverse 7 | 8."
+    ],
+    "change": "Copier notes\nReading order is Front, numbered pages from 1 to the last page, then Back. Pad to the next multiple of four if needed by inserting blank pages just before Back. Each sheet takes four pages. On the first side, put the last remaining page on the left and the first on the right. On the reverse put the next first on the left and the next last on the right. Continue inwards.\n\nEditor’s slip\nFront and Back\nNumbered section lengths in pages\nWelcome 1\nWalk notes 7\nMaps 4\nLocal history 3\nPhoto index 2\nContacts 2",
+    "success": "Six sheets. Padding at positions 21 to 23. Front then reverse, left to right, from outermost sheet. Back | Front then 1 | blank. blank | 2 then 3 | blank. 19 | 4 then 5 | 18. 17 | 6 then 7 | 16. 15 | 8 then 9 | 14. 13 | 10 then 11 | 12."
+  }
+]

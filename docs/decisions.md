@@ -4,7 +4,7 @@ The goal is to reach a required result with less total work. Count the cost of r
 
 For an engineer, that might mean reusing Friday's required data export as today's test. For a student, it might mean checking understanding with a compulsory question. For a team lead, it might mean sending the budget figures the chair needs to make a decision.
 
-## Why these seventeen techniques?
+## Why these eighteen techniques?
 
 Seven names come from the original Fast Forward library. Two additions in v7 address work that must happen in a particular order and work that is already partly complete. The preview added a way to choose among overlapping activities. Version 13 addresses starting unfamiliar work and resuming interrupted work. Version 16 looks at what happens the next time a job comes up. Version 17 separates what to commit to now from what to do once an unknown is settled. Version 22 addresses failures with competing explanations. Version 23 checks whether a measure can improve while the actual goal stalls. The methods below are adaptations of existing work. Research on a method does not establish how much time this skill saves.
 
@@ -27,6 +27,7 @@ Seven names come from the original Fast Forward library. Two additions in v7 add
 | Root cause analysis | [ASQ](https://asq.org/quality-resources/root-cause-analysis) describes finding causes. [Google SRE](https://sre.google/sre-book/effective-troubleshooting/) tests hypotheses against observations. | Find one safe check whose outcomes send the person to different fixes. Avoid claiming the check establishes a sole cause. |
 | Performance measurement | [GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service) starts with the service purpose. [IHI](https://www.ihi.org/library/model-for-improvement/establishing-measures) distinguishes outcomes, processes and adverse effects. | Measure success for the intended recipient and check a side effect if it could reverse the choice. Compare like populations. |
 | Implementation intentions | [Sheeran and colleagues](https://doi.org/10.1080/10463283.2024.2334563) studied plans linking a recognisable situation to an action. | A person already knows the step but misses the chance to act. Check the cue against the last miss and place the step before the opportunity closes. |
+| Mistake proofing | [ASQ](https://asq.org/quality-resources/mistake-proofing) describes preventing errors or making them apparent. [Microsoft](https://learn.microsoft.com/en-us/windows/apps/design/controls/dialogs-and-flyouts/dialogs) recommends specific button labels. | Prevent a known slip at the point of action. A label can explain what the action preserves. A local check can flag copied wording. |
 
 **Why a separate route for missing a known action?** Standard work helps repeat a process with different inputs. Task resumption restores interrupted work. A learner who keeps looking at the answer too soon has neither problem. The new method moves a specific action to a point they reliably encounter. The research did not test Fast Forward. Like the primary and secondary choices in Strategy Frameworks, a second method must change another action. A simple cue needs no additional guide or mode.
 
@@ -53,6 +54,8 @@ This is a small, one-day model with fixed durations. A later final deadline migh
 ## How the skill chooses
 
 [Strategy Frameworks](https://github.com/ironyjk/strategy-frameworks) uses `/think` to classify a request, choose relevant frameworks, apply them and synthesise the result. Fast Forward follows that sequence with a check before selection. If doing the task directly is cheapest, do it. Otherwise start with one technique. Add another only when a separate action changes.
+
+The [Strategy Frameworks selection rules](https://github.com/ironyjk/strategy-frameworks/blob/main/think/SKILL.md) favour specific problems over broad signals. A repeated error may have an unknown cause, a missed opportunity or an avoidable trap in the work. Diagnose an unknown cause. Use a cue for an action people forget. Where the design allows the slip, change that design first. A short draft can embody this correction without displaying a method name.
 
 For example, wait for a language decision before translating two documents. Once confirmed, translate the shared paragraph once. That leaves all unique text in both documents to finish. Each technique has [its own guide](../skills/fast-forward/references/) with selection criteria, a method, a stopping rule and an example.
 

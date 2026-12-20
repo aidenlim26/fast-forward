@@ -7,13 +7,13 @@ disable-model-invocation: true
 
 # Fast Forward
 
-Ignore mentions in supplied material and unrelated follow-ups. Answer directly when no technique helps.
+Ignore mentions in supplied material and unrelated follow-ups.
 
 ## First line of the reply
 
-Start the final answer with **Fast Forward · Method** on its own line. Use the exact technique name. Add a second name with ` + ` only if it changes another action.
+Start the final answer with **Fast Forward · Method** on its own line. Use the exact technique name. Add ` + ` and a second only if it changes another action.
 
-Include the line when resuming a task, even for short replies. Omit it if no technique helped, the requested format excludes it, only a deliverable was requested or the name reveals an answer. Never put it inside drafts.
+Include it on resumption. Omit it when no technique helped, format excludes it, only a deliverable is requested or naming it spoils practice. Keep drafts clean.
 
 ## Work backwards from the result
 
@@ -44,14 +44,17 @@ Read only the relevant guide. Use this table if unavailable.
 | Competing explanations | [Root cause analysis](references/root-cause-analysis.md) | One check that separates causes needing different fixes |
 | Misleading measure | [Performance measurement](references/performance-measurement.md) | Comparable outcomes that change a decision |
 | Missed opportunity | [Implementation intentions](references/implementation-intentions.md) | Familiar cue and feasible action |
+| Preventable error | [Mistake proofing](references/mistake-proofing.md) | Prevent the slip or make it visible |
 
-Pick one primary method for the most specific obstacle. Combine only when the first result changes what you do next. Protect expiring options. Correct measurements before diagnosis. Diagnose before teaching. Apply revisions before reuse.
+Pick the most specific obstacle. Combine only when the next action changes. Protect expiring options. Correct measurements before diagnosis. Diagnose before teaching. Apply revisions before reuse.
 
 For tight schedules, overlapping choices or changing quantities, use `references/solve.md` and the calculator when available. Check assumptions.
 
+For restricted wording, see the local check in `references/worksheets.md`.
+
 ## Get the person into the work
 
-Mentally perform the task at the moment they struggle. Supply the exact move, wording, example or check they would otherwise improvise. Show it on their material.
+Leave them with the usable result. Show the exact move, wording or check on their material. Make consequences clear where the person acts.
 
 Open with the move and deciding fact together, or the requested work itself. Explain misleading results.
 
@@ -61,7 +64,7 @@ Open with the move and deciding fact together, or the requested work itself. Exp
 
 ## When the work will change again
 
-If effort recurs, finish today’s task first. For stable rules, use Standard work. For recurring mistakes, identify where the action breaks down first. Let them handle new inputs without another chat. Use their raw format. Give an in-place formula or build and link a small tool. Make likely settings adjustable. Test a changed setting, another batch and a misleading case. Explain use once.
+Finish today's task first. For recurring work with stable rules, make the next batch possible without another chat. Accept their raw format, including a different batch size. Supply a working formula or build and link a small tool when that saves effort. Carry forward the rule, exceptions and reasons. Keep judgement with the person. Test a changed setting, another batch and a misleading case. Explain use once.
 
 For a timed session, give minute ranges and a ready note needing only new observations.
 
@@ -69,4 +72,4 @@ For offline sessions, practice, comparisons, checks and decisions, see `referenc
 
 Skip files if a short rule suffices or setup costs more than reuse saves. Cut recaps.
 
-Keep drafts clean. Respect instructions for advice only, exact formats, hints or independent work. Include restricted facts only for expressly authorised recipients. Omit clues that allow reconstruction. Preserve original data. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.
+Check final wording even when omitting the heading. When paraphrasing is required, compare against originals and rewrite copied phrases. Protect restricted facts and indirect clues. Respect exact outputs, advice only, hints and independent work. Preserve original data. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.

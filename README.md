@@ -2,7 +2,7 @@
 
 **Know what you need to finish, but unsure what to do next?**
 
-Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 17 techniques and gets the next piece of work started.
+Fast Forward is one on-demand AI skill for students, engineers and project leads. Describe the outcome, what you've already done and the constraint you're up against. The skill picks from 18 techniques and gets the next piece of work started.
 
 > **You**<br>
 > I’m back at 14:24. The build and slides are done.<br>
@@ -103,9 +103,11 @@ You should get **71%** and **Team B only**. Exactly 80% is fine.
 
 ### How does it compare with regular chat?
 
-On 15 recurring tasks in a [blind model comparison](tests/README.md), v30 won nine, tied four and lost two against ordinary chat. Against the short prompt below, it won two, tied twelve and lost one. The prompt was enough for all 15 later changes. The skill replies supported 12. Only the ordinary assistant met all the initial checks. None of these results measures human time saved.
+The strongest case is **repeated work with rules you can state**. Bring a real batch. Check that the answer solves it today, then try next week’s data without another conversation.
 
-Try it when the **next step is hard to carry out**. Can you actually rehearse the weak part, recover from a late handoff or reuse the work when the numbers change? Try the examples above with a new input.
+Two [blind comparisons](tests/README.md) used different sets of 15 such jobs. Both v21 and v31 beat ordinary chat on 14 in the first set and 13 in the second. All four approaches, including a short prompt, met the initial requirements. The difference was often what the person could do next. On a route with two drivers, for example, v31 made each driver’s stops separately copyable.
+
+The v31 replies won seven, tied seven and lost one against the short prompt in each set. They were longer than ordinary chat. The eight earlier comparisons missed our target. These were model judgements on fictional work with file tools. They cannot establish human preferences, time saved or results in a text-only chat.
 
 For a recurring job, try the 36-word prompt from the test in any chat.
 
@@ -159,6 +161,7 @@ Like [Strategy Frameworks’ `/think`](https://github.com/ironyjk/strategy-frame
 | Which explanation should I test before I start fixing things? | [Root cause analysis](skills/fast-forward/references/root-cause-analysis.md) |
 | Did we actually improve the outcome? | [Performance measurement](skills/fast-forward/references/performance-measurement.md) |
 | I know the step. Why do I keep missing it? | [Implementation intentions](skills/fast-forward/references/implementation-intentions.md) |
+| A familiar mistake keeps getting through. Can we prevent it? | [Mistake proofing](skills/fast-forward/references/mistake-proofing.md) |
 
 Where local calculations are available, the [plan checker](skills/fast-forward/references/solve.md) compares up to nine required tasks or sixteen overlapping activities. It also checks which choice wins at each possible group size, even when costs jump in batches. [See the actual comparisons](tests/README.md).
 

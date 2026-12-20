@@ -11,7 +11,7 @@
       "name": "fast-forward",
       "source": "./",
       "description": "Isolate a problem, pick up interrupted work, protect a deadline, practise a difficult step or simplify the next batch. One on-demand skill.",
-      "version": "30.0.0",
+      "version": "31.0.0",
       "license": "MIT",
       "strict": false,
       "skills": [

@@ -28,12 +28,14 @@ GUIDES = (
     "root-cause-analysis",
     "performance-measurement",
     "implementation-intentions",
+    "mistake-proofing",
 )
 WORKSHEETS = {
     "references/worksheets.md",
     "references/solve.md",
     "scripts/render.py",
     "scripts/solve.py",
+    "scripts/wording.py",
     "assets/sheet.html",
     "assets/style.css",
     "assets/common.js",
@@ -131,6 +133,16 @@ def single_file(content: dict[str, bytes]) -> bytes:
         "required repetitions, scarce resources, changing quantities and availability. "
         "Use calculation tools if available. Check the plan against the brief before "
         "claiming a minimum.",
+    )
+    wording = (
+        "For restricted wording, see the local check in `references/worksheets.md`."
+    )
+    if body.count(wording) != 1:
+        raise ValueError("Missing wording route. Update the portable fallback.")
+    body = body.replace(
+        wording,
+        "Check restricted wording against original passages directly. Review both exact "
+        "phrases and identifying combinations.",
     )
     pointer = (
         "For offline sessions, practice, comparisons, checks and decisions, "

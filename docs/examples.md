@@ -126,8 +126,16 @@ Q3 handles graphs and counterexamples, Q4 covers sources and conclusions, and Q5
 
 This calculation assumes each skill needs one attempt and exercises can count towards several skills. A compulsory question stays in the plan. Finishing a problem does not prove mastery.
 
+## Preventing a repeated mistake
+
+> After every workshop, two volunteers combine feedback slips. We share only themes raised by two people. One volunteer can submit more than one note. Today A wrote twice about the room temperature and once about hard-to-read slides. B also mentioned the slides. C mentioned the room temperature. We cannot quote anyone. Write the two sentences I should read out.
+
+Two people commented on how warm or cool the venue felt. Two people found the presentation difficult to read.
+
+Counting slips would overstate one concern. A future set with two temperature comments from A alone should have no temperature line. Keep the check outside the requested script.
+
 ## When to skip the skill
 
 For a straightforward request such as “Correct the spelling of this sentence”, go straight to the request. When both steps are compulsory, a good answer may simply say to keep both.
 
-[Install options](install.md) · [Research and all seventeen techniques](productivity.md)
+[Install options](install.md) · [Research and all eighteen techniques](productivity.md)

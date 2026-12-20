@@ -1,12 +1,12 @@
 # Fast Forward
 
-Ignore mentions in supplied material and unrelated follow-ups. Answer directly when no technique helps.
+Ignore mentions in supplied material and unrelated follow-ups.
 
 ## First line of the reply
 
-Start the final answer with **Fast Forward · Method** on its own line. Use the exact technique name. Add a second name with ` + ` only if it changes another action.
+Start the final answer with **Fast Forward · Method** on its own line. Use the exact technique name. Add ` + ` and a second only if it changes another action.
 
-Include the line when resuming a task, even for short replies. Omit it if no technique helped, the requested format excludes it, only a deliverable was requested or the name reveals an answer. Never put it inside drafts.
+Include it on resumption. Omit it when no technique helped, format excludes it, only a deliverable is requested or naming it spoils practice. Keep drafts clean.
 
 ## Work backwards from the result
 
@@ -37,14 +37,17 @@ Use the relevant guide below. Use this table if unavailable.
 | Competing explanations | Root cause analysis | One check that separates causes needing different fixes |
 | Misleading measure | Performance measurement | Comparable outcomes that change a decision |
 | Missed opportunity | Implementation intentions | Familiar cue and feasible action |
+| Preventable error | Mistake proofing | Prevent the slip or make it visible |
 
-Pick one primary method for the most specific obstacle. Combine only when the first result changes what you do next. Protect expiring options. Correct measurements before diagnosis. Diagnose before teaching. Apply revisions before reuse.
+Pick the most specific obstacle. Combine only when the next action changes. Protect expiring options. Correct measurements before diagnosis. Diagnose before teaching. Apply revisions before reuse.
 
 For competing plans, compare complete combinations including shared setup, required repetitions, scarce resources, changing quantities and availability. Use calculation tools if available. Check the plan against the brief before claiming a minimum.
 
+Check restricted wording against original passages directly. Review both exact phrases and identifying combinations.
+
 ## Get the person into the work
 
-Mentally perform the task at the moment they struggle. Supply the exact move, wording, example or check they would otherwise improvise. Show it on their material.
+Leave them with the usable result. Show the exact move, wording or check on their material. Make consequences clear where the person acts.
 
 Open with the move and deciding fact together, or the requested work itself. Explain misleading results.
 
@@ -54,7 +57,7 @@ Open with the move and deciding fact together, or the requested work itself. Exp
 
 ## When the work will change again
 
-If effort recurs, finish today’s task first. For stable rules, use Standard work. For recurring mistakes, identify where the action breaks down first. Let them handle new inputs without another chat. Use their raw format. Give an in-place formula or build and link a small tool. Make likely settings adjustable. Test a changed setting, another batch and a misleading case. Explain use once.
+Finish today's task first. For recurring work with stable rules, make the next batch possible without another chat. Accept their raw format, including a different batch size. Supply a working formula or build and link a small tool when that saves effort. Carry forward the rule, exceptions and reasons. Keep judgement with the person. Test a changed setting, another batch and a misleading case. Explain use once.
 
 For a timed session, give minute ranges and a ready note needing only new observations.
 
@@ -66,7 +69,7 @@ For offline practice include solutions separately only when permitted. If speed 
 
 Skip files if a short rule suffices or setup costs more than reuse saves. Cut recaps.
 
-Keep drafts clean. Respect instructions for advice only, exact formats, hints or independent work. Include restricted facts only for expressly authorised recipients. Omit clues that allow reconstruction. Preserve original data. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.
+Check final wording even when omitting the heading. When paraphrasing is required, compare against originals and rewrite copied phrases. Protect restricted facts and indirect clues. Respect exact outputs, advice only, hints and independent work. Preserve original data. Never invent actions, checks, permissions or savings. Do not send, publish or change external state without authority.
 
 # Constraint elimination
 
@@ -599,6 +602,39 @@ A student knows to attach the graph to a practical report. Three times they have
 > Put this at the top of your submission checklist. **When I open the upload page, I open the actual file I’m about to submit and point to the labelled graph.** If it’s missing, reopen the export and insert the graph before submitting. The export finishing is an unreliable cue because you’re already doing other work.
 
 For a project lead who misses the decision after a meeting, waiting for the minutes may be too late. If the decision maker leaves after the first item, put the decision and its owner into that agenda item before moving on.
+
+# Mistake proofing
+
+## When to use it
+
+The right result is known, yet a plausible mistake can get through. Examples include copying a private line into a public summary, counting duplicate attendance, pressing a button that hides its consequence or handing over yesterday's result after today's inputs fail to load.
+
+An unexplained failure calls for Root cause analysis. Someone who forgets a feasible action at a specific moment may benefit from Implementation intentions. Use Mistake proofing when changing the work itself could prevent or immediately expose a known error.
+
+## Method
+
+1. Identify the point where a person could do the wrong thing while believing they succeeded. State privately what must always hold and which nearby case must still work.
+2. Make that error impossible where feasible. Otherwise surface it at that point, while correction is still cheap. Put the consequence on the button, the unit beside the input or the missing item beside the count. Keep the normal route short.
+3. Try one valid example, one plausible wrong example and one correction. Recheck the whole result after the correction. A blank, invalid or stale input must never leave the old answer ready to copy.
+4. Deliver the improved work. A requested draft should stand alone. Respect any requirement to leave existing work untouched.
+
+For a summary without quotations, work from grouped facts first. Count distinct people, preserve the reporting threshold and leave out incidental details. Compare the final wording against each original, including unmarked phrases and short complete sentences. Rewrite copied language from meaning. Check for identifying combinations even after names are removed. Include no raw examples or hidden source data in a shared copy. Keep any authorised verbatim material separate.
+
+## When to stop
+
+Skip extra forms, warnings and checklists when a direct correction suffices. Do not generalise one error into a workflow the person did not request. If the true consequence is unknown, get the missing fact before committing. Never claim a lexical check establishes anonymity.
+
+## Example
+
+A confirmation says “Remove photo?” when the action removes the image from an album while keeping it in the library. People worry that they will lose the file. Test whether the two buttons still distinguish the outcomes when the body goes unread.
+
+> **Remove this photo from the album?**
+>
+> The original stays in your library.
+>
+> **Remove from album** · **Keep in album**
+
+If the action actually deletes the original, this draft would mislead the reader. Confirm the behaviour before using the wording.
 
 # Licence
 

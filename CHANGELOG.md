@@ -1,5 +1,11 @@
 # Changes
 
+## v31 · 20 December 2026
+
+- Add Mistake proofing. Change the part of the task that lets a known error through. Check a working example, a likely mistake and the correction.
+- Check copied wording locally when paraphrasing matters. Keep approved quotations intact. A wording check cannot tell whether a reader can identify someone.
+- Evaluate work on recurring batches with the technique lines hidden. Compare the same requests with ordinary chat, v21 and a short prompt. Retain the wider tests and their failures.
+
 ## v30 · 20 December 2026
 
 - Find the step someone struggles to carry out. Show it on their material before offering a shortcut.

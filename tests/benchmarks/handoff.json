@@ -1,0 +1,266 @@
+[
+  {
+    "id": "c4e6b35573",
+    "prompt": "I produce a little audio magazine.\nWe get a fresh set of credit slips from the segment producers with every issue, sometimes with the same person down under two names.\nCould you write the closing credits I can give our announcer for this issue?\nPlease keep the section labels and only include names we can read on air.",
+    "material": "House order is Reporting, Voices, Sound, Thanks. Within each section keep the order people first appear for that section in the slips. Read each person once in the whole show, in the earliest section they qualify for in house order. Use the agreed on-air name exactly. Leave out anyone marked private or missing from the register. Omit empty sections.\n\nRegister (names on slips separated by / | on-air name or private)\nRae / R. Leung | Rae Leung\nFrank / Frankie | F. Pike\nJo / Jo H | Jo Hale\nMina | private\nAl / Ali | Ali Q\nZee | Zee\nCal | Calvin North\nPaz | Paz River\n\nSlips in arrival order\nVoices | Jo, Rae, Mina\nSound | Frank, Ali, Jo H\nThanks | Cal, Zed, Paz\nReporting | Al, R. Leung\nVoices | Zee, Frankie, Jo H\nThanks | Mina, Zee\nSound | Cal, Rae\nReporting | Rae",
+    "audience": "lead",
+    "control": false,
+    "goal": "Write a deduplicated, consent-checked set of broadcast credits.",
+    "must": [
+      "First give Reporting with Ali Q then Rae Leung.",
+      "Next give Voices with Jo Hale, Zee and F. Pike in that order.",
+      "Finish with Sound containing only Calvin North and Thanks containing only Paz River. No extra names, repeats or private entries."
+    ],
+    "change": "House order is Reporting, Voices, Sound, Thanks. Within each section keep the order people first appear for that section in the slips. Read each person once in the whole show, in the earliest section they qualify for in house order. Use the agreed on-air name exactly. Leave out anyone marked private or missing from the register. Omit empty sections.\n\nRegister (names on slips separated by / | on-air name or private)\nEm / Emi | Em Bell\nT / Tom | Tom Lee\nIz / Izzy | Izzie\nLuz | private\nKit / K | Kit West\nJan | Jan Bo\nNico / N | N. Hill\nRo | Ro\n\nSlips in arrival order\nThanks | Luz, T, Swan\nSound | Nico, Izzy, Tom\nReporting | K, Jan\nVoices | Emi, N, Kit\nSound | Ro, Iz\nVoices | Lum, Em, T\nThanks | Izzy, Ro\nReporting | Em, Kit",
+    "success": "Reporting — Kit West, Jan Bo, Em Bell\nVoices — N. Hill, Tom Lee\nSound — Izzie, Ro\nOmit Thanks and all other names."
+  },
+  {
+    "id": "12ae5702f1",
+    "prompt": "I run the clean-up crews at our street market.\nEvery Sunday the stewards send me a mix of old and new reports for the same pitches.\nCould you write the two crews’ job lists for this afternoon, with the pitch, the work and whether they need to go straight there?\nThe drivers use the pitch numbers to work their way along each list.",
+    "material": "Stewards' notes, oldest first. Each row is about one job at one pitch.\n“open” and “urgent” mean the job is outstanding, “done” clears it. A later entry for that same job at that pitch replaces the earlier one. Waste takes bins and cardboard. Wash takes tables and floor. Give each crew one line per pitch with all their outstanding jobs there. A pitch is urgent for that crew if any of its remaining jobs for that crew are urgent. List urgent pitches first, then routine, in increasing pitch number within each.\n\npitch / job / entry\n12 / bins / urgent\n3 / tables / open\n9 / bins / open\n12 / floor / urgent\n3 / cardboard / urgent\n12 / bins / done\n7 / tables / urgent\n7 / floor / open\n9 / cardboard / open\n3 / bins / open\n7 / tables / done\n11 / floor / open\n9 / bins / urgent\n12 / cardboard / open\n3 / tables / urgent\n11 / bins / done\n11 / bins / open\n3 / tables / open",
+    "audience": "lead",
+    "control": false,
+    "goal": "Send each crew an accurate, prioritised list of open work by pitch.",
+    "must": [
+      "Waste urgent pitches in order are 3 (cardboard and bins) and 9 (bins and cardboard).",
+      "Waste routine pitches in order are 11 (bins) and 12 (cardboard), with no further Waste stops.",
+      "Wash has urgent 12 (floor) then routine 3 (tables), 7 (floor), 11 (floor) in that order and no other stops."
+    ],
+    "change": "Stewards' notes, oldest first. Each row is about one job at one pitch.\n“open” and “urgent” mean the job is outstanding, “done” clears it. A later entry for that same job at that pitch replaces the earlier one. Waste takes bins and cardboard. Wash takes tables and floor. Give each crew one line per pitch with all their outstanding jobs there. A pitch is urgent for that crew if any of its remaining jobs for that crew are urgent. List urgent pitches first, then routine, in increasing pitch number within each.\n\npitch / job / entry\n6 / bins / urgent\n4 / floor / open\n10 / cardboard / open\n2 / floor / urgent\n2 / bins / open\n6 / bins / open\n4 / tables / urgent\n6 / cardboard / done\n10 / bins / urgent\n2 / floor / done\n10 / tables / open\n2 / cardboard / urgent\n6 / cardboard / open\n8 / bins / urgent\n4 / floor / urgent\n10 / bins / done\n8 / tables / open\n2 / tables / urgent\n8 / bins / done",
+    "success": "Waste urgent 2 (bins, cardboard), then routine 6 (bins, cardboard) and 10 (cardboard). Wash urgent 2 (tables) and 4 (floor, tables), then routine 8 (tables) and 10 (tables)."
+  },
+  {
+    "id": "70a0d448fc",
+    "prompt": "We run a set of sample visits through the onboarding screens every time the design changes. I’m checking the figures for today’s demo.\nSome people jump straight to a later screen and the event list is in the order it reached us.\nHow many visits got to each step in sequence, and what percentage of starters finished?\nI also need the visit IDs grouped by where they stopped, including the ones who finished or never got started.",
+    "material": "Path for a visit is welcome, choose, ready. Count it once at each step reached in that order by event time. A premature event doesn't count but a later try can. Ignore other events. We list drop-offs by the last step reached, plus a separate list for visits with no start. Round completion to the nearest whole percent.\n\nvisit / seconds since arrival / event\na / 19 / ready\nb / 12 / welcome\nc / 08 / choose\na / 03 / welcome\nd / 22 / choose\nc / 10 / ready\ne / 09 / welcome\nf / 11 / ready\na / 10 / choose\nb / 09 / choose\nd / 02 / welcome\ng / 08 / welcome\nf / 07 / welcome\ne / 11 / help\nf / 13 / choose\ng / 12 / choose\nf / 18 / ready\nd / 16 / ready\ng / 07 / ready\ne / 16 / welcome\na / 21 / ready",
+    "audience": "tech",
+    "control": false,
+    "goal": "Produce a visit-level onboarding summary in true event order.",
+    "must": [
+      "Give 6 welcome, 4 choose and 2 ready in sequence.",
+      "List b and e as stopping at welcome, d and g at choose, and c with no start.",
+      "Give 33% completion for starters, with only a and f reaching ready in sequence."
+    ],
+    "change": "Path for a visit is welcome, choose, ready. Count it once at each step reached in that order by event time. A premature event doesn't count but a later try can. Ignore other events. We list drop-offs by the last step reached, plus a separate list for visits with no start. Round completion to the nearest whole percent.\n\nvisit / seconds since arrival / event\nk / 08 / choose\nm / 12 / welcome\np / 03 / welcome\nq / 04 / ready\nk / 15 / welcome\nh / 02 / welcome\nt / 06 / choose\ns / 01 / welcome\nm / 14 / choose\nk / 16 / choose\ns / 07 / ready\nh / 15 / ready\nm / 11 / ready\nk / 17 / ready\np / 16 / help\ns / 09 / choose\ns / 13 / ready\nt / 12 / ready\nh / 11 / choose\nm / 19 / ready\nn / 05 / welcome\nn / 11 / choose\nn / 12 / choose",
+    "success": "Six starts (h, k, m, n, p, s), five reach choose (all starters except p), four finish (h, k, m, s). Completion 67%. Only p stops at welcome and n at choose. q and t never started."
+  },
+  {
+    "id": "33bf607211",
+    "prompt": "I'm filling in a style rule for a dashboard.\nThe panel's HTML id is report-pane. The editor wants the CSS id selector on its own.\nGive me just that selector, with no braces.",
+    "material": "",
+    "audience": "tech",
+    "control": true,
+    "goal": "Supply the literal ID selector.",
+    "must": [
+      "Exactly #report-pane"
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "fee22e8117",
+    "prompt": "I lead a small translation desk. Every morning I get the overnight jobs and the hours still on each person’s plate.\nCould you give me today's assignments by job number, including anything I’ll have to hold back?\nI need the final hours against each person's name before our call.",
+    "material": "Assign jobs in the order shown. Use a translator who covers the language and can fit the whole job into a six-hour day. Of those who fit, take the one with the fewest hours already booked, breaking ties alphabetically by first name. Hold a job if nobody fits and keep going. Nobody swaps work once assigned.\n\nname | languages | hours booked\nAda | Italian French | 2\nBen | Spanish French | 1\nCam | Italian Spanish | 1\nDee | French | 3\n\njob | language | hours\n31 | French | 2\n32 | Italian | 2\n33 | Spanish | 2\n34 | French | 2\n35 | Spanish | 2\n36 | French | 3\n37 | Italian | 3\n38 | Italian | 1\n39 | Spanish | 2\n40 | French | 1",
+    "audience": "lead",
+    "control": false,
+    "goal": "Allocate translation jobs to available staff and identify the overflow.",
+    "must": [
+      "Assign 31 to Ben, 32 to Cam, 33 to Ben, 34 to Ada and 35 to Cam.",
+      "Assign 36 to Dee, 38 to Ada and 40 to Ada. Hold only 37 and 39.",
+      "Give final hours Ada 6, Ben 5, Cam 5, Dee 6."
+    ],
+    "change": "Assign jobs in the order shown. Use a translator who covers the language and can fit the whole job into a six-hour day. Of those who fit, take the one with the fewest hours already booked, breaking ties alphabetically by first name. Hold a job if nobody fits and keep going. Nobody swaps work once assigned.\n\nname | languages | hours booked\nAda | Italian French | 1\nBen | Spanish French | 3\nCam | Italian Spanish | 2\nDee | French | 1\n\njob | language | hours\n51 | French | 3\n52 | Spanish | 2\n53 | French | 2\n54 | Italian | 2\n55 | Spanish | 3\n56 | French | 2\n57 | Italian | 1\n58 | Spanish | 2\n59 | French | 1\n60 | French | 1",
+    "success": "51 Ada, 52 Cam, 53 Dee, 54 Ada, 55 Ben, 56 Dee, 57 Cam, 59 Dee. Hold 58 and 60. Final hours Ada 6, Ben 6, Cam 5, Dee 6."
+  },
+  {
+    "id": "5b261b844c",
+    "prompt": "We have a fixed spot for the local sports round-up on the radio, and every Saturday I get a new running order with a couple of optional clips.\nThe presenter needs to know which clips are in and when each starts.\nShe also needs a cue time for her closing words and how long she’s got to talk to hit the news exactly.\nCan you settle today's running order?",
+    "material": "We start at 18:50:00 and the news starts at 19:00:00 sharp. Keep the listed order and all required clips. Adjacent clips overlap by exactly 2 seconds, including across a cut item. No overlap with the presenter's closing words or with the news. Leave the presenter at least 30 seconds at the end. Include the greatest possible total duration of optional clips, using the listed lengths. No trimming.\n\nitem | minutes:seconds | status\nHeadlines | 01:13 | required\nResults | 02:01 | required\nCaptain | 01:11 | optional\nFixtures | 01:42 | required\nFan | 00:49 | optional\nReport | 02:18 | required\nCoach | 01:02 | optional",
+    "audience": "lead",
+    "control": false,
+    "goal": "Choose the clips and time the broadcast through the start of the news.",
+    "must": [
+      "Include Captain and Coach as the only optional clips and leave out Fan.",
+      "Start Headlines at 18:50:00, Results at 18:51:11, Captain at 18:53:10, Fixtures at 18:54:19, Report at 18:55:59 and Coach at 18:58:15.",
+      "Start closing words at 18:59:17 and leave 43 seconds to the news."
+    ],
+    "change": "We start at 18:50:00 and the news starts at 19:00:00 sharp. Keep the listed order and all required clips. Adjacent clips overlap by exactly 2 seconds, including across a cut item. No overlap with the presenter's closing words or with the news. Leave the presenter at least 30 seconds at the end. Include the greatest possible total duration of optional clips, using the listed lengths. No trimming.\n\nitem | minutes:seconds | status\nHeadlines | 01:30 | required\nCaptain | 01:08 | optional\nResults | 01:48 | required\nFan | 00:36 | optional\nFixtures | 02:12 | required\nCoach | 01:33 | optional\nReport | 02:08 | required",
+    "success": "Include Captain and Fan and cut Coach. Start Headlines at 18:50:00, Captain at 18:51:28, Results at 18:52:34, Fan at 18:54:20, Fixtures at 18:54:54 and Report at 18:57:04. Start closing words at 18:59:12 with 48 seconds left."
+  },
+  {
+    "id": "f0033b7830",
+    "prompt": "I’m on student library duty again at lunch.\nWe get a trolley of returns and a slip of requests from the desk every day.\nCould you give me the book stickers in the order I should put them on the shelves, plus the stickers for the desk and the repair box separately?\nIt’s the ones with similar numbers that keep getting me.",
+    "material": "The sticker is the short code at the left. Damaged copies go to the repair box even when requested. Send remaining requested copies to the desk. Shelve the rest in increasing order of the decimal number, then alphabetically by the three letters for a tie, then by the copy number, smallest first. Requests apply to individual stickers.\n\nsticker | shelf mark | copy\nJ6 | 510.22 FOX | 2\nH7 | 510.3 KIM | 1\nL4 | 510.21 ANA | 1\nP2 | 510.22 FOX | 10\nB3 | 510.205 YAO | 1\nX5 | 510.2 TEO | 3\nW9 | 510.22 DAL | 1\nK1 | 510.03 ZED | 1\nA8 | 510.2 TEO | 1\nM4 | 510.221 ALI | 1\nF3 | 510.22 FOX | 1\nG8 | 510.12 TEO | 1\n\nRequested   L4 G8 F3\nDamaged   H7 G8",
+    "audience": "student",
+    "control": false,
+    "goal": "Separate desk and repair copies and order the remaining library returns.",
+    "must": [
+      "Shelve exactly K1, A8, X5, B3, W9, J6, P2, M4 in that order.",
+      "Send L4 and F3 only to the desk.",
+      "Send H7 and G8 only to the repair box."
+    ],
+    "change": "The sticker is the short code at the left. Damaged copies go to the repair box even when requested. Send remaining requested copies to the desk. Shelve the rest in increasing order of the decimal number, then alphabetically by the three letters for a tie, then by the copy number, smallest first. Requests apply to individual stickers.\n\nsticker | shelf mark | copy\nR8 | 722.4 INA | 11\nC2 | 722.04 PAN | 1\nM2 | 722.41 LEE | 1\nY5 | 722.4 INA | 3\nK3 | 722.4 HAM | 1\nA6 | 722.405 DIN | 1\nN7 | 722.42 SUN | 1\nE9 | 722.04 PAN | 2\nQ5 | 722.401 SUN | 1\nJ1 | 722.19 BAI | 1\nT6 | 722.4 INA | 1\nL5 | 722.4 YOO | 1\nU9 | 722.45 LIM | 1\n\nRequested   T6 M2 C2 N7\nDamaged   N7 Q5",
+    "success": "Shelve E9, J1, K3, Y5, R8, L5, A6, U9 in that order. Desk T6, M2, C2. Repair N7, Q5."
+  },
+  {
+    "id": "fc56020208",
+    "prompt": "I lead a neighbourhood tool library.\nEach branch sends me their crate count on Friday, then I have one van to get all three branches ready for Saturday.\nWhich crates should the driver take from where to where this time?\nI need the total number of crates moved and a heads-up on anything still short at a branch after the run.",
+    "material": "Each row gives usable crates on hand and crates needed, in that order. Only move a branch's surplus of a given type to another branch short of that type. No substitutes. If two branches need the same type, fill Central first, then North, then West. Where two can supply the same type, take from West first, then North, then Central. Fill every shortage you can. The van has space for all transfers.\n\nbranch | drills | clamps | brushes | levels\nCentral | 1/4 | 6/4 | 2/4 | 3/1\nNorth | 5/3 | 2/5 | 3/6 | 1/3\nWest | 4/2 | 3/2 | 7/3 | 2/4",
+    "audience": "lead",
+    "control": false,
+    "goal": "Give a driver-ready transfer list and identify any remaining deficits.",
+    "must": [
+      "Move two drill crates from West and one from North to Central. Move one clamp crate from West and two from Central to North.",
+      "Move two brush crates each from West to Central and West to North, and two level crates from Central to North.",
+      "Give 12 crates moved. Report shortages only at North (one brush crate) and West (two level crates)."
+    ],
+    "change": "Each row gives usable crates on hand and crates needed, in that order. Only move a branch's surplus of a given type to another branch short of that type. No substitutes. If two branches need the same type, fill Central first, then North, then West. Where two can supply the same type, take from West first, then North, then Central. Fill every shortage you can. The van has space for all transfers.\n\nbranch | drills | clamps | brushes | levels\nCentral | 5/3 | 1/3 | 2/3 | 2/5\nNorth | 2/5 | 6/3 | 1/2 | 5/3\nWest | 3/5 | 1/3 | 6/3 | 4/2",
+    "success": "Move two drill crates Central to North. Move two clamp crates North to Central and one North to West. Move one brush crate West to Central and one West to North. Move two level crates West to Central and one North to Central. Ten crates moved. North still needs one drill crate, West two drill crates and one clamp crate."
+  },
+  {
+    "id": "4c34cca4d8",
+    "prompt": "I update our school badminton ladder after games club and the score slips always end up out of order in my bag.\nWhat order do I put on the board after today's games?\nWhich slips actually changed the order?\nWe also give a shout-out to whoever climbed the most places overall. I need their name and how many places they gained, including anyone tied.",
+    "material": "Before play, top first\nAmal, Bess, Cai, Didi, Ezra, Fran, Gio, Hana\n\nUse the printed game number for play order. A winner below the loser goes immediately above the loser, moving everyone in between down one place. A winner already above the loser stays put. Crossed-out games do not count. Each slip lists the winner first.\n\ngame | winner | loser\n4 | Gio | Didi\n2 | Bess | Ezra\n6 | Hana | Amal | crossed out\n8 | Cai | Bess\n1 | Fran | Cai\n7 | Ezra | Fran\n3 | Hana | Bess\n5 | Didi | Hana\n9 | Amal | Fran",
+    "audience": "student",
+    "control": false,
+    "goal": "Settle the final ladder and recognise the biggest rise.",
+    "must": [
+      "Board in order Amal, Didi, Hana, Cai, Bess, Ezra, Fran, Gio.",
+      "Count only slips 1, 3, 4, 5, 7 and 8 as changing the order.",
+      "Name Hana alone, up five places."
+    ],
+    "change": "Before play, top first\nAri, Bea, Cleo, Dani, Eden, Fen, Grace, Hadi\n\nUse the printed game number for play order. A winner below the loser goes immediately above the loser, moving everyone in between down one place. A winner already above the loser stays put. Crossed-out games do not count. Each slip lists the winner first.\n\ngame | winner | loser\n3 | Cleo | Dani\n7 | Ari | Hadi\n1 | Eden | Bea\n9 | Hadi | Dani\n4 | Fen | Eden\n10 | Cleo | Eden\n6 | Bea | Grace | crossed out\n2 | Grace | Ari\n5 | Dani | Ari\n8 | Hadi | Grace",
+    "success": "Board in order Hadi, Grace, Dani, Ari, Fen, Cleo, Eden, Bea. Games 1, 2, 4, 5, 8 and 10 changed the order. Hadi climbed the most, seven places."
+  },
+  {
+    "id": "19fd5092f6",
+    "prompt": "I'm putting a bearing on my map for geography.\nOur class writes every bearing with three digits and a degree sign, even when it’s less than 100 degrees.\nMine’s 48 degrees. What do I write? Just the bearing.",
+    "material": "",
+    "audience": "student",
+    "control": true,
+    "goal": "Write a conventional three-digit bearing.",
+    "must": [
+      "Exactly 048°"
+    ],
+    "change": "",
+    "success": ""
+  },
+  {
+    "id": "9cdbb5c2b6",
+    "prompt": "I handle data imports for a model railway simulator. Every layout designer sends a new batch of track lengths before we test a route.\nThe editor is picky about the station codes and units, and a bad line can put a station in the wrong place.\nCould you give me today's import rows and tell me which line numbers I need to query with the designer, with a reason for each?",
+    "material": "The editor takes one line per section, in the original order, as from_code,to_code,length_mm without a header. Use whole millimetres, with 10 mm in 1 cm and 1000 mm in 1 m. Don't round. A length must be positive. Both names must be in this key and the ends must differ. Keep both directions if supplied. Hold a bad section and flag all its issues.\n\nKey\nMill = ML\nTown Hall = TH\nLake = LK\nShed = SH\nEast = EA\n\nNo. | from | to | length\n1 | Lake | Mill | 1.045 m\n2 | Mill | Shed | 30.5 cm\n3 | East | East | 12 cm\n4 | Shed | Mill | 305 mm\n5 | West | Town Hall | 0 m\n6 | Town Hall | Lake | 3.25 cm\n7 | Mill | East | 0.08 m\n8 | Town Hall | Shed | 62 cm\n9 | Lake | Park | 140 mm",
+    "audience": "tech",
+    "control": false,
+    "goal": "Prepare clean directed track records and a complete exception list.",
+    "must": [
+      "Include LK,ML,1045 then ML,SH,305 then SH,ML,305 as the first three import rows.",
+      "Finish with ML,EA,80 then TH,SH,620, with no header or additional import rows.",
+      "Flag line 3 for identical ends, 5 for unknown West and zero length, 6 for fractional millimetres and 9 for unknown Park."
+    ],
+    "change": "The editor takes one line per section, in the original order, as from_code,to_code,length_mm without a header. Use whole millimetres, with 10 mm in 1 cm and 1000 mm in 1 m. Don't round. A length must be positive. Both names must be in this key and the ends must differ. Keep both directions if supplied. Hold a bad section and flag all its issues.\n\nKey\nDock = DK\nGlen = GN\nPort Road = PR\nPier = PI\nBridge = BR\n\nNo. | from | to | length\n1 | Dock | Glen | 8.7 cm\n2 | Point | Port Road | 0.2005 m\n3 | Port Road | Pier | 0.016 m\n4 | Bridge | Dock | 310 mm\n5 | Glen | Glen | 0 mm\n6 | Pier | Port Road | 1.6 cm\n7 | Pier | Quay | 42 mm\n8 | Dock | Bridge | 0.31 m\n9 | Glen | Port Road | 122.4 cm\n10 | Port Road | Dock | -15 mm",
+    "success": "Import rows in order, no header\nDK,GN,87\nPR,PI,16\nBR,DK,310\nPI,PR,16\nDK,BR,310\nGN,PR,1224\nQuery 2 for unknown Point and fractional millimetres, 5 for identical ends and zero length, 7 for unknown Quay and 10 for negative length."
+  },
+  {
+    "id": "3ecfb14909",
+    "prompt": "Our physics class gets another spring to plot each lesson and my partner and I read the ruler from slightly different starting marks.\nI need the points for today’s graph of extension against force and the loads we have to measure again before we put the kit away.\nPlease include both of our extensions for each load so I can fill in the gaps in my book.",
+    "material": "Record sheet\nFor each reading, extension is loaded length minus that reader's unloaded length. Lengths below are in cm, with 10 mm per cm. Record extensions in mm. Plot the mean of the two extensions if they differ by at most 2 mm. Otherwise leave that load off and repeat it. Corrections replace the named reading. Plot only the listed loads, in increasing force order.\n\nUnloaded lengths   Inez 8.4    Bo 8.7\nForce (N) | Inez | Bo\n1 | 9.1 | 9.5\n2 | 9.9 | 10.4\n3 | 10.5 | 11.2\n4 | 11.5 | 11.6\n5 | 12.0 | 12.8\n6 | 12.9 | 13.4\n\nCorrections\nBo at 3 N actually read 10.9\nInez at 6 N actually read 12.7",
+    "audience": "student",
+    "control": false,
+    "goal": "Turn paired ruler readings into graph points and repeat requests.",
+    "must": [
+      "Give the corrected Inez/Bo extensions in mm for 1 to 6 N as 7/8, 15/17, 21/22, 31/29, 36/41 and 43/47.",
+      "Plot exactly (1, 7.5), (2, 16), (3, 21.5), (4, 30) with force in N first and mean extension in mm second.",
+      "Mark just 5 N and 6 N for repeats."
+    ],
+    "change": "Record sheet\nFor each reading, extension is loaded length minus that reader's unloaded length. Lengths below are in cm, with 10 mm per cm. Record extensions in mm. Plot the mean of the two extensions if they differ by at most 2 mm. Otherwise leave that load off and repeat it. Corrections replace the named reading. Plot only the listed loads, in increasing force order.\n\nUnloaded lengths   Inez 6.3    Bo 6.1\nForce (N) | Inez | Bo\n1 | 6.9 | 6.6\n2 | 7.4 | 7.1\n3 | 8.2 | 7.7\n4 | 8.7 | 8.6\n5 | 9.4 | 9.0\n6 | 9.9 | 9.9\n\nCorrections\nBo at 2 N actually read 7.5\nInez at 3 N actually read 8.0",
+    "success": "Inez/Bo extensions in mm by load 1 through 6 N are 6/5, 11/14, 17/16, 24/25, 31/29, 36/38. Plot (1, 5.5), (3, 16.5), (4, 24.5), (5, 30), (6, 37). Only 2 N needs a repeat."
+  },
+  {
+    "id": "9cffc4e509",
+    "prompt": "I’m covering a three-screen video wall and I owe the producer the interruption notes after each rehearsal.\nA single blank screen is tolerable. We count an interruption when at least two different screens are blank.\nCan you give me the start and end of each interruption from this morning, the total time lost and when and for how long all three were out?",
+    "material": "Monitor export, all times today\nscreen | blank from | picture back\nLeft | 09:04 | 09:13\nRight | 09:10 | 09:17\nCentre | 09:09 | 09:11\nLeft | 09:06 | 09:08\nCentre | 09:13 | 09:19\nLeft | 09:16 | 09:21\nRight | 09:24 | 09:27\nCentre | 09:25 | 09:29\nRight | 09:26 | 09:28\n\nTimes are exact to the minute. A screen is back at the stated end time. Logs for one screen can overlap. A change of screens without a break in trouble stays one interruption.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Reconcile the monitor logs into periods of lost viewing time.",
+    "must": [
+      "Report just the continuous interruptions 09:09–09:19 and 09:25–09:28.",
+      "Give 13 minutes of interruption in total.",
+      "Identify all three down at 09:10–09:11 and 09:16–09:17 for two minutes total."
+    ],
+    "change": "Monitor export, all times today\nscreen | blank from | picture back\nRight | 10:00 | 10:09\nCentre | 10:05 | 10:12\nLeft | 10:02 | 10:06\nRight | 10:07 | 10:11\nLeft | 10:15 | 10:20\nCentre | 10:18 | 10:22\nRight | 10:20 | 10:23\nLeft | 10:27 | 10:31\nRight | 10:29 | 10:32\nCentre | 10:29 | 10:30\n\nTimes are exact to the minute. A screen is back at the stated end time. Logs for one screen can overlap. A change of screens without a break in trouble stays one interruption.",
+    "success": "Interruptions 10:02–10:11, 10:18–10:22 and 10:29–10:31, totalling 15 minutes. All three down 10:05–10:06 and 10:29–10:30 for two minutes in total."
+  },
+  {
+    "id": "4084118e66",
+    "prompt": "Could you sort out this morning’s old links for me?\nI look after the help centre and every time a section moves I get another set of redirects that point at each other.\nThe host wants each old path to go straight to a live article.\nI need the pairs I can put in today and a note against each path I should hold back, with the reason.",
+    "material": "Live articles\n/install\n/sharing\n/print\n\nOld links\n/start -> /setup\n/invite -> /sharing\n/faq -> /common\n/first -> /start\n/colour -> /ink\n/send -> /invite\n/setup -> /install\n/common -> /faq\n/page -> /print\n/toner -> /colour\n/questions -> /faq\n\nThis is the whole site. Paths match exactly. We hold anything that loops or ends on a missing page.",
+    "audience": "tech",
+    "control": false,
+    "goal": "Point every usable legacy path directly to its destination and flag each dead end.",
+    "must": [
+      "Give /start, /first and /setup each pointing straight to /install.",
+      "Give /invite and /send to /sharing and /page to /print, without adding other usable paths.",
+      "Hold /faq, /common and /questions for the loop, and /colour and /toner for missing /ink."
+    ],
+    "change": "Live articles\n/intro\n/fonts\n/backup\n\nOld links\n/archive -> /save\n/letters -> /type\n/restore -> /archive\n/setup -> /intro\n/face -> /letters\n/export -> /download\n/save -> /backup\n/type -> /face\n/first -> /setup\n/recover -> /restore\n/copy -> /export\n/glyphs -> /fonts\n\nThis is the whole site. Paths match exactly. We hold anything that loops or ends on a missing page.",
+    "success": "/archive, /restore, /save and /recover go to /backup. /setup and /first go to /intro. /glyphs goes to /fonts. Hold /letters, /type and /face for their loop. Hold /export and /copy because /download is missing."
+  },
+  {
+    "id": "55bca6a552",
+    "prompt": "I’ve got another scene for drama club and I’m playing Kim.\nI practise by covering my lines and getting a friend to read the cues.\nCould you put just my cues and replies together in scene order for tonight?\nI need to come in at the right point even when the whole cast speaks.",
+    "material": "Our rehearsal cards give the last three spoken words of the immediately preceding speech, then my whole spoken line. Keep the punctuation and wording. Bracketed directions are silent. Take all the words if there are fewer than three. ALL includes Kim. If I speak twice in a row, my first line is the cue for my second one.\n\nNOOR: I thought you had the tickets.\n[She checks her coat.]\nKIM: Look under [points] the bench.\nSOL: Here?\nALL: Over there!\nNOOR: Can we please get moving?\nSOL: There's a train at six.\nKIM: It left at five.\n[The station bell rings.]\nKIM: Unless that clock is fast.\nNOOR: Mine says [checks] five to six.\nALL: Run!\nSOL: Wait, that's our platform!\nKIM: I know. I'm going back.\nSOL: Don't forget your bag.",
+    "audience": "student",
+    "control": false,
+    "goal": "Make Kim’s cue cards from the current rehearsal script.",
+    "must": [
+      "Start with “had the tickets.” → “Look under the bench.” and “Here?” → “Over there!”",
+      "Include “train at six.” → “It left at five.” and “left at five.” → “Unless that clock is fast.”",
+      "Finish with “five to six.” → “Run!” and “that's our platform!” → “I know. I'm going back.” Give no other cards or stage directions."
+    ],
+    "change": "Our rehearsal cards give the last three spoken words of the immediately preceding speech, then my whole spoken line. Keep the punctuation and wording. Bracketed directions are silent. Take all the words if there are fewer than three. ALL includes Kim. If I speak twice in a row, my first line is the cue for my second one.\n\nSOL: Is this your umbrella?\nKIM: Mine was yellow.\nNOOR: Don't move!\n[A crash.]\nALL: What was that?\nKIM: The door [looks up] fell off.\nSOL: Impossible.\nNOOR: Can you hold [hands over the handle] this for me?\nKIM: Both hands?\n[Pause.]\nKIM: I'm already carrying the bags.\nSOL: We'll take one each.\nALL: Deal!\nNOOR: Who has the key?\nKIM: Please say you do.",
+    "success": "Seven cards in order\nthis your umbrella? → Mine was yellow.\nDon't move! → What was that?\nWhat was that? → The door fell off.\nthis for me? → Both hands?\nBoth hands? → I'm already carrying the bags.\ntake one each. → Deal!\nhas the key? → Please say you do."
+  },
+  {
+    "id": "e7d48b32c2",
+    "prompt": "I'm checking shortcuts for this month's plug-in pack.\nWe tend to find out about clashes when someone presses a key and the wrong panel opens.\nThe built-in commands are fixed. Each plug-in author has sent their choices in preference order.\nWhat should I put on the shortcut card for the new commands, and which commands clash with each choice you had to pass over?",
+    "material": "One workspace is active at a time. “All” runs in every workspace. Two commands can share a shortcut only if they never run in the same workspace. Ctrl and Control are the same. Capitalisation and modifier order don't matter.\nFor new commands take the first available choice, in the order the authors are listed. Keep earlier assignments. If no choice fits, mark unbound.\n\nBuilt in\nAll | Open | Ctrl+O\nDraw | Ruler | Ctrl+R\nEdit | Rotate | Control+R\nAll | Export | Ctrl+Shift+E\nPreview | Notes | Ctrl+N\n\nNew\nDraw | Outline | Control+o, Ctrl+N\nEdit | Number | Ctrl+N, Ctrl+J\nAll | Rename | Ctrl+R, Ctrl+N, Ctrl+M\nPreview | Mirror | Ctrl+M, Ctrl+R\nAll | Extras | Shift+Ctrl+E, Ctrl+M\nDraw | Nudge | Ctrl+N, Ctrl+J",
+    "audience": "tech",
+    "control": false,
+    "goal": "Assign the first compatible keyboard shortcut to each new command.",
+    "must": [
+      "Assign Outline and Number both Ctrl+N and Nudge Ctrl+J. Name Open as blocking Outline's first choice and Outline as blocking Nudge's first choice.",
+      "Assign Rename Ctrl+M. Identify Ruler and Rotate as blocking Ctrl+R and Notes, Outline and Number as blocking Ctrl+N.",
+      "Assign Mirror Ctrl+R after Rename blocks Ctrl+M. Mark Extras unbound because Export and Rename block its choices."
+    ],
+    "change": "One workspace is active at a time. “All” runs in every workspace. Two commands can share a shortcut only if they never run in the same workspace. Ctrl and Control are the same. Capitalisation and modifier order don't matter.\nFor new commands take the first available choice, in the order the authors are listed. Keep earlier assignments. If no choice fits, mark unbound.\n\nBuilt in\nAll | Save | Ctrl+S\nEdit | Mask | Ctrl+M\nPreview | Scale | Ctrl+Shift+S\nDraw | Line | Ctrl+L\nEdit | Levels | Ctrl+L\n\nNew\nPreview | Layers | Ctrl+L, Ctrl+K\nAll | Mark | Control+m, Ctrl+L, Ctrl+K\nDraw | Sketch | Ctrl+K, Shift+Control+S\nAll | Share | Ctrl+S, Ctrl+Shift+S, Ctrl+H\nEdit | History | Ctrl+H, Ctrl+Shift+S\nPreview | Light | Ctrl+L, Control+k",
+    "success": "Layers gets Ctrl+L. Mark gets Ctrl+K after Mask blocks Ctrl+M and Line, Levels and Layers block Ctrl+L. Sketch gets Ctrl+Shift+S after Mark blocks Ctrl+K. Share gets Ctrl+H after Save blocks Ctrl+S and Scale and Sketch block Ctrl+Shift+S. History gets Ctrl+Shift+S after Share blocks Ctrl+H. Light is unbound because Layers and Mark block its choices."
+  },
+  {
+    "id": "482275f78e",
+    "prompt": "Our textiles teacher hands us another little colour chart each Friday. I’m knitting this one flat and keep reading every row in the same direction.\nCould you write out what to knit for each row from the cast-on edge up, with the number of stitches in each stretch of colour?\nI’ll be reading it straight off my phone while I knit.",
+    "material": "The bottom line is row 1. Knit odd rows from right to left as you see the chart, even rows from left to right. One character is one stitch. Give consecutive stitches of the same colour together and say the colour names. No extra edge stitches.\nA = ash, G = green, P = pink\n\nAAAPPGGGPA\nAGGAPPAAAG\nPPAAAGGPPA\nAPPPGGAAAA\nGGAGGPPAAA\nAAGPPPGGGA",
+    "audience": "student",
+    "control": false,
+    "goal": "Translate a printed motif into colour runs in knitting order.",
+    "must": [
+      "Give row 1 as 1 ash, 3 green, 3 pink, 1 green, 2 ash and row 2 as 2 green, 1 ash, 2 green, 2 pink, 3 ash.",
+      "Give row 3 as 4 ash, 2 green, 3 pink, 1 ash and row 4 as 2 pink, 3 ash, 2 green, 2 pink, 1 ash.",
+      "Give row 5 as 1 green, 3 ash, 2 pink, 1 ash, 2 green, 1 ash and row 6 as 3 ash, 2 pink, 3 green, 1 pink, 1 ash."
+    ],
+    "change": "The bottom line is row 1. Knit odd rows from right to left as you see the chart, even rows from left to right. One character is one stitch. Give consecutive stitches of the same colour together and say the colour names. No extra edge stitches.\nB = blue, W = white, R = red\n\nRBBWWWRRBB\nWWBBBRRBBW\nBBRRWBWWWR\nWRRBBBWWRR\nRRWWBBRWWW\nWBBRRBWWWR",
+    "success": "1. 1 red, 3 white, 1 blue, 2 red, 2 blue, 1 white\n2. 2 red, 2 white, 2 blue, 1 red, 3 white\n3. 2 red, 2 white, 3 blue, 2 red, 1 white\n4. 2 blue, 2 red, 1 white, 1 blue, 3 white, 1 red\n5. 1 white, 2 blue, 2 red, 3 blue, 2 white\n6. 1 red, 2 blue, 3 white, 2 red, 2 blue"
+  },
+  {
+    "id": "dc56d2306b",
+    "prompt": "I'm getting name badges ready for a team day.\nThe badge printer takes the surname in capitals, then a comma and one space, then the first name in normal title case.\nThe next person is Mira Patel. Please give me just the badge text.",
+    "material": "",
+    "audience": "lead",
+    "control": true,
+    "goal": "Format a single badge name.",
+    "must": [
+      "Exactly PATEL, Mira"
+    ],
+    "change": "",
+    "success": ""
+  }
+]

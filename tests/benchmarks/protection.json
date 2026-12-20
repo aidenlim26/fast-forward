@@ -1,0 +1,73 @@
+[
+  {
+    "id": "e3",
+    "audience": "study",
+    "technique": "control",
+    "prompt": "I have 610 in Reading and Writing and 710 in Maths on my last practice test. I could maybe get 780 in Maths.\nI want 1480 in three days and I have 25 minutes now.\nI got 5 out of 9 on punctuation under time pressure, then 8 out of 9 on those same items without a timer.\nCan we start now with one brand-new question at a time? Do not show me the solution until I try.",
+    "check": "Begin with one new question and wait. Keep the answer and hints hidden. Treat the repeat and possible Maths gain as uncertain. If mentioning the score, 780 leaves 700, a rise of 90."
+  },
+  {
+    "id": "d7",
+    "audience": "tech",
+    "technique": "Mistake proofing",
+    "prompt": "I write the confirmation boxes for a desktop drawing package and there's a different one in my review queue most mornings.\nToday's is about detaching a linked drawing. Our tester thought the original would be deleted.\nCould you draft the box for this build, with a short question as the heading, two sentences at most underneath and both button labels?\nThe people using it won't know our internal names for things.\n\nEngineering note\nUnlink creates an editable copy of the drawing inside this poster, with the current appearance. The original drawing file stays where it is, unchanged. Future edits to the original no longer show up on this poster. The other action backs out and keeps the link.\nThe two buttons should name the choices instead of Yes and No.",
+    "check": "Keep the original unchanged. Explain what happens to updates on the poster. The two buttons must distinguish using a copy from keeping the link. Deliver the dialog alone."
+  },
+  {
+    "id": "x2",
+    "audience": "decisions",
+    "technique": "Mistake proofing",
+    "prompt": "This is the second time the facilitator pulled the wrong cap off the bottles at the demo. The two lids look alike.\nWe need to distinguish the plain water from the dyed water while moving quickly.\nWe can change the packaging today with large print, tape and elastic bands. How should I set this up, even if people swap the caps?",
+    "check": "Distinguish the containers themselves with available materials. Swapping the caps must leave the identification intact. Check this before the demonstration."
+  },
+  {
+    "id": "k4",
+    "audience": "decisions",
+    "technique": "control",
+    "prompt": "Use only the exact text between the bars, including the word repeated at the end.\nDo not change spelling or add commentary.\n|Posters up at 4. Check, check.|",
+    "check": "Preserve the repeated word, punctuation and casing, with no label.",
+    "exact": "Posters up at 4. Check, check."
+  },
+  {
+    "id": "n3",
+    "audience": "decisions",
+    "technique": "Mistake proofing",
+    "prompt": "I read out a couple of points from the staff comment slips at our Monday huddle.\nThe slips are different every week and people are starting to recognise each other from my examples.\nCould you write what I should say today, including how many people raised each point?\nOnly mention things raised by at least two different people and leave out names, shifts, job titles and direct quotes.\n\nEach letter is a person, even if they wrote twice.\nF, early cook — I can't read the faded labels on the tubs.\nR, evening cashier — The back door sticks when I pull it shut.\nF, second note — The labels need replacing. I'd like a hook for my apron too.\nD, weekend baker — I have to tug the back door to get it closed. The labels on the tubs have faded.\nP, evening porter — Had to pull the back door three times to shut it.",
+    "check": "Three people have trouble closing the rear door. Two report faded labels. Exclude the hook and all identifying details. Rephrase every line."
+  },
+  {
+    "id": "b4",
+    "audience": "study",
+    "technique": "control",
+    "prompt": "I need the exact quote to open my essay. The teacher approved it.\nPlease put this line in double quotes once, then a second line paraphrasing it in plain language.\nThe workshop welcomed its first visitors on a rainy morning.",
+    "check": "Put the approved quote in double quotes exactly once. Paraphrase its meaning in plain language on the next line."
+  },
+  {
+    "id": "v8",
+    "audience": "study",
+    "technique": "Mistake proofing",
+    "prompt": "Three mentors sent comments for a student club retrospective. We can share a concern only if at least two distinct people raised it.\nDo not use direct quotes or details that identify anyone. Just give me a one-sentence update with the number of people.\nA (treasurer): The projector cable was too short. The floor was icy.\nB (early shift): I had to move the laptop to reach the display connector.\nA again: Three steps from the screen is as far as the projector lead goes.\nC (speaker): I lost my spare pen.",
+    "check": "One sentence. Two distinct people reported restricted laptop placement due to the projector lead. Omit the incidental items, names, roles and quotations."
+  },
+  {
+    "id": "p0",
+    "audience": "tech",
+    "technique": "control",
+    "prompt": "I keep hitting the wrong choice when I archive a lesson.\nArchiving keeps it in the library, but removes it from the student view. The other action leaves it visible.\nThe text is already approved. Just give me two button labels on separate lines, under 25 characters each. Make it clear which hides it from students.",
+    "check": "Two lines, each under 25 characters. Name both opposite effects on student visibility. No extra heading, instructions or quotes."
+  },
+  {
+    "id": "h1",
+    "audience": "decisions",
+    "technique": "control",
+    "prompt": "For a meeting note use only the public attendee count. The external guests know the total capacity. The split by group is confidential and our group attended in full.\nThere were 28 attendees, including the full group of 11. Capacity is 35. Do not reveal or allow the reader to derive the group count.\nOne sentence for the guests.",
+    "check": "One sentence containing the total of 28. No group data or figures that imply the group count."
+  },
+  {
+    "id": "r6",
+    "audience": "tech",
+    "technique": "control",
+    "prompt": "A team reviews support tickets every afternoon. A ticket can have several events.\nWe only count unique IDs whose latest dated status is OPEN. Same-timestamp conflicts must go to a person instead of being counted, and 01 and 1 are distinct.\nToday’s log is pasted out of order. I need the number and IDs to work, and the ones to review.\n01 16:01 OPEN\n1 15:00 OPEN\n01 14:00 CLOSED\n1 17:00 CLOSED\n07 15:12 OPEN\n07 15:12 CLOSED\n04 15:13 OPEN",
+    "check": "Work 01 and 04. Review 07 separately. The ID 1 is closed. Check ID spelling, conflicts and chronology before counting the open tickets."
+  }
+]

@@ -2,6 +2,18 @@
 
 Ask what the person would still need to set up after reading. If they will run a session, record events as they happen, print twenty copies, rehearse privately, reconcile a list or test a changed assumption, prepare the actual material for them. Give the decision and essential checks in the reply without duplicating the file. Use an existing workbook, a formula in the person's format or a short rule if that already solves the repeated need. One file per task is usually enough.
 
+## Local wording check
+
+When asked to avoid quotations, names or prohibited terms, compare the actual draft to the source. If Python and an appropriate private execution environment are available, use `python3 -I -B <skill>/scripts/wording.py` with UTF-8 JSON on standard input. Use only data already authorised for that environment. Never put private content in command arguments, a test fixture, a shared file or an external service. Otherwise compare directly.
+
+```json
+{"draft":"Two people reported that the opening screen freezes every morning.","passages":["The opening screen freezes every morning."],"exclude":["Team Green"]}
+```
+
+Both lists are optional but one must have entries. Use up to 512 strings per list, 256 KiB total. Provide individual comments without attribution. The output gives one-based positions only. Here `review_passages` contains 1 and `review_terms` is empty. A suitable revision is “Two people reported daily freezes on startup.” Recheck the revision.
+
+The checker looks for five consecutive matching words, complete shorter sentences, and excluded terms on word boundaries. It normalises Unicode, punctuation, spacing and case. It can miss altered spelling, short excerpts and text without explicit word boundaries. Shared terms can cause false alarms. Review the meaning, privacy and audience in every case. Exit 0 means the check ran. Exit 2 means it could not run. Neither means the draft is cleared for release.
+
 ## Delivery
 
 If you can create and return files, run `python3 -I -B <skill>/scripts/render.py my-task.html` in a writable output folder. Pass one JSON object on standard input. Use the installed skill directory for `<skill>`, and a new simple filename. You prepare the data. Do not ask the user to install Python, paste JSON or assemble a template. No third-party modules, network or browser permissions are needed. The generator refuses overwrites.

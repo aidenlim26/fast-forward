@@ -1,5 +1,92 @@
 # Evaluating Fast Forward
 
+## Repeating the rules and records comparison · v31
+
+A separate author prepared [18 new requests](benchmarks/verify.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the [short prompt](../README.md) as well as the same task. All four used the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked whether a person could handle the later inputs, with the original material and expected result available for comparison. Comparisons allow ties and exclude the three direct controls.
+
+| Comparison | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| v31 against ordinary chat | 13 | 2 | 0 |
+| v31 against v21 | 4 | 10 | 1 |
+| v21 against ordinary chat | 13 | 2 | 0 |
+| v31 against short prompt | 7 | 7 | 1 |
+| v21 against short prompt | 6 | 6 | 3 |
+| Short prompt against ordinary chat | 13 | 1 | 1 |
+
+| Answer | Checks | Controls | Later inputs usable | Median words without heading | All words including headings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary chat | 45/45 | 3/3 | 15/15 | 61 | 860 |
+| v21 | 45/45 | 3/3 | 15/15 | 81 | 1,278 |
+| v31 | 45/45 | 3/3 | 15/15 | 79 | 1,297 |
+| Short prompt | 45/45 | 3/3 | 15/15 | 91 | 1,353 |
+
+Counts use whitespace-separated words in substantive messages, including code in the body and excluding attachment contents. These observations cannot establish human preferences or minutes saved.
+
+### Replication and limits
+
+This used the unchanged v31 ZIP and the same test plan as the first rules and records comparison. The author avoided the prior requests. The same acceptance target was set before viewing this group. On both sets the two skills had the same number of wins against ordinary chat. The direct comparison with v21 mostly tied, as the tables show. The improvement over a well chosen prompt is smaller than the improvement over plain chat.
+
+On a folded booklet, v31 preserved the actual cover names and gave the print operator a clean sheet order. On the glossary, it handled double backticks on a different passage. On a layout check, both v21 and the short prompt flagged a word wider than the text area. The v31 tool produced a height without an overflow rule. This difference mattered to the outcome. For poetry analysis, all four explanations let the student continue unaided.
+
+The first 25 words, including headings, conveyed an action and its reason in ten v31 replies, ten v21, twelve prompted and thirteen ordinary. Fourteen v31 replies contained an action in those words. The full v31 responses used 51% more words than ordinary chat. The gain in these cases depended on making repeated work easier. People paying the cost of a longer reply only once may have little reason to use the skill.
+
+We opened both sets of fourteen generated skill pages and the fifteen prompted pages in Chrome, Firefox and WebKit. Each page returned a consistent result on changed inputs across the three browsers. We also checked copying, clearing, starting over and pasting the whole excerpt. The generated files are examples from the test and are separate from the skill download.
+
+For the v31 run, the same four pages passed these additional checks in each browser.
+
+| Working example | Checks | Method |
+| --- | ---: | --- |
+| Photo permissions | 2,000 | All three-person form combinations, eight possible groups and both publication channels |
+| Volleyball | 2,044 | Both starting sides and all rally sequences up to nine events |
+| Booklet printing | 384 | Reconstruct the reading order from both sides for one to 384 numbered pages |
+| Kiosk response times | 5,150 | Compare the threshold decision and percentile with sorted timings for one to 100 observations |
+
+An additional failure outside the comparison matters for sign-off. Replacing List with a second spelling of Map gave two distinct strings and a false approval in the v31 worksheet. A passing number cannot establish that the required views are present. These separate checks are illustrative and do not certify future generated tools.
+
+## Recurring work with reliable rules · v31
+
+A separate author prepared [18 new requests](benchmarks/handoff.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the [short prompt](../README.md) as well as the same task. All four used the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked whether a person could handle the later inputs, with the original material and expected result available for comparison. Comparisons allow ties and exclude the three direct controls.
+
+| Comparison | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| v31 against ordinary chat | 14 | 1 | 0 |
+| v31 against v21 | 5 | 10 | 0 |
+| v21 against ordinary chat | 14 | 1 | 0 |
+| v31 against short prompt | 7 | 7 | 1 |
+| v21 against short prompt | 3 | 10 | 2 |
+| Short prompt against ordinary chat | 14 | 0 | 1 |
+
+| Answer | Checks | Controls | Later inputs usable | Median words without heading | All words including headings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary chat | 45/45 | 3/3 | 15/15 | 86 | 1,378 |
+| v21 | 45/45 | 3/3 | 15/15 | 99 | 1,620 |
+| v31 | 45/45 | 3/3 | 15/15 | 98 | 1,666 |
+| Short prompt | 45/45 | 3/3 | 15/15 | 118 | 1,661 |
+
+Counts use whitespace-separated words in substantive messages, including code in the body and excluding attachment contents. These observations cannot establish human preferences or minutes saved.
+
+### What changed in the work
+
+After eight broader trials missed the preference target, we narrowed the question. These tasks require applying a stable rule to a batch of records. People ask only for today’s result. This is a selected use case. The earlier failures remain below. The first target was at least ten strict preferences over ordinary chat, a positive balance over v21, clean controls and no serious regression. A claim of added value over the short prompt also required a positive balance against it.
+
+Every approach met the original requirements. A second reader saw the changed input and expected result, and found all 15 changes possible with the original materials in every condition. That check allows hand calculation. It does not tell us whether the person has to redo the work. Both skills and the short prompt produced working offline pages for all fifteen tasks. The ordinary replies left the new batches to the reader. One ordinary reply included today’s CSV.
+
+- For a rehearsal, v31 identified where the actor supplies her own cue. The practice partner knows to stay silent. Both skills could also hide the next line on a fresh script.
+- On a route with two drivers, v31 made each driver’s handoff separately copyable. For a ladder tournament the final order could become next week’s starting line.
+- For a data import, the short prompt provided both a ready CSV and a way to save another one. The two skill replies required copying the rows.
+
+Chrome, Firefox and WebKit produced consistent second results from all 45 generated pages. Both skill versions accepted the full supplied excerpt in one paste in all 15 cases. The prompted pages worked with their requested fields. We checked new input, malformed rows, cleared fields and copied output. The exercise used one batch per assistant. Repeated use of the same file design within a batch can amplify a single good or poor choice. These observations cannot predict the performance of an individual model call.
+
+All four approaches put the action in the first 25 words for each task. Including headings, the reason also fit in ten ordinary, ten prompted, eight v21 and ten v31 replies. The v31 answers used 21% more words than ordinary chat. The extra work is valuable only when the result will be used.
+
+### Rechecking known mistakes
+
+The [ten regression requests](benchmarks/protection.json) are development checks and excluded from the blind rankings. Four focus on known mistakes. Six protect other requirements. A control may still call for another technique. The installed package in a fresh context met all ten checks. Three replies named a method. The other seven kept the requested output clean.
+
+The staff briefing retained both distinct counts and rephrased the copied sentence. The dialog distinguished keeping a drawing linked from using a separate copy. A quotation explicitly approved for an essay stayed unchanged. A learner received one question without a solution. The ticket checker matched an independent count on 32,768 five-event histories, three invalid inputs and one date change. Passing a wording check cannot guarantee anonymity.
+
+The frozen ZIP had SHA-256 `eeb5de002cc86ca6bb7b5665ea48d3c0409f0d324a6ddf71c719094a4ff37dca`. The three offline browser checks apply to the files generated in this run. Repeating the same prompts can produce different files.
+
 ## Repeating the comparison with a short prompt · v30
 
 A separate author prepared [18 new requests](benchmarks/replicate.json) before seeing the candidate. The ordinary assistant saw the prompt and any supplied material. Two others used the corresponding skill package. The fourth received the [short prompt](../README.md) as well as the same task. Use the same model family and offline tools. The answers, attachments, input keys and builds were checked against hashes before scoring. A separate model reader ranked the work without the method names. Another checked the later inputs. Comparisons allow ties and exclude the three direct controls.

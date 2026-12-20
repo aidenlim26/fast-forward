@@ -33,6 +33,7 @@ TECHNIQUES = (
     "Root cause analysis",
     "Performance measurement",
     "Implementation intentions",
+    "Mistake proofing",
 )
 GUIDES = {
     p.name
@@ -162,14 +163,14 @@ class PackageTests(unittest.TestCase):
             for entry in archive.infolist():
                 self.assertRegex(
                     entry.filename,
-                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:(?:style|measure|branches|session)\.css|sheet\.html|(?:common|copy|practice|deadline|compare|measure|branches|coverage|session)\.js)|scripts/(?:render|solve)\.py)$",
+                    r"^fast-forward/(SKILL\.md|LICENSE|agents/openai\.yaml|references/[a-z-]+\.md|assets/(?:(?:style|measure|branches|session)\.css|sheet\.html|(?:common|copy|practice|deadline|compare|measure|branches|coverage|session)\.js)|scripts/(?:render|solve|wording)\.py)$",
                 )
                 self.assertEqual(entry.external_attr >> 16, 0o100644)
                 self.assertEqual(
                     archive.read(entry), expected[entry.filename].read_bytes()
                 )
             archive.extractall(install)
-            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 18)
+            self.assertEqual(len(expected), 3 + len(TECHNIQUES) + 19)
             for name, path in expected.items():
                 self.assertEqual((Path(install) / name).read_bytes(), path.read_bytes())
 
@@ -245,6 +246,10 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn("disable-model-invocation:", text)
         self.assertNotIn("SKILL.md", text)
         self.assertNotIn("render.py", text)
+        self.assertNotIn("wording.py", text)
+        self.assertIn(
+            "Check restricted wording against original passages directly", text
+        )
         self.assertIn("first strict win", text)
         installed = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("references/worksheets.md", installed)
@@ -279,6 +284,7 @@ class PackageTests(unittest.TestCase):
         self.check_coverage("productivity.json", TECHNIQUES[:7], 11)
         self.check_coverage("v7/cases.json", TECHNIQUES[:9], 13)
         self.check_coverage("benchmarks/diagnosis.json", ("Root cause analysis",), 1)
+        self.check_coverage("benchmarks/protection.json", ("Mistake proofing",), 1)
 
     def check_coverage(
         self, file: str, techniques: tuple[str, ...], count: int

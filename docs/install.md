@@ -1,6 +1,6 @@
 # Install Fast Forward
 
-Choose one route per assistant. The full downloads contain the same seventeen guides.
+Choose one route per assistant. The full downloads contain the same eighteen guides.
 
 **No installation** — Open the [single file](../dist/fast-forward.md), copy its raw text into a new chat or attach the file where supported, then ask “Use Fast Forward” followed by your task. If a chat has a small context limit, use the short [README preview](../README.md). The preview demonstrates the approach and omits the detailed guides.
 
@@ -51,6 +51,8 @@ Automatic selection, note access and tool permissions vary by app. A pasted prom
 ## Checking a plan
 
 The ZIP also contains a Python 3.10+ checker for the order of up to nine required tasks or the choice of up to sixteen overlapping activities. It can also compare up to eight options over a range of 5,000 whole quantities. A compatible assistant can use it through standard input. It needs no account, external data or installed libraries. The [guide](../skills/fast-forward/references/solve.md) gives the assumptions. A chat without local tools can still compare feasible routes in the conversation.
+
+For text that must be paraphrased, the assistant can optionally run a [wording check](../skills/fast-forward/references/worksheets.md) locally. It flags possible matches for review. The single-file download uses direct comparison. The tool cannot establish anonymity.
 
 ## When the assistant can make files
 
